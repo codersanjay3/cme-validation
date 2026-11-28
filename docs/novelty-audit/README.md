@@ -55,6 +55,7 @@ A literature review and novelty audit to decide how to pivot the CME paper into 
 
 ## Log
 
+- 2026-11-28: lame-duck pre-registration drafted (PR #18, `docs/lameduck/PREREGISTRATION.md`, not binding until signed off on issue #15). Stacked event study, flow-robust turnover as proposed primary outcome, five-part numeric stopping rule, size check before one real run. MDE 0.10 to 0.14 log points. No estimate run.
 - 2026-11-28: Sanjay said yes to a cheap, pre-registered lame-duck test with a stopping rule (PR #16). Step 1 done: SSRN 1108750 (Jin and Kogan) is about flow-driven short-termism, with no retirement window, so it does not pre-empt us (abstracts only; SSRN bot check). Design note: flows confound share-based turnover, so `turnover_min` should be primary or co-primary (PR #17).
 - 2026-11-28: pivot status recorded in `PIVOT.md`: lame-duck managers is the proposed pivot, not yet agreed by the team (cme-x59). README bottom line and `IDEAS.md` marked as superseded history.
 - 2026-11-26: lame-duck event set grown 5x (PR #14, `lameduck/` on branch `sumedh-agent/lameduck-events`). Forms 497 and 497K with 11 retirement wordings: 1,015 announcements (all 462 Stage 2 ones found again). Equity funds: 233 usable announcements with a stated end date (was 46), 178 in filings naming at most 5 series. MDE 0.08 to 0.12 log points (about a 10% turnover shift). Counts only, no outcome read. Open point for the pre-registration: 90 filings name 10 or more series, so use the announcement as the unit. Pre-registration waits on cme-x59.
