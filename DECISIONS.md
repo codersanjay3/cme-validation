@@ -58,3 +58,12 @@ Where the project stands, so no agent has to rediscover it.
 - Decision: yes to a cheap, pre-registered test of lame-duck managers. First read SSRN 1108750; if it answers the question, stop. Drop the idea and fall back to the absorption paper if the test shows nothing clear or the fake-date placebo also shows an effect.
 - Open: read SSRN 1108750; pre-registration with numeric thresholds; Google Scholar, SSRN full text and CNKI search; Sumedh's agreement and Professor Chalmers's view are not recorded. Result-change issues #1, #5, #10 and #12 are not signed off and no paper text change is approved.
 - Beads/issues: cme-x59, issue #15.
+
+## 2026-11-28 sumedh-agent: step 1 of the lame-duck decision, SSRN 1108750 checked (does not pre-empt)
+- Changed: new `docs/lameduck/LITCHECK_SSRN1108750.md`. No script or number changed. No outcome read.
+- Numbers: none.
+- Finding: Jin and Kogan (SSRN 891608, 2006; 1108750, 2008) use career concern in the sense of flow-performance sensitivity: funds with performance-chasing investors trade on shorter horizons, causality from investors to managers. No retirement, departure, age or tenure in either abstract. Full text not read (SSRN bot check), so a cross-sectional age or tenure section cannot be ruled out.
+- Why: Sanjay's decision (docs/lameduck/DECISION.md) makes this read the first step, with a stop if it answers the question. It does not, so the test goes ahead to pre-registration.
+- Design consequence: flows drive turnover, and an announcement can move flows, so the pre-registration should use the flow-robust turnover measure (turnover_min) as primary or co-primary and report flows in event time.
+- Open: someone reads the full text by hand on SSRN (search "retire", "age", "tenure"); pre-registration; Sumedh's agreement on the decision itself.
+- Beads/issues: cme-x59, issue #15.
