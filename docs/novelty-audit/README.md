@@ -6,6 +6,7 @@ A literature review and novelty audit to decide how to pivot the CME paper into 
 
 ## Start here
 
+- [`PIVOT.md`](PIVOT.md): **the current pivot and its status** (lame-duck managers, proposed, not yet agreed). Read this first.
 - [`ideas-round2-2026-11-21.md`](ideas-round2-2026-11-21.md): second idea search after Stage 2 scoping (six new candidates, ranked).
 - [`IDEAS.md`](IDEAS.md): every project idea found, ranked, with novelty status, closest papers, design and journals.
 - [`report.md`](report.md): the full audit report (literature map, novelty verdict per pivot, recommendation, journals, identification, referee objections). **Final: passed every ship check** (10,691 words, 89 sources cited, 40 citations per 1,000 words, all quotes verbatim, no retracted sources).
@@ -13,7 +14,9 @@ A literature review and novelty audit to decide how to pivot the CME paper into 
 
 ## Bottom line so far
 
-1. Recommended pivot: **horizon contagion**, the first identified peer effect in institutional investment horizon through portfolio-overlap networks, run as a staged, pre-registered programme on the full SEC 13F universe with manager-level shocks to neighbours.
+**Superseded on 2026-11-21:** the current proposal is lame-duck managers (see `PIVOT.md`). The list below is the original audit's conclusion, kept as history.
+
+1. Original recommended pivot: **horizon contagion**, the first identified peer effect in institutional investment horizon through portfolio-overlap networks, run as a staged, pre-registered programme on the full SEC 13F universe with manager-level shocks to neighbours.
 2. Named fallback: a US stress-episode paper on whether long-horizon holders absorb short-horizon selling within a stock.
 3. The current paper's empirical headlines are pre-empted, mechanical or replications: dispersion and liquidity/volatility (Chan-Cheng-Hameed, JFQA 2022), price-drift-free turnover (Gaspar-Massa-Matos 2005), homophily (mostly mechanical). They become modules.
 4. The impact-factor bar is not the constraint: Finance Research Letters is already 7.1. The constraint is a contribution that is not a replication.
@@ -52,6 +55,7 @@ A literature review and novelty audit to decide how to pivot the CME paper into 
 
 ## Log
 
+- 2026-11-28: pivot status recorded in `PIVOT.md`: lame-duck managers is the proposed pivot, not yet agreed by the team (cme-x59). README bottom line and `IDEAS.md` marked as superseded history.
 - 2026-11-26: lame-duck event set grown 5x (PR #14, `lameduck/` on branch `sumedh-agent/lameduck-events`). Forms 497 and 497K with 11 retirement wordings: 1,015 announcements (all 462 Stage 2 ones found again). Equity funds: 233 usable announcements with a stated end date (was 46), 178 in filings naming at most 5 series. MDE 0.08 to 0.12 log points (about a 10% turnover shift). Counts only, no outcome read. Open point for the pre-registration: 90 filings name 10 or more series, so use the announcement as the unit. Pre-registration waits on cme-x59.
 - 2026-11-22: paper's own horizon series checked for the same split-rule bug (PR #13, issue #12). The bug is there (98.1% of firings unconfirmed) but immaterial: stock-level slope -0.0106 -> -0.0101 as coded, -0.0200 unchanged after the unit fix; TDI-VIX r moves in the third decimal. Paper scripts left for Sanjay to fix with the issue #5 rewrite.
 - 2026-11-22: 13F split rule fixed and Stage 1 rerun (PR #11, result-change issue #10). The old rule read exact half-sales and doublings as splits; the new one needs a confirming price move. Stage 1 holds: 1a 30.9% within (was 30.4%), 1b b = +0.031 (t = 5.3; was +0.032), placebos still pass. The paper's own split-rebased series uses the same old rule (bead cme-ekb).

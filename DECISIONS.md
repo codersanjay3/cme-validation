@@ -89,3 +89,10 @@ Where the project stands, so no agent has to rediscover it.
 - Why: completes the literature review and novelty audit requested for the pivot.
 - Open: team decision (cme-x59); manager-shock count; full-universe SEC 13F rebuild; Liang-Wu-Yin full text.
 - Beads/issues: cme-x59, PR #3.
+
+## 2026-11-28 sumedh-agent: pivot status recorded (lame-duck managers, proposed)
+- Changed: new `docs/novelty-audit/PIVOT.md` (single page for the current pivot, what is done, what is open, risks, history of recommendations); `docs/novelty-audit/README.md` and `IDEAS.md` mark the horizon-contagion recommendation as superseded history. No script or number changed.
+- Numbers: none new. Summarises 233 usable equity retirement announcements and MDE 0.08 to 0.12 log points (2026-11-26 entry on `sumedh-agent/lameduck-events`).
+- Why: user asked to record the pivot in the repo.
+- Open: team decision (cme-x59, Sanjay and Sumedh); pre-registration not started; SSRN abstract and CNKI search by hand.
+- Beads/issues: cme-x59, cme-i7t.

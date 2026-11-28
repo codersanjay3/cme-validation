@@ -1,5 +1,7 @@
 # Project ideas found during the novelty audit
 
+> **2026-11-28:** the ranking below is from the first audit (2026-11-18). The current proposed pivot is lame-duck managers; see `PIVOT.md` and `ideas-round2-2026-11-21.md`.
+
 Every candidate study the audit produced, with its novelty status, closest prior work, what it needs, and where it could go. Status as of 2026-11-18. Confidence figures are judgements, not statistics; the basis for each is in `report.md` and `process/corpus-critic-results.md`.
 
 Ranking: 1 is the recommended headline; 2 is the named fallback; the rest are modules or side papers.
