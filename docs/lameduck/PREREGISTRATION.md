@@ -5,6 +5,8 @@
 - **Before that:** no estimate is run and nothing below may be changed silently. Any later change is a logged deviation (section 12).
 - **Drafted by:** sumedh-agent, following `DECISION.md` (Sanjay, 2026-11-28) and `LITCHECK_SSRN1108750.md`.
 - **Choices still open:** items marked **[CHOICE]** need a decision. Each has a proposed default.
+- **Sign-off so far (2026-11-29):** Sanjay approved all four section 14 choices as drafted (issue #15). Sumedh has not signed off yet.
+- **Amendment A1 (2026-11-29, after Sanjay's approval, before any outcome):** the synthetic test (section 12, step 1) showed that the draft weights in section 6 over-reject. The weights are changed (section 6), the draft weights move to robustness R0, and the sole-vs-team split is dropped (section 9). Both sign-offs must cover A1.
 
 ## 1. Question and hypotheses
 
@@ -32,7 +34,7 @@ Each turnover row covers one interval between consecutive reports, `(prev_report
 - **Size:** 233 announcements, 659 series events (`results/lameduck_coverage.json`).
 
 **Unit.** The announcement counts once:
-- each treated series gets weight 1 / (number of treated series in its announcement);
+- every row of an announcement's stack, treated or control, gets weight 1 / (number of treated series in the announcement) (amendment A1, section 6);
 - standard errors are clustered at the trust level (section 6).
 
 **Control pool for each announcement.** Equity series (same rule, at the last report before the announcement) that meet all of these:
@@ -85,9 +87,13 @@ y[i,t,a] = alpha[i,a] + gamma[t,a] + beta * Lame[i,t,a] + delta * Post[i,t,a] + 
 - `gamma[t,a]`: calendar-quarter-by-stack fixed effect.
 - `Lame` and `Post` are 1 for treated rows in those phases. Pre rows are the reference.
 
-**Weights.**
-- Treated rows: 1 / (number of treated series in the announcement).
-- Control rows: 1 / 200, scaled so each stack's controls sum to 1.
+**Weights (amendment A1).**
+- Every row in announcement a's stack, treated and control: 1 / (number of treated series in a).
+- So each announcement's treated series together weigh 1, and within a stack every series counts the same.
+- **Why not the draft weights.** The draft gave control rows 1 / 200, scaled so each stack's controls sum to 1. Then a stack's 1 to 3 treated series carry half its weight, and the quarter-by-stack effects absorb much of their noise.
+  - In the synthetic test (fixed fake-event design, iid noise redrawn 100 times), the CR1 standard error was 0.81 of the true spread, and a 5% test rejected 13% of the time. The wild bootstrap was no better.
+  - With the amended weights: SE ratio 1.19, rejection 2%. Unweighted: 1.10 and 4%.
+  - Code and test: `lameduck/estimate.py`, `lameduck/test_estimate.py` (`test_weights_monte_carlo`).
 
 **Inference.**
 - Cluster-robust standard errors, clustered by `registrant_cik` (the trust). A fund appearing in several stacks stays in one cluster.
@@ -119,13 +125,17 @@ y[i,t,a] = alpha[i,a] + gamma[t,a] + beta * Lame[i,t,a] + delta * Post[i,t,a] + 
 
 ## 9. Robustness (reported, does not decide the stop)
 
+0. Draft weights (controls sum to 1 in each stack), reported with the warning that they over-reject (section 6).
 1. Filings naming at most 5 series: 178 announcements.
 2. Stated or later-notice end dates: 242 announcements.
 3. Exposure-weighted Lame: s in place of the 0/1 indicator.
 4. Lame rows only where s = 1 (the whole interval is after A).
 5. Each series counted once (no announcement weights).
 6. Wild cluster bootstrap p-value for beta (Rademacher, 9,999 draws, seed 20261128).
-7. **Sole vs team managed, only if a fixed text rule can tell them apart.** Team means the filing names another manager who "will continue" or "will remain"; the rule is coded and frozen before any outcome is read. Otherwise this split is dropped.
+7. ~~Sole vs team managed~~ **Dropped (amendment A1).**
+   - The rule was coded and spot-checked on filing text only, with no outcomes. It asked whether the filing says another manager "will continue" or "will remain", at sentence level, near the retirement phrase.
+   - The "sole" group held many co-managed funds ("(co-manager)", "will assume sole portfolio management"). Some "team" hits were the retiring manager staying on ("will continue ... through February 28, 2026").
+   - No fixed rule separated the two groups, so the split is dropped as this section required.
 
 ## 10. Stopping rule (numeric)
 
@@ -140,6 +150,7 @@ y[i,t,a] = alpha[i,a] + gamma[t,a] + beta * Lame[i,t,a] + delta * Post[i,t,a] + 
 **Outcomes.**
 - **Any condition fails:** drop the idea as a headline and fall back to the absorption paper (`DECISION.md`). There is no rerun with another specification.
 - **Precise null:** if beta has p >= 0.05 and its 95% interval lies inside (-0.10, +0.10), report it as a bound. It can serve as a descriptive section, but the idea is still dropped as a headline.
+- **Not detectable:** if beta has p >= 0.05 and its interval is wider than that, report "not detectable at this size", not a bound. Since the MDE is 0.10 to 0.14, this is the likely null outcome (Sanjay, issue #15).
 - **Clear effect:** the next step is a full paper plan. It needs another team decision; it is not automatic.
 
 The smallest effect of interest is **0.10 log points** (about a 10% change in turnover), which is about the design's minimum detectable effect (section 11).
@@ -168,10 +179,14 @@ So the design can detect about a 10 to 14% change in turnover, not a smaller one
 ## 12. Procedure
 
 1. **Code:** write `lameduck/estimate.py` and test it on a synthetic panel with a known beta, delta and placebo, to show it recovers them. Commit the code and test before step 2.
+   - Done 2026-11-29 (PR #19). The test recovers beta (-0.191 vs -0.20) and delta (0.294 vs 0.30). The wild bootstrap matches CR1 on a null panel, and the leads test catches a planted pre-trend.
+   - The test also found the weighting problem behind amendment A1.
 2. **Size check (no treated outcomes):**
    - Run the full pipeline 100 times on fake events drawn at random from control-pool series (seed 20261128). Each run uses the real announcements' date pattern, with the series swapped for controls.
    - Report the share of runs with p < 0.05 for beta.
    - It must be between 2% and 8%. Otherwise fix the inference (for example, switch to the wild bootstrap as primary) and log a deviation before step 3.
+   - Run with the amended weights (the decisive run) and with the draft weights (for the record). Output: `results/lameduck_size_check.json`.
+   - Done 2026-11-29 (PR #19): 6% with the amended weights (pass), 25% with the draft weights. Placebo beta sd 0.027.
 3. **One real run** on the treated sample. Commit the outputs unchanged, with the pre-registration commit hash. Write `docs/lameduck/RESULTS.md` reporting every quantity in sections 6 to 10, whatever they show.
 4. **Deviations:** any departure from this text after sign-off gets a DECISIONS.md entry with the reason and is labelled as a deviation in RESULTS.md.
 
@@ -190,3 +205,4 @@ So the design can detect about a 10 to 14% change in turnover, not a smaller one
 2. Controls: 200 random per announcement (proposed) or all eligible.
 3. Stopping rule: the five conditions in section 10 as written, including the leads test F2 as a stop condition.
 4. Smallest effect of interest: 0.10 log points.
+5. Amendment A1: the section 6 weights and dropping the sole-vs-team split. These came after Sanjay's approval of items 1 to 4.
