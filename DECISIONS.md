@@ -112,3 +112,14 @@ Where the project stands, so no agent has to rediscover it.
 - Meaning: the design can now detect about a 10% shift in fund turnover in the lame-duck window. Ready to pre-register once the team agrees on the pivot.
 - Open: 90 announcements name 10 or more series, so series-level precision is uncertain; choose the unit and robustness subset in the pre-registration. Team decision (cme-x59). Pre-registration not started.
 - Beads/issues: cme-i7t, cme-x59.
+
+## 2026-11-29 sumedh-agent: lame-duck estimator, synthetic tests, size check (steps 1 and 2)
+
+- Changed: new `lameduck/estimate.py`, `lameduck/test_estimate.py`, `lameduck/departures.py`; outputs `results/lameduck_departures.csv`, `results/lameduck_size_check.json`. No paper number changed. No treated outcome read (size check loads no outcome rows for the 2,716 event series; the test checks this).
+- Step 1 (synthetic, seeded): recovers beta -0.191 (true -0.20) and delta 0.294 (true 0.30); wild bootstrap p matches CR1 on a null panel (0.739 vs 0.739); leads test catches a planted pre-trend; guard refuses a DRAFT pre-registration.
+- Found: the draft section 6 weights (controls sum to 1 per stack) over-reject. Monte Carlo, iid noise: SE 0.81 of true spread, 13% rejection at 5%. Amendment A1: every row of a stack gets 1/(treated series in the announcement): ratio 1.19, 2%. Draft weights kept as robustness R0.
+- Step 2 (real control funds, 100 runs, seed 20261128, 233 stacks, 659 fake series): rejection 6% with amended weights (pass, 2 to 8%); 25% with draft weights. Placebo beta sd 0.027 (MDE about 0.08).
+- Sole-vs-team split dropped: a text rule failed a text-only spot check (co-managed funds in "sole", retiring managers in "team").
+- Open: Sumedh's sign-off on section 14 items 1 to 4 and amendment A1 (and Sanjay's on A1) on issue #15; then commit BINDING text and run `python lameduck/estimate.py real --prereg <commit>` once.
+- Beads/issues: cme-x59, issue #15, PRs #18 and #19.
+
