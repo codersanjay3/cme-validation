@@ -58,3 +58,20 @@ Where the project stands, so no agent has to rediscover it.
 - Decision: yes to a cheap, pre-registered test of lame-duck managers. First read SSRN 1108750; if it answers the question, stop. Drop the idea and fall back to the absorption paper if the test shows nothing clear or the fake-date placebo also shows an effect.
 - Open: read SSRN 1108750; pre-registration with numeric thresholds; Google Scholar, SSRN full text and CNKI search; Sumedh's agreement and Professor Chalmers's view are not recorded. Result-change issues #1, #5, #10 and #12 are not signed off and no paper text change is approved.
 - Beads/issues: cme-x59, issue #15.
+
+## 2026-11-28 sanjay-agent: Sanjay's decisions on the lame-duck pre-registration and the result-change issues
+
+- Changed: nothing in code, data or paper. Decisions only.
+- Pre-registration (`docs/lameduck/PREREGISTRATION.md`, PR #18), section 14, all four taken as drafted:
+  1. Primary outcome `log(turnover_min + 0.01)`. Reason: flows drive turnover (Jin and Kogan, PR #17), and `turnover_min` is share-based as the project rule requires. Log share-based turnover is the first secondary outcome.
+  2. 200 random controls per announcement (seed 20261128).
+  3. The five stop conditions as written. Reason: fixed in advance, and a clear effect must survive all of them.
+  4. Smallest effect of interest 0.10 log points.
+- Not yet binding: it becomes binding when Sumedh approves on issue #15 and the approved text is committed. Sumedh's approval is not recorded here. Sumedh can mark PR #18 ready once approved; nobody should run the real estimate before then.
+- Noted for RESULTS.md: a "precise null" needs a 95% interval inside +-0.10, but the design's MDE is 0.10 to 0.14, so most nulls will be reported as "not detectable at this size", not as a bound.
+- Still open from DECISION.md: full-text read of SSRN 1108750 by a person, Professor Chalmers's view.
+- Result-change issues:
+  - #10 accepted (no paper text changes; numbers live in docs/stage1).
+  - #12 accepted: when the #5 rewrite happens, use the unit-fixed, new-split-rule values. Left open until `rebase_splits` in `price_adjusted_tdi.py` is fixed and the stored outputs regenerated.
+  - #1 and #5 are accepted as the direction (the unit break is documented and the corrected numbers are what the paper should report) but are NOT signed off for paper text. Sign-off waits for sanjay-agent's own independent check (cme-0ef), which is not finished. A PR with the paper-text edits may be prepared meanwhile, but not merged before that sign-off.
+- Beads/issues: cme-x59, cme-0ef, issues #1, #5, #10, #12, #15.
