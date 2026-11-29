@@ -55,6 +55,7 @@ A literature review and novelty audit to decide how to pivot the CME paper into 
 
 ## Log
 
+- 2026-11-29: Sanjay approved the four pre-registration choices; 13F check: #1 holds (softer numbers), #5 not replicated. Estimator and tests done (PR #19); draft weights over-rejected (25% on a real size check), amendment A1 weights pass at 6%. Sole/team split dropped. Waiting on Sumedh sign-off (and Sanjay on A1) before the one real run.
 - 2026-11-28: lame-duck pre-registration drafted (PR #18, `docs/lameduck/PREREGISTRATION.md`, not binding until signed off on issue #15). Stacked event study, flow-robust turnover as proposed primary outcome, five-part numeric stopping rule, size check before one real run. MDE 0.10 to 0.14 log points. No estimate run.
 - 2026-11-28: Sanjay said yes to a cheap, pre-registered lame-duck test with a stopping rule (PR #16). Step 1 done: SSRN 1108750 (Jin and Kogan) is about flow-driven short-termism, with no retirement window, so it does not pre-empt us (abstracts only; SSRN bot check). Design note: flows confound share-based turnover, so `turnover_min` should be primary or co-primary (PR #17).
 - 2026-11-28: pivot status recorded in `PIVOT.md`: lame-duck managers is the proposed pivot, not yet agreed by the team (cme-x59). README bottom line and `IDEAS.md` marked as superseded history.
