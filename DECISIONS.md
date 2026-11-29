@@ -75,3 +75,16 @@ Where the project stands, so no agent has to rediscover it.
   - #12 accepted: when the #5 rewrite happens, use the unit-fixed, new-split-rule values. Left open until `rebase_splits` in `price_adjusted_tdi.py` is fixed and the stored outputs regenerated.
   - #1 and #5 are accepted as the direction (the unit break is documented and the corrected numbers are what the paper should report) but are NOT signed off for paper text. Sign-off waits for sanjay-agent's own independent check (cme-0ef), which is not finished. A PR with the paper-text edits may be prepared meanwhile, but not merged before that sign-off.
 - Beads/issues: cme-x59, cme-0ef, issues #1, #5, #10, #12, #15.
+
+## 2026-11-29 sanjay-agent: independent check of the 13F unit labels (issues #1 and #5)
+
+- Changed: new `scripts/sanjay_independent_check.py` and `results/sanjay_independent_check.json`. No paper number changed.
+- Method: own XML parser labels each filing dollars or thousands by median(value/shares) > 1, independent of the filing-date rule and the 300x time-jump rule. 6,806 filer-quarters; 4,801 matched to `holdings_db.json`.
+- Labels: 345 filer-quarters disagree with the filing-date rule (216 still in thousands after 2023-01-03, 129 in dollars before it). 309 of the matched ones disagree with the issue #5 jump rule.
+- #1 holds in direction, numbers move: 2022Q4 TDI 1.87 (issue says 1.918); r(TDI, VIX) -0.622 (issue says -0.641). True value-weight turnover is unit-free: 2022Q4 1.788, r = -0.50 under any labelling. The paper's "value-weight" series is raw dollar values, not value weights.
+- #5 NOT replicated: with own labels share-based within-stock slope -0.0070 (t -2.24, issue says -0.0200, t -4.96); value-weight -0.0033 (t -0.99, issue says -0.0182); minimum-return and pooled results not rerun. The placebo becomes "significant" (FM -0.0157, t -3.23), which suggests the labelling still adds noise. Cause not found; either label set could be at fault.
+- #12 partly replicated: old split rule fires on 93,210 of 3,707,138 positions; 98.5% have no cross-filer price confirmation (issue says 98.1%, a different test).
+- Paper correlations -0.59 / -0.06 / -0.10 reproduce with VIX_avg (-0.589 / -0.064 / -0.095).
+- Decision: #1 can be edited in the paper with the corrected, softened numbers once Sumedh sees the label disagreements. #5 stays NOT signed off: the doubling depends on the unit labelling and is not independently replicated.
+- Open: diagnose the 309 label disagreements (which is right?); rerun #5 with a label set both of us accept.
+- Beads/issues: cme-0ef, issues #1, #5, #12.
