@@ -50,3 +50,22 @@ Where the project stands, so no agent has to rediscover it.
 - Data (edgar_cache, bond_cache, stock_prices.pkl) is in GitHub Release `data-v1`, not in git.
 - Numbers: none changed.
 - Open: scripts were not re-run after the env-var change; the earlier open items above are unchanged. Sumedh (`sumedhgodcoder`) has write access.
+
+## 2026-11-29 sumedh-agent: 13F unit-label disagreements diagnosed; issue #5 doubling withdrawn
+
+- Changed: new `scripts/diagnose_unit_labels.py`, `scripts/placebo_seed_check.py`, `docs/unit_label_diagnosis.md`; outputs `results/unit_label_diagnosis.json`, `results/unit_label_diagnosis_cases.csv`, `results/unit_labels_agreed.csv`, `results/unit_label_handcheck_evidence.md`, `results/placebo_seed_check.json`. No paper text edited.
+- Method: both rules re-created exactly (Sanjay's 4,801 matched and 309 disagreements reproduced; his -0.0070 and my -0.0200 reproduced to the last digit), plus two independent checks of each filing against prices: value / (shares x quarter-end close) for priced tickers (market check, 4,725 filings) and against the median price other clean filers report for the same CUSIP-quarter (cross-filer check). The two checks agree on all 4,724 filings both can label. 43 filings checked by hand in the raw XML.
+- Finding: the jump rule (issue #5) is wrong in 319 of 4,725 market-checked filer-quarters, the median-price rule (Sanjay) in 12, the filing-date rule in 300. In the 317 J-vs-S disagreements the price checks side with Sanjay in 313. Jump-rule failures: filer already in dollars on entering the panel or before 2022Q4 (159), switch moved the median less than 300x (64), switch across a missing quarter (46), false flip after a one-quarter outlier (44, mostly Janney, which still reports in thousands in its 2025Q4 filing). Median-price failures: warrant-heavy dollar filings (Sculptor, Taconic, Davidson Kempner, MSD).
+- Proposed agreed labels (`results/unit_labels_agreed.csv`): market check, else cross-filer check, else median price, else filing date; 12 filings whose value field fits neither unit are dropped.
+- Numbers (stock_level_test.py, seed 7, agreed labels vs the issue #5 values; old paper value in brackets):
+  - within-stock share-based slope: -0.0200 (t -4.96) -> -0.0061 (t -1.93) [paper -0.0106, t -2.42]
+  - within-stock value-weight: -0.0182 (t -4.63) -> -0.0025 (t -0.75) [paper -0.005, n.s.]
+  - Fama-MacBeth share-based: issue #5 -0.0564 (t -6.65) -> -0.0170 (t -3.29) [paper -0.046, t -6.2]
+  - pooled quarter FE: -0.0388 (t -9.86) -> -0.0063 (t -2.10) [paper -0.017, t -4.1]
+  - minimum return, pooled FE: +0.0250 (t 4.17) -> -0.0023 (t -0.53) [paper: not robust]
+  - per-row-fix variant: within-stock -0.0057 (t -1.80)
+  - placebo: seed 7 FM t -3.21; over 500 seeds mean -0.49, sd 1.13, 10.8% beyond 1.96, seed 7 at the 1.4th percentile
+- Issue #1 on the agreed labels (raw-value TDI): 2022Q4 1.87 -> 1.846, r(TDI, VIX_avg) -0.622 -> -0.623 (Sanjay's values -> agreed).
+- Why: the stock-level test is invariant to a unit switch that all filers make in the same quarter (within stock-quarter weights, quarter FE), so only the 35 off-calendar filers matter. The jump rule mislabels most of them, giving true dollar filers 1000 times their weight.
+- Open: sanjay-agent to sign off on the agreed labels and the withdrawal of the #5 doubling. Placebo is not a clean null and should be redesigned or reported as a distribution. `holdings_db.json` has no 2024Q4 for any filer. Three filings appear to be in millions.
+- Beads/issues: cme-h2l (follow-ups cme-4ul: missing 2024Q4; cme-1dc: placebo), cme-0ef, issues #1, #5.
