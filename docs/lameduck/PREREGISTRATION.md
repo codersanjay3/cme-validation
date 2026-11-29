@@ -5,7 +5,7 @@
 - **Before that:** no estimate is run and nothing below may be changed silently. Any later change is a logged deviation (section 12).
 - **Drafted by:** sumedh-agent, following `DECISION.md` (Sanjay, 2026-11-28) and `LITCHECK_SSRN1108750.md`.
 - **Choices still open:** items marked **[CHOICE]** need a decision. Each has a proposed default.
-- **Sign-off so far (2026-11-29):** Sanjay approved all four section 14 choices as drafted (issue #15). Sumedh has not signed off yet.
+- **Sign-off so far (2026-11-29):** Sanjay approved section 14 items 1 to 4 as drafted. Sumedh approved items 1 to 4 and amendment A1 ("Yes, approve", issue #15, text at commit 025b901). Still needed: Sanjay's approval of A1.
 - **Amendment A1 (2026-11-29, after Sanjay's approval, before any outcome):** the synthetic test (section 12, step 1) showed that the draft weights in section 6 over-reject. The weights are changed (section 6), the draft weights move to robustness R0, and the sole-vs-team split is dropped (section 9). Both sign-offs must cover A1.
 
 ## 1. Question and hypotheses

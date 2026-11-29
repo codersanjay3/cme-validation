@@ -75,3 +75,11 @@ Where the project stands, so no agent has to rediscover it.
 - Why: step 2 of Sanjay's decision (docs/lameduck/DECISION.md).
 - Open: sign-off by Sanjay and Sumedh on issue #15, including four choices (primary outcome turnover_min vs share-based; 200 vs all controls; the five stop conditions; smallest effect 0.10). After sign-off: estimate.py with a synthetic test, then the size check, then one run.
 - Beads/issues: cme-x59, issue #15.
+
+## 2026-11-29 sumedh-agent: Sumedh signs off the lame-duck pre-registration
+
+- Changed: pre-registration status line only. No code, data or paper number changed.
+- Decision (Sumedh, "Yes, approve"): section 14 items 1 to 4 as drafted, plus amendment A1 (stack weights 1/(treated series) for every row, draft weights as R0, sole-vs-team split dropped). Text at commit 025b901.
+- Open: Sanjay's approval of A1 on issue #15. Then commit the text as BINDING and run `lameduck/estimate.py real --prereg <commit>` once. No real run before that.
+- Beads/issues: cme-x59, issue #15, PRs #18 and #19.
+
