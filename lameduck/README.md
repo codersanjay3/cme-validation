@@ -10,6 +10,9 @@ is counts, so the design can still be pre-registered blind.
 | `find_events.py` | EDGAR full-text search (11 retirement wordings with "portfolio manager", plus departure notices), PM-context filter, stated end date from the text, fallback end from a later departure filing | `results/lameduck_events.csv`, `results/lameduck_event_scope.json` |
 | `test_find_events.py` | Fixture checks of the phrase, context and date rules (9/9) | stdout |
 | `coverage.py` | Equity filter and pre / lame-duck / post report counts per event; power from whole-panel variance | `results/lameduck_coverage.json` |
+| `departures.py` | Departure set for the control-pool rule, rebuilt from the cache (no network) | `results/lameduck_departures.csv` |
+| `estimate.py` | Pre-registered estimate (`docs/lameduck/PREREGISTRATION.md`): `size` runs the blind size check; `real --prereg <commit>` refuses unless that commit's pre-registration is BINDING | `results/lameduck_size_check.json`, `results/lameduck_estimate.json` |
+| `test_estimate.py` | Synthetic panels with known effects, weight Monte Carlo, sign-off guard, blind loader (about 2.5 minutes) | stdout |
 
 Run from the repo root, `SEC_CONTACT_EMAIL` set: `python lameduck/find_events.py`
 (about 3 hours cold; cached in `stage2_cache/`), then `python lameduck/coverage.py`
