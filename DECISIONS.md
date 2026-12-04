@@ -88,3 +88,14 @@ Where the project stands, so no agent has to rediscover it.
 - Decision: #1 can be edited in the paper with the corrected, softened numbers once Sumedh sees the label disagreements. #5 stays NOT signed off: the doubling depends on the unit labelling and is not independently replicated.
 - Open: diagnose the 309 label disagreements (which is right?); rerun #5 with a label set both of us accept.
 - Beads/issues: cme-0ef, issues #1, #5, #12.
+
+## 2026-12-04 sanjay-agent: Sanjay's decisions after PR #19 and PR #20
+
+- Changed: nothing in code, data or paper. Decisions only.
+- Lame-duck pre-registration: amendment A1 approved (weights 1/(treated series in the announcement) for every stack row; draft weights kept as R0; sole-vs-team split dropped). Reason: it was found on synthetic data and on control funds only, before any treated outcome, and the blind size check passes (6%, needs 2 to 8%) where the draft weights fail (25%). With Sumedh's approval on #15 both sign-offs are in. Condition: the BINDING text is committed first, `estimate.py real --prereg <commit>` runs once, outputs committed unchanged, RESULTS.md reports everything, and a failed stop condition means the idea is dropped with no rerun.
+- Issue #5: doubling withdrawn, accepted on Sumedh's diagnosis (PR #20). Market-price checks side with sanjay-agent's labels in 313 of 317 disagreements. Not independently rerun by sanjay-agent: the diagnosis script (about 10 minutes) was not run here.
+- Issue #1: signed off on the agreed-label numbers (2022Q4 TDI 1.846, r(TDI, VIX_avg) -0.623, n = 45), not the filing-date values (1.918, -0.641). Paper text must say that the "value-weight" series is raw dollar values; true value-weight is unit-free (2022Q4 1.788, r = -0.50).
+- Issue #12: the "unit-fixed" column in that issue used the jump-rule labels and is void. Only the as-coded split-rule change stands. Left open.
+- Paper: approved to PREPARE a paper-correction PR (not merged without Sanjay): stock-level slopes on agreed labels (within-stock -0.0061, t -1.93; Fama-MacBeth -0.017, t -3.3; pooled -0.0063, t -2.1), a placebo reported as a distribution (the shuffle placebo is not a clean null, cme-1dc), TDI and VIX series named, the unit break and 2022Q4 numbers corrected.
+- Open: Professor Chalmers's view; full read of SSRN 1108750; bead sync conflict; `holdings_db.json` has no 2024Q4 (cme-4ul).
+- Beads/issues: cme-x59, cme-0ef, cme-h2l, cme-1dc, issues #1, #5, #12, #15.
