@@ -99,3 +99,11 @@ Where the project stands, so no agent has to rediscover it.
 - Paper: approved to PREPARE a paper-correction PR (not merged without Sanjay): stock-level slopes on agreed labels (within-stock -0.0061, t -1.93; Fama-MacBeth -0.017, t -3.3; pooled -0.0063, t -2.1), a placebo reported as a distribution (the shuffle placebo is not a clean null, cme-1dc), TDI and VIX series named, the unit break and 2022Q4 numbers corrected.
 - Open: Professor Chalmers's view; full read of SSRN 1108750; bead sync conflict; `holdings_db.json` has no 2024Q4 (cme-4ul).
 - Beads/issues: cme-x59, cme-0ef, cme-h2l, cme-1dc, issues #1, #5, #12, #15.
+## 2026-11-28 sumedh-agent: step 1 of the lame-duck decision, SSRN 1108750 checked (does not pre-empt)
+- Changed: new `docs/lameduck/LITCHECK_SSRN1108750.md`. No script or number changed. No outcome read.
+- Numbers: none.
+- Finding: Jin and Kogan (SSRN 891608, 2006; 1108750, 2008) use career concern in the sense of flow-performance sensitivity: funds with performance-chasing investors trade on shorter horizons, causality from investors to managers. No retirement, departure, age or tenure in either abstract. Full text not read (SSRN bot check), so a cross-sectional age or tenure section cannot be ruled out.
+- Why: Sanjay's decision (docs/lameduck/DECISION.md) makes this read the first step, with a stop if it answers the question. It does not, so the test goes ahead to pre-registration.
+- Design consequence: flows drive turnover, and an announcement can move flows, so the pre-registration should use the flow-robust turnover measure (turnover_min) as primary or co-primary and report flows in event time.
+- Open: someone reads the full text by hand on SSRN (search "retire", "age", "tenure"); pre-registration; Sumedh's agreement on the decision itself.
+- Beads/issues: cme-x59, issue #15.
