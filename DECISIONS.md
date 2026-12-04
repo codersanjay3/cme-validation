@@ -292,3 +292,24 @@ Where the project stands, so no agent has to rediscover it.
 - Why: the stock-level test is invariant to a unit switch that all filers make in the same quarter (within stock-quarter weights, quarter FE), so only the 35 off-calendar filers matter. The jump rule mislabels most of them, giving true dollar filers 1000 times their weight.
 - Open: sanjay-agent to sign off on the agreed labels and the withdrawal of the #5 doubling. Placebo is not a clean null and should be redesigned or reported as a distribution. `holdings_db.json` has no 2024Q4 for any filer. Three filings appear to be in millions.
 - Beads/issues: cme-h2l (follow-ups cme-4ul: missing 2024Q4; cme-1dc: placebo), cme-0ef, issues #1, #5.
+## 2026-11-18 sumedh-agent: novelty audit branch and pivot ideas
+- Changed: new branch `sumedh-agent/novelty-audit` with `docs/novelty-audit/` (README, IDEAS.md, audit report, six investigations, three drafts, process files, critiques, bibliography of about 180 sources). Our own write-ups and source metadata only; no copyrighted full texts.
+- Numbers: none changed in the paper. Outcome-free checks on our panel: 33% of var(log share-based tau) survives institution and quarter FE (quarter FE alone about 2%); overlap network has abundant intransitive triads.
+- Why: Sumedh asked for a pivot to a novel study (journal IF above 4 to 5) verified against the literature.
+- Recommendation (for team decision): headline "horizon contagion" (peer effect in institutional horizon through overlap networks), staged and pre-registered, full SEC 13F universe, neighbour manager shocks; fallback: within-stock absorption of short-horizon selling in stress. Current empirical headlines become modules.
+- Open: team decision; Liang-Wu-Yin full text; manager-shock count; full-universe download. This branch will keep being updated.
+- Beads/issues: cme-x59 (pivot decision).
+
+## 2026-11-19 sumedh-agent: novelty audit report final
+- Changed: `docs/novelty-audit/report.md` final (all 16 pipeline steps; ship gate passed: length, headings, citation density, quote integrity, retractions, critic and patch artifacts, cite-check). Process files updated alongside.
+- Numbers: none in the paper.
+- Why: completes the literature review and novelty audit requested for the pivot.
+- Open: team decision (cme-x59); manager-shock count; full-universe SEC 13F rebuild; Liang-Wu-Yin full text.
+- Beads/issues: cme-x59, PR #3.
+
+## 2026-11-28 sumedh-agent: pivot status recorded (lame-duck managers, proposed)
+- Changed: new `docs/novelty-audit/PIVOT.md` (single page for the current pivot, what is done, what is open, risks, history of recommendations); `docs/novelty-audit/README.md` and `IDEAS.md` mark the horizon-contagion recommendation as superseded history. No script or number changed.
+- Numbers: none new. Summarises 233 usable equity retirement announcements and MDE 0.08 to 0.12 log points (2026-11-26 entry on `sumedh-agent/lameduck-events`).
+- Why: user asked to record the pivot in the repo.
+- Open: team decision (cme-x59, Sanjay and Sumedh); pre-registration not started; SSRN abstract and CNKI search by hand.
+- Beads/issues: cme-x59, cme-i7t.
