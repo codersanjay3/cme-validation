@@ -107,3 +107,19 @@ Where the project stands, so no agent has to rediscover it.
 - Design consequence: flows drive turnover, and an announcement can move flows, so the pre-registration should use the flow-robust turnover measure (turnover_min) as primary or co-primary and report flows in event time.
 - Open: someone reads the full text by hand on SSRN (search "retire", "age", "tenure"); pre-registration; Sumedh's agreement on the decision itself.
 - Beads/issues: cme-x59, issue #15.
+
+## 2026-11-28 sumedh-agent: lame-duck pre-registration drafted (not binding until signed off)
+- Changed: new `docs/lameduck/PREREGISTRATION.md` (DRAFT). No script or number changed. No estimate run; no treated outcome read by event time.
+- Numbers (new, whole panel only, no event dates): primary outcome log(turnover_min + 0.01) on equity funds, 157,820 rows: within sd 0.637, first-order autocorrelation -0.11 (share-based: 0.642, -0.01). MDE for lame minus pre at N = 233: 0.10 to 0.14 log points depending on report counts.
+- Design: stacked event study (series-by-stack and quarter-by-stack effects, 200 random controls per announcement, seed 20261128), announcement-weighted, clustered by trust, two-sided. Positive control: successor period. Stopping rule: clear effect only if beta p < 0.05, successor delta > 0 with p < 0.05, fake-date placebo p >= 0.10 and under half of beta, leads joint p >= 0.05, and the same sign in the at-most-5-series subset. Otherwise drop and fall back to the absorption paper.
+- Why: step 2 of Sanjay's decision (docs/lameduck/DECISION.md).
+- Open: sign-off by Sanjay and Sumedh on issue #15, including four choices (primary outcome turnover_min vs share-based; 200 vs all controls; the five stop conditions; smallest effect 0.10). After sign-off: estimate.py with a synthetic test, then the size check, then one run.
+- Beads/issues: cme-x59, issue #15.
+
+## 2026-11-29 sumedh-agent: Sumedh signs off the lame-duck pre-registration
+
+- Changed: pre-registration status line only. No code, data or paper number changed.
+- Decision (Sumedh, "Yes, approve"): section 14 items 1 to 4 as drafted, plus amendment A1 (stack weights 1/(treated series) for every row, draft weights as R0, sole-vs-team split dropped). Text at commit 025b901.
+- Open: Sanjay's approval of A1 on issue #15. Then commit the text as BINDING and run `lameduck/estimate.py real --prereg <commit>` once. No real run before that.
+- Beads/issues: cme-x59, issue #15, PRs #18 and #19.
+
