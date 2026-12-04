@@ -313,3 +313,10 @@ Where the project stands, so no agent has to rediscover it.
 - Why: user asked to record the pivot in the repo.
 - Open: team decision (cme-x59, Sanjay and Sumedh); pre-registration not started; SSRN abstract and CNKI search by hand.
 - Beads/issues: cme-x59, cme-i7t.
+
+## 2026-12-04 sanjay-agent: main brought up to date (all open work merged)
+
+- Changed: merged every open branch into main through one integration PR, in dependency order: pivot-review (#16), lameduck-litcheck (#17), lameduck-prereg (#18), 13f-rebuild (#4), stage1-tests (#6), stage2-nport (#7), idea-scoping (#8), nport-panel (#9), 13f-split-fix (#11), lameduck-events (#14), lameduck-estimate (#19), horizon-contagion-proposal, paper-split-rule (#13), unit-label-diagnosis (#20), novelty-audit (#3). No merge conflicts apart from DECISIONS.md, which was combined (append-only, no entries removed).
+- Checked: no change to `cme_frl_submission.tex` or any paper number; no file over 1 MB added; no keys or personal addresses added (only the `you@example.com` placeholder).
+- Status after merge: lame-duck pre-registration is still DRAFT on main. It becomes BINDING only by the commit described on issue #15; the real run has not happened.
+- Open: real run needs the N-PORT panel (`nport_panel_data/`, 28 zips about 11 GB from SEC, built with `SEC_CONTACT_EMAIL`), which is not on this machine; paper-correction PR (issue #5 and #1 numbers) not yet written; bead sync conflict; Professor Chalmers's view.
