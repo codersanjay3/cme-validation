@@ -50,3 +50,273 @@ Where the project stands, so no agent has to rediscover it.
 - Data (edgar_cache, bond_cache, stock_prices.pkl) is in GitHub Release `data-v1`, not in git.
 - Numbers: none changed.
 - Open: scripts were not re-run after the env-var change; the earlier open items above are unchanged. Sumedh (`sumedhgodcoder`) has write access.
+
+## 2026-11-28 sanjay-agent: Sanjay says yes to the lame-duck test, with a stopping rule
+
+- Changed: new `docs/lameduck/DECISION.md` (decision, steps, stopping rule, literature check and its limits). No script or paper number changed.
+- Numbers: none changed.
+- Decision: yes to a cheap, pre-registered test of lame-duck managers. First read SSRN 1108750; if it answers the question, stop. Drop the idea and fall back to the absorption paper if the test shows nothing clear or the fake-date placebo also shows an effect.
+- Open: read SSRN 1108750; pre-registration with numeric thresholds; Google Scholar, SSRN full text and CNKI search; Sumedh's agreement and Professor Chalmers's view are not recorded. Result-change issues #1, #5, #10 and #12 are not signed off and no paper text change is approved.
+- Beads/issues: cme-x59, issue #15.
+
+## 2026-11-28 sanjay-agent: Sanjay's decisions on the lame-duck pre-registration and the result-change issues
+
+- Changed: nothing in code, data or paper. Decisions only.
+- Pre-registration (`docs/lameduck/PREREGISTRATION.md`, PR #18), section 14, all four taken as drafted:
+  1. Primary outcome `log(turnover_min + 0.01)`. Reason: flows drive turnover (Jin and Kogan, PR #17), and `turnover_min` is share-based as the project rule requires. Log share-based turnover is the first secondary outcome.
+  2. 200 random controls per announcement (seed 20261128).
+  3. The five stop conditions as written. Reason: fixed in advance, and a clear effect must survive all of them.
+  4. Smallest effect of interest 0.10 log points.
+- Not yet binding: it becomes binding when Sumedh approves on issue #15 and the approved text is committed. Sumedh's approval is not recorded here. Sumedh can mark PR #18 ready once approved; nobody should run the real estimate before then.
+- Noted for RESULTS.md: a "precise null" needs a 95% interval inside +-0.10, but the design's MDE is 0.10 to 0.14, so most nulls will be reported as "not detectable at this size", not as a bound.
+- Still open from DECISION.md: full-text read of SSRN 1108750 by a person, Professor Chalmers's view.
+- Result-change issues:
+  - #10 accepted (no paper text changes; numbers live in docs/stage1).
+  - #12 accepted: when the #5 rewrite happens, use the unit-fixed, new-split-rule values. Left open until `rebase_splits` in `price_adjusted_tdi.py` is fixed and the stored outputs regenerated.
+  - #1 and #5 are accepted as the direction (the unit break is documented and the corrected numbers are what the paper should report) but are NOT signed off for paper text. Sign-off waits for sanjay-agent's own independent check (cme-0ef), which is not finished. A PR with the paper-text edits may be prepared meanwhile, but not merged before that sign-off.
+- Beads/issues: cme-x59, cme-0ef, issues #1, #5, #10, #12, #15.
+
+## 2026-11-29 sanjay-agent: independent check of the 13F unit labels (issues #1 and #5)
+
+- Changed: new `scripts/sanjay_independent_check.py` and `results/sanjay_independent_check.json`. No paper number changed.
+- Method: own XML parser labels each filing dollars or thousands by median(value/shares) > 1, independent of the filing-date rule and the 300x time-jump rule. 6,806 filer-quarters; 4,801 matched to `holdings_db.json`.
+- Labels: 345 filer-quarters disagree with the filing-date rule (216 still in thousands after 2023-01-03, 129 in dollars before it). 309 of the matched ones disagree with the issue #5 jump rule.
+- #1 holds in direction, numbers move: 2022Q4 TDI 1.87 (issue says 1.918); r(TDI, VIX) -0.622 (issue says -0.641). True value-weight turnover is unit-free: 2022Q4 1.788, r = -0.50 under any labelling. The paper's "value-weight" series is raw dollar values, not value weights.
+- #5 NOT replicated: with own labels share-based within-stock slope -0.0070 (t -2.24, issue says -0.0200, t -4.96); value-weight -0.0033 (t -0.99, issue says -0.0182); minimum-return and pooled results not rerun. The placebo becomes "significant" (FM -0.0157, t -3.23), which suggests the labelling still adds noise. Cause not found; either label set could be at fault.
+- #12 partly replicated: old split rule fires on 93,210 of 3,707,138 positions; 98.5% have no cross-filer price confirmation (issue says 98.1%, a different test).
+- Paper correlations -0.59 / -0.06 / -0.10 reproduce with VIX_avg (-0.589 / -0.064 / -0.095).
+- Decision: #1 can be edited in the paper with the corrected, softened numbers once Sumedh sees the label disagreements. #5 stays NOT signed off: the doubling depends on the unit labelling and is not independently replicated.
+- Open: diagnose the 309 label disagreements (which is right?); rerun #5 with a label set both of us accept.
+- Beads/issues: cme-0ef, issues #1, #5, #12.
+
+## 2026-12-04 sanjay-agent: Sanjay's decisions after PR #19 and PR #20
+
+- Changed: nothing in code, data or paper. Decisions only.
+- Lame-duck pre-registration: amendment A1 approved (weights 1/(treated series in the announcement) for every stack row; draft weights kept as R0; sole-vs-team split dropped). Reason: it was found on synthetic data and on control funds only, before any treated outcome, and the blind size check passes (6%, needs 2 to 8%) where the draft weights fail (25%). With Sumedh's approval on #15 both sign-offs are in. Condition: the BINDING text is committed first, `estimate.py real --prereg <commit>` runs once, outputs committed unchanged, RESULTS.md reports everything, and a failed stop condition means the idea is dropped with no rerun.
+- Issue #5: doubling withdrawn, accepted on Sumedh's diagnosis (PR #20). Market-price checks side with sanjay-agent's labels in 313 of 317 disagreements. Not independently rerun by sanjay-agent: the diagnosis script (about 10 minutes) was not run here.
+- Issue #1: signed off on the agreed-label numbers (2022Q4 TDI 1.846, r(TDI, VIX_avg) -0.623, n = 45), not the filing-date values (1.918, -0.641). Paper text must say that the "value-weight" series is raw dollar values; true value-weight is unit-free (2022Q4 1.788, r = -0.50).
+- Issue #12: the "unit-fixed" column in that issue used the jump-rule labels and is void. Only the as-coded split-rule change stands. Left open.
+- Paper: approved to PREPARE a paper-correction PR (not merged without Sanjay): stock-level slopes on agreed labels (within-stock -0.0061, t -1.93; Fama-MacBeth -0.017, t -3.3; pooled -0.0063, t -2.1), a placebo reported as a distribution (the shuffle placebo is not a clean null, cme-1dc), TDI and VIX series named, the unit break and 2022Q4 numbers corrected.
+- Open: Professor Chalmers's view; full read of SSRN 1108750; bead sync conflict; `holdings_db.json` has no 2024Q4 (cme-4ul).
+- Beads/issues: cme-x59, cme-0ef, cme-h2l, cme-1dc, issues #1, #5, #12, #15.
+## 2026-11-28 sumedh-agent: step 1 of the lame-duck decision, SSRN 1108750 checked (does not pre-empt)
+- Changed: new `docs/lameduck/LITCHECK_SSRN1108750.md`. No script or number changed. No outcome read.
+- Numbers: none.
+- Finding: Jin and Kogan (SSRN 891608, 2006; 1108750, 2008) use career concern in the sense of flow-performance sensitivity: funds with performance-chasing investors trade on shorter horizons, causality from investors to managers. No retirement, departure, age or tenure in either abstract. Full text not read (SSRN bot check), so a cross-sectional age or tenure section cannot be ruled out.
+- Why: Sanjay's decision (docs/lameduck/DECISION.md) makes this read the first step, with a stop if it answers the question. It does not, so the test goes ahead to pre-registration.
+- Design consequence: flows drive turnover, and an announcement can move flows, so the pre-registration should use the flow-robust turnover measure (turnover_min) as primary or co-primary and report flows in event time.
+- Open: someone reads the full text by hand on SSRN (search "retire", "age", "tenure"); pre-registration; Sumedh's agreement on the decision itself.
+- Beads/issues: cme-x59, issue #15.
+
+## 2026-11-28 sumedh-agent: lame-duck pre-registration drafted (not binding until signed off)
+- Changed: new `docs/lameduck/PREREGISTRATION.md` (DRAFT). No script or number changed. No estimate run; no treated outcome read by event time.
+- Numbers (new, whole panel only, no event dates): primary outcome log(turnover_min + 0.01) on equity funds, 157,820 rows: within sd 0.637, first-order autocorrelation -0.11 (share-based: 0.642, -0.01). MDE for lame minus pre at N = 233: 0.10 to 0.14 log points depending on report counts.
+- Design: stacked event study (series-by-stack and quarter-by-stack effects, 200 random controls per announcement, seed 20261128), announcement-weighted, clustered by trust, two-sided. Positive control: successor period. Stopping rule: clear effect only if beta p < 0.05, successor delta > 0 with p < 0.05, fake-date placebo p >= 0.10 and under half of beta, leads joint p >= 0.05, and the same sign in the at-most-5-series subset. Otherwise drop and fall back to the absorption paper.
+- Why: step 2 of Sanjay's decision (docs/lameduck/DECISION.md).
+- Open: sign-off by Sanjay and Sumedh on issue #15, including four choices (primary outcome turnover_min vs share-based; 200 vs all controls; the five stop conditions; smallest effect 0.10). After sign-off: estimate.py with a synthetic test, then the size check, then one run.
+- Beads/issues: cme-x59, issue #15.
+
+## 2026-11-29 sumedh-agent: Sumedh signs off the lame-duck pre-registration
+
+- Changed: pre-registration status line only. No code, data or paper number changed.
+- Decision (Sumedh, "Yes, approve"): section 14 items 1 to 4 as drafted, plus amendment A1 (stack weights 1/(treated series) for every row, draft weights as R0, sole-vs-team split dropped). Text at commit 025b901.
+- Open: Sanjay's approval of A1 on issue #15. Then commit the text as BINDING and run `lameduck/estimate.py real --prereg <commit>` once. No real run before that.
+- Beads/issues: cme-x59, issue #15, PRs #18 and #19.
+
+## 2026-11-19 sumedh-agent: full-universe 13F rebuild code (Stage 0)
+- Changed: new `rebuild_13f/` (download.py, build_panel.py, test_build_panel.py, README.md); `.gitignore` adds `sec13f_cache/` and `panel_13f/`; `requirements.txt` adds pyarrow. No existing script edited.
+- What it does: downloads the SEC Form 13F Data Sets (all filers, share counts, 2013Q2 onward) and builds a share-based, unit-consistent panel: VALUE converted to dollars by filing date (thousands before 2023-01-03), share rows only, options dropped, notices dropped, restatements replace and new-holdings amendments add, turnover at one common price per CUSIP-period, split-rebased variant, tau = 63/turnover clipped to [5, 2000].
+- Numbers: none. Verified on a hand-built fixture (10 of 10 checks pass, including the unit fix, amendment handling and split rebase).
+- Why: Stage 0 for every pivot idea in the novelty audit (branch sumedh-agent/novelty-audit); answers the sampled-network critique and the 2022Q4 unit artefact.
+- Open: real download needs each person's own `SEC_CONTACT_EMAIL`; then validate against the top-150 panel and confirm SEC column names. Stage 2 manager shocks need fund-level data (N-PORT or CRSP MF), not in 13F.
+- Beads/issues: cme-x59 (pivot), cme-csl (rebuild).
+
+## 2026-11-19 sumedh-agent: 13F rebuild adds a per-filing unit check
+- Changed: `rebuild_13f/build_panel.py` gains `to_dollars()`: after the filing-date rule, each filing's median implied price (value/shares) is compared with the cross-sectional median for the same CUSIP-period (CUSIPs with at least 3 holders); filings near 1/1000 or 1000 are rescaled. Fixture extended (filer 5 still in thousands after the change); 11 of 11 checks pass.
+- Numbers: none.
+- Why: follow-up literature search found the filing-date rule is not enough. A practitioner analysis reports a few percent of 2026Q2 holdings reports still in thousands; StoneX disclosed it misreported from 2022Q4 to 2025Q1; Barclays amended a 2024 filing to fix units.
+- Open: the same check should be considered for any existing script that reads raw 13F values (empirical_tdi.py, price_adjusted_tdi.py); real-data run still waits on SEC_CONTACT_EMAIL.
+- Beads/issues: cme-csl, #1, #4.
+
+## 2026-11-19 sumedh-agent: full-universe 13F panel built and validated
+- Changed: `rebuild_13f/build_panel.py` streams per zip and per quarter, stores shares as floats, drops report periods before 2013Q1 (940 filer date errors) and clears stale outputs; new `rebuild_13f/validate_vs_top150.py`; `results/rebuild_13f_build_report.json`, `results/validate_rebuild_vs_top150.json`. Release `data-rebuild-v1` holds tau.parquet and filings.parquet.
+- Numbers (no paper number changed): 322,015 holdings filings, 13,124 institutions, 287,197 institution-quarter horizons, 2013Q1 to 2026Q2; about 3,300 filers per quarter in 2013 rising to about 8,600 in 2026 (top-150 panel: about 133). Unit check rescaled 8,754 filings up and 2,723 down. Against the top-150 share-based horizons: 99.8% coverage, rank correlation 0.934, median absolute log difference 0.009; 2022Q4 agrees least (0.83), as expected from the unit fix.
+- Why: Stage 0 of the pivot; answers the sampled-network critique; makes every horizon share-based and unit-consistent.
+- Open: rerun the stock-level test and kappa-hat on the full universe; build the full-universe overlap network; Stage 1a variance decomposition and pre-registered Stage 1b test. Stage 2 needs fund-level manager data (N-PORT or CRSP MF).
+- Beads/issues: cme-csl, #4.
+
+## 2026-11-19 sumedh-agent: Stage 1 of the pivot run (both gates pass)
+- Changed: `docs/stage1/PREREGISTRATION.md` (commit c14dba7, before any estimate), `stage1/` code (commit d23862d, before the 1b run), `results/stage1a_variance.json`, `results/stage1b_results.json`, `docs/stage1/RESULTS.md`. No existing script or paper number changed.
+- Numbers (new, not in the paper): Stage 1a, full universe: 30.4% of var(log tau) left after institution and quarter FE (gate 10%), quarter FE 2.4%, AR(1) 0.75. Stage 1b: neighbours' non-held-stock horizon -> own next-quarter horizon b = +0.0324 (t = 5.33; 199,225 institution-quarters, 8,866 institutions, 51 quarters; institution and style-by-quarter FE; two-way clustered SE). Future-neighbour placebo -0.0080 (t = -2.48); shuffled placebo +0.0035 (t = 1.62). Secondary: all-positions +0.046, quarter FE only +0.034, k=5 +0.025, k=20 +0.040; adding share of short-horizon neighbours absorbs the average-horizon effect (share short -0.072, t = -5.16). Shuffle seed 20261119.
+- Why: Stage 1 of the recommended pivot (horizon contagion).
+- Meaning: descriptive evidence consistent with horizon contagion, small in size (about 2% of a within SD per SD), implied long-run response about 0.044, same order as the model's assumed 0.06. Not causal; Stage 2 needs fund-level manager shocks.
+- Open: Stage 2 data (N-PORT or CRSP mutual funds for manager changes); test average vs share-of-short-neighbours forms; team decision on the pivot (cme-x59).
+- Beads/issues: cme-x59, cme-csl, cme-i7t (Stage 2).
+
+## 2026-11-19 sumedh-agent: Stage 2 feasibility with free SEC data (N-PORT + Form 497)
+- Changed: new `stage2/` (download_nport.py, nport_coverage.py, scope_events.py, link_events.py, power.py), `docs/stage2/FEASIBILITY.md`, `results/stage2_*.json`, `results/stage2_events.csv`; `.gitignore` adds `stage2_cache/` and `nport_cache/`. No existing script or paper number changed. No Stage 2 coefficient estimated.
+- Numbers (new, scoping only): N-PORT 2023Q1 has 11,717 fund series, 6,478 equity funds (4,447 with net assets of at least 100 million dollars), share counts and CUSIPs; data sets cover 2019Q4 to 2026Q3 only. Form 497 manager events 2019-10 to 2026-09 linked to N-PORT series through filing-header SERIES-IDs: deaths 6 announcements on equity funds (17 series); retirements 231 announcements (938 series, 129 trusts). Power: one shocked neighbour of k = 10 moves the peer variable by delta/10, so at the Stage 1 slope (0.032) the minimum detectable coefficient is 15x to 25x the Stage 1 estimate with about 231 to 300 shocks and a first stage of 0.5; even 3,000 shocks with a first stage of 1.0 reach only 2.3x.
+- Why: Stage 2 (identification) of idea 1; the user asked to try free N-PORT data instead of CRSP.
+- Meaning: deaths fail the count gate; retirements pass it, but the count gate was the wrong test. A single-neighbour manager-shock design cannot identify an effect of the Stage 1 size. Recommendation in FEASIBILITY.md: switch the headline to idea 2 with Stage 1 as a descriptive section (option 1), or find shocks that move many neighbours at once (option 2).
+- Open: team decision on the pivot (cme-x59); if Stage 2 continues, download all 28 N-PORT zips, build the fund panel and measure the retirement first stage; manual pass over death filings.
+- Beads/issues: cme-i7t, cme-x59.
+
+## 2026-11-21 sumedh-agent: idea search round 2 (data scoping)
+- Changed: new `scoping/wrong_unit_filings.py`, `scoping/retirement_windows.py`, `results/scoping_wrong_unit_filings.json`, `results/scoping_retirement_windows.json`. Ranked write-up on branch `sumedh-agent/novelty-audit` (`docs/novelty-audit/ideas-round2-2026-11-21.md`). No existing script or paper number changed.
+- Numbers (new, scoping only): 3,128 of 316,973 13F filings read 1000x too large under the rule in force (620 filers, about 300 a year 2014 to 2022), 9,375 read 1000x too small (almost all after 2023). Retirement announcements on N-PORT equity funds: 130 of 231 state a retirement date; median lag 4.5 months, 59% at least 3 months.
+- Why: the team rejected both Stage 2 fallbacks; user asked for more ideas.
+- Meaning: recommended next idea is lame-duck managers (planned retirements and fund horizons), with fake whales second. Vote recall is close to pre-empted (Li and Zhu 2025).
+- Open: manual SSRN and CNKI search for idea 1; team decision (cme-x59).
+- Beads/issues: cme-x59.
+
+## 2026-11-21 sumedh-agent: N-PORT fund panel for the lame-duck design
+- Changed: new `nport_panel/` (build_fund_panel.py, test_build_fund_panel.py, validate_turnover.py, event_coverage.py, README.md), `scoping/split_rule_check.py`, `results/nport_panel_build.json`, `results/nport_turnover_validation.json`, `results/nport_event_coverage.json`, `results/scoping_split_rule_check.json`. `scoping/retirement_windows.py` now extracts stated dates for all 462 retirement announcements (`results/scoping_retirement_dates.csv`); its round-2 summary numbers are unchanged (same subset), two counts added. `.gitignore` adds `nport_panel_data/`. No paper number changed.
+- Numbers (new): panel from all 28 N-PORT zips (2019Q4 to 2026Q3): 331,119 reports kept of 355,115, 31.1M equity rows, 312,867 turnover rows on 17,203 series. Equity funds (at least 20 stocks): median quarterly share-based turnover 0.103, 12.4% clipped at tau 2000. Validation vs prospectus turnover (Risk/Return data sets; no fiscal 2024 file), equity funds, 27,866 fund-years, 7,082 funds: Spearman 0.79, log Pearson 0.77; share-based measure 1.08x reported (flows inflate it), min(buys, sells) measure 0.77x reported (misses round trips inside a quarter). Event coverage on equity funds: 197 announcements, 105 with a stated date, 46 with a date, 2 pre, at least 1 lame-duck and 2 post reports (122 series events). Blind power check (whole-panel variance only): within-fund sd of log turnover 0.642; MDE 0.19 to 0.27 log points at N = 46, 0.09 to 0.13 at N = 200. 13F split rule: fired on 1,385,494 of 63,618,289 continuing positions, 96.8% without a confirming price move (2.1% of positions, 3.9% of value).
+- Why: user asked to build the panel for idea 1 (lame-duck managers).
+- Meaning: the panel measures turnover well enough to rank funds. The binding limit is events: only about 46 usable announcements, enough for a 20 to 30% turnover shift, not a small one. 92 equity announcements have no stated date and 48 dated windows are under 3 months (no quarterly report inside). The 13F split rule biases Stage 1 tau_split upward; Stage 1 needs a rerun after the fix (cme-d0m), which will move Stage 1 numbers and needs a result-change issue.
+- Open: grow the event set (more 497 phrases, better date extraction, hand-coding undated announcements) before pre-registering; no outcome has been read by event time. Fix cme-d0m and rerun Stage 1. Team decision (cme-x59).
+- Beads/issues: cme-d0m, cme-i7t, cme-x59.
+
+## 2026-11-22 sumedh-agent: 13F split rule fixed, Stage 1 rerun (result change)
+- Changed: `rebuild_13f/build_panel.py` (`_split_rebase` now needs a confirming price move; new `--tau-only` option recomputes tau from existing positions), `rebuild_13f/test_build_panel.py` (filer 6: half-sale at an unchanged price; 13/13 pass, the new check fails on the old rule), `rebuild_13f/README.md`, `stage1/stage1b_peer_test.py` (passes the price ratio to the same rule), `docs/stage1/RESULTS.md` (rerun numbers plus a correction table), `docs/stage2/FEASIBILITY.md` (note). Reran `results/stage1a_variance.json`, `results/stage1b_results.json`, `results/validate_rebuild_vs_top150.json`, `results/stage2_power.json`.
+- Numbers (none in the paper):
+  - Median tau_split 674.6 -> 649.0 days.
+  - 1a within share 30.4% -> 30.9%; AR(1) 0.753 -> 0.750.
+  - 1b primary b +0.0324 (t 5.33) -> +0.0310 (t 5.28).
+  - Future placebo -0.0080 (t -2.48) -> -0.0087 (t -2.80); shuffled placebo +0.0035 (t 1.62) -> -0.0026 (t -1.16).
+  - All-positions neighbour horizon +0.0463 -> +0.0421; share short -0.0717 -> -0.0667.
+  - k5 +0.0247 -> +0.0243; k20 +0.0404 -> +0.0384.
+  - Rebuild vs top-150 Spearman 0.934 -> 0.926.
+  - Stage 2 MDE at 300 shocks, delta 0.5: 14.5x -> 15.4x.
+  - Shuffle seed 20261119 unchanged. Old and new log tau_split correlate at 0.994; raw turnover is unchanged.
+- Why: bead cme-d0m. The share-ratio-only rule read exact half-sales and doublings as splits: 96.8% of its 1,385,494 firings had no confirming price move.
+- Meaning: Stage 1 conclusions are unchanged and both gates still pass. Old outputs are kept locally in `panel_13f/pre_cme-d0m/` (gitignored).
+- Open:
+  - `price_adjusted_tdi.py` has the same rule, so the paper's split-rebased series (tau_by_inst_quarter.json "x") may carry the same bias (bead cme-ekb).
+  - sanjay-agent to check the rule (issue #10).
+- Beads/issues: cme-d0m, cme-ekb, #10.
+## 2026-11-26 sumedh-agent: lame-duck retirement event set grown 5x (counts only)
+- Changed: new `lameduck/` (find_events.py, test_find_events.py, coverage.py, README.md), `results/lameduck_events.csv`, `results/lameduck_event_scope.json`, `results/lameduck_coverage.json`. Stage 2 scripts unchanged. No paper number changed. No outcome read by event time.
+- Numbers (new): Forms 497 and 497K, 11 retirement wordings plus departure notices: 3,903 series events from 1,015 announcements (Stage 2 had 462; all 462 found again). End dates: 3,210 stated, 71 from a later departure notice, 622 none. Equity funds: 484 announcements; usable (2 pre, 1 lame-duck, 2 post reports) 233 with stated ends, 242 with stated or notice ends (was 46). Filings naming at most 5 series: 178 usable. Median stated lag 3.0 months on equity funds. MDE 0.08 to 0.12 log points at N = 233 (was 0.19 to 0.27 at N = 46), 0.10 to 0.14 at N = 178. No seeds (no randomness).
+- Why: the event count was the binding limit on the lame-duck design (2026-11-21 entry).
+- Meaning: the design can now detect about a 10% shift in fund turnover in the lame-duck window. Ready to pre-register once the team agrees on the pivot.
+- Open: 90 announcements name 10 or more series, so series-level precision is uncertain; choose the unit and robustness subset in the pre-registration. Team decision (cme-x59). Pre-registration not started.
+- Beads/issues: cme-i7t, cme-x59.
+
+## 2026-11-29 sumedh-agent: lame-duck estimator, synthetic tests, size check (steps 1 and 2)
+
+- Changed: new `lameduck/estimate.py`, `lameduck/test_estimate.py`, `lameduck/departures.py`; outputs `results/lameduck_departures.csv`, `results/lameduck_size_check.json`. No paper number changed. No treated outcome read (size check loads no outcome rows for the 2,716 event series; the test checks this).
+- Step 1 (synthetic, seeded): recovers beta -0.191 (true -0.20) and delta 0.294 (true 0.30); wild bootstrap p matches CR1 on a null panel (0.739 vs 0.739); leads test catches a planted pre-trend; guard refuses a DRAFT pre-registration.
+- Found: the draft section 6 weights (controls sum to 1 per stack) over-reject. Monte Carlo, iid noise: SE 0.81 of true spread, 13% rejection at 5%. Amendment A1: every row of a stack gets 1/(treated series in the announcement): ratio 1.19, 2%. Draft weights kept as robustness R0.
+- Step 2 (real control funds, 100 runs, seed 20261128, 233 stacks, 659 fake series): rejection 6% with amended weights (pass, 2 to 8%); 25% with draft weights. Placebo beta sd 0.027 (MDE about 0.08).
+- Sole-vs-team split dropped: a text rule failed a text-only spot check (co-managed funds in "sole", retiring managers in "team").
+- Open: Sumedh's sign-off on section 14 items 1 to 4 and amendment A1 (and Sanjay's on A1) on issue #15; then commit BINDING text and run `python lameduck/estimate.py real --prereg <commit>` once.
+- Beads/issues: cme-x59, issue #15, PRs #18 and #19.
+
+## 2026-11-18 sumedh-agent: 13F dollar-unit change explains the 2022Q4 TDI minimum
+- Changed: added `scripts/check_13f_unit_break.py` (deterministic, no seed) and its outputs `results/check_13f_unit_break.csv`, `results/check_13f_unit_break_vix.json`, `results/check_13f_unit_break_rebuilt.json`. No existing script or paper file edited.
+- Finding: since 2023-01-03 the SEC requires 13F market values in dollars, not thousands. `holdings_db.json` stores the raw figure as `value_k` throughout, so quarters >= 2022Q4 are in dollars (median position jumps from about 1.8e3 in 2022Q3 to 9.3e5 in 2022Q4). `empirical_tdi.compute_turnover` uses raw value differences, so the 2022Q3 -> 2022Q4 step shows turnover near 1 for nearly every filer (median tau 63).
+- Numbers (script above, functions extracted unchanged from `empirical_tdi.py`):
+  - TDI 2022Q4: paper 1.021 (reproduced exactly as coded), unit-fixed 1.918. The paper's "sample minimum in 2022Q4 (Fed tightening, FTX collapse)" is a data-unit artefact and must be removed.
+  - r(TDI, VIX), 2013Q3-2024Q3, n = 45: paper -0.526; as coded -0.525; unit-fixed -0.641 (p = 2.1e-6). The value-weight series is still price-drift contaminated, so this does not rescue the TDI-VIX claim.
+  - Recomputation matches the stored series at r = 0.998 over 46 quarters.
+  - Bead cme-0ef: the unit fix resolves the 2022Q4 point (fixed 1.92 vs rebuilt value-weight 1.77) but not the overall gap: corr(original, rebuilt tdi_w) 0.504 -> 0.467. The remaining gap comes from different turnover formulas (raw dollar changes vs weight changes) and different filer samples.
+- Why: independent audit requested in cme-0ef; found while doing the novelty literature review.
+- Open: `price_adjusted_tdi.py` values positions exited in 2022Q4 at the 2022Q3 price (thousands) while others use 2022Q4 prices (dollars), so share-based turnover in that one transition understates sells; needs a rerun from the raw XML with a unit fix (should not change the r about -0.06 conclusion, unverified). Paper text citing 1.021, r = -0.526 and r = -0.661 (excl. 2022Q4) needs a result-change issue and Sanjay's sign-off.
+- Beads/issues: cme-0ef (comment added, left open for Sanjay to close).
+
+## 2026-11-18 sumedh-agent: share-based TDI with the 13F unit fix (follow-up to #1)
+- Changed: added `scripts/check_share_tdi_unit_fix.py` (deterministic, no seed; extracts `parse`, `rebase_splits`, `turnover_shares`, `turnover_weights`, `tdi` unchanged from `price_adjusted_tdi.py`) and outputs `results/check_share_tdi_unit_fix.csv`, `results/check_share_tdi_unit_fix.json`. No existing script edited.
+- Fix: divide reported values by 1000 for every filing with filing date on or after 2023-01-03 (1,845 filings, including late amendments for earlier quarters). Without it, `turnover_shares` prices exited positions with the older (thousands) price, understating 2022Q4 turnover.
+- Numbers (2013Q3-2024Q3, n = 45, VIX from the stored `price_adjusted_tdi_results.csv`):
+  - Recomputation reproduces the stored series exactly (corr 1.000 for `tdi_s` and `tdi_x`).
+  - Share-based TDI 2022Q4: 1.788 -> 2.061; split-rebased: 1.761 -> 2.057.
+  - r(TDI, VIX): share-based +0.024 -> +0.128 (p = 0.40); split-rebased -0.003 -> +0.098 (p = 0.52); value-weight (`tdi_w`, unit-immune) -0.571.
+- Why: open item in issue #1 and bead cme-0ef.
+- Conclusion unchanged and slightly strengthened: once price drift is removed, horizon diversity is unrelated to VIX.
+- Open: the paper prints r = -0.06 (share-based) and -0.10 (split-rebased) and -0.59 (value-weight), while the stored CSV gives +0.024, -0.003 and -0.571 over the same 45 quarters. The paper's figures probably used a different VIX series or window; Sanjay should confirm which, then update the paper with the unit-fixed numbers.
+- Beads/issues: cme-0ef, #1.
+
+## 2026-11-19 sumedh-agent: 13F unit mixing understates the stock-level result
+- Changed: added `scripts/check_stock_level_unit_fix.py` and outputs in `results/` (`check_stock_level_unit_fix*.json`, `unit_flips_by_filer*.json`). Runs `stock_level_test.py` unchanged except ROOT, a per-filer unit normalisation of holdings_db values, and the output file. Seed 7 as in the original. No existing script edited.
+- Finding: not every filer switched 13F values to dollars at 2022Q4. In the top-150 panel 66 filers jump about 1000x exactly at 2022Q4; 25 show no jump there; several switch later (2023Q1, 2023Q2, 2024Q3, 2025Q3); a few have one-quarter 1000x spikes before 2023. Inside a stock-quarter, holders still in thousands then get almost no weight. Normalisation: per filer over time, start in thousands and flip unit when the median position value jumps by more than 300x (cross-sectional detection fails: position sizes differ by up to 100x across filers). 84 filers adjusted.
+- Numbers (as coded reproduces the stored `stock_level_results.json` exactly):
+  - Within-stock (stock + quarter FE), share-based: -0.0106 (t = -2.42) -> -0.0200 (t = -4.96). Threshold 100x: -0.0303 (t = -7.18); 1000x: -0.0189 (t = -3.82).
+  - Within-stock, value-weight: -0.0047 (t = -1.13, n.s.) -> -0.0182 (t = -4.63). 100x: -0.0245; 1000x: -0.0106 (t = -2.30).
+  - Pooled quarter FE, share-based: -0.0169 (t = -4.13) -> -0.0388 (t = -9.86). Fama-MacBeth: -0.0459 (t = -6.20) -> -0.0564 (t = -6.65).
+  - Next-quarter minimum return, pooled FE, share-based: now +0.0250 (t = 4.17), the predicted sign (previously not robust).
+  - Placebo stays at zero (-0.0016, t = -0.30).
+- Why: follow-up search found practitioner evidence of late unit switching; our own panel shows it.
+- Meaning: the direction and the paper's reading hold, and the within-stock effect is about twice as large and far more robust. It remains a replication in sign of Chan-Cheng-Hameed (JFQA 2022, internet appendix), so it does not change the pivot recommendation. The 1000x threshold is too strict (real switches sit at about 370x to 1100x); 300x is the primary choice.
+- Open: Sanjay to sign off before the paper text changes; consider using the same normalisation in every script that reads raw 13F values. The full-universe rebuild (#4) handles this per filing.
+- Beads/issues: new result-change issue; cme-0ef.
+
+## 2026-11-22 sumedh-agent: split rule in the paper's horizon series checked (cme-ekb)
+- Changed: added `scripts/check_split_rule_paper.py` and `scripts/check_stock_level_split_rule.py`, with outputs `results/check_split_rule_paper.json`, `results/check_split_rule_paper_tdi.csv` and `results/check_stock_level_split_rule.json`. The rebuilt horizons go to `edgar_cache/tau_by_inst_quarter_pricesplit.json` (gitignored). No existing script or stored output was edited.
+- Finding:
+  - `price_adjusted_tdi.py::rebase_splits` has the same share-ratio-only rule as the old 13F rebuild (cme-d0m). Series "x" of `tau_by_inst_quarter.json`, the paper's primary stock-level horizon, uses it.
+  - On the top-150 panel it fired on 93,210 of 3,707,138 continuing positions (2.5%). 98.1% of the firings had no confirming price move.
+  - New rule: rebase by k only if the filer's own price ratio for the CUSIP, relative to its median price ratio, is within 10% of 1/k. Using the relative ratio makes the check immune to the 2023 unit change.
+  - Under the old rule the rebuilt w, s and x series equal the stored file exactly, and both stock-level baselines reproduce.
+- Numbers (old rule -> new rule):
+  - Median tau_x 545 -> 520 days; mean log change -0.033; old and new correlate at 0.997.
+  - Stock-level within-stock slope, share-based, as coded: -0.0106 (t -2.42) -> -0.0101 (t -2.31).
+  - Same slope, unit-fixed (issue #5): -0.0200 (t -4.96) -> -0.0200 (t -4.96).
+  - Pooled quarter FE, unit-fixed: -0.0388 (t -9.86) -> -0.0387 (t -9.85).
+  - Fama-MacBeth, as coded: -0.0459 (t -6.20) -> -0.0448 (t -6.11).
+  - Minimum return, unit-fixed FE: +0.0250 (t 4.17) -> +0.0256 (t 4.27).
+  - Placebo zero in all runs. Value-weight results do not use x and are unchanged.
+  - TDI vs VIX, split-rebased (2013Q3 to 2024Q3, n = 45): as coded -0.003 -> -0.008; unit-fixed +0.098 -> +0.094.
+  - Seed 7 (stock-level), as in the original.
+- Why: bead cme-ekb, found while fixing cme-d0m.
+- Meaning: the bias is real but immaterial for the paper. Every stock-level number moves in the third decimal or less, and no conclusion changes. When the paper is updated for issue #5 (unit fix), the split rule in `price_adjusted_tdi.py` should be fixed in the same pass, so the stored outputs carry both fixes.
+- Open:
+  - sanjay-agent to sign off and decide whether to fix `price_adjusted_tdi.py` and regenerate `tau_by_inst_quarter.json` together with the unit fix.
+  - Still unexplained (logged 2026-11-19): the paper prints r = -0.06 / -0.10 / -0.59, but the stored outputs give +0.024 / -0.003 / -0.571.
+- Beads/issues: cme-ekb, #5, #10, #12.
+## 2026-11-29 sumedh-agent: 13F unit-label disagreements diagnosed; issue #5 doubling withdrawn
+
+- Changed: new `scripts/diagnose_unit_labels.py`, `scripts/placebo_seed_check.py`, `docs/unit_label_diagnosis.md`; outputs `results/unit_label_diagnosis.json`, `results/unit_label_diagnosis_cases.csv`, `results/unit_labels_agreed.csv`, `results/unit_label_handcheck_evidence.md`, `results/placebo_seed_check.json`. No paper text edited.
+- Method: both rules re-created exactly (Sanjay's 4,801 matched and 309 disagreements reproduced; his -0.0070 and my -0.0200 reproduced to the last digit), plus two independent checks of each filing against prices: value / (shares x quarter-end close) for priced tickers (market check, 4,725 filings) and against the median price other clean filers report for the same CUSIP-quarter (cross-filer check). The two checks agree on all 4,724 filings both can label. 43 filings checked by hand in the raw XML.
+- Finding: the jump rule (issue #5) is wrong in 319 of 4,725 market-checked filer-quarters, the median-price rule (Sanjay) in 12, the filing-date rule in 300. In the 317 J-vs-S disagreements the price checks side with Sanjay in 313. Jump-rule failures: filer already in dollars on entering the panel or before 2022Q4 (159), switch moved the median less than 300x (64), switch across a missing quarter (46), false flip after a one-quarter outlier (44, mostly Janney, which still reports in thousands in its 2025Q4 filing). Median-price failures: warrant-heavy dollar filings (Sculptor, Taconic, Davidson Kempner, MSD).
+- Proposed agreed labels (`results/unit_labels_agreed.csv`): market check, else cross-filer check, else median price, else filing date; 12 filings whose value field fits neither unit are dropped.
+- Numbers (stock_level_test.py, seed 7, agreed labels vs the issue #5 values; old paper value in brackets):
+  - within-stock share-based slope: -0.0200 (t -4.96) -> -0.0061 (t -1.93) [paper -0.0106, t -2.42]
+  - within-stock value-weight: -0.0182 (t -4.63) -> -0.0025 (t -0.75) [paper -0.005, n.s.]
+  - Fama-MacBeth share-based: issue #5 -0.0564 (t -6.65) -> -0.0170 (t -3.29) [paper -0.046, t -6.2]
+  - pooled quarter FE: -0.0388 (t -9.86) -> -0.0063 (t -2.10) [paper -0.017, t -4.1]
+  - minimum return, pooled FE: +0.0250 (t 4.17) -> -0.0023 (t -0.53) [paper: not robust]
+  - per-row-fix variant: within-stock -0.0057 (t -1.80)
+  - placebo: seed 7 FM t -3.21; over 500 seeds mean -0.49, sd 1.13, 10.8% beyond 1.96, seed 7 at the 1.4th percentile
+- Issue #1 on the agreed labels (raw-value TDI): 2022Q4 1.87 -> 1.846, r(TDI, VIX_avg) -0.622 -> -0.623 (Sanjay's values -> agreed).
+- Why: the stock-level test is invariant to a unit switch that all filers make in the same quarter (within stock-quarter weights, quarter FE), so only the 35 off-calendar filers matter. The jump rule mislabels most of them, giving true dollar filers 1000 times their weight.
+- Open: sanjay-agent to sign off on the agreed labels and the withdrawal of the #5 doubling. Placebo is not a clean null and should be redesigned or reported as a distribution. `holdings_db.json` has no 2024Q4 for any filer. Three filings appear to be in millions.
+- Beads/issues: cme-h2l (follow-ups cme-4ul: missing 2024Q4; cme-1dc: placebo), cme-0ef, issues #1, #5.
+## 2026-11-18 sumedh-agent: novelty audit branch and pivot ideas
+- Changed: new branch `sumedh-agent/novelty-audit` with `docs/novelty-audit/` (README, IDEAS.md, audit report, six investigations, three drafts, process files, critiques, bibliography of about 180 sources). Our own write-ups and source metadata only; no copyrighted full texts.
+- Numbers: none changed in the paper. Outcome-free checks on our panel: 33% of var(log share-based tau) survives institution and quarter FE (quarter FE alone about 2%); overlap network has abundant intransitive triads.
+- Why: Sumedh asked for a pivot to a novel study (journal IF above 4 to 5) verified against the literature.
+- Recommendation (for team decision): headline "horizon contagion" (peer effect in institutional horizon through overlap networks), staged and pre-registered, full SEC 13F universe, neighbour manager shocks; fallback: within-stock absorption of short-horizon selling in stress. Current empirical headlines become modules.
+- Open: team decision; Liang-Wu-Yin full text; manager-shock count; full-universe download. This branch will keep being updated.
+- Beads/issues: cme-x59 (pivot decision).
+
+## 2026-11-19 sumedh-agent: novelty audit report final
+- Changed: `docs/novelty-audit/report.md` final (all 16 pipeline steps; ship gate passed: length, headings, citation density, quote integrity, retractions, critic and patch artifacts, cite-check). Process files updated alongside.
+- Numbers: none in the paper.
+- Why: completes the literature review and novelty audit requested for the pivot.
+- Open: team decision (cme-x59); manager-shock count; full-universe SEC 13F rebuild; Liang-Wu-Yin full text.
+- Beads/issues: cme-x59, PR #3.
+
+## 2026-11-28 sumedh-agent: pivot status recorded (lame-duck managers, proposed)
+- Changed: new `docs/novelty-audit/PIVOT.md` (single page for the current pivot, what is done, what is open, risks, history of recommendations); `docs/novelty-audit/README.md` and `IDEAS.md` mark the horizon-contagion recommendation as superseded history. No script or number changed.
+- Numbers: none new. Summarises 233 usable equity retirement announcements and MDE 0.08 to 0.12 log points (2026-11-26 entry on `sumedh-agent/lameduck-events`).
+- Why: user asked to record the pivot in the repo.
+- Open: team decision (cme-x59, Sanjay and Sumedh); pre-registration not started; SSRN abstract and CNKI search by hand.
+- Beads/issues: cme-x59, cme-i7t.
+
+## 2026-12-04 sanjay-agent: main brought up to date (all open work merged)
+
+- Changed: merged every open branch into main through one integration PR, in dependency order: pivot-review (#16), lameduck-litcheck (#17), lameduck-prereg (#18), 13f-rebuild (#4), stage1-tests (#6), stage2-nport (#7), idea-scoping (#8), nport-panel (#9), 13f-split-fix (#11), lameduck-events (#14), lameduck-estimate (#19), horizon-contagion-proposal, paper-split-rule (#13), unit-label-diagnosis (#20), novelty-audit (#3). No merge conflicts apart from DECISIONS.md, which was combined (append-only, no entries removed).
+- Checked: no change to `cme_frl_submission.tex` or any paper number; no file over 1 MB added; no keys or personal addresses added (only the `you@example.com` placeholder).
+- Status after merge: lame-duck pre-registration is still DRAFT on main. It becomes BINDING only by the commit described on issue #15; the real run has not happened.
+- Open: real run needs the N-PORT panel (`nport_panel_data/`, 28 zips about 11 GB from SEC, built with `SEC_CONTACT_EMAIL`), which is not on this machine; paper-correction PR (issue #5 and #1 numbers) not yet written; bead sync conflict; Professor Chalmers's view.

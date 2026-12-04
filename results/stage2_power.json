@@ -1,0 +1,150 @@
+{
+ "b_stage1": 0.031,
+ "sigma_within_y": 0.468,
+ "k": 10,
+ "grid": [
+  {
+   "shocks": 30,
+   "exposed_obs": 300,
+   "first_stage_delta": 0.25,
+   "mde_b": 3.026,
+   "mde_over_stage1_b": 97.6
+  },
+  {
+   "shocks": 30,
+   "exposed_obs": 300,
+   "first_stage_delta": 0.5,
+   "mde_b": 1.513,
+   "mde_over_stage1_b": 48.8
+  },
+  {
+   "shocks": 30,
+   "exposed_obs": 300,
+   "first_stage_delta": 1.0,
+   "mde_b": 0.757,
+   "mde_over_stage1_b": 24.4
+  },
+  {
+   "shocks": 100,
+   "exposed_obs": 1000,
+   "first_stage_delta": 0.25,
+   "mde_b": 1.658,
+   "mde_over_stage1_b": 53.5
+  },
+  {
+   "shocks": 100,
+   "exposed_obs": 1000,
+   "first_stage_delta": 0.5,
+   "mde_b": 0.829,
+   "mde_over_stage1_b": 26.7
+  },
+  {
+   "shocks": 100,
+   "exposed_obs": 1000,
+   "first_stage_delta": 1.0,
+   "mde_b": 0.414,
+   "mde_over_stage1_b": 13.4
+  },
+  {
+   "shocks": 300,
+   "exposed_obs": 3000,
+   "first_stage_delta": 0.25,
+   "mde_b": 0.957,
+   "mde_over_stage1_b": 30.9
+  },
+  {
+   "shocks": 300,
+   "exposed_obs": 3000,
+   "first_stage_delta": 0.5,
+   "mde_b": 0.478,
+   "mde_over_stage1_b": 15.4
+  },
+  {
+   "shocks": 300,
+   "exposed_obs": 3000,
+   "first_stage_delta": 1.0,
+   "mde_b": 0.239,
+   "mde_over_stage1_b": 7.7
+  },
+  {
+   "shocks": 1000,
+   "exposed_obs": 10000,
+   "first_stage_delta": 0.25,
+   "mde_b": 0.524,
+   "mde_over_stage1_b": 16.9
+  },
+  {
+   "shocks": 1000,
+   "exposed_obs": 10000,
+   "first_stage_delta": 0.5,
+   "mde_b": 0.262,
+   "mde_over_stage1_b": 8.5
+  },
+  {
+   "shocks": 1000,
+   "exposed_obs": 10000,
+   "first_stage_delta": 1.0,
+   "mde_b": 0.131,
+   "mde_over_stage1_b": 4.2
+  },
+  {
+   "shocks": 3000,
+   "exposed_obs": 30000,
+   "first_stage_delta": 0.25,
+   "mde_b": 0.303,
+   "mde_over_stage1_b": 9.8
+  },
+  {
+   "shocks": 3000,
+   "exposed_obs": 30000,
+   "first_stage_delta": 0.5,
+   "mde_b": 0.151,
+   "mde_over_stage1_b": 4.9
+  },
+  {
+   "shocks": 3000,
+   "exposed_obs": 30000,
+   "first_stage_delta": 1.0,
+   "mde_b": 0.076,
+   "mde_over_stage1_b": 2.4
+  }
+ ],
+ "event_counts_used": {
+  "equity_series_quarters_used": [
+   "equity_series_2023q1.csv"
+  ],
+  "death": {
+   "fund_series_events": 30,
+   "on_equity_funds": 17,
+   "on_equity_funds_nav_100m": 11,
+   "on_equity_funds_in_window": 16,
+   "distinct_announcements_on_equity_funds": 6,
+   "distinct_trusts_on_equity_funds": 6,
+   "equity_events_by_year": {
+    "2019": 1,
+    "2020": 3,
+    "2021": 2,
+    "2022": 1,
+    "2023": 10
+   }
+  },
+  "retirement": {
+   "fund_series_events": 1896,
+   "on_equity_funds": 938,
+   "on_equity_funds_nav_100m": 821,
+   "on_equity_funds_in_window": 887,
+   "distinct_announcements_on_equity_funds": 231,
+   "distinct_trusts_on_equity_funds": 129,
+   "equity_events_by_year": {
+    "2019": 27,
+    "2020": 68,
+    "2021": 58,
+    "2022": 112,
+    "2023": 135,
+    "2024": 230,
+    "2025": 243,
+    "2026": 65
+   }
+  }
+ }
+}

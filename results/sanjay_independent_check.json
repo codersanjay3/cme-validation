@@ -1,0 +1,101 @@
+{
+ "labels": {
+  "filer_quarters": 6806,
+  "ambiguous_median_price_0.3_to_3": 20,
+  "disagree_with_filing_date_rule": 345,
+  "after_cutoff_still_thousands": 216,
+  "before_cutoff_in_dollars": 129,
+  "holdings_db_filer_quarters": 5205,
+  "matched_to_xml": 4801,
+  "disagree_with_jump_rule_issue5": 309
+ },
+ "issue1": {
+  "raw_value_turnover|as_stored_units": {
+   "tdi_2022Q4": 1.021,
+   "r_vix": -0.525,
+   "p": 0.00021567990471051723,
+   "n": 45
+  },
+  "weight_turnover|as_stored_units": {
+   "tdi_2022Q4": 1.788,
+   "r_vix": -0.5,
+   "p": 0.00046600449204922353,
+   "n": 45
+  },
+  "raw_value_turnover|filing_date_rule": {
+   "tdi_2022Q4": 1.918,
+   "r_vix": -0.641,
+   "p": 2.1299610504976076e-06,
+   "n": 45
+  },
+  "weight_turnover|filing_date_rule": {
+   "tdi_2022Q4": 1.788,
+   "r_vix": -0.5,
+   "p": 0.00046600449204922353,
+   "n": 45
+  },
+  "raw_value_turnover|per_filing_xml_units": {
+   "tdi_2022Q4": 1.87,
+   "r_vix": -0.622,
+   "p": 5.092727175555296e-06,
+   "n": 45
+  },
+  "weight_turnover|per_filing_xml_units": {
+   "tdi_2022Q4": 1.788,
+   "r_vix": -0.5,
+   "p": 0.00046600449204922353,
+   "n": 45
+  }
+ },
+ "issue5_independent_units": {
+  "x:twoway": {
+   "beta": -0.007049579561647492,
+   "t": -2.2370556618566786
+  },
+  "w:twoway": {
+   "beta": -0.0033046589473590586,
+   "t": -0.9914880211721412
+  },
+  "x:lrv_next": {
+   "fm_beta": -0.017021372854319962,
+   "fm_t": -3.268734720200496,
+   "fe_beta": -0.006139753693038404,
+   "fe_t": -2.03917440348777,
+   "n": 63261
+  },
+  "w:lrv_next": {
+   "fm_beta": -0.009170201746108051,
+   "fm_t": -1.6710585402873626,
+   "fe_beta": 0.00158889197391776,
+   "fe_t": 0.506254908146927,
+   "n": 63239
+  },
+  "placebo": {
+   "fm_beta": -0.01570415645714807,
+   "fm_t": -3.2321396413516665
+  }
+ },
+ "issue12": {
+  "continuing_positions": 3707138,
+  "old_rule_fires": 93210,
+  "price_confirmed": 1407,
+  "unconfirmed_share": 0.9849
+ },
+ "paper_correlations": {
+  "tdi_w": {
+   "vs_vix_column_in_price_adjusted_csv": -0.571,
+   "vs_VIX_avg_in_empirical_csv": -0.589,
+   "n": 45
+  },
+  "tdi_s": {
+   "vs_vix_column_in_price_adjusted_csv": 0.024,
+   "vs_VIX_avg_in_empirical_csv": -0.064,
+   "n": 45
+  },
+  "tdi_x": {
+   "vs_vix_column_in_price_adjusted_csv": -0.003,
+   "vs_VIX_avg_in_empirical_csv": -0.095,
+   "n": 45
+  }
+ }
+}
