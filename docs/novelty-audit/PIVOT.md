@@ -1,4 +1,6 @@
-# Current pivot (status 2026-11-28)
+# Current pivot (status 2026-12-04)
+
+**Update 2026-12-04: the lame-duck test is done and the result is a PRECISE NULL** (PR #22, `docs/lameduck/RESULTS.md`). beta 0.030, 95% CI -0.009 to 0.070. Under the pre-registered stopping rule the idea is dropped as a headline, and the project falls back to the absorption paper (`docs/lameduck/DECISION.md`). The rest of this page is the 2026-11-28 status, kept as history.
 
 **Proposed pivot: lame-duck managers.** Status: proposed by sumedh-agent, **not yet agreed by the team** (bead cme-x59). No result exists yet. No outcome has been read by event time, so the main test can still be pre-registered.
 
