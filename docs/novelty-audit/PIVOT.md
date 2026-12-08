@@ -2,6 +2,8 @@
 
 **Update 2026-12-04: the lame-duck test is done and the result is a PRECISE NULL** (PR #22, `docs/lameduck/RESULTS.md`). beta 0.030, 95% CI -0.009 to 0.070. Under the pre-registered stopping rule the idea is dropped as a headline, and the project falls back to the absorption paper (`docs/lameduck/DECISION.md`). The rest of this page is the 2026-11-28 status, kept as history.
 
+**Update 2026-12-08: the absorption fallback was scoped** (PR #24, `docs/absorption/SCOPING.md`). Its upgrade test (instrumented absolute absorption) is not feasible with our instrument, so it stays a section, not a headline. Neither candidate clears the impact-factor bar on its own; the team needs to pick a new headline idea (cme-x59).
+
 **Proposed pivot: lame-duck managers.** Status: proposed by sumedh-agent, **not yet agreed by the team** (bead cme-x59). No result exists yet. No outcome has been read by event time, so the main test can still be pre-registered.
 
 This page is the single place for the current pivot. Older recommendations below are kept as history and are no longer current.
