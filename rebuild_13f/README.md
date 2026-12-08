@@ -10,7 +10,7 @@ python rebuild_13f/download.py --list        # what the SEC currently offers
 python rebuild_13f/download.py               # downloads to sec13f_cache/ (gitignored), resumable
 python rebuild_13f/build_panel.py            # writes panel_13f/ (gitignored)
 python rebuild_13f/build_panel.py --tau-only # recompute tau.parquet from existing positions/ only
-python rebuild_13f/test_build_panel.py       # 13 hand-worked checks on a synthetic data set
+python rebuild_13f/test_build_panel.py       # 20 hand-worked checks on a synthetic data set
 ```
 
 ## What the builder does
@@ -24,6 +24,7 @@ python rebuild_13f/test_build_panel.py       # 13 hand-worked checks on a synthe
 | Per (CIK, period): latest original or RESTATEMENT is the base; later NEW HOLDINGS amendments add rows | Amendments are common and change positions |
 | Turnover at one common price per CUSIP-period (median across all filers) | Price moves cannot create turnover (the drift problem) |
 | Split-rebased variant: rebase by k only if the share ratio is within 2% of k AND the common price ratio is within 10% of 1/k (price check added 2026-11-21, bead cme-d0m) | Splits look like trades in share counts; without the price check, selling exactly half or doubling a position looked like a split |
+| Row-level **implied-price check** (rule 6, added 2026-12-08, bead cme-23d), after amendments and units, before turnover: drop placeholder CUSIPs (all 0s or 9s); flag a row whose value/shares is more than 10x off the CUSIP-quarter median (CUSIPs with at least 3 holders); repair the side the filer's own t-1 (else t+1) report confirms (shares within 3x: value = shares x median; value/median within 3x: shares = value / median); drop the row if neither does; drop both rows of a two-holder CUSIP whose prices differ more than 100x | The per-filing check only catches whole filings near 1000x. 397 of 302,093 filer-quarters still had value and shares 10x or more apart, e.g. CIK 1589176 in 2018Q2-Q3 (84-90% of panel value) and a filer whose share counts were 99.8% of 2017Q3 share-weighted value. List: `scoping/implied_price_errors.py`, `results/scoping_implied_price_errors.json` |
 | tau = 63 / turnover, clipped to [5, 2000]; zero turnover gives no tau, as in `price_adjusted_tdi.py` | Same horizon definition as the paper |
 
 ## Outputs (`panel_13f/`)

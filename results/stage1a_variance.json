@@ -1,15 +1,15 @@
 {
- "n_institution_quarters": 214188,
- "n_institutions": 9278,
+ "n_institution_quarters": 214126,
+ "n_institutions": 9274,
  "n_quarters": 52,
- "var_log_tau": 0.7803,
+ "var_log_tau": 0.7703,
  "share_of_variance_left_after": {
-  "institution": 0.3289,
-  "quarter": 0.9762,
-  "institution+quarter": 0.3089,
-  "institution+style_by_quarter": 0.0417
+  "institution": 0.318,
+  "quarter": 0.9757,
+  "institution+quarter": 0.2977,
+  "institution+style_by_quarter": 0.0401
  },
- "ar1_log_tau": 0.75,
+ "ar1_log_tau": 0.757,
  "gate_1a_threshold": 0.1,
  "gate_1a_pass": true
 }
