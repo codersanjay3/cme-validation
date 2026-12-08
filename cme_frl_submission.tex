@@ -84,7 +84,7 @@ The quarterly TDI is negatively correlated with the VIX
 weights, so we attribute it largely to price drift and not to horizon
 compression.
 At the stock level, lower dispersion of holders' horizons predicts higher
-next-quarter volatility (63{,}261 stock-quarters), as the Fractal Market
+next-quarter volatility (63{,}236 stock-quarters), as the Fractal Market
 Hypothesis suggests, although the within-stock effect is small, not significant at the
 5\% level, and its sign is opposite to the model's own simulated friction channel.
 An empirical Temporal Liquidity proxy from SPY quarterly returns is
@@ -103,7 +103,7 @@ of the stability--fragmentation effect in the model.
 \item Homophily cuts simulated volatility 1.31$\times$ and fragmentation 14.25$\times$
 \item 13F data: like-horizon institutions co-hold more ($\hat{\kappa}_h = 0.158$)
 \item TDI--VIX correlation is a price-drift artefact; it vanishes with share turnover
-\item Clustered holder horizons predict higher stock volatility, but the effect is small and not significant within stocks
+\item Clustered holder horizons go with higher volatility, not significant within stocks
 \end{highlights}
 
 %% -------------------------------------------------------
@@ -833,7 +833,7 @@ Low dispersion means the stock is held by like-horizon investors.
 Before looking at outcomes we fixed the prediction from the Fractal Market
 Hypothesis: lower dispersion should predict higher next-quarter realized
 volatility.
-The sample is 63{,}261 stock-quarters covering 1{,}699 stocks over 48 quarters
+The sample is 63{,}236 stock-quarters covering 1{,}699 stocks over 48 quarters
 (prices from Yahoo Finance for tickers mapped through OpenFIGI; delisted
 stocks are missing, so the sample is survivors only).
 Controls are the ownership-weighted mean holder horizon, the number of
@@ -853,12 +853,12 @@ The cross-sectional estimate mixes differences between stocks with changes
 within stocks, and stocks held by diverse institutions may simply be large
 and liquid.
 With stock and quarter fixed effects, which use only within-stock changes, the
-slope falls to $-0.006$ ($t = -1.9$, $p = 0.052$).
+slope falls to $-0.006$ ($t = -1.9$, $p = 0.053$).
 It is not significant at the 5\% level and economically small: a one-standard-deviation
 fall in dispersion raises next-quarter volatility by about 0.6 percent of a
 standard deviation.
 With the value-weight horizons of the baseline TDI the within-stock slope is
-not significant either ($-0.002$, $p = 0.46$).
+not significant either ($-0.003$, $p = 0.45$).
 Secondary outcomes are not robust: next-quarter minimum return has the
 predicted sign in Fama--MacBeth regressions but not with fixed effects, and
 skewness shows no relationship.
