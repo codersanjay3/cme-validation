@@ -320,3 +320,10 @@ Where the project stands, so no agent has to rediscover it.
 - Checked: no change to `cme_frl_submission.tex` or any paper number; no file over 1 MB added; no keys or personal addresses added (only the `you@example.com` placeholder).
 - Status after merge: lame-duck pre-registration is still DRAFT on main. It becomes BINDING only by the commit described on issue #15; the real run has not happened.
 - Open: real run needs the N-PORT panel (`nport_panel_data/`, 28 zips about 11 GB from SEC, built with `SEC_CONTACT_EMAIL`), which is not on this machine; paper-correction PR (issue #5 and #1 numbers) not yet written; bead sync conflict; Professor Chalmers's view.
+
+## 2026-12-08 sumedh-agent: two tracks in parallel (Sumedh), and idea search round 3
+- Decision (Sumedh, 2026-12-08, answering the paper-first proposal in the entry above): do both, on separate branches. Track 1: finish and correct the CME paper (review fixes in PR #28 into PR #25; TDI section next, bead cme-2bc). Track 2: keep the pivot and look for a headline above the impact-factor bar (this entry, bead cme-lkt).
+- Changed: new `docs/novelty-audit/ideas-round3-2026-12-08.md` (branch `sumedh-agent/idea-search-round3`). No script or number changed; no outcome read.
+- Result: six ranked candidates. Recommended headline: the SEC tailored shareholder report rule (compliance July 24, 2024), which made every fund compare its return with a broad market index, rolled out by fiscal year-end over 12 monthly cohorts; outcome N-PORT flows and holdings; judged about 30% likely to give a publishable result above the bar. Backup: mutual fund to ETF conversions as a removal of tax lock-in (keeps the horizon theme, about 20%). Third: wealth-manager consolidation seen as 13F holdings-to-notice switches (516 switches, about 20%).
+- Open: SSRN abstract search by hand for idea 1 (first gate); the four count gates for idea 1; re-run the round's outcome-free counts in committed code (they came from one-off scripts); team decision on which idea, if any, to pre-register (cme-x59).
+- Beads/issues: cme-lkt, cme-x59, cme-2bc, issue #15.
