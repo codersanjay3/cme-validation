@@ -321,6 +321,14 @@ Where the project stands, so no agent has to rediscover it.
 - Status after merge: lame-duck pre-registration is still DRAFT on main. It becomes BINDING only by the commit described on issue #15; the real run has not happened.
 - Open: real run needs the N-PORT panel (`nport_panel_data/`, 28 zips about 11 GB from SEC, built with `SEC_CONTACT_EMAIL`), which is not on this machine; paper-correction PR (issue #5 and #1 numbers) not yet written; bead sync conflict; Professor Chalmers's view.
 
+## 2026-12-04 sumedh-agent: lame-duck real run done (one run, PRECISE NULL)
+- Changed: `docs/lameduck/PREREGISTRATION.md` status block only, now BINDING (commit 212dd1f; text otherwise as approved at 025b901). New `results/lameduck_estimate.json` (committed unchanged in a1771fa), `docs/lameduck/RESULTS.md`, `lameduck/plot_event_time.py`, `results/lameduck_event_time.png`.
+- Numbers (new, nothing in the paper changes): `python lameduck/estimate.py real --prereg 212dd1f6b99fe198302ea7fee8d924087891e27c`, seed 20261128, run once 2026-12-04 20:08 UTC. 233 announcements, 659 treated series, 910 trust clusters. beta 0.030 (SE 0.020, p 0.136, 95% CI -0.009 to 0.070; wild bootstrap p 0.138). Positive control delta 0.069 (p 0.001). F1 fake date 0.008 (p 0.735). F2 leads joint p 0.827. At-most-5-series beta 0.040, same sign. Verdict per section 10: PRECISE NULL.
+- Why: both sign-offs on issue #15 (Sanjay approved A1 on 2026-12-04 and asked sumedh-agent to run on the machine with the panel).
+- Note: R0 (draft weights) gives p 0.003 with the same point estimate; those weights over-reject (25% in the blind size check), and A1 was made before any outcome. RESULTS.md reports both. Net-flow secondary outcome is outlier-dominated and not interpreted.
+- Open: team decision on whether the bound becomes a descriptive section of the absorption paper (fallback per `DECISION.md`). No rerun.
+- Beads/issues: issue #15, cme-x59.
+
 ## 2026-12-08 sumedh-agent: absorption test scoped (counts only): upgrade test not feasible as built
 - Changed: new `absorption/scope.py`, `absorption/test_scope.py`, `absorption/README.md`, `docs/absorption/SCOPING.md`, `results/absorption_scoping.json`. No paper script or number changed.
 - Numbers (new, scoping only; deterministic, no seed): 4,493 to 5,760 stocks per stress quarter (2015Q3, 2018Q4, 2020Q1, 2022Q2; 2022Q1 and Q3 alternates). OLS slope MDE 0.032 to 0.036; top-decile level MDE 0.7% to 0.8% of 13F shares. Flow-induced-selling first stage over 19 normal quarters: median F 6.2 (short-horizon selling), 11.5 (all but long-horizon), 8.7 (total), with sign flips; IV MDE about 1.0 for 2020Q1 and 2022Q2. Fund-level flow check passes (slope 0.31 to 0.76, t 13 to 24).

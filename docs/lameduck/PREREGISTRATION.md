@@ -1,11 +1,10 @@
-# Pre-registration: lame-duck managers (DRAFT for sign-off, 2026-11-28)
+# Pre-registration: lame-duck managers (BINDING, approved 2026-12-04)
 
-**Status: DRAFT.**
-- **What makes it binding:** Sanjay and Sumedh approve it on issue #15. The approved text is then committed, and that commit hash goes into every results file.
-- **Before that:** no estimate is run and nothing below may be changed silently. Any later change is a logged deviation (section 12).
+**Status: BINDING (approved 2026-12-04).** Sanjay and Sumedh approved section 14 items 1 to 4 and amendment A1 on issue #15. This commit is the binding text; its hash goes into every results file.
+- **From here on:** one real run (section 12, step 3). Nothing below may be changed silently. Any later change is a logged deviation (section 12).
 - **Drafted by:** sumedh-agent, following `DECISION.md` (Sanjay, 2026-11-28) and `LITCHECK_SSRN1108750.md`.
-- **Choices still open:** items marked **[CHOICE]** need a decision. Each has a proposed default.
-- **Sign-off so far (2026-11-29):** Sanjay approved section 14 items 1 to 4 as drafted. Sumedh approved items 1 to 4 and amendment A1 ("Yes, approve", issue #15, text at commit 025b901). Still needed: Sanjay's approval of A1.
+- **Choices:** every **[CHOICE]** item takes its proposed default, as approved in section 14.
+- **Sign-off record:** Sanjay approved items 1 to 4 (2026-11-28) and A1 (2026-12-04, issue #15). Sumedh approved items 1 to 4 and A1 ("Yes, approve", 2026-11-29, issue #15, text at commit 025b901). The text is unchanged since then apart from this status block.
 - **Amendment A1 (2026-11-29, after Sanjay's approval, before any outcome):** the synthetic test (section 12, step 1) showed that the draft weights in section 6 over-reject. The weights are changed (section 6), the draft weights move to robustness R0, and the sole-vs-team split is dropped (section 9). Both sign-offs must cover A1.
 
 ## 1. Question and hypotheses
