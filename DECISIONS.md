@@ -320,3 +320,12 @@ Where the project stands, so no agent has to rediscover it.
 - Checked: no change to `cme_frl_submission.tex` or any paper number; no file over 1 MB added; no keys or personal addresses added (only the `you@example.com` placeholder).
 - Status after merge: lame-duck pre-registration is still DRAFT on main. It becomes BINDING only by the commit described on issue #15; the real run has not happened.
 - Open: real run needs the N-PORT panel (`nport_panel_data/`, 28 zips about 11 GB from SEC, built with `SEC_CONTACT_EMAIL`), which is not on this machine; paper-correction PR (issue #5 and #1 numbers) not yet written; bead sync conflict; Professor Chalmers's view.
+
+## 2026-12-08 sumedh-agent: absorption test scoped (counts only): upgrade test not feasible as built
+- Changed: new `absorption/scope.py`, `absorption/test_scope.py`, `absorption/README.md`, `docs/absorption/SCOPING.md`, `results/absorption_scoping.json`. No paper script or number changed.
+- Numbers (new, scoping only; deterministic, no seed): 4,493 to 5,760 stocks per stress quarter (2015Q3, 2018Q4, 2020Q1, 2022Q2; 2022Q1 and Q3 alternates). OLS slope MDE 0.032 to 0.036; top-decile level MDE 0.7% to 0.8% of 13F shares. Flow-induced-selling first stage over 19 normal quarters: median F 6.2 (short-horizon selling), 11.5 (all but long-horizon), 8.7 (total), with sign flips; IV MDE about 1.0 for 2020Q1 and 2022Q2. Fund-level flow check passes (slope 0.31 to 0.76, t 13 to 24).
+- Why: the lame-duck stopping rule sends us to the absorption paper; the audit said it is a section unless an instrumented absolute-absorption result exists. That result cannot be tested with our instrument.
+- Data errors found: 13F panel has 397 filer-quarters with value/shares off >10x, incl. CIK 1589176 at 500,000x in 2018Q2-Q3 and a 2017Q3 share-count error worth 99.8% of share-weighted value (cme-23d, P1, touches Stage 1 turnover); N-PORT holdings have 0.04% of rows with share counts that do not match values, 8% of shares (cme-41y).
+- Blindness: no 13F change ending in a stress quarter, the quarter after, all of 2022 or 2023Q1 was computed; long-horizon change was never related to short-horizon change or to the instrument.
+- Open: team decision (cme-x59): absorption as a descriptive section only, or one bounded try at a fund-to-adviser link; a new headline idea is probably needed.
+- Beads/issues: cme-01l, cme-23d, cme-41y, cme-x59, issue #15.
