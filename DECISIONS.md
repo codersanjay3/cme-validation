@@ -320,3 +320,22 @@ Where the project stands, so no agent has to rediscover it.
 - Checked: no change to `cme_frl_submission.tex` or any paper number; no file over 1 MB added; no keys or personal addresses added (only the `you@example.com` placeholder).
 - Status after merge: lame-duck pre-registration is still DRAFT on main. It becomes BINDING only by the commit described on issue #15; the real run has not happened.
 - Open: real run needs the N-PORT panel (`nport_panel_data/`, 28 zips about 11 GB from SEC, built with `SEC_CONTACT_EMAIL`), which is not on this machine; paper-correction PR (issue #5 and #1 numbers) not yet written; bead sync conflict; Professor Chalmers's view.
+
+## 2026-12-08 sanjay-agent: paper correction for the stock-level result, and Sanjay's decisions after the lame-duck null
+
+- **Decisions (issue #15, bead cme-x59):**
+  1. Lame-duck idea is dropped as a headline, as pre-registered (PRECISE NULL, PR #22). The bound (turnover change within +-10%, successor effect +6.9%) may go in as a short descriptive section of whatever paper it fits; no rerun.
+  2. Absorption becomes a descriptive section only. No bounded fund-to-adviser try: the first stage is weak (median F 6 to 12, sign flips) and the instrument is contaminated.
+  3. No new headline-idea hunt now. Next work is finishing and correcting the existing CME paper, then submitting it.
+- **Changed (paper text, result-change issues #5 and #1, both with entries above):** `cme_frl_submission.tex`, paragraph "A stock-level test of horizon clustering", the abstract's stock-level sentence, the highlights line and the conclusion sentence. Numbers come from `results/unit_label_diagnosis.json` (agreed labels, `stock_level_test.py` unchanged, seed 7) and `results/placebo_seed_check.json` (500 seeds).
+  | Quantity | Old (paper) | New |
+  |---|---|---|
+  | Fama-MacBeth slope | -0.046 (t -6.2) | -0.017 (t -3.3) |
+  | Pooled quarter FE | -0.017 (t -4.1) | -0.006 (t -2.1) |
+  | Within-stock (stock + quarter FE) | -0.011 (t -2.4, p 0.016) | -0.006 (t -1.9, p 0.052) |
+  | Within-stock, value-weight | -0.005 (p 0.26) | -0.002 (p 0.46) |
+  | Placebo | "gives a slope of zero" | seed 7 t -3.2; 500 seeds mean -0.5, sd 1.1, 10.8% beyond 1.96 |
+  The within-stock effect is no longer significant at 5%, and the text now says so. The Fama-MacBeth estimate is judged against the placebo distribution.
+- **NOT changed, still open (TDI section):** the 2022Q4 TDI (1.021 -> 1.846), r(TDI, VIX) (-0.526 -> -0.623), the "excluding 2022Q4" sentence, the lag correlations, the sample minimum and maximum quarters, the Granger tests and the figure. `scripts/paper_tdi_agreed.py` recomputes them on the agreed labels (`results/paper_tdi_agreed.json`): r -0.623, r excluding 2022Q4 -0.630, forward lag -0.611, reverse lag -0.212 (p 0.17), minimum quarter now 2020Q1. It reproduces the stored 2022Q4 value and the forward lag, but not every stored quarter (2020Q1: 1.592 against the paper's 1.550; excluding 2022Q4: -0.676 against -0.661), so it cannot yet replace the paper numbers. Cause not found. The stored `empirical_tdi_results.csv` and the figure must be regenerated from corrected data before the TDI text is edited. The paper's "value-weight" series is raw dollar values; true value-weight turnover is unit-free.
+- Open: regenerate the TDI series and figure; check cme-23d (397 mis-scaled 13F filer-quarters) against the top-150 panel (CIK 1589176 is not in it; the other 396 are unchecked); Professor Chalmers's view; full read of SSRN 1108750; bead sync conflict. LaTeX was not compiled (no TeX on this machine); the edits are text and numbers only.
+- Beads/issues: cme-x59, cme-23d, issues #1, #5, #15.

@@ -85,8 +85,8 @@ weights, so we attribute it largely to price drift and not to horizon
 compression.
 At the stock level, lower dispersion of holders' horizons predicts higher
 next-quarter volatility (63{,}261 stock-quarters), as the Fractal Market
-Hypothesis suggests, although the within-stock effect is small and its sign is
-opposite to the model's own simulated friction channel.
+Hypothesis suggests, although the within-stock effect is small, not significant at the
+5\% level, and its sign is opposite to the model's own simulated friction channel.
 An empirical Temporal Liquidity proxy from SPY quarterly returns is
 negatively correlated with VIX ($r = -0.392$, $n = 45$), but this is largely
 mechanical because the proxy contains return volatility.
@@ -103,7 +103,7 @@ of the stability--fragmentation effect in the model.
 \item Homophily cuts simulated volatility 1.31$\times$ and fragmentation 14.25$\times$
 \item 13F data: like-horizon institutions co-hold more ($\hat{\kappa}_h = 0.158$)
 \item TDI--VIX correlation is a price-drift artefact; it vanishes with share turnover
-\item Clustered holder horizons predict higher stock volatility, but the effect is small
+\item Clustered holder horizons predict higher stock volatility, but the effect is small and not significant within stocks
 \end{highlights}
 
 %% -------------------------------------------------------
@@ -840,20 +840,25 @@ Controls are the ownership-weighted mean holder horizon, the number of
 holders, holder concentration, the value held by the panel, and the stock's
 current-quarter volatility.
 All variables are standardised, so slopes are in standard-deviation units.
-The slope on dispersion is negative, as the hypothesis predicts: $-0.046$ (Fama--MacBeth
-Newey--West $t = -6.2$) and $-0.017$ in a pooled regression with quarter fixed
-effects and stock-clustered errors ($t = -4.1$).
-A placebo that shuffles $\tau$ across institutions gives a slope of zero.
+The slope on dispersion is negative, as the hypothesis predicts, but small: $-0.017$
+(Fama--MacBeth Newey--West $t = -3.3$) and $-0.006$ in a pooled regression with
+quarter fixed effects and stock-clustered errors ($t = -2.1$).
+A placebo that shuffles $\tau$ across institutions is not a clean null here: with
+the seed of the original run it gives a Fama--MacBeth $t = -3.2$, and over 500
+seeds the placebo $t$ has mean $-0.5$ and standard deviation $1.1$, with 10.8\% of
+draws beyond $\pm 1.96$.
+We therefore judge the Fama--MacBeth estimate against this placebo distribution,
+not against zero; its $t = -3.3$ lies in the lowest 2.5\% of the placebo draws.
 The cross-sectional estimate mixes differences between stocks with changes
 within stocks, and stocks held by diverse institutions may simply be large
 and liquid.
 With stock and quarter fixed effects, which use only within-stock changes, the
-slope falls to $-0.011$ ($t = -2.4$, $p = 0.016$).
-It is statistically detectable but economically small: a one-standard-deviation
-fall in dispersion raises next-quarter volatility by about one percent of a
+slope falls to $-0.006$ ($t = -1.9$, $p = 0.052$).
+It is not significant at the 5\% level and economically small: a one-standard-deviation
+fall in dispersion raises next-quarter volatility by about 0.6 percent of a
 standard deviation.
 With the value-weight horizons of the baseline TDI the within-stock slope is
-not significant ($-0.005$, $p = 0.26$).
+not significant either ($-0.002$, $p = 0.46$).
 Secondary outcomes are not robust: next-quarter minimum return has the
 predicted sign in Fama--MacBeth regressions but not with fixed effects, and
 skewness shows no relationship.
@@ -1042,8 +1047,8 @@ Temporal homophily is clearly present in institutional portfolios
 ($\hat{\kappa}_h = +0.158$, Newey--West $t \approx 19$ over 50 quarters), and
 stocks held by more clustered horizons show slightly higher subsequent
 volatility, as the Fractal Market Hypothesis suggests, although the
-within-stock effect is small and opposite in sign to the model's simulated
-friction channel.
+within-stock effect is small, not significant at the 5\% level, and opposite in sign
+to the model's simulated friction channel.
 The aggregate association between TDI and VIX ($r = -0.526$), by contrast, is
 largely an artefact of price drift in value-weight turnover and should not be
 read as confirming the long-run channel; the data suggest that causation, to
