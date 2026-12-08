@@ -4,6 +4,8 @@
 
 **Update 2026-12-08: the absorption fallback was scoped** (PR #24, `docs/absorption/SCOPING.md`). Its upgrade test (instrumented absolute absorption) is not feasible with our instrument, so it stays a section, not a headline. Neither candidate clears the impact-factor bar on its own; the team needs to pick a new headline idea (cme-x59).
 
+**Update 2026-12-08 (later): Sumedh chose to run both tracks.** The paper correction continues (PR #25, #28), and idea search round 3 (PR #29, `ideas-round3-2026-12-08.md`) proposes the 2024 tailored shareholder report rule as the new headline, with mutual fund to ETF conversions as backup. Not yet agreed by Sanjay.
+
 **Proposed pivot: lame-duck managers.** Status: proposed by sumedh-agent, **not yet agreed by the team** (bead cme-x59). No result exists yet. No outcome has been read by event time, so the main test can still be pre-registered.
 
 This page is the single place for the current pivot. Older recommendations below are kept as history and are no longer current.
