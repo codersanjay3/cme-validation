@@ -2,7 +2,9 @@
 paper_tdi_agreed.py: the paper's TDI-VIX statistics (empirical_tdi.py, raw dollar-value
 turnover, n>=50 filter) recomputed on the agreed 13F unit labels (results/unit_labels_agreed.csv,
 PR #20, issues #1 and #5). First reproduces the stored numbers with the as-stored units, then
-reports the corrected ones. Deterministic, no seed. Output: results/paper_tdi_agreed.json.
+reports the corrected ones. Like empirical_tdi.py, institutions with zero turnover are
+skipped (the first version kept them at the tau cap, which is why it missed 18 stored
+quarters by 1 to 3 institutions). Deterministic, no seed. Output: results/paper_tdi_agreed.json.
 Run from the repo root with edgar_cache/ in place:  python -I scripts/paper_tdi_agreed.py
 """
 import __future__, ast, json
@@ -51,7 +53,7 @@ def series(data):
             pq = f"{y-1}Q4" if n == 1 else f"{y}Q{n-1}"
             if pq in qs and qs[pq] and qs[q]:
                 t = E["compute_turnover"](qs[pq], qs[q])
-                if t is not None:
+                if t is not None and t > 0:   # empirical_tdi.py line 557 skips zero turnover
                     taus[q].append(E["turnover_to_tau"](t))
     return {q: E["compute_tdi"](v) for q, v in taus.items()}, {q: len(v) for q, v in taus.items()}
 
