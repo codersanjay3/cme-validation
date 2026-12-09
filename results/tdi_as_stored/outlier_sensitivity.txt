@@ -1,4 +1,4 @@
-Loaded 46 quarters from /Users/sumedh/Library/Application Support/Claude-Workn/scratch-workspaces/0d07e093-25d5-4ce8-8ff9-6d333214a427/4faa7712-9680-467f-9cb8-346722b630f8/scratch-2026-11-18-6a0748/wt-paper/empirical_tdi_results.csv
+Loaded 46 quarters from empirical_tdi_results.csv
 
 Full sample (n=46):
   r(TDI, VIX) = -0.416  (p = 0.0041)

@@ -47,8 +47,9 @@ def run(script, subs):
             exec(compile(src, f"{script} (agreed)", "exec"), {"__name__": "__main__", "__file__": str(ROOT / script)})
     finally:
         os.chdir(cwd)
-    (OUTDIR / script.replace(".py", ".txt")).write_text(buf.getvalue())
-    print(f"--- {script}\n{buf.getvalue()}")
+    text = buf.getvalue().replace(str(ROOT) + "/", "").replace(str(ROOT), ".")   # no local folder names in outputs
+    (OUTDIR / script.replace(".py", ".txt")).write_text(text)
+    print(f"--- {script}\n{text}")
 
 
 def main():

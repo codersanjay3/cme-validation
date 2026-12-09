@@ -19,7 +19,7 @@ AIC-selected lag order: p=1
 Model:                         VAR
 Method:                        OLS
 Date:           Tue, 08, Dec, 2026
-Time:                     18:18:42
+Time:                     18:23:22
 --------------------------------------------------------------------
 No. of Equations:         2.00000    BIC:                   -2.66704
 Nobs:                     44.0000    HQIC:                  -2.82011
