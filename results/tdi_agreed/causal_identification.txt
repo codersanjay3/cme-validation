@@ -1,0 +1,94 @@
+Loaded 45 quarters: 2013Q3 – 2024Q3
+
+Stationarity:
+  TDI: ADF stat=-4.959, p=0.000 [stationary]
+  VIX: ADF stat=-2.741, p=0.067 [non-stationary]
+
+--- Granger Causality ---
+H0: TDI does NOT Granger-cause VIX:
+  lag=1: F=3.735, p=0.0602  => REJECT H0 (TDI Granger-causes VIX)
+  lag=2: F=1.906, p=0.1626  
+H0: VIX does NOT Granger-cause TDI:
+  lag=1: F=0.000, p=0.9988  
+  lag=2: F=0.202, p=0.8178  
+
+--- VAR model ---
+AIC-selected lag order: p=1
+  Summary of Regression Results   
+==================================
+Model:                         VAR
+Method:                        OLS
+Date:           Tue, 08, Dec, 2026
+Time:                     18:18:42
+--------------------------------------------------------------------
+No. of Equations:         2.00000    BIC:                   -2.66704
+Nobs:                     44.0000    HQIC:                  -2.82011
+Log likelihood:          -54.8392    FPE:                  0.0544805
+AIC:                     -2.91034    Det(Omega_mle):       0.0477475
+--------------------------------------------------------------------
+Results for equation TDI
+=========================================================================
+            coefficient       std. error           t-stat            prob
+-------------------------------------------------------------------------
+const          1.332187         0.376273            3.540           0.000
+L1.TDI         0.280619         0.185892            1.510           0.131
+L1.VIX        -0.000004         0.002660           -0.001           0.999
+=========================================================================
+
+Results for equation VIX
+=========================================================================
+            coefficient       std. error           t-stat            prob
+-------------------------------------------------------------------------
+const         41.757264        18.928379            2.206           0.027
+L1.TDI       -18.072098         9.351290           -1.933           0.053
+L1.VIX         0.542515         0.133795            4.055           0.000
+=========================================================================
+
+Correlation matrix of residuals
+            TDI       VIX
+TDI    1.000000 -0.666595
+VIX   -0.666595  1.000000
+
+
+
+
+Impulse response of VIX to 1-sigma TDI shock (quarters 0-6):
+  t+0: -2.560
+  t+1: -2.768
+  t+2: -1.889
+  t+3: -1.134
+  t+4: -0.646
+  t+5: -0.359
+  t+6: -0.197
+
+--- OLS with controls ---
+Fetching EPU from FRED...
+  EPU loaded: 168 quarters
+  44 quarters with all controls
+
+Model 1: VIX ~ TDI(t-1) + VIX(t-1)
+  TDI(t-1) coeff = -18.072  SE=9.351  t=-1.933  p=0.0602
+  VIX(t-1) coeff = 0.543  SE=0.134
+  R² = 0.538  (n=44)
+
+Model 2: VIX ~ TDI(t-1) + VIX(t-1) + EPU + SPY_return
+  TDI(t-1) coeff = -9.335  SE=5.763  t=-1.620  p=0.1134
+  VIX(t-1) coeff = 0.239  SE=0.110
+  EPU coeff      = 0.080  SE=0.013
+  SPY_ret coeff  = -0.270  SE=0.049
+  R² = 0.838  (n=44)
+
+--- 2SLS: TDI instrumented by EPU(t-1) ---
+First stage: EPU(t-1) → TDI(t)
+  coeff = 0.0004  t = 0.881  p = 0.3835
+  F-stat ≈ 0.78  [weak instrument]
+Second stage: VIX ~ TDI_hat + VIX(t-1)
+  TDI(2SLS) coeff = 22.772  t = 0.390  p = 0.6988
+  R² = 0.494  (n=43)
+Wu-Hausman endogeneity test: t=-1.394  p=0.1712
+  => TDI not significantly endogenous; OLS is consistent
+
+--- Summary ---
+Granger causality: does lagged TDI predict VIX after controlling for lagged VIX?
+OLS with controls: is the TDI coefficient robust to EPU and market returns?
+2SLS: using EPU(t-1) as IV for TDI to address potential reverse causality.

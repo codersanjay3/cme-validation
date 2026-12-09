@@ -80,8 +80,16 @@ def stats_for(s, cnt):
 OUT = {}
 as_stored = lambda i, q: "thousands"       # holdings_db stores raw value as value_k in every quarter
 OUT["as_stored"] = stats_for(*series(convert(as_stored)))
-OUT["agreed"] = stats_for(*series(convert(lambda i, q: "drop" if AG.get((i, q)) not in ("dollars", "thousands")
-                                          else AG[(i, q)])))
+S_AG, N_AG = series(convert(lambda i, q: "drop" if AG.get((i, q)) not in ("dollars", "thousands") else AG[(i, q)]))
+OUT["agreed"] = stats_for(S_AG, N_AG)
+# The agreed series in the stored CSV's format, so the paper's downstream scripts
+# (causal_identification.py, empirical_figures.py, outlier_sensitivity.py,
+# empirical_tl.py) can be rerun on it unchanged. VIX_avg is copied from the stored CSV.
+csv = emp.reset_index()[["year", "quarter", "label", "VIX_avg"]].copy()
+csv["TDI"] = csv.label.map(lambda q: round(float(S_AG[q]), 5) if S_AG.get(q) is not None else float("nan"))
+csv["n_institutions"] = csv.label.map(lambda q: N_AG.get(q, 0))
+csv[["year", "quarter", "label", "TDI", "VIX_avg", "n_institutions"]].to_csv(
+    ROOT / "results" / "empirical_tdi_results_agreed.csv", index=False)
 for k in ("as_stored", "agreed"):
     print(k, {a: b for a, b in OUT[k].items() if a != "series"})
 (ROOT / "results").mkdir(exist_ok=True)

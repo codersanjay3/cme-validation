@@ -1,0 +1,9 @@
+Loaded 46 quarters from /Users/sumedh/Library/Application Support/Claude-Workn/scratch-workspaces/0d07e093-25d5-4ce8-8ff9-6d333214a427/4faa7712-9680-467f-9cb8-346722b630f8/scratch-2026-11-18-6a0748/wt-paper/results/empirical_tdi_results_agreed.csv
+
+Full sample (n=46):
+  r(TDI, VIX) = -0.349  (p = 0.0175)
+
+Excluding 2022 Q4 (n=45):
+  r(TDI, VIX) = -0.357  (p = 0.0161)
+
+Change in r: -0.349 -> -0.357  (delta = -0.008)
