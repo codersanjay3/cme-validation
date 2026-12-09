@@ -1,0 +1,2240 @@
+{
+ "script": "ideas3/counts.py",
+ "source_doc": "docs/novelty-audit/ideas-round3-2026-12-08.md",
+ "inputs": {
+  "nport_zips": [
+   {
+    "file": "2019q4_nport.zip",
+    "bytes": 240007320
+   },
+   {
+    "file": "2020q1_nport.zip",
+    "bytes": 340462382
+   },
+   {
+    "file": "2020q2_nport.zip",
+    "bytes": 332888140
+   },
+   {
+    "file": "2020q3_nport.zip",
+    "bytes": 371068711
+   },
+   {
+    "file": "2020q4_nport.zip",
+    "bytes": 359205250
+   },
+   {
+    "file": "2021q1_nport.zip",
+    "bytes": 342516796
+   },
+   {
+    "file": "2021q2_nport.zip",
+    "bytes": 358497137
+   },
+   {
+    "file": "2021q3_nport.zip",
+    "bytes": 380417219
+   },
+   {
+    "file": "2021q4_nport.zip",
+    "bytes": 374616598
+   },
+   {
+    "file": "2022q1_nport.zip",
+    "bytes": 482447144
+   },
+   {
+    "file": "2022q2_nport.zip",
+    "bytes": 432741571
+   },
+   {
+    "file": "2022q3_nport.zip",
+    "bytes": 724385184
+   },
+   {
+    "file": "2022q4_nport.zip",
+    "bytes": 422189888
+   },
+   {
+    "file": "2023q1_nport.zip",
+    "bytes": 480447687
+   },
+   {
+    "file": "2023q2_nport.zip",
+    "bytes": 427953767
+   },
+   {
+    "file": "2023q3_nport.zip",
+    "bytes": 457209257
+   },
+   {
+    "file": "2023q4_nport.zip",
+    "bytes": 420320703
+   },
+   {
+    "file": "2024q1_nport.zip",
+    "bytes": 446989787
+   },
+   {
+    "file": "2024q2_nport.zip",
+    "bytes": 506739574
+   },
+   {
+    "file": "2024q3_nport.zip",
+    "bytes": 478076657
+   },
+   {
+    "file": "2024q4_nport.zip",
+    "bytes": 406008057
+   },
+   {
+    "file": "2025q1_nport.zip",
+    "bytes": 462120659
+   },
+   {
+    "file": "2025q2_nport.zip",
+    "bytes": 435156377
+   },
+   {
+    "file": "2025q3_nport.zip",
+    "bytes": 468940747
+   },
+   {
+    "file": "2025q4_nport.zip",
+    "bytes": 417802295
+   },
+   {
+    "file": "2026q1_nport.zip",
+    "bytes": 463076167
+   },
+   {
+    "file": "2026q2_nport.zip",
+    "bytes": 440699889
+   },
+   {
+    "file": "2026q3_nport.zip",
+    "bytes": 462371568
+   }
+  ],
+  "equity_list": {
+   "file": "equity_series_2023q1.csv",
+   "bytes": 393361
+  },
+  "sec13f_zips": [
+   {
+    "file": "01dec2024-28feb2025_form13f.zip",
+    "bytes": 86543810
+   },
+   {
+    "file": "01dec2025-28feb2026_form13f.zip",
+    "bytes": 90264650
+   },
+   {
+    "file": "01jan2024-29feb2024_form13f.zip",
+    "bytes": 73048066
+   },
+   {
+    "file": "01jun2024-31aug2024_form13f.zip",
+    "bytes": 83912121
+   },
+   {
+    "file": "01jun2025-31aug2025_form13f.zip",
+    "bytes": 86295095
+   },
+   {
+    "file": "01jun2026-31aug2026_form13f.zip",
+    "bytes": 100719015
+   },
+   {
+    "file": "01mar2024-31may2024_form13f.zip",
+    "bytes": 78174865
+   },
+   {
+    "file": "01mar2025-31may2025_form13f.zip",
+    "bytes": 88273029
+   },
+   {
+    "file": "01mar2026-31may2026_form13f.zip",
+    "bytes": 99411274
+   },
+   {
+    "file": "01sep2024-30nov2024_form13f.zip",
+    "bytes": 81665193
+   },
+   {
+    "file": "01sep2025-30nov2025_form13f.zip",
+    "bytes": 85618099
+   },
+   {
+    "file": "2013q2_form13f.zip",
+    "bytes": 1957345
+   },
+   {
+    "file": "2013q3_form13f.zip",
+    "bytes": 36457022
+   },
+   {
+    "file": "2013q4_form13f.zip",
+    "bytes": 36180145
+   },
+   {
+    "file": "2014q1_form13f.zip",
+    "bytes": 38064793
+   },
+   {
+    "file": "2014q2_form13f.zip",
+    "bytes": 38394622
+   },
+   {
+    "file": "2014q3_form13f.zip",
+    "bytes": 39558922
+   },
+   {
+    "file": "2014q4_form13f.zip",
+    "bytes": 39130598
+   },
+   {
+    "file": "2015q1_form13f.zip",
+    "bytes": 42434965
+   },
+   {
+    "file": "2015q2_form13f.zip",
+    "bytes": 41338202
+   },
+   {
+    "file": "2015q3_form13f.zip",
+    "bytes": 42561924
+   },
+   {
+    "file": "2015q4_form13f.zip",
+    "bytes": 41233326
+   },
+   {
+    "file": "2016q1_form13f.zip",
+    "bytes": 41729498
+   },
+   {
+    "file": "2016q2_form13f.zip",
+    "bytes": 42055671
+   },
+   {
+    "file": "2016q3_form13f.zip",
+    "bytes": 42085649
+   },
+   {
+    "file": "2016q4_form13f.zip",
+    "bytes": 41801560
+   },
+   {
+    "file": "2017q1_form13f.zip",
+    "bytes": 43724820
+   },
+   {
+    "file": "2017q2_form13f.zip",
+    "bytes": 43293228
+   },
+   {
+    "file": "2017q3_form13f.zip",
+    "bytes": 42564220
+   },
+   {
+    "file": "2017q4_form13f.zip",
+    "bytes": 43456280
+   },
+   {
+    "file": "2018q1_form13f.zip",
+    "bytes": 45338425
+   },
+   {
+    "file": "2018q2_form13f.zip",
+    "bytes": 46487556
+   },
+   {
+    "file": "2018q3_form13f.zip",
+    "bytes": 46594809
+   },
+   {
+    "file": "2018q4_form13f.zip",
+    "bytes": 48470720
+   },
+   {
+    "file": "2019q1_form13f.zip",
+    "bytes": 46510727
+   },
+   {
+    "file": "2019q2_form13f.zip",
+    "bytes": 54098902
+   },
+   {
+    "file": "2019q3_form13f.zip",
+    "bytes": 49891647
+   },
+   {
+    "file": "2019q4_form13f.zip",
+    "bytes": 49522599
+   },
+   {
+    "file": "2020q1_form13f.zip",
+    "bytes": 50411043
+   },
+   {
+    "file": "2020q2_form13f.zip",
+    "bytes": 49653613
+   },
+   {
+    "file": "2020q3_form13f.zip",
+    "bytes": 49051852
+   },
+   {
+    "file": "2020q4_form13f.zip",
+    "bytes": 50154265
+   },
+   {
+    "file": "2021q1_form13f.zip",
+    "bytes": 56569074
+   },
+   {
+    "file": "2021q2_form13f.zip",
+    "bytes": 56211280
+   },
+   {
+    "file": "2021q3_form13f.zip",
+    "bytes": 62859962
+   },
+   {
+    "file": "2021q4_form13f.zip",
+    "bytes": 60838096
+   },
+   {
+    "file": "2022q1_form13f.zip",
+    "bytes": 64100013
+   },
+   {
+    "file": "2022q2_form13f.zip",
+    "bytes": 62698411
+   },
+   {
+    "file": "2022q3_form13f.zip",
+    "bytes": 63065916
+   },
+   {
+    "file": "2022q4_form13f.zip",
+    "bytes": 62847968
+   },
+   {
+    "file": "2023q1_form13f.zip",
+    "bytes": 71770077
+   },
+   {
+    "file": "2023q2_form13f.zip",
+    "bytes": 68860103
+   },
+   {
+    "file": "2023q3_form13f.zip",
+    "bytes": 70206149
+   },
+   {
+    "file": "2023q4_form13f.zip",
+    "bytes": 73022463
+   }
+  ]
+ },
+ "idea1_fye_cohorts": {
+  "rules": {
+   "universe": "series on equity_series_2023q1.csv with an N-PORT filing (NPORT-P or NPORT-P/A) filed in calendar 2024",
+   "fye_field": "SUBMISSION.REPORT_ENDING_PERIOD (Form N-PORT Item A.3.a, date of fiscal year-end); REPORT_DATE not used",
+   "fye_month": "most common REPORT_ENDING_PERIOD month across the series' 2024 filings; tie goes to its latest 2024 filing",
+   "etf_named": "series name on the latest 2024 filing matches \\bETF\\b, any case",
+   "equity_list_rule": "stage2/nport_coverage.py on 2023q1_nport.zip: >= 80% of reported value in common stock (EC, NS) and >= 20 such stocks"
+  },
+  "equity_series_on_2023q1_list": 6294,
+  "filed_in_2024": 5984,
+  "not_filed_in_2024": 310,
+  "series_with_more_than_one_fye_month_in_2024": 29,
+  "non_etf_named": 4617,
+  "etf_named": 1367,
+  "non_etf_by_fye_month": {
+   "1": 71,
+   "2": 115,
+   "3": 315,
+   "4": 130,
+   "5": 211,
+   "6": 264,
+   "7": 168,
+   "8": 274,
+   "9": 468,
+   "10": 829,
+   "11": 131,
+   "12": 1641
+  },
+  "etf_by_fye_month": {
+   "1": 1,
+   "2": 20,
+   "3": 169,
+   "4": 156,
+   "5": 63,
+   "6": 113,
+   "7": 112,
+   "8": 237,
+   "9": 123,
+   "10": 194,
+   "11": 79,
+   "12": 100
+  },
+  "december_share_of_non_etf": 0.3554,
+  "gate1": {
+   "rule": "non-December FYE months with >= 150 non-ETF-named equity series (doc gate needs >= 6, on active series)",
+   "months_passing": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "n_months_passing": 7,
+   "rough_active_variant": {
+    "rule": "also drop names containing the word INDEX (name screen only, not a verified index flag)",
+    "series": 4220,
+    "by_fye_month": {
+     "1": 59,
+     "2": 105,
+     "3": 307,
+     "4": 119,
+     "5": 202,
+     "6": 257,
+     "7": 156,
+     "8": 237,
+     "9": 452,
+     "10": 733,
+     "11": 130,
+     "12": 1463
+    },
+    "months_passing": [
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "n_months_passing": 7
+   }
+  },
+  "vs_doc": {
+   "doc": {
+    "idea1_equity_list": 6294,
+    "idea1_filed_2024": 5984,
+    "idea1_non_etf": 4617,
+    "idea1_etf": 1367
+   },
+   "doc_non_etf_by_month": {
+    "1": 71,
+    "2": 115,
+    "3": 315,
+    "4": 130,
+    "5": 211,
+    "6": 264,
+    "7": 169,
+    "8": 273,
+    "9": 469,
+    "10": 829,
+    "11": 131,
+    "12": 1640
+   },
+   "totals_match": true,
+   "month_differences_here_minus_doc": {
+    "7": -1,
+    "8": 1,
+    "9": -1,
+    "12": 1
+   }
+  }
+ },
+ "idea3_13f_notice_switches": {
+  "rules": {
+   "cik": "SUBMISSION.CIK with leading zeros removed",
+   "type_per_quarter": "latest original filing (13F-HR or 13F-NT, amendments skipped) per (CIK, report quarter)",
+   "switch": "quarter typed NT whose previous filed quarter (same CIK) is typed HR; year = report-quarter year",
+   "othermanager2_link": "another CIK's 13F-HR or 13F-HR/A for the same or next quarter lists the switcher in OTHERMANAGER2, by CIK or by the switcher's own 13F file number",
+   "name_variant": "also accepts an exact normalized manager-name match"
+  },
+  "zips": 54,
+  "submissions": 409685,
+  "submission_types": {
+   "13F-HR": 307228,
+   "13F-HR/A": 15727,
+   "13F-NT": 85974,
+   "13F-NT/A": 756
+  },
+  "filer_ciks": 16517,
+  "filer_ciks_raw_strings": 16557,
+  "switch_events": 531,
+  "switch_ciks": 500,
+  "switch_events_consecutive_quarter": 492,
+  "named_in_othermanager2_same_or_next_quarter": 395,
+  "named_incl_name_match": 417,
+  "notice_lists_reporting_manager": 530,
+  "first_switch_per_cik_by_year": {
+   "2013": 22,
+   "2014": 35,
+   "2015": 29,
+   "2016": 32,
+   "2017": 34,
+   "2018": 36,
+   "2019": 28,
+   "2020": 34,
+   "2021": 39,
+   "2022": 36,
+   "2023": 35,
+   "2024": 55,
+   "2025": 54,
+   "2026": 31
+  },
+  "per_year": {
+   "2013": {
+    "switch_events": 22,
+    "switch_ciks": 22,
+    "consecutive_quarter_events": 21,
+    "named_in_othermanager2_same_or_next_quarter": 15,
+    "named_incl_name_match": 16,
+    "notice_lists_reporting_manager": 22
+   },
+   "2014": {
+    "switch_events": 37,
+    "switch_ciks": 35,
+    "consecutive_quarter_events": 36,
+    "named_in_othermanager2_same_or_next_quarter": 31,
+    "named_incl_name_match": 33,
+    "notice_lists_reporting_manager": 37
+   },
+   "2015": {
+    "switch_events": 30,
+    "switch_ciks": 30,
+    "consecutive_quarter_events": 28,
+    "named_in_othermanager2_same_or_next_quarter": 23,
+    "named_incl_name_match": 24,
+    "notice_lists_reporting_manager": 30
+   },
+   "2016": {
+    "switch_events": 37,
+    "switch_ciks": 35,
+    "consecutive_quarter_events": 35,
+    "named_in_othermanager2_same_or_next_quarter": 27,
+    "named_incl_name_match": 28,
+    "notice_lists_reporting_manager": 37
+   },
+   "2017": {
+    "switch_events": 36,
+    "switch_ciks": 36,
+    "consecutive_quarter_events": 33,
+    "named_in_othermanager2_same_or_next_quarter": 21,
+    "named_incl_name_match": 28,
+    "notice_lists_reporting_manager": 36
+   },
+   "2018": {
+    "switch_events": 36,
+    "switch_ciks": 36,
+    "consecutive_quarter_events": 33,
+    "named_in_othermanager2_same_or_next_quarter": 32,
+    "named_incl_name_match": 34,
+    "notice_lists_reporting_manager": 36
+   },
+   "2019": {
+    "switch_events": 30,
+    "switch_ciks": 30,
+    "consecutive_quarter_events": 27,
+    "named_in_othermanager2_same_or_next_quarter": 24,
+    "named_incl_name_match": 25,
+    "notice_lists_reporting_manager": 29
+   },
+   "2020": {
+    "switch_events": 37,
+    "switch_ciks": 37,
+    "consecutive_quarter_events": 37,
+    "named_in_othermanager2_same_or_next_quarter": 28,
+    "named_incl_name_match": 30,
+    "notice_lists_reporting_manager": 37
+   },
+   "2021": {
+    "switch_events": 42,
+    "switch_ciks": 42,
+    "consecutive_quarter_events": 36,
+    "named_in_othermanager2_same_or_next_quarter": 27,
+    "named_incl_name_match": 30,
+    "notice_lists_reporting_manager": 42
+   },
+   "2022": {
+    "switch_events": 39,
+    "switch_ciks": 39,
+    "consecutive_quarter_events": 35,
+    "named_in_othermanager2_same_or_next_quarter": 32,
+    "named_incl_name_match": 32,
+    "notice_lists_reporting_manager": 39
+   },
+   "2023": {
+    "switch_events": 37,
+    "switch_ciks": 37,
+    "consecutive_quarter_events": 32,
+    "named_in_othermanager2_same_or_next_quarter": 31,
+    "named_incl_name_match": 31,
+    "notice_lists_reporting_manager": 37
+   },
+   "2024": {
+    "switch_events": 60,
+    "switch_ciks": 58,
+    "consecutive_quarter_events": 56,
+    "named_in_othermanager2_same_or_next_quarter": 46,
+    "named_incl_name_match": 48,
+    "notice_lists_reporting_manager": 60
+   },
+   "2025": {
+    "switch_events": 56,
+    "switch_ciks": 56,
+    "consecutive_quarter_events": 53,
+    "named_in_othermanager2_same_or_next_quarter": 39,
+    "named_incl_name_match": 39,
+    "notice_lists_reporting_manager": 56
+   },
+   "2026": {
+    "switch_events": 32,
+    "switch_ciks": 32,
+    "consecutive_quarter_events": 30,
+    "named_in_othermanager2_same_or_next_quarter": 19,
+    "named_incl_name_match": 19,
+    "notice_lists_reporting_manager": 32
+   }
+  },
+  "switch_rule_variants": [
+   {
+    "amendments_included": false,
+    "sequence": "quarter",
+    "combination_reports_kept": true,
+    "switch_events": 531,
+    "switch_ciks": 500
+   },
+   {
+    "amendments_included": false,
+    "sequence": "quarter",
+    "combination_reports_kept": false,
+    "switch_events": 439,
+    "switch_ciks": 426
+   },
+   {
+    "amendments_included": false,
+    "sequence": "filing",
+    "combination_reports_kept": true,
+    "switch_events": 558,
+    "switch_ciks": 518
+   },
+   {
+    "amendments_included": false,
+    "sequence": "filing",
+    "combination_reports_kept": false,
+    "switch_events": 460,
+    "switch_ciks": 439
+   },
+   {
+    "amendments_included": true,
+    "sequence": "quarter",
+    "combination_reports_kept": true,
+    "switch_events": 525,
+    "switch_ciks": 495
+   },
+   {
+    "amendments_included": true,
+    "sequence": "quarter",
+    "combination_reports_kept": false,
+    "switch_events": 439,
+    "switch_ciks": 426
+   },
+   {
+    "amendments_included": true,
+    "sequence": "filing",
+    "combination_reports_kept": true,
+    "switch_events": 571,
+    "switch_ciks": 520
+   },
+   {
+    "amendments_included": true,
+    "sequence": "filing",
+    "combination_reports_kept": false,
+    "switch_events": 473,
+    "switch_ciks": 443
+   }
+  ],
+  "coverage_note": "no 2013Q1 13F zip in the cache; 2026 covers filings made through August 2026",
+  "vs_doc": {
+   "doc_filer_ciks": 16557,
+   "doc_switches": 516
+  }
+ },
+ "idea2_conversion_candidates": {
+  "label": "CANDIDATE LIST, NOT VERIFIED: name matches only; each pair needs checking against the reorganization filing",
+  "rules": {
+   "etf_named": "series name matches \\bETF\\b, any case",
+   "old": "never ETF-named; last report at least 5 months before the last report month in the data",
+   "new": "ETF-named on its first report; first report at least 3 months after the first report month in the data",
+   "timing": "new first report between 92 days before and 183 days after old last report",
+   "names": "normalized-name difflib similarity >= 0.9 (stop words: \\b(ETF|FUND|FUNDS|THE|INC|TRUST|PORTFOLIO|SHARES|CLASS|SERIES|LLC|CORP)\\b)",
+   "registrant": "not required to match; reported per pair",
+   "year": "calendar year of the new ETF series' first report",
+   "not_read": "net assets and all flow, return and price fields (counts and names only)"
+  },
+  "data_report_months": [
+   "2019-09-30",
+   "2026-07-31"
+  ],
+  "candidate_pairs": 76,
+  "distinct_new_etf_series": 72,
+  "distinct_old_series": 73,
+  "pairs_same_registrant_cik": 27,
+  "pairs_old_on_2023q1_equity_list": 34,
+  "pairs_by_year": {
+   "2020": 1,
+   "2021": 3,
+   "2022": 11,
+   "2023": 19,
+   "2024": 9,
+   "2025": 22,
+   "2026": 11
+  },
+  "exact_normalized_name_pairs": 63,
+  "exact_normalized_name_pairs_by_year": {
+   "2021": 3,
+   "2022": 11,
+   "2023": 19,
+   "2024": 7,
+   "2025": 15,
+   "2026": 8
+  },
+  "pairs": [
+   {
+    "old_series_id": "S000045830",
+    "old_name": "Fiera Capital Diversified Alternatives Fund",
+    "old_registrant_cik": "1593547",
+    "old_registrant": "ADVISORS' INNER CIRCLE III",
+    "old_last_report": "2020-07-31",
+    "new_series_id": "S000059538",
+    "new_name": "Anfield Capital Diversified Alternatives ETF",
+    "new_registrant_cik": "1552947",
+    "new_registrant": "Two Roads Shared Trust",
+    "new_first_report": "2020-04-30",
+    "name_similarity": 0.923,
+    "exact_normalized_name": false,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000038304",
+    "old_name": "Adaptive Growth Opportunities Fund",
+    "old_registrant_cik": "1464413",
+    "old_registrant": "Starboard Investment Trust",
+    "old_last_report": "2021-02-28",
+    "new_series_id": "S000070423",
+    "new_name": "Adaptive Growth Opportunities ETF",
+    "new_registrant_cik": "1464413",
+    "new_registrant": "Starboard Investment Trust",
+    "new_first_report": "2021-05-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000000097",
+    "old_name": "BNY Mellon Ultra Short Income Fund",
+    "old_registrant_cik": "804887",
+    "old_registrant": "BNY Mellon Ultra Short Income Fund",
+    "old_last_report": "2021-11-30",
+    "new_series_id": "S000072501",
+    "new_name": "BNY Mellon Ultra Short Income ETF",
+    "new_registrant_cik": "1493580",
+    "new_registrant": "BNY Mellon ETF Trust",
+    "new_first_report": "2021-09-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000063425",
+    "old_name": "Cannabis Growth Fund",
+    "old_registrant_cik": "1587982",
+    "old_registrant": "INVESTMENT MANAGERS SERIES TRUST II",
+    "old_last_report": "2021-07-31",
+    "new_series_id": "S000071980",
+    "new_name": "Cannabis Growth ETF",
+    "new_registrant_cik": "1587982",
+    "new_registrant": "INVESTMENT MANAGERS SERIES TRUST II",
+    "new_first_report": "2021-10-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000027238",
+    "old_name": "Convergence Long/Short Equity Fund",
+    "old_registrant_cik": "1141819",
+    "old_registrant": "Trust for Professional Managers",
+    "old_last_report": "2021-11-30",
+    "new_series_id": "S000074838",
+    "new_name": "Convergence Long/Short Equity ETF",
+    "new_registrant_cik": "1141819",
+    "new_registrant": "Trust for Professional Managers",
+    "new_first_report": "2022-02-28",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000063690",
+    "old_name": "Preferred-Plus Fund",
+    "old_registrant_cik": "1719812",
+    "old_registrant": "Collaborative Investment Series Trust",
+    "old_last_report": "2021-12-31",
+    "new_series_id": "S000075509",
+    "new_name": "Preferred-Plus ETF",
+    "new_registrant_cik": "1683471",
+    "new_registrant": "Listed Funds Trust",
+    "new_first_report": "2022-03-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000063691",
+    "old_name": "Dividend Performers Fund",
+    "old_registrant_cik": "1719812",
+    "old_registrant": "Collaborative Investment Series Trust",
+    "old_last_report": "2021-12-31",
+    "new_series_id": "S000075510",
+    "new_name": "Dividend Performers ETF",
+    "new_registrant_cik": "1683471",
+    "new_registrant": "Listed Funds Trust",
+    "new_first_report": "2022-03-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000028002",
+    "old_name": "JPMorgan Inflation Managed Bond Fund",
+    "old_registrant_cik": "1217286",
+    "old_registrant": "JPMorgan Trust I",
+    "old_last_report": "2022-02-28",
+    "new_series_id": "S000074053",
+    "new_name": "JPMorgan Inflation Managed Bond ETF",
+    "new_registrant_cik": "1485894",
+    "new_registrant": "J.P. Morgan Exchange-Traded Fund Trust",
+    "new_first_report": "2022-05-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000004187",
+    "old_name": "JPMorgan Realty Income Fund",
+    "old_registrant_cik": "1047712",
+    "old_registrant": "UNDISCOVERED MANAGERS FUNDS",
+    "old_last_report": "2022-02-28",
+    "new_series_id": "S000074056",
+    "new_name": "JPMorgan Realty Income ETF",
+    "new_registrant_cik": "1485894",
+    "new_registrant": "J.P. Morgan Exchange-Traded Fund Trust",
+    "new_first_report": "2022-05-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000003653",
+    "old_name": "JPMorgan International Research Enhanced Equity Fund",
+    "old_registrant_cik": "763852",
+    "old_registrant": "JPMorgan Trust II",
+    "old_last_report": "2022-04-30",
+    "new_series_id": "S000074054",
+    "new_name": "JPMorgan International Research Enhanced Equity ETF",
+    "new_registrant_cik": "1485894",
+    "new_registrant": "J.P. Morgan Exchange-Traded Fund Trust",
+    "new_first_report": "2022-07-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000043622",
+    "old_name": "Conductor Global Equity Value Fund",
+    "old_registrant_cik": "1552947",
+    "old_registrant": "Two Roads Shared Trust",
+    "old_last_report": "2022-07-31",
+    "new_series_id": "S000074951",
+    "new_name": "Conductor Global Equity Value ETF",
+    "new_registrant_cik": "1552947",
+    "new_registrant": "Two Roads Shared Trust",
+    "new_first_report": "2022-10-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000052164",
+    "old_name": "Main BuyWrite Fund",
+    "old_registrant_cik": "1644419",
+    "old_registrant": "Northern Lights Fund Trust IV",
+    "old_last_report": "2022-07-31",
+    "new_series_id": "S000077243",
+    "new_name": "Main Buywrite ETF",
+    "new_registrant_cik": "1644419",
+    "new_registrant": "Northern Lights Fund Trust IV",
+    "new_first_report": "2022-10-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000054437",
+    "old_name": "Soundwatch Hedged Equity Fund",
+    "old_registrant_cik": "1261788",
+    "old_registrant": "Trust for Advised Portfolios",
+    "old_last_report": "2022-07-31",
+    "new_series_id": "S000077614",
+    "new_name": "Soundwatch Hedged Equity ETF",
+    "new_registrant_cik": "1261788",
+    "new_registrant": "Trust for Advised Portfolios",
+    "new_first_report": "2022-10-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000035445",
+    "old_name": "Neuberger Berman Commodity Strategy Fund",
+    "old_registrant_cik": "1317474",
+    "old_registrant": "NEUBERGER BERMAN ALTERNATIVE FUNDS",
+    "old_last_report": "2022-08-31",
+    "new_series_id": "S000077468",
+    "new_name": "Neuberger Berman Commodity Strategy ETF",
+    "new_registrant_cik": "1506001",
+    "new_registrant": "Neuberger Berman ETF Trust",
+    "new_first_report": "2022-11-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000047047",
+    "old_name": "BrandywineGLOBAL - Dynamic US Large Cap Value Fund",
+    "old_registrant_cik": "1474103",
+    "old_registrant": "Legg Mason Global Asset Management Trust",
+    "old_last_report": "2022-09-30",
+    "new_series_id": "S000075788",
+    "new_name": "BrandywineGLOBAL-Dynamic US Large Cap Value ETF",
+    "new_registrant_cik": "1655589",
+    "new_registrant": "Franklin Templeton ETF Trust",
+    "new_first_report": "2022-12-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000068943",
+    "old_name": "Goldman Sachs Defensive Equity Fund",
+    "old_registrant_cik": "822977",
+    "old_registrant": "GOLDMAN SACHS TRUST",
+    "old_last_report": "2022-12-31",
+    "new_series_id": "S000077725",
+    "new_name": "Goldman Sachs Defensive Equity ETF",
+    "new_registrant_cik": "1479026",
+    "new_registrant": "Goldman Sachs ETF Trust",
+    "new_first_report": "2023-02-28",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000074572",
+    "old_name": "Alger Weatherbie Enduring Growth Fund",
+    "old_registrant_cik": "3521",
+    "old_registrant": "Alger Funds",
+    "old_last_report": "2023-01-31",
+    "new_series_id": "S000079631",
+    "new_name": "Alger Weatherbie Enduring Growth ETF",
+    "new_registrant_cik": "1807486",
+    "new_registrant": "Alger ETF Trust",
+    "new_first_report": "2023-03-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000018774",
+    "old_name": "Cambiar Aggressive Value Fund",
+    "old_registrant_cik": "878719",
+    "old_registrant": "ADVISORS' INNER CIRCLE FUND",
+    "old_last_report": "2023-01-31",
+    "new_series_id": "S000077620",
+    "new_name": "Cambiar Aggressive Value ETF",
+    "new_registrant_cik": "878719",
+    "new_registrant": "ADVISORS' INNER CIRCLE FUND",
+    "new_first_report": "2023-04-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000045256",
+    "old_name": "AB High Yield Portfolio",
+    "old_registrant_cik": "3794",
+    "old_registrant": "AB BOND FUND, INC.",
+    "old_last_report": "2023-04-30",
+    "new_series_id": "S000079881",
+    "new_name": "AB High Yield ETF",
+    "new_registrant_cik": "1496608",
+    "new_registrant": "AB Active ETFs, Inc.",
+    "new_first_report": "2023-05-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000067931",
+    "old_name": "Fidelity Disruptive Automation Fund",
+    "old_registrant_cik": "225322",
+    "old_registrant": "Fidelity Summer Street Trust",
+    "old_last_report": "2023-05-31",
+    "new_series_id": "S000079685",
+    "new_name": "Fidelity Disruptive Automation ETF",
+    "new_registrant_cik": "945908",
+    "new_registrant": "Fidelity Covington Trust",
+    "new_first_report": "2023-08-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000067932",
+    "old_name": "Fidelity Disruptive Communications Fund",
+    "old_registrant_cik": "225322",
+    "old_registrant": "Fidelity Summer Street Trust",
+    "old_last_report": "2023-05-31",
+    "new_series_id": "S000079686",
+    "new_name": "Fidelity Disruptive Communications ETF",
+    "new_registrant_cik": "945908",
+    "new_registrant": "Fidelity Covington Trust",
+    "new_first_report": "2023-08-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000067933",
+    "old_name": "Fidelity Disruptive Finance Fund",
+    "old_registrant_cik": "225322",
+    "old_registrant": "Fidelity Summer Street Trust",
+    "old_last_report": "2023-05-31",
+    "new_series_id": "S000079687",
+    "new_name": "Fidelity Disruptive Finance ETF",
+    "new_registrant_cik": "945908",
+    "new_registrant": "Fidelity Covington Trust",
+    "new_first_report": "2023-08-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000067934",
+    "old_name": "Fidelity Disruptive Medicine Fund",
+    "old_registrant_cik": "225322",
+    "old_registrant": "Fidelity Summer Street Trust",
+    "old_last_report": "2023-05-31",
+    "new_series_id": "S000079688",
+    "new_name": "Fidelity Disruptive Medicine ETF",
+    "new_registrant_cik": "945908",
+    "new_registrant": "Fidelity Covington Trust",
+    "new_first_report": "2023-08-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000067935",
+    "old_name": "Fidelity Disruptive Technology Fund",
+    "old_registrant_cik": "225322",
+    "old_registrant": "Fidelity Summer Street Trust",
+    "old_last_report": "2023-05-31",
+    "new_series_id": "S000079689",
+    "new_name": "Fidelity Disruptive Technology ETF",
+    "new_registrant_cik": "945908",
+    "new_registrant": "Fidelity Covington Trust",
+    "new_first_report": "2023-08-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000067936",
+    "old_name": "Fidelity Disruptors Fund",
+    "old_registrant_cik": "225322",
+    "old_registrant": "Fidelity Summer Street Trust",
+    "old_last_report": "2023-05-31",
+    "new_series_id": "S000079690",
+    "new_name": "Fidelity Disruptors ETF",
+    "new_registrant_cik": "945908",
+    "new_registrant": "Fidelity Covington Trust",
+    "new_first_report": "2023-08-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000018749",
+    "old_name": "JPMorgan High Yield Municipal Fund",
+    "old_registrant_cik": "1217286",
+    "old_registrant": "JPMorgan Trust I",
+    "old_last_report": "2023-05-31",
+    "new_series_id": "S000079813",
+    "new_name": "JPMorgan High Yield Municipal ETF",
+    "new_registrant_cik": "1485894",
+    "new_registrant": "J.P. Morgan Exchange-Traded Fund Trust",
+    "new_first_report": "2023-08-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000003492",
+    "old_name": "JPMorgan Limited Duration Bond Fund",
+    "old_registrant_cik": "763852",
+    "old_registrant": "JPMorgan Trust II",
+    "old_last_report": "2023-05-31",
+    "new_series_id": "S000079814",
+    "new_name": "JPMorgan Limited Duration Bond ETF",
+    "new_registrant_cik": "1485894",
+    "new_registrant": "J.P. Morgan Exchange-Traded Fund Trust",
+    "new_first_report": "2023-08-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000003497",
+    "old_name": "JPMorgan Sustainable Municipal Income Fund",
+    "old_registrant_cik": "763852",
+    "old_registrant": "JPMorgan Trust II",
+    "old_last_report": "2023-05-31",
+    "new_series_id": "S000079815",
+    "new_name": "JPMorgan Sustainable Municipal Income ETF",
+    "new_registrant_cik": "1485894",
+    "new_registrant": "J.P. Morgan Exchange-Traded Fund Trust",
+    "new_first_report": "2023-08-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000032550",
+    "old_name": "JPMorgan Equity Focus Fund",
+    "old_registrant_cik": "1217286",
+    "old_registrant": "JPMorgan Trust I",
+    "old_last_report": "2023-06-30",
+    "new_series_id": "S000079812",
+    "new_name": "JPMorgan Equity Focus ETF",
+    "new_registrant_cik": "1485894",
+    "new_registrant": "J.P. Morgan Exchange-Traded Fund Trust",
+    "new_first_report": "2023-09-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000004018",
+    "old_name": "HARTFORD QUALITY VALUE FUND",
+    "old_registrant_cik": "49905",
+    "old_registrant": "HARTFORD MUTUAL FUNDS II INC",
+    "old_last_report": "2023-07-31",
+    "new_series_id": "S000081376",
+    "new_name": "Hartford Quality Value ETF",
+    "new_registrant_cik": "1501825",
+    "new_registrant": "Hartford Funds Exchange-Traded Trust",
+    "new_first_report": "2023-10-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000047777",
+    "old_name": "Neuberger Berman Global Real Estate Fund",
+    "old_registrant_cik": "44402",
+    "old_registrant": "NEUBERGER BERMAN EQUITY FUNDS",
+    "old_last_report": "2023-08-31",
+    "new_series_id": "S000081049",
+    "new_name": "Neuberger Berman Global Real Estate ETF",
+    "new_registrant_cik": "1506001",
+    "new_registrant": "Neuberger Berman ETF Trust",
+    "new_first_report": "2023-11-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000053414",
+    "old_name": "Franklin Focused Growth Fund",
+    "old_registrant_cik": "38721",
+    "old_registrant": "Franklin Custodian Funds",
+    "old_last_report": "2023-09-30",
+    "new_series_id": "S000080151",
+    "new_name": "Franklin Focused Growth ETF",
+    "new_registrant_cik": "1655589",
+    "new_registrant": "Franklin Templeton ETF Trust",
+    "new_first_report": "2023-12-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000058282",
+    "old_name": "Gotham Short Strategies Fund",
+    "old_registrant_cik": "1388485",
+    "old_registrant": "FundVantage Trust",
+    "old_last_report": "2023-09-29",
+    "new_series_id": "S000082296",
+    "new_name": "Gotham Short Strategies ETF",
+    "new_registrant_cik": "1742912",
+    "new_registrant": "Tidal ETF Trust",
+    "new_first_report": "2023-12-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000059043",
+    "old_name": "Vert Global Sustainable Real Estate Fund",
+    "old_registrant_cik": "1359057",
+    "old_registrant": "Manager Directed Portfolios",
+    "old_last_report": "2023-09-30",
+    "new_series_id": "S000083012",
+    "new_name": "Vert Global Sustainable Real Estate ETF",
+    "new_registrant_cik": "1359057",
+    "new_registrant": "Manager Directed Portfolios",
+    "new_first_report": "2023-12-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000053719",
+    "old_name": "Angel Oak High Yield Opportunities Fund",
+    "old_registrant_cik": "1612930",
+    "old_registrant": "Angel Oak Funds Trust",
+    "old_last_report": "2024-01-31",
+    "new_series_id": "S000083812",
+    "new_name": "Angel Oak High Yield Opportunities ETF",
+    "new_registrant_cik": "1612930",
+    "new_registrant": "Angel Oak Funds Trust",
+    "new_first_report": "2024-04-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000034979",
+    "old_name": "AB Short Duration High Yield Portfolio",
+    "old_registrant_cik": "3794",
+    "old_registrant": "AB BOND FUND, INC.",
+    "old_last_report": "2024-03-31",
+    "new_series_id": "S000083864",
+    "new_name": "AB Short Duration High Yield ETF",
+    "new_registrant_cik": "1496608",
+    "new_registrant": "AB Active ETFs, Inc.",
+    "new_first_report": "2024-08-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000004119",
+    "old_name": "Short Duration Income Portfolio",
+    "old_registrant_cik": "741375",
+    "old_registrant": "MORGAN STANLEY INSTITUTIONAL FUND TRUST",
+    "old_last_report": "2024-03-31",
+    "new_series_id": "S000083865",
+    "new_name": "AB Short Duration Income ETF",
+    "new_registrant_cik": "1496608",
+    "new_registrant": "AB Active ETFs, Inc.",
+    "new_first_report": "2024-08-31",
+    "name_similarity": 0.933,
+    "exact_normalized_name": false,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000063356",
+    "old_name": "AB Short Duration Income Portfolio",
+    "old_registrant_cik": "3794",
+    "old_registrant": "AB BOND FUND, INC.",
+    "old_last_report": "2024-04-30",
+    "new_series_id": "S000083865",
+    "new_name": "AB Short Duration Income ETF",
+    "new_registrant_cik": "1496608",
+    "new_registrant": "AB Active ETFs, Inc.",
+    "new_first_report": "2024-08-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000050223",
+    "old_name": "AB International Low Volatility Equity Portfolio",
+    "old_registrant_cik": "81443",
+    "old_registrant": "AB CAP FUND, INC.",
+    "old_last_report": "2024-06-30",
+    "new_series_id": "S000083870",
+    "new_name": "AB International Low Volatility Equity ETF",
+    "new_registrant_cik": "1496608",
+    "new_registrant": "AB Active ETFs, Inc.",
+    "new_first_report": "2024-08-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000001511",
+    "old_name": "BlackRock International Dividend Fund",
+    "old_registrant_cik": "844779",
+    "old_registrant": "BlackRock Funds",
+    "old_last_report": "2024-08-30",
+    "new_series_id": "S000083238",
+    "new_name": "BlackRock International Dividend ETF",
+    "new_registrant_cik": "1761055",
+    "new_registrant": "BlackRock ETF Trust",
+    "new_first_report": "2024-11-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000045536",
+    "old_name": "Essential 40 Stock Fund",
+    "old_registrant_cik": "1518042",
+    "old_registrant": "NORTHERN LIGHTS FUND TRUST II",
+    "old_last_report": "2024-08-31",
+    "new_series_id": "S000086190",
+    "new_name": "Essential 40 Stock ETF ",
+    "new_registrant_cik": "1518042",
+    "new_registrant": "NORTHERN LIGHTS FUND TRUST II",
+    "new_first_report": "2024-11-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000068294",
+    "old_name": "WCM Developing World Equity Fund",
+    "old_registrant_cik": "1318342",
+    "old_registrant": "INVESTMENT MANAGERS SERIES TRUST",
+    "old_last_report": "2024-09-30",
+    "new_series_id": "S000086663",
+    "new_name": "First Trust WCM Developing World Equity ETF",
+    "new_registrant_cik": "1329377",
+    "new_registrant": "First Trust Exchange-Traded Fund",
+    "new_first_report": "2024-12-31",
+    "name_similarity": 0.9,
+    "exact_normalized_name": false,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000023255",
+    "old_name": "THE BEEHIVE FUND",
+    "old_registrant_cik": "315774",
+    "old_registrant": "FORUM FUNDS",
+    "old_last_report": "2024-09-30",
+    "new_series_id": "S000088484",
+    "new_name": "The Beehive ETF",
+    "new_registrant_cik": "1722388",
+    "new_registrant": "Tidal Trust III",
+    "new_first_report": "2024-12-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000006320",
+    "old_name": "TCW High Yield Bond Fund",
+    "old_registrant_cik": "892071",
+    "old_registrant": "TCW FUNDS INC",
+    "old_last_report": "2024-10-31",
+    "new_series_id": "S000085546",
+    "new_name": "TCW High Yield Bond ETF",
+    "new_registrant_cik": "1831313",
+    "new_registrant": "TCW ETF Trust",
+    "new_first_report": "2025-01-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000000848",
+    "old_name": "Leuthold Select Industries Fund",
+    "old_registrant_cik": "1000351",
+    "old_registrant": "Leuthold Funds Inc",
+    "old_last_report": "2024-12-31",
+    "new_series_id": "S000083374",
+    "new_name": "Leuthold Select Industries ETF",
+    "new_registrant_cik": "1511699",
+    "new_registrant": "Managed Portfolio Series",
+    "new_first_report": "2025-03-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000005900",
+    "old_name": "Matrix Advisors Value Fund",
+    "old_registrant_cik": "720498",
+    "old_registrant": "Matrix Advisors Value Fund Inc",
+    "old_last_report": "2024-12-31",
+    "new_series_id": "S000089477",
+    "new_name": "Matrix Advisors Value ETF",
+    "new_registrant_cik": "1592900",
+    "new_registrant": "EA Series Trust",
+    "new_first_report": "2025-03-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000065747",
+    "old_name": "Fidelity SAI Municipal Bond Index Fund",
+    "old_registrant_cik": "35315",
+    "old_registrant": "Fidelity Salem Street Trust",
+    "old_last_report": "2025-09-30",
+    "new_series_id": "S000089371",
+    "new_name": "Fidelity Systematic Municipal Bond Index ETF",
+    "new_registrant_cik": "1562565",
+    "new_registrant": "Fidelity Merrimack Street Trust",
+    "new_first_report": "2025-06-30",
+    "name_similarity": 0.904,
+    "exact_normalized_name": false,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000001982",
+    "old_name": "AST T. Rowe Price Natural Resources Portfolio",
+    "old_registrant_cik": "814679",
+    "old_registrant": "Advanced Series Trust",
+    "old_last_report": "2024-12-31",
+    "new_series_id": "S000092025",
+    "new_name": "T. Rowe Price Natural Resources ETF",
+    "new_registrant_cik": "1795351",
+    "new_registrant": "T. Rowe Price Exchange-Traded Funds, Inc.",
+    "new_first_report": "2025-06-30",
+    "name_similarity": 0.938,
+    "exact_normalized_name": false,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000003488",
+    "old_name": "JPMorgan Mortgage-Backed Securities Fund",
+    "old_registrant_cik": "763852",
+    "old_registrant": "JPMorgan Trust II",
+    "old_last_report": "2025-05-31",
+    "new_series_id": "S000090417",
+    "new_name": "JPMorgan Mortgage-Backed Securities ETF",
+    "new_registrant_cik": "1485894",
+    "new_registrant": "J.P. Morgan Exchange-Traded Fund Trust",
+    "new_first_report": "2025-08-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000064941",
+    "old_name": "OTG LATIN AMERICA FUND",
+    "old_registrant_cik": "1396092",
+    "old_registrant": "World Funds Trust",
+    "old_last_report": "2025-06-30",
+    "new_series_id": "S000092684",
+    "new_name": "OTG Latin America ETF",
+    "new_registrant_cik": "1771146",
+    "new_registrant": "ETF Opportunities Trust",
+    "new_first_report": "2025-09-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000035415",
+    "old_name": "Scharf Fund",
+    "old_registrant_cik": "1027596",
+    "old_registrant": "Advisors Series Trust",
+    "old_last_report": "2025-06-30",
+    "new_series_id": "S000093304",
+    "new_name": "Scharf ETF",
+    "new_registrant_cik": "1027596",
+    "new_registrant": "Advisors Series Trust",
+    "new_first_report": "2025-09-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000046127",
+    "old_name": "Scharf Global Opportunity Fund",
+    "old_registrant_cik": "1027596",
+    "old_registrant": "Advisors Series Trust",
+    "old_last_report": "2025-06-30",
+    "new_series_id": "S000093305",
+    "new_name": "Scharf Global Opportunity ETF",
+    "new_registrant_cik": "1027596",
+    "new_registrant": "Advisors Series Trust",
+    "new_first_report": "2025-09-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000074073",
+    "old_name": "Lazard US Systematic Small Cap Equity Portfolio",
+    "old_registrant_cik": "874964",
+    "old_registrant": "LAZARD FUNDS INC",
+    "old_last_report": "2025-06-30",
+    "new_series_id": "S000094313",
+    "new_name": "Lazard US Systematic Small Cap Equity ETF",
+    "new_registrant_cik": "2051630",
+    "new_registrant": "Lazard Active ETF Trust",
+    "new_first_report": "2025-09-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000071665",
+    "old_name": "DIAMOND HILL LARGE CAP CONCENTRATED FUND",
+    "old_registrant_cik": "1032423",
+    "old_registrant": "Diamond Hill Funds",
+    "old_last_report": "2025-06-30",
+    "new_series_id": "S000094326",
+    "new_name": "DIAMOND HILL LARGE CAP CONCENTRATED ETF",
+    "new_registrant_cik": "1032423",
+    "new_registrant": "Diamond Hill Funds",
+    "new_first_report": "2025-09-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000026760",
+    "old_name": "Akre Focus Fund",
+    "old_registrant_cik": "811030",
+    "old_registrant": "Professionally Managed Portfolios",
+    "old_last_report": "2025-07-31",
+    "new_series_id": "S000089351",
+    "new_name": "Akre Focus ETF",
+    "new_registrant_cik": "811030",
+    "new_registrant": "Professionally Managed Portfolios",
+    "new_first_report": "2025-10-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000088049",
+    "old_name": "Direxion Daily LLY Bear 1X Shares",
+    "old_registrant_cik": "1424958",
+    "old_registrant": "Direxion Shares ETF Trust",
+    "old_last_report": "2026-01-31",
+    "new_series_id": "S000090381",
+    "new_name": "Direxion Daily LMT Bear 1X ETF",
+    "new_registrant_cik": "1424958",
+    "new_registrant": "Direxion Shares ETF Trust",
+    "new_first_report": "2025-10-31",
+    "name_similarity": 0.923,
+    "exact_normalized_name": false,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000088062",
+    "old_name": "Direxion Daily BA Bear 1X Shares",
+    "old_registrant_cik": "1424958",
+    "old_registrant": "Direxion Shares ETF Trust",
+    "old_last_report": "2026-01-31",
+    "new_series_id": "S000090381",
+    "new_name": "Direxion Daily LMT Bear 1X ETF",
+    "new_registrant_cik": "1424958",
+    "new_registrant": "Direxion Shares ETF Trust",
+    "new_first_report": "2025-10-31",
+    "name_similarity": 0.902,
+    "exact_normalized_name": false,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000090374",
+    "old_name": "Direxion Daily XOM Bear 1X Shares",
+    "old_registrant_cik": "1424958",
+    "old_registrant": "Direxion Shares ETF Trust",
+    "old_last_report": "2026-01-31",
+    "new_series_id": "S000090381",
+    "new_name": "Direxion Daily LMT Bear 1X ETF",
+    "new_registrant_cik": "1424958",
+    "new_registrant": "Direxion Shares ETF Trust",
+    "new_first_report": "2025-10-31",
+    "name_similarity": 0.923,
+    "exact_normalized_name": false,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000090374",
+    "old_name": "Direxion Daily XOM Bear 1X Shares",
+    "old_registrant_cik": "1424958",
+    "old_registrant": "Direxion Shares ETF Trust",
+    "old_last_report": "2026-01-31",
+    "new_series_id": "S000092902",
+    "new_name": "Direxion Daily SHOP Bear 1X ETF",
+    "new_registrant_cik": "1424958",
+    "new_registrant": "Direxion Shares ETF Trust",
+    "new_first_report": "2025-10-31",
+    "name_similarity": 0.906,
+    "exact_normalized_name": false,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000061417",
+    "old_name": "Equable Shares Hedged Equity Fund",
+    "old_registrant_cik": "1650149",
+    "old_registrant": "Series Portfolios Trust",
+    "old_last_report": "2025-07-31",
+    "new_series_id": "S000094633",
+    "new_name": "Equable Shares Hedged Equity ETF",
+    "new_registrant_cik": "1650149",
+    "new_registrant": "Series Portfolios Trust",
+    "new_first_report": "2025-10-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000020773",
+    "old_name": "Goldman Sachs Enhanced U.S. Equity Fund",
+    "old_registrant_cik": "822977",
+    "old_registrant": "Goldman Sachs Trust",
+    "old_last_report": "2025-08-31",
+    "new_series_id": "S000094964",
+    "new_name": "Goldman Sachs Enhanced U.S. Equity ETF",
+    "new_registrant_cik": "1479026",
+    "new_registrant": "Goldman Sachs ETF Trust",
+    "new_first_report": "2025-11-30",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000037153",
+    "old_name": "VanEck Emerging Markets Bond Fund",
+    "old_registrant_cik": "768847",
+    "old_registrant": "VanEck Funds",
+    "old_last_report": "2025-09-30",
+    "new_series_id": "S000094755",
+    "new_name": "VanEck Emerging Markets Bond ETF",
+    "new_registrant_cik": "768847",
+    "new_registrant": "VanEck Funds",
+    "new_first_report": "2025-12-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000067918",
+    "old_name": "THRIVENT MID CAP VALUE FUND",
+    "old_registrant_cik": "811869",
+    "old_registrant": "Thrivent Mutual Funds",
+    "old_last_report": "2025-10-31",
+    "new_series_id": "S000095016",
+    "new_name": "Thrivent Mid Cap Value ETF",
+    "new_registrant_cik": "1896670",
+    "new_registrant": "Thrivent ETF Trust",
+    "new_first_report": "2025-12-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000075310",
+    "old_name": "THRIVENT CORE SMALL CAP VALUE FUND",
+    "old_registrant_cik": "1669626",
+    "old_registrant": "Thrivent Core Funds",
+    "old_last_report": "2025-10-31",
+    "new_series_id": "S000095017",
+    "new_name": "Thrivent Small Cap Value ETF",
+    "new_registrant_cik": "1896670",
+    "new_registrant": "Thrivent ETF Trust",
+    "new_first_report": "2025-12-31",
+    "name_similarity": 0.906,
+    "exact_normalized_name": false,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000074874",
+    "old_name": "Baron Technology Fund",
+    "old_registrant_cik": "1217673",
+    "old_registrant": "BARON SELECT FUNDS",
+    "old_last_report": "2025-09-30",
+    "new_series_id": "S000096485",
+    "new_name": "Baron Technology ETF",
+    "new_registrant_cik": "2081199",
+    "new_registrant": "Baron ETF Trust",
+    "new_first_report": "2025-12-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000088049",
+    "old_name": "Direxion Daily LLY Bear 1X Shares",
+    "old_registrant_cik": "1424958",
+    "old_registrant": "Direxion Shares ETF Trust",
+    "old_last_report": "2026-01-31",
+    "new_series_id": "S000094250",
+    "new_name": "Direxion Daily ORCL Bear 1X ETF",
+    "new_registrant_cik": "1424958",
+    "new_registrant": "Direxion Shares ETF Trust",
+    "new_first_report": "2026-01-31",
+    "name_similarity": 0.906,
+    "exact_normalized_name": false,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000090374",
+    "old_name": "Direxion Daily XOM Bear 1X Shares",
+    "old_registrant_cik": "1424958",
+    "old_registrant": "Direxion Shares ETF Trust",
+    "old_last_report": "2026-01-31",
+    "new_series_id": "S000094250",
+    "new_name": "Direxion Daily ORCL Bear 1X ETF",
+    "new_registrant_cik": "1424958",
+    "new_registrant": "Direxion Shares ETF Trust",
+    "new_first_report": "2026-01-31",
+    "name_similarity": 0.906,
+    "exact_normalized_name": false,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000066478",
+    "old_name": "BBH Select Series - Large Cap Fund",
+    "old_registrant_cik": "1342947",
+    "old_registrant": "BBH Trust",
+    "old_last_report": "2025-10-31",
+    "new_series_id": "S000095660",
+    "new_name": "BBH Select Large Cap ETF",
+    "new_registrant_cik": "1342947",
+    "new_registrant": "BBH Trust",
+    "new_first_report": "2026-01-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000071946",
+    "old_name": "BBH Select Series Mid Cap Fund",
+    "old_registrant_cik": "1342947",
+    "old_registrant": "BBH Trust",
+    "old_last_report": "2025-10-31",
+    "new_series_id": "S000095661",
+    "new_name": "BBH Select Mid Cap ETF",
+    "new_registrant_cik": "1342947",
+    "new_registrant": "BBH Trust",
+    "new_first_report": "2026-01-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000023621",
+    "old_name": "BNY Mellon Municipal Opportunities Fund",
+    "old_registrant_cik": "1111565",
+    "old_registrant": "BNY MELLON FUNDS TRUST",
+    "old_last_report": "2025-11-30",
+    "new_series_id": "S000095605",
+    "new_name": "BNY Mellon Municipal Opportunities ETF",
+    "new_registrant_cik": "2025968",
+    "new_registrant": "BNY Mellon ETF Trust II",
+    "new_first_report": "2026-02-27",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000009339",
+    "old_name": "Goldman Sachs Technology Opportunities Fund",
+    "old_registrant_cik": "822977",
+    "old_registrant": "Goldman Sachs Trust",
+    "old_last_report": "2025-11-30",
+    "new_series_id": "S000094966",
+    "new_name": "Goldman Sachs Technology Opportunities ETF",
+    "new_registrant_cik": "1479026",
+    "new_registrant": "Goldman Sachs ETF Trust",
+    "new_first_report": "2026-02-28",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   },
+   {
+    "old_series_id": "S000066303",
+    "old_name": "DoubleLine Securitized Credit Fund",
+    "old_registrant_cik": "1480207",
+    "old_registrant": "DoubleLine Funds Trust",
+    "old_last_report": "2025-12-31",
+    "new_series_id": "S000096946",
+    "new_name": "DoubleLine Securitized Credit ETF",
+    "new_registrant_cik": "1886172",
+    "new_registrant": "DoubleLine ETF Trust",
+    "new_first_report": "2026-03-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000003547",
+    "old_name": "Sterling Capital Short Duration Bond Fund",
+    "old_registrant_cik": "889284",
+    "old_registrant": "Sterling Capital Funds",
+    "old_last_report": "2025-12-31",
+    "new_series_id": "S000097705",
+    "new_name": "STERLING CAPITAL SHORT DURATION BOND ETF",
+    "new_registrant_cik": "889284",
+    "new_registrant": "Sterling Capital Funds",
+    "new_first_report": "2026-03-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000039047",
+    "old_name": "Sterling Capital Ultra Short Bond Fund",
+    "old_registrant_cik": "889284",
+    "old_registrant": "Sterling Capital Funds",
+    "old_last_report": "2025-12-31",
+    "new_series_id": "S000097706",
+    "new_name": "STERLING CAPITAL ULTRA SHORT BOND ETF",
+    "new_registrant_cik": "889284",
+    "new_registrant": "Sterling Capital Funds",
+    "new_first_report": "2026-03-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000081831",
+    "old_name": "Pabrai Wagons Fund",
+    "old_registrant_cik": "811030",
+    "old_registrant": "Professionally Managed Portfolios",
+    "old_last_report": "2025-12-31",
+    "new_series_id": "S000098509",
+    "new_name": "Pabrai Wagons ETF",
+    "new_registrant_cik": "811030",
+    "new_registrant": "Professionally Managed Portfolios",
+    "new_first_report": "2026-03-31",
+    "name_similarity": 1.0,
+    "exact_normalized_name": true,
+    "same_registrant_cik": true,
+    "old_on_2023q1_equity_list": false
+   },
+   {
+    "old_series_id": "S000038499",
+    "old_name": "Baillie Gifford International All Cap Fund",
+    "old_registrant_cik": "1120543",
+    "old_registrant": "Baillie Gifford Funds",
+    "old_last_report": "2025-12-31",
+    "new_series_id": "S000099725",
+    "new_name": "Baillie Gifford International Alpha ETF",
+    "new_registrant_cik": "2060280",
+    "new_registrant": "Baillie Gifford ETF Trust",
+    "new_first_report": "2026-06-30",
+    "name_similarity": 0.917,
+    "exact_normalized_name": false,
+    "same_registrant_cik": false,
+    "old_on_2023q1_equity_list": true
+   }
+  ],
+  "same_series_renamed_to_etf": {
+   "note": "same SERIES_ID, first name not ETF-named, last name ETF-named; mostly funds that were already ETFs (renames), not conversions",
+   "count": 47,
+   "by_year_first_etf_name": {
+    "2021": 1,
+    "2022": 6,
+    "2023": 4,
+    "2024": 7,
+    "2025": 23,
+    "2026": 6
+   },
+   "series": [
+    {
+     "series_id": "S000006011",
+     "first_name": "Fidelity Nasdaq Composite Index Tracking Stock",
+     "last_name": "Fidelity Nasdaq Composite Index ETF",
+     "first_etf_named_report": "2021-02-28"
+    },
+    {
+     "series_id": "S000006408",
+     "first_name": "The Consumer Discretionary Select Sector SPDR Fund",
+     "last_name": "State Street(R) Consumer Discretionary Select Sector SPDR(R) ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000006409",
+     "first_name": "The Consumer Staples Select Sector SPDR Fund",
+     "last_name": "State Street(R) Consumer Staples Select Sector SPDR(R) ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000006410",
+     "first_name": "The Energy Select Sector SPDR Fund",
+     "last_name": "State Street(R) Energy Select Sector SPDR(R) ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000006411",
+     "first_name": "The Financial Select Sector SPDR Fund",
+     "last_name": "State Street(R) Financial Select Sector SPDR(R) ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000006412",
+     "first_name": "The Health Care Select Sector SPDR Fund",
+     "last_name": "State Street(R) Health Care Select Sector SPDR(R) ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000006413",
+     "first_name": "The Industrial Select Sector SPDR Fund",
+     "last_name": "State Street(R) Industrial Select Sector SPDR(R) ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000006414",
+     "first_name": "The Materials Select Sector SPDR Fund",
+     "last_name": "State Street(R) Materials Select Sector SPDR(R) ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000006415",
+     "first_name": "The Technology Select Sector SPDR Fund",
+     "last_name": "State Street(R) Technology Select Sector SPDR(R) ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000006416",
+     "first_name": "The Utilities Select Sector SPDR Fund",
+     "last_name": "State Street(R) Utilities Select Sector SPDR(R) ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000011047",
+     "first_name": "First Trust NASDAQ-100 Equal Weighted Index Fund",
+     "last_name": "First Trust Nasdaq-100 Select Equal Weight ETF",
+     "first_etf_named_report": "2026-03-31"
+    },
+    {
+     "series_id": "S000018785",
+     "first_name": "First Trust FTSE EPRA/NAREIT Developed Markets Real Estate Index Fund",
+     "last_name": "First Trust Alerian Disruptive Technology Real Estate ETF",
+     "first_etf_named_report": "2022-12-30"
+    },
+    {
+     "series_id": "S000032974",
+     "first_name": "First Trust NASDAQ Global Auto Index Fund",
+     "last_name": "First Trust S-Network Future Vehicles & Technology ETF",
+     "first_etf_named_report": "2022-03-31"
+    },
+    {
+     "series_id": "S000036611",
+     "first_name": "1290 VT DoubleLine Dynamic Allocation Portfolio",
+     "last_name": "Equitable Conservative Growth MF/ETF",
+     "first_etf_named_report": "2022-09-30"
+    },
+    {
+     "series_id": "S000042078",
+     "first_name": "Vident International Equity Fund",
+     "last_name": "Vident International Equity Strategy ETF",
+     "first_etf_named_report": "2023-08-31"
+    },
+    {
+     "series_id": "S000043147",
+     "first_name": "Vident Core U.S. Equity Fund",
+     "last_name": "Vident U.S. Equity Strategy ETF",
+     "first_etf_named_report": "2023-08-31"
+    },
+    {
+     "series_id": "S000047035",
+     "first_name": "First Trust Eurozone AlphaDEX Fund",
+     "last_name": "First Trust Eurozone AlphaDEX ETF",
+     "first_etf_named_report": "2023-09-29"
+    },
+    {
+     "series_id": "S000047306",
+     "first_name": "EMQQ Emerging Markets Internet & E-Commerce Index",
+     "last_name": "EMQQ The Emerging Markets Internet ETF",
+     "first_etf_named_report": "2024-08-31"
+    },
+    {
+     "series_id": "S000051152",
+     "first_name": "The Real Estate Select Sector SPDR Fund",
+     "last_name": "State Street(R) Real Estate Select Sector SPDR(R) ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000055869",
+     "first_name": "MFAM Global Opportunities Fund",
+     "last_name": "Motley Fool Global Opportunities ETF",
+     "first_etf_named_report": "2022-02-28"
+    },
+    {
+     "series_id": "S000055870",
+     "first_name": "MFAM Mid-Cap Growth Fund",
+     "last_name": "Motley Fool Mid-Cap Growth ETF",
+     "first_etf_named_report": "2022-02-28"
+    },
+    {
+     "series_id": "S000062095",
+     "first_name": "The Communication Services Select Sector SPDR Fund",
+     "last_name": "State Street(R) Communication Services Select Sector SPDR(R) ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000068128",
+     "first_name": "JNL iShares Tactical Moderate Fund",
+     "last_name": "JNL Moderate ETF Allocation Fund",
+     "first_etf_named_report": "2024-12-31"
+    },
+    {
+     "series_id": "S000068129",
+     "first_name": "JNL iShares Tactical Moderate Growth Fund",
+     "last_name": "JNL Moderate Growth ETF Allocation Fund",
+     "first_etf_named_report": "2024-12-31"
+    },
+    {
+     "series_id": "S000068130",
+     "first_name": "JNL iShares Tactical Growth Fund",
+     "last_name": "JNL Growth ETF Allocation Fund",
+     "first_etf_named_report": "2024-12-31"
+    },
+    {
+     "series_id": "S000068605",
+     "first_name": "FT Cboe Vest Fund of Buffer ETFs",
+     "last_name": "FT Vest Laddered Buffer ETF",
+     "first_etf_named_report": "2024-05-31"
+    },
+    {
+     "series_id": "S000070644",
+     "first_name": "FT Cboe Vest Fund of Deep Buffer ETFs",
+     "last_name": "FT Vest Laddered Deep Buffer ETF",
+     "first_etf_named_report": "2024-05-31"
+    },
+    {
+     "series_id": "S000073679",
+     "first_name": "Innovator Laddered Fund of U.S. Equity Power Buffer ETFs",
+     "last_name": "Innovator Laddered Allocation Power Buffer ETF",
+     "first_etf_named_report": "2022-01-31"
+    },
+    {
+     "series_id": "S000076430",
+     "first_name": "FT Cboe Vest Fund of Nasdaq-100 Buffer ETFs",
+     "last_name": "FT Vest Laddered Nasdaq Buffer ETF",
+     "first_etf_named_report": "2024-05-31"
+    },
+    {
+     "series_id": "S000077649",
+     "first_name": "YieldMax AAPL Option Income ET",
+     "last_name": "YieldMax(R) Aapl Option Income Strategy ETF",
+     "first_etf_named_report": "2023-07-31"
+    },
+    {
+     "series_id": "S000086257",
+     "first_name": "Wisdom Short Duration Income Fund",
+     "last_name": "SLW Short Duration Income ETF",
+     "first_etf_named_report": "2025-10-31"
+    },
+    {
+     "series_id": "S000088745",
+     "first_name": "Tortoise Power and Energy Infrastructure Fund",
+     "last_name": "Tortoise Electrification Infrastructure ETF",
+     "first_etf_named_report": "2026-02-28"
+    },
+    {
+     "series_id": "S000089379",
+     "first_name": "Fortuna Hedged Bitcoin Fund",
+     "last_name": "Fortuna Hedged Bitcoin ETF",
+     "first_etf_named_report": "2026-02-28"
+    },
+    {
+     "series_id": "S000092074",
+     "first_name": "Tortoise Global Water Fund",
+     "last_name": "Tortoise Global Water ETF",
+     "first_etf_named_report": "2026-05-31"
+    },
+    {
+     "series_id": "S000092075",
+     "first_name": "Tortoise North American Pipeline Fund",
+     "last_name": "Tortoise North American Pipeline ETF",
+     "first_etf_named_report": "2026-05-31"
+    },
+    {
+     "series_id": "S000092090",
+     "first_name": "Tortoise Energy Fund",
+     "last_name": "Tortoise Energy ETF",
+     "first_etf_named_report": "2026-05-31"
+    },
+    {
+     "series_id": "S000093831",
+     "first_name": "The Communication Services Select Sector SPDR Premium Income Fund",
+     "last_name": "State Street(R) Communication Services Select Sector SPDR(R) Premium Income ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000093832",
+     "first_name": "The Technology Select Sector SPDR Premium Income Fund",
+     "last_name": "State Street(R) Technology Select Sector SPDR(R) Premium Income ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000093833",
+     "first_name": "The Utilities Select Sector SPDR Premium Income Fund",
+     "last_name": "State Street(R) Utilities Select Sector SPDR(R) Premium Income ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000093834",
+     "first_name": "The Consumer Discretionary Select Sector SPDR Premium Income Fund",
+     "last_name": "State Street(R) Consumer Discretionary Select Sector SPDR(R) Premium Income ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000093835",
+     "first_name": "The Consumer Staples Select Sector SPDR Premium Income Fund",
+     "last_name": "State Street(R) Consumer Staples Select Sector SPDR(R) Premium Income ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000093836",
+     "first_name": "The Energy Select Sector SPDR Premium Income Fund",
+     "last_name": "State Street(R) Energy Select Sector SPDR(R) Premium Income ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000093837",
+     "first_name": "The Financial Select Sector SPDR Premium Income Fund",
+     "last_name": "State Street(R) Financial Select Sector SPDR(R) Premium Income ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000093838",
+     "first_name": "The Health Care Select Sector SPDR Premium Income Fund",
+     "last_name": "State Street(R) Health Care Select Sector SPDR(R) Premium Income ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000093839",
+     "first_name": "The Industrial Select Sector SPDR Premium Income Fund",
+     "last_name": "State Street(R) Industrial Select Sector SPDR(R) Premium Income ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000093840",
+     "first_name": "The Materials Select Sector SPDR Premium Income Fund",
+     "last_name": "State Street(R) Materials Select Sector SPDR(R) Premium Income ETF",
+     "first_etf_named_report": "2025-12-31"
+    },
+    {
+     "series_id": "S000093841",
+     "first_name": "The Real Estate Select Sector SPDR Premium Income Fund",
+     "last_name": "State Street(R) Real Estate Select Sector SPDR(R) Premium Income ETF",
+     "first_etf_named_report": "2025-12-31"
+    }
+   ]
+  },
+  "vs_doc": {
+   "doc_candidates": 81,
+   "doc_by_year": {
+    "2020": 2,
+    "2021": 4,
+    "2022": 11,
+    "2023": 17,
+    "2024": 11,
+    "2025": 18,
+    "2026": 18
+   }
+  }
+ }
+}

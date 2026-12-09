@@ -9,7 +9,7 @@
 **Before relying on this document:**
 - **How it was produced:** by a research subagent working for sumedh-agent. sumedh-agent checked the structure and the counts it reports against the local data's layout, but did not re-open every cited paper.
 - **Paper status:** where a paper is marked "abstract not read" or "title only", treat it as unchecked.
-- **Counts:** the outcome-free counts (fiscal-year-end months, conversion candidates, 13F notice switches) came from one-off scripts that were not saved. They must be re-run in committed code before any gate is decided (bead to follow).
+- **Counts:** the outcome-free counts are now produced by committed code, `ideas3/counts.py` (output `results/ideas3_counts.json`; rules and a comparison with the first, unsaved counts in `ideas3/README.md`). The numbers below are the committed ones. Where they differ from the first draft, the draft value is given in brackets.
 - **Outcomes:** no flow, return, turnover or price outcome was read, so every idea below can still be pre-registered.
 
 **How this round was run**
@@ -86,11 +86,14 @@
   - Post-rule broad and secondary index names and returns from the reports themselves. These are tagged in Inline XBRL in Form N-CSR (Item 27A), so they are machine-readable but need an EDGAR pull.
   - Delivery dates from N-CSR filing dates.
   - Style classes from holdings and factor loadings (Ken French).
-- **Counts (outcome-free; not yet in committed code):** 5,984 of the 6,294 equity series on the team's 2023Q1 list file in 2024. Excluding ETF-named series, 4,617 series by FYE month:
+- **Counts (outcome-free, `ideas3/counts.py`):** 5,984 of the 6,294 equity series on the team's 2023Q1 list file in 2024. Excluding ETF-named series, 4,617 series by FYE month (`SUBMISSION.REPORT_ENDING_PERIOD`, Item A.3.a; a series' most common 2024 FYE month, ties to its latest filing):
 
 | FYE month | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Series | 71 | 115 | 315 | 130 | 211 | 264 | 169 | 273 | 469 | 829 | 131 | 1,640 |
+| Series | 71 | 115 | 315 | 130 | 211 | 264 | 168 | 274 | 468 | 829 | 131 | 1,641 |
+
+  29 series report more than one FYE month in 2024, which moves one series each in July, August, September and December relative to the first draft.
+- **Gate 1 (counts only): passes.** 7 non-December months have at least 150 non-ETF equity series (Mar, May, Jun, Jul, Aug, Sep, Oct; the gate needs 6). The data do not flag index funds; dropping names containing "INDEX" as a rough screen still leaves 7 months, with July lowest at 156. Gates 2 to 4 need benchmark names, index returns and N-CSR filing dates, which are not downloaded yet.
 
   ETF-named equity series: 1,367 more. December is 36% of the sample, so the non-December cohorts carry the staggered design.
 - **Data we lack:** share-class flows (N-PORT flows are series-level) and a vendor index database. The XBRL index return tables replace the latter.
@@ -152,7 +155,7 @@
 - **Must build:**
   - A verified conversion list. Link MF and ETF series through the reorganization filing.
   - Cost basis for positions held since before 2019Q4 is unknown (left-censored).
-- **Counts (outcome-free; not yet in committed code):** name matching across N-PORT found 81 candidate conversions (2020 to 2026), mixed asset classes, a few false matches. It misses renamed conversions such as Dimensional's. 36 have at least $100M at the ETF's first report. By year: 2020: 2; 2021: 4; 2022: 11; 2023: 17; 2024: 11; 2025: 18; 2026: 18.
+- **Counts (outcome-free, `ideas3/counts.py`; candidates only):** a non-ETF series that stops filing, paired with a new ETF-named series that starts within 92 days before to 183 days after and has a name at least 90% similar, gives 76 candidate pairs covering 72 new ETFs [first draft: 81], mixed asset classes, with known false matches (some Direxion single-stock funds, one Fiera/Anfield pair). 63 pairs have identical names once common words are removed; in 34 the old fund is on the 2023Q1 equity list. By year: 2020: 1; 2021: 3; 2022: 11; 2023: 19; 2024: 9; 2025: 22; 2026: 11. It misses renamed conversions such as Dimensional's, and 47 existing series that only added "ETF" to their name (mostly existing ETFs) are counted separately. The first draft's "36 with at least $100M" needs net assets and was not re-run.
 - **Extension:** ETF share classes of existing mutual funds (orders to about 50 fund complexes by March 2026, per a Ropes & Gray white paper, https://www.ropesgray.com/-/media/files/alerts/2026/03/20260324_etf_whitepaper.pdf). Launches are slow, so this is out-of-sample work for 2027.
 
 **Power and kill criterion.**
@@ -201,7 +204,7 @@
 **Feasibility.**
 - **Event detection from 13F alone:** a filer switches from a holdings report to a "13F notice" (its holdings now reported by another manager), and the acquirer lists it in `OTHERMANAGER2`.
 - **Tracking the target's book:** the 13F information table's `OTHERMANAGER` field can tag positions by included manager, which would keep the target's book separable inside the acquirer's filing. Not checked how often acquirers tag positions.
-- **Counts (outcome-free; not yet in committed code):** 16,557 filer CIKs in 2013 to 2026; 516 switched from holdings reports to notices. Per year: 22 to 57, rising to 55 (2024) and 57 (2025). Not all are acquisitions; some are restructurings.
+- **Counts (outcome-free, `ideas3/counts.py`):** 16,517 distinct filer CIKs in 2013Q2 to 2026 [first draft: 16,557, which counted 40 CIKs twice with and without leading zeros]. 531 switch events across 500 filers, where a switch is a quarter filed as a notice right after a quarter filed as a holdings report [first draft: 516; its rule was not saved, and 8 rule variants in the JSON give 439 to 571]. Per year 2013 to 2026: 22, 37, 30, 37, 36, 36, 30, 37, 42, 39, 37, 60, 56, 32 (2026 is partial). 395 of the 531 are named in another filer's included-manager list (`OTHERMANAGER2`) in the same or next quarter. Not all are acquisitions; some are restructurings.
 - **Must build:**
   - Classify switches as unaffiliated acquisitions, using names, the included-manager link and Form ADV control persons from SEC bulk ADV data (to download).
   - Prices for small caps. yfinance covers survivors only, so price tests are secondary.
@@ -365,4 +368,4 @@ Make idea 1 the headline.
 - For idea 4: whether the per-fund days-above-10% item is public in any table.
 - For idea 6: the Names Rule compliance status after the March 2026 SEC review.
 - Full text of Moussawi, Shen and Velthuis (whether conversions are analysed) and of Jain, Jiao and Rajgopal.
-- The counts above came from one-off scripts run against the local zips in `cme-validation/nport_cache` and `cme-validation/sec13f_cache`; nothing was saved. Re-run them in committed code before relying on them.
+- The counts are now in committed code (`ideas3/counts.py`). Still not counted: idea 1 gates 2 to 4 (need benchmark names, index returns and N-CSR filing dates, all EDGAR downloads); idea 3's split of switches into acquisitions and restructurings; idea 2's size cut.
