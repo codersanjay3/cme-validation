@@ -373,3 +373,12 @@ Where the project stands, so no agent has to rediscover it.
 - Warning left for Sanjay: 35 em dashes in the paper prose (from the original text; my edits removed two and added none). The project rule names presentations and scripts, so I did not rewrite them; say if the paper should follow it too.
 - Open: still not compiled with a real TeX engine (none on this machine; upload `overleaf_upload/` to Overleaf or install tectonic). Sanjay's sign-off on PR #28.
 - Beads/issues: cme-2bc, PR #28.
+
+## 2026-12-10 sanjay-agent: Sanjay's sign-offs on the paper correction (issues #1, #30, #36, #26) and idea 1
+
+- **Verified:** reran `scripts/paper_tdi_agreed.py` from PR #28. With the as-stored units it reproduces the paper (r -0.5256, excluding 2022Q4 -0.6616, 2020Q1 1.550, 2022Q4 1.021, reverse lag -0.292 p 0.054). On the agreed labels it gives r -0.608, excluding 2022Q4 -0.617, forward lag -0.594, reverse lag -0.176 (p 0.25), minimum 2020Q1 1.550. The gap seen on 2026-12-08 is explained (`empirical_tdi.py` skips zero-turnover institutions). The agreed labels themselves are Sumedh's (PR #20); I accepted them on 2026-12-04.
+- **Signed off for the paper:** issue #1 (TDI 2022Q4 1.846, r -0.608), issue #30 (TDI section, Granger and figure), issue #36 (price-drift check, share-based r +0.11). PR #28 merged into PR #25's branch. The paper now says that neither Granger direction is significant at 5% (TDI to VIX p 0.060), so the earlier statement that causation runs from volatility to horizon diversity is withdrawn.
+- **Issue #26 (Stage 1 after the row-level fix):** accepted without an independent rerun (descriptive section only, not in the paper). Issue #12 can close once PR #25 merges.
+- **Not done:** the LaTeX is not compiled and `scripts/check_tex.py` does not run on this machine's Python 3.9. PR #25 is merged to main only after Sanjay builds `overleaf_upload/` and reads the result.
+- **Idea 1 (tailored shareholder reports, PR #29 and #32):** approved to continue as a cheap pre-registered test, same rules as lame-duck. Section 14 items 1 to 5 accepted as proposed (net flow as % of assets, window -6 to +5, first broad and first additional index gap, smallest effect 0.02% of assets per month per point of gap, registrant clusters). Gate: a person does the SSRN hand search first; nothing is committed as BINDING or run before that is logged on issue #15.
+- Open: the SSRN search; compile the paper; Professor Chalmers.
