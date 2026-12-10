@@ -1,0 +1,28 @@
+Downloading SPY quarterly returns...
+  Got 55 quarters of SPY data.
+Computing rolling σ_r, ACF_1, TL...
+Merging with TDI panel...
+  Merged panel: 45 quarters.
+
+Sample rows:
+            TDI  VIX_avg   sigma_r      acf1          tl
+label                                                   
+2013Q3  1.97177   14.280  0.043536 -0.349098   65.796939
+2013Q4  1.85850   14.233  0.035780 -0.693036   40.328143
+2014Q1  1.93861   14.829  0.036725 -0.584135   46.614766
+2014Q2  1.88517   12.738  0.034256 -0.630691   46.285183
+2014Q3  1.86329   13.074  0.040773 -0.618019   39.684790
+2014Q4  1.85958   16.064  0.020353 -0.393664  124.809868
+2015Q1  1.86417   16.565  0.022586 -0.326511  135.598344
+2015Q2  1.85009   13.740  0.020610 -0.074584  650.558540
+2015Q3  1.77836   19.307  0.047481  0.191597  109.924638
+2015Q4  1.81486   17.033  0.054941 -0.335370   54.272213
+
+=== Empirical TL correlations ===
+  r(TL, TDI) = 0.081  p = 0.5980  n = 45
+  r(TL, VIX_avg) = -0.392  p = 0.0077  n = 45
+  r(TDI[t], TL[t+1]) = 0.124  p = 0.4235  n = 44
+Saved: figures/empirical_tl.png
+Saved: empirical_tl_results.csv
+
+Done.

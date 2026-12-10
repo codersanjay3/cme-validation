@@ -1,0 +1,80 @@
+{
+ "script": "scripts/paper_drift_agreed.py",
+ "seed": 20261210,
+ "bootstrap": "moving block, length 4, 10000 draws",
+ "paper_text": {
+  "r_value_weight": -0.59,
+  "r_share": -0.06,
+  "share_ci95": [
+   -0.43,
+   0.25
+  ],
+  "r_share_splits": -0.1,
+  "diff_ci95": [
+   -0.92,
+   -0.13
+  ],
+  "n": 45
+ },
+ "reproduction_of_stored_csv": {
+  "n_quarters_matched": 45,
+  "max_abs_diff_tdi_s": 0.0,
+  "max_abs_diff_tdi_x": 0.0,
+  "max_abs_diff_tdi_w": 0.0
+ },
+ "label_sources_institution_quarters": {
+  "agreed_thousands": 3606,
+  "agreed_dollars": 1183,
+  "fallback_thousands": 1402,
+  "fallback_dollars": 603,
+  "agreed_exclude": 12
+ },
+ "as_stored": {
+  "n": 45,
+  "quarters": "2013Q3 to 2024Q3",
+  "r_value_weight": {
+   "r": -0.589,
+   "p": 2.1e-05
+  },
+  "r_share": {
+   "r": -0.064,
+   "p": 0.679
+  },
+  "r_share_splits_rebased": {
+   "r": -0.095,
+   "p": 0.535
+  },
+  "share_r_ci95": [
+   -0.42,
+   0.25
+  ],
+  "diff_w_minus_s_ci95": [
+   -0.88,
+   -0.19
+  ]
+ },
+ "agreed": {
+  "n": 45,
+  "quarters": "2013Q3 to 2024Q3",
+  "r_value_weight": {
+   "r": -0.584,
+   "p": 2.51e-05
+  },
+  "r_share": {
+   "r": 0.114,
+   "p": 0.457
+  },
+  "r_share_splits_rebased": {
+   "r": 0.068,
+   "p": 0.659
+  },
+  "share_r_ci95": [
+   -0.2,
+   0.38
+  ],
+  "diff_w_minus_s_ci95": [
+   -1.0,
+   -0.34
+  ]
+ }
+}

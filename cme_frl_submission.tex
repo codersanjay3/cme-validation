@@ -79,14 +79,14 @@ Institutions with similar horizons hold more similar portfolios
 (mean $\hat{\kappa}_h = +0.158$, Newey--West $t \approx 19$ over 50 quarters),
 so temporal homophily is detectable in real data.
 The quarterly TDI is negatively correlated with the VIX
-($r = -0.526$, $n = 45$ quarters), but the correlation disappears
-($r = -0.06$) when turnover is computed from share changes rather than value
+($r = -0.608$, $n = 45$ quarters), but the correlation disappears
+($r = +0.11$) when turnover is computed from share changes rather than value
 weights, so we attribute it largely to price drift and not to horizon
 compression.
-At the stock level, lower dispersion of holders' horizons predicts higher
-next-quarter volatility (63{,}261 stock-quarters), as the Fractal Market
-Hypothesis suggests, although the within-stock effect is small and its sign is
-opposite to the model's own simulated friction channel.
+At the stock level, lower dispersion of holders' horizons is associated with higher
+next-quarter volatility across stocks (63{,}236 stock-quarters), as the Fractal Market
+Hypothesis suggests, although the within-stock effect is small, not significant at the
+5\% level, and its sign is opposite to the model's own simulated friction channel.
 An empirical Temporal Liquidity proxy from SPY quarterly returns is
 negatively correlated with VIX ($r = -0.392$, $n = 45$), but this is largely
 mechanical because the proxy contains return volatility.
@@ -103,7 +103,7 @@ of the stability--fragmentation effect in the model.
 \item Homophily cuts simulated volatility 1.31$\times$ and fragmentation 14.25$\times$
 \item 13F data: like-horizon institutions co-hold more ($\hat{\kappa}_h = 0.158$)
 \item TDI--VIX correlation is a price-drift artefact; it vanishes with share turnover
-\item Clustered holder horizons predict higher stock volatility, but the effect is small
+\item Clustered holder horizons go with higher volatility, not significant within stocks
 \end{highlights}
 
 %% -------------------------------------------------------
@@ -160,8 +160,8 @@ return volatility and lag-1 autocorrelation).
 Third, we confront the framework with SEC Form~13F institutional holdings
 data (2013~Q3--2024~Q3).
 We find that temporal homophily is detectable in real portfolios, that the
-aggregate TDI--VIX correlation ($r = -0.526$) is largely an artefact of price
-drift in value-weight turnover, and that holder-horizon clustering predicts
+aggregate TDI--VIX correlation ($r = -0.608$) is largely an artefact of price
+drift in value-weight turnover, and that holder-horizon clustering is associated with
 stock volatility with the sign the Fractal Market Hypothesis suggests but a
 small magnitude, and with a sign opposite to the model's simulated friction
 channel, which we report as an open tension.
@@ -679,30 +679,34 @@ $[5,\,2000]$ trading days.
 TDI is computed quarterly using $K = 16$ log-$\tau$ bins, matching the
 simulation formula exactly.
 The quarterly VIX (CBOE) is the volatility proxy.
+13F market values are reported in thousands of dollars before January 2023 and in
+dollars afterwards, and some filers switched early or late; we identify each
+filing's unit from its implied prices against market prices and drop the 12
+filer-quarters whose unit cannot be identified.
 
 The baseline association, using value-weight turnover (Fig.~\ref{fig:empirical}),
 is reported first and then examined for price-drift contamination below:
 \[
-  r(\mathrm{TDI},\,\mathrm{VIX}) = -0.526,
-  \quad p = 0.0002, \quad n = 45.
+  r(\mathrm{TDI},\,\mathrm{VIX}) = -0.608,
+  \quad p < 0.0001, \quad n = 45.
 \]
 Higher volatility is associated with compressed $\tau$-diversity in this
 baseline measure.
-TDI drops sharply during crises: 2020~Q1 (COVID-19) registers
-$\mathrm{TDI} = 1.550$; 2022~Q4 (Fed tightening, FTX collapse) reaches
-the sample minimum $\mathrm{TDI} = 1.021$.
-Calm bull markets show high TDI: 2019~Q2 reaches the sample maximum
-$1.993$; 2024~Q1 reaches $1.980$ and 2017~Q4 reaches $1.971$.
-Excluding 2022~Q4 as a candidate outlier, the correlation
-\emph{strengthens} to $r = -0.661$ ($p = 0.0000010$, $n = 44$),
-confirming the result is not driven by that single quarter.
+TDI drops sharply during crises: 2020~Q1 (COVID-19) reaches the sample
+minimum $\mathrm{TDI} = 1.550$, and the 2022 rate-hike quarters are also low
+(2022~Q2 $1.676$, 2022~Q1 $1.751$).
+Calm markets show high TDI: 2013~Q3 reaches the sample maximum
+$1.972$; 2024~Q1 reaches $1.962$ and 2017~Q4 reaches $1.958$.
+No single quarter drives the result: excluding 2022~Q4, the quarter of the
+13F unit change, gives $r = -0.617$ ($p < 0.0001$, $n = 44$).
 A forward-lag correlation between $\tau$-diversity today and volatility
-tomorrow is $r(\mathrm{TDI}[t],\,\mathrm{VIX}[t+1]) = -0.404$
-($p = 0.007$, $n = 44$), but this largely reflects the persistence of VIX:
-the Granger tests below find no independent forecasting power of TDI for VIX.
-A reverse-lag check $r(\mathrm{VIX}[t],\,\mathrm{TDI}[t+1]) = -0.292$
-($p = 0.054$, $n = 44$) reflects institutional inertia after crises but does not
-test the CME causal direction.
+tomorrow is $r(\mathrm{TDI}[t],\,\mathrm{VIX}[t+1]) = -0.594$
+($p < 0.0001$, $n = 44$), but this partly reflects the persistence of VIX:
+in the Granger tests below, lagged TDI adds only marginal forecasting power
+for VIX ($p = 0.06$).
+A reverse-lag check $r(\mathrm{VIX}[t],\,\mathrm{TDI}[t+1]) = -0.176$
+($p = 0.25$, $n = 44$) is small and not significant, so there is no sign that
+horizon diversity stays low after volatile quarters.
 Both lag correlations are exploratory given the limited sample
 ($n = 44$ quarters), and neither identifies a causal direction.
 
@@ -711,10 +715,11 @@ Both lag correlations are exploratory given the limited sample
   \includegraphics[width=\linewidth]{empirical_tdi_validation}
   \caption{Top: Empirical TDI (blue) vs.\ quarterly VIX (red dashed),
   2013~Q3--2024~Q3.  Shaded: COVID-19 crash (2020~Q1--Q2) and Fed rate-hike
-  cycle (2022~Q1--Q4; includes the sample-minimum TDI = 1.021 in 2022~Q4).
-  Bottom left: TDI--VIX scatter; Pearson $r = -0.526$, $p = 0.0002$.
-  Bottom right: lagged correlation $r(\mathrm{TDI}[t],\mathrm{VIX}[t+1])$
-  at leads/lags $k \in \{-2,\ldots,+2\}$ quarters.}
+  cycle (2022~Q1--Q4).
+  Bottom left: TDI--VIX scatter; Pearson $r = -0.608$, $p < 0.0001$.
+  Bottom centre: cross-correlation $r(\mathrm{TDI}[t],\mathrm{VIX}[t+k])$
+  for $k \in \{-4,\ldots,+4\}$ quarters (positive $k$: TDI leads).
+  Bottom right: TDI by VIX regime.}
   \label{fig:empirical}
 \end{figure}
 
@@ -732,8 +737,9 @@ In low-volatility bull markets, by contrast, longer-horizon investors can
 profitably hold positions across a wider range of $\tau$ values, allowing
 TDI to re-expand.
 This narrative is a conjecture; the forward-lag correlation
-($r(\mathrm{TDI}[t],\mathrm{VIX}[t+1]) = -0.404$) cannot discriminate it
-from volatility persistence, as the Granger analysis below shows.
+($r(\mathrm{TDI}[t],\mathrm{VIX}[t+1]) = -0.594$) cannot discriminate it
+from volatility persistence, and the Granger analysis below does not settle
+the direction.
 One empirical bridge connecting CME to retirement-fund data is
 rebalancing frequency: a financial advisor who instructs a client to
 maintain a target asset allocation effectively sets the client's $\tau$
@@ -744,43 +750,37 @@ instance, target-date funds that standardise rebalancing triggers for
 all investors of similar age---corresponds to an exogenous reduction in
 the $\tau$ distribution's dispersion at the manager level, the same
 mechanism our $\kappa_h$ parameter instantiates in simulation.
-The reverse-lag ($r = -0.292$, $p = 0.054$, $n = 44$) is consistent with
-portfolios taking time to re-diversify after crises, though it falls
-short of conventional significance thresholds.
+The reverse lag ($r = -0.176$, $p = 0.25$, $n = 44$) gives no support for
+slow re-diversification after crises.
 
 To address the causal direction more directly, we estimate a bivariate
 VAR(1) selected by AIC over the TDI--VIX system ($n = 44$ quarters).
-Granger causality tests yield an asymmetric pattern:
-VIX Granger-causes TDI at lag~1 ($F = 4.13$, $p = 0.049$), while
-TDI does not significantly Granger-cause VIX ($F = 0.13$, $p = 0.72$
-at lag~1).
-The primary temporal direction identified by Granger causality is therefore
-\emph{crisis $\to$ horizon compression}: elevated volatility forces
-institutional convergence to shorter horizons, compressing TDI.
-We note that this is the \emph{reverse} of the CME model's primary causal
-prediction (TDI $\to$ volatility); what the Granger evidence supports is a
-complementary feedback loop in which external volatility shocks erode
-horizon diversity, rather than an autonomous TDI-driven destabilisation.
-The CME mechanism's direct prediction --- that TDI independently forecasts
-future volatility --- is not confirmed at lag~1 in this sample.
-The contemporaneous correlation of VAR residuals ($r = -0.47$) confirms
+Neither direction is significant at the 5\% level.
+Lagged TDI adds marginal forecasting power for VIX ($F = 3.74$, $p = 0.060$
+at lag~1), in the direction of the CME model's prediction (TDI $\to$
+volatility), while lagged VIX adds none for TDI ($F = 0.00$, $p = 1.00$).
+With 44 quarters this is at most suggestive: the CME mechanism's direct
+prediction, that TDI independently forecasts future volatility, is not
+confirmed at conventional levels, and the data do not show volatility
+driving horizon compression either.
+The contemporaneous correlation of VAR residuals ($r = -0.67$) confirms
 that TDI and VIX share substantial common-factor variation orthogonal to
 their own lags.
 An impulse response analysis (Cholesky ordering, TDI first) finds that
-a one-standard-deviation TDI shock reduces VIX by $1.9$ points on
+a one-standard-deviation TDI shock reduces VIX by $2.6$ points on
 impact, decaying to $0.2$ points at six quarters.
 An augmented OLS specification that controls for the Baker--Bloom--Davis
 Economic Policy Uncertainty index \citep{baker2016} and the contemporaneous S\&P~500
 return finds an imprecisely estimated TDI coefficient
-($\hat{\beta} = -3.80$, $t = -1.38$, $p = 0.18$, $R^2 = 0.84$)
-that is larger in magnitude than the bivariate estimate but does not
+($\hat{\beta} = -9.34$, $t = -1.62$, $p = 0.11$, $R^2 = 0.84$),
+about half the bivariate estimate ($-18.07$, $p = 0.060$), which does not
 reach conventional significance, suggesting macro volatility drivers
 partially absorb TDI variation in this small sample ($n = 44$).
 A Wu--Hausman test finds no evidence that TDI is endogenous
-($p = 0.56$), so the OLS estimates are consistent.
+($p = 0.17$), so the OLS estimates are consistent.
 
-\paragraph{Why might volatility compress horizon diversity? A price-drift check.}
-The direction VIX~$\to$~TDI has two candidate explanations.
+\paragraph{Is the TDI--VIX association about trading horizons? A price-drift check.}
+The negative TDI--VIX association has two candidate explanations.
 The first is behavioural: when volatility is high, investors disagree more
 and trade more, and a model of heterogeneous beliefs implies that higher
 trading volume accompanies larger differences of opinion
@@ -796,18 +796,17 @@ To separate the two, we recompute turnover from changes in \emph{share counts}
 only, valuing every position at one common price per security, so that price
 changes cannot create turnover (stock splits are rebased).
 Using the same filers and the same TDI formula, the quarterly correlation with VIX
-(2013~Q3--2024~Q3, $n = 45$) is $r = -0.59$ for value-weight turnover but
-$r = -0.06$ (block-bootstrap 95\% interval $[-0.43,\,+0.25]$) for share-based
-turnover, and $r = -0.10$ after rebasing splits; the difference between the
-two correlations is significant (bootstrap 95\% interval $[-0.92,\,-0.13]$).
+(2013~Q3--2024~Q3, $n = 45$) is $r = -0.58$ for value-weight turnover but
+$r = +0.11$ (moving-block bootstrap with block length 4, 95\% interval $[-0.20,\,+0.38]$)
+for share-based turnover, and $r = +0.07$ after rebasing splits; the difference between the
+two correlations is significant (bootstrap 95\% interval $[-1.00,\,-0.34]$).
 The contemporaneous TDI--VIX association reported above is therefore
 largely attributable to price drift in value-weight turnover rather than to
 changes in how often institutions trade. Figure~\ref{fig:drift} shows the two series and their relationship with VIX.
-We regard this as an important limitation of the baseline TDI, and the
-horizon-compression interpretation of the VIX~$\to$~TDI result should be read
-with it in mind; a TDI built from share-based turnover is the appropriate
-measure for future work, and the Granger asymmetry above should be treated as
-suggestive until it is re-estimated on that series.
+We regard this as an important limitation of the baseline TDI; a TDI built
+from share-based turnover is the appropriate measure for future work, and the
+Granger results above should be treated as suggestive until they are
+re-estimated on that series.
 
 
 \begin{figure}[htbp]
@@ -816,9 +815,9 @@ suggestive until it is re-estimated on that series.
   \caption{Price-drift check, 2013~Q3--2024~Q3 ($n = 45$ quarters).
   (a)~Standardised TDI built from value-weight turnover (blue) and from
   share-based turnover (green), with the quarterly mean VIX (red dashed).
-  (b)~The value-weight TDI is negatively related to VIX ($r = -0.59$).
+  (b)~The value-weight TDI is negatively related to VIX ($r = -0.58$).
   (c)~The share-based TDI, in which price changes cannot create turnover,
-  is not ($r = -0.06$).}
+  is not ($r = +0.11$).}
   \label{fig:drift}
 \end{figure}
 
@@ -833,27 +832,32 @@ Low dispersion means the stock is held by like-horizon investors.
 Before looking at outcomes we fixed the prediction from the Fractal Market
 Hypothesis: lower dispersion should predict higher next-quarter realized
 volatility.
-The sample is 63{,}261 stock-quarters covering 1{,}699 stocks over 48 quarters
+The sample is 63{,}236 stock-quarters covering 1{,}699 stocks over 48 quarters
 (prices from Yahoo Finance for tickers mapped through OpenFIGI; delisted
 stocks are missing, so the sample is survivors only).
 Controls are the ownership-weighted mean holder horizon, the number of
 holders, holder concentration, the value held by the panel, and the stock's
 current-quarter volatility.
 All variables are standardised, so slopes are in standard-deviation units.
-The slope on dispersion is negative, as the hypothesis predicts: $-0.046$ (Fama--MacBeth
-Newey--West $t = -6.2$) and $-0.017$ in a pooled regression with quarter fixed
-effects and stock-clustered errors ($t = -4.1$).
-A placebo that shuffles $\tau$ across institutions gives a slope of zero.
+The slope on dispersion is negative, as the hypothesis predicts, but small: $-0.017$
+(Fama--MacBeth Newey--West $t = -3.3$) and $-0.006$ in a pooled regression with
+quarter fixed effects and stock-clustered errors ($t = -2.1$).
+A placebo that shuffles $\tau$ across institutions is not a clean null here: with
+the seed of the original run it gives a Fama--MacBeth $t = -3.2$, and over 500
+seeds the placebo $t$ has mean $-0.5$ and standard deviation $1.1$, with 10.8\% of
+draws beyond $\pm 1.96$.
+We therefore judge the Fama--MacBeth estimate against this placebo distribution,
+not against zero; its $t = -3.3$ lies in the lowest 2.5\% of the placebo draws.
 The cross-sectional estimate mixes differences between stocks with changes
 within stocks, and stocks held by diverse institutions may simply be large
 and liquid.
 With stock and quarter fixed effects, which use only within-stock changes, the
-slope falls to $-0.011$ ($t = -2.4$, $p = 0.016$).
-It is statistically detectable but economically small: a one-standard-deviation
-fall in dispersion raises next-quarter volatility by about one percent of a
+slope falls to $-0.006$ ($t = -1.9$, $p = 0.053$).
+It is not significant at the 5\% level and economically small: a one-standard-deviation
+fall in dispersion raises next-quarter volatility by about 0.6 percent of a
 standard deviation.
 With the value-weight horizons of the baseline TDI the within-stock slope is
-not significant ($-0.005$, $p = 0.26$).
+not significant either ($-0.003$, $p = 0.45$).
 Secondary outcomes are not robust: next-quarter minimum return has the
 predicted sign in Fama--MacBeth regressions but not with fixed effects, and
 skewness shows no relationship.
@@ -955,7 +959,7 @@ mechanism, is unrelated to VIX ($r = +0.04$, $p = 0.81$).
 The negative TL--VIX correlation is therefore not independent support for that
 mechanism.
 The correlation with the institutional TDI series is
-$r(\widehat{\mathrm{TL}},\,\mathrm{TDI}) = 0.100$ ($p = 0.51$), not
+$r(\widehat{\mathrm{TL}},\,\mathrm{TDI}) = 0.081$ ($p = 0.60$), not
 significant, suggesting that TL and TDI capture partially distinct aspects
 of the CME mechanism---TL reflects intraday-to-quarterly serial dependence
 while TDI captures cross-institutional horizon dispersion.
@@ -1042,12 +1046,12 @@ Temporal homophily is clearly present in institutional portfolios
 ($\hat{\kappa}_h = +0.158$, Newey--West $t \approx 19$ over 50 quarters), and
 stocks held by more clustered horizons show slightly higher subsequent
 volatility, as the Fractal Market Hypothesis suggests, although the
-within-stock effect is small and opposite in sign to the model's simulated
-friction channel.
-The aggregate association between TDI and VIX ($r = -0.526$), by contrast, is
+within-stock effect is small, not significant at the 5\% level, and opposite in sign
+to the model's simulated friction channel.
+The aggregate association between TDI and VIX ($r = -0.608$), by contrast, is
 largely an artefact of price drift in value-weight turnover and should not be
-read as confirming the long-run channel; the data suggest that causation, to
-the extent identified, runs from volatility to horizon diversity.
+read as confirming the long-run channel, and the Granger tests do not identify
+a causal direction (lagged TDI predicts VIX only at $p = 0.06$).
 
 Four limitations circumscribe these conclusions.
 First, the aggregate TDI--VIX evidence is fragile to how turnover is
