@@ -1,14 +1,18 @@
-"""Figure: value-weight vs share-based TDI against VIX."""
+"""Figure: value-weight vs share-based TDI against VIX.
+
+Reads results/paper_drift_agreed.csv (scripts/paper_drift_agreed.py, agreed 13F unit labels).
+Run from anywhere:  python make_drift_figure.py
+"""
+from pathlib import Path
 import pandas as pd, numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy import stats
 
-R = "/Users/sanjaysubramania/cme_validation/"
-o = pd.read_csv(R + "empirical_tdi_results.csv"); o = o[o.n_institutions >= 50]
-o["quarter"] = o.year.astype(str) + "Q" + o.quarter.astype(str)
-n = pd.read_csv(R + "price_adjusted_tdi_results.csv")
-d = n.merge(o[["quarter", "VIX_avg"]], on="quarter")
+R = Path(__file__).resolve().parent
+d = pd.read_csv(R / "results" / "paper_drift_agreed.csv")
+d = d.rename(columns={"tdi_w_agreed_set": "tdi_w", "tdi_s_agreed": "tdi_s", "VIX_avg_agreed_set": "VIX_avg"})
+d = d.dropna(subset=["tdi_w", "tdi_s", "VIX_avg"])
 d = d[(d.quarter >= "2013Q3") & (d.quarter <= "2024Q3")].reset_index(drop=True)
 z = lambda x: (x - x.mean()) / x.std()
 
@@ -30,5 +34,5 @@ for a_, col, c, t in ((ax[1], "tdi_w", "#1f5fa8", "(b) Value-weight turnover"),
     a_.set_xlabel("TDI"); a_.set_ylabel("VIX (quarterly mean)")
     a_.set_title(f"{t}\n$r$ = {r:+.2f}", fontsize=10)
 for a_ in ax: a_.spines[["top", "right"]].set_visible(False)
-plt.tight_layout(); plt.savefig(R + "figures/drift_check.png", dpi=200)
+plt.tight_layout(); plt.savefig(R / "figures" / "drift_check.png", dpi=200)
 print(len(d), "quarters saved")

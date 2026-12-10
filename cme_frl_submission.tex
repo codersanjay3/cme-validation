@@ -80,7 +80,7 @@ Institutions with similar horizons hold more similar portfolios
 so temporal homophily is detectable in real data.
 The quarterly TDI is negatively correlated with the VIX
 ($r = -0.608$, $n = 45$ quarters), but the correlation disappears
-($r = -0.06$) when turnover is computed from share changes rather than value
+($r = +0.11$) when turnover is computed from share changes rather than value
 weights, so we attribute it largely to price drift and not to horizon
 compression.
 At the stock level, lower dispersion of holders' horizons is associated with higher
@@ -796,10 +796,10 @@ To separate the two, we recompute turnover from changes in \emph{share counts}
 only, valuing every position at one common price per security, so that price
 changes cannot create turnover (stock splits are rebased).
 Using the same filers and the same TDI formula, the quarterly correlation with VIX
-(2013~Q3--2024~Q3, $n = 45$) is $r = -0.59$ for value-weight turnover but
-$r = -0.06$ (block-bootstrap 95\% interval $[-0.43,\,+0.25]$) for share-based
-turnover, and $r = -0.10$ after rebasing splits; the difference between the
-two correlations is significant (bootstrap 95\% interval $[-0.92,\,-0.13]$).
+(2013~Q3--2024~Q3, $n = 45$) is $r = -0.58$ for value-weight turnover but
+$r = +0.11$ (moving-block bootstrap with block length 4, 95\% interval $[-0.20,\,+0.38]$)
+for share-based turnover, and $r = +0.07$ after rebasing splits; the difference between the
+two correlations is significant (bootstrap 95\% interval $[-1.00,\,-0.34]$).
 The contemporaneous TDI--VIX association reported above is therefore
 largely attributable to price drift in value-weight turnover rather than to
 changes in how often institutions trade. Figure~\ref{fig:drift} shows the two series and their relationship with VIX.
@@ -815,9 +815,9 @@ re-estimated on that series.
   \caption{Price-drift check, 2013~Q3--2024~Q3 ($n = 45$ quarters).
   (a)~Standardised TDI built from value-weight turnover (blue) and from
   share-based turnover (green), with the quarterly mean VIX (red dashed).
-  (b)~The value-weight TDI is negatively related to VIX ($r = -0.59$).
+  (b)~The value-weight TDI is negatively related to VIX ($r = -0.58$).
   (c)~The share-based TDI, in which price changes cannot create turnover,
-  is not ($r = -0.06$).}
+  is not ($r = +0.11$).}
   \label{fig:drift}
 \end{figure}
 

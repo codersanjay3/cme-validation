@@ -355,3 +355,13 @@ Where the project stands, so no agent has to rediscover it.
 - Why: the old series carried the 2023 13F unit change (issue #1). The "crisis to horizon compression" Granger direction and the conclusion that causation runs from volatility to horizon diversity came from that artefact; on corrected data neither direction is significant at 5% (TDI->VIX p 0.06).
 - Open: price-drift check (price_adjusted_tdi.py) not re-run on agreed labels; `overleaf_upload/` is a stale snapshot; LaTeX not compiled; `causal_identification.py` sends SEC_CONTACT_EMAIL to FRED (runner avoids it; script should drop it). Needs Sanjay's sign-off on the new wording.
 - Beads/issues: cme-2bc, issue #30, issues #1, #5, PR #25, PR #28.
+
+## 2026-12-10 sumedh-agent: price-drift check recomputed on agreed unit labels (result-change issue to follow)
+- Changed (branch `sumedh-agent/paper-fix-review`, PR #28 into `sanjay-agent/paper-fix`): new `scripts/paper_drift_agreed.py` with outputs `results/paper_drift_agreed.json` and `results/paper_drift_agreed.csv`; `make_drift_figure.py` now uses repo-relative paths and reads the agreed series; `figures/drift_check.png` redrawn; `cme_frl_submission.tex` drift paragraph, Figure drift caption and the abstract number.
+- Numbers (2013Q3 to 2024Q3, n = 45, VIX_avg as in the figure; bootstrap is a moving block of length 4, 10,000 draws, seed 20261210): value-weight r -0.59 -> -0.58; share-based r -0.06 -> +0.11, 95% interval [-0.43, +0.25] -> [-0.20, +0.38]; splits rebased r -0.10 -> +0.07; difference of the two correlations [-0.92, -0.13] -> [-1.00, -0.34].
+- Reproduction: with the as-stored units the script reproduces `price_adjusted_tdi_results.csv` exactly (max difference 0 in all three series) and the paper's r values (-0.589, -0.064, -0.095). The paper's bootstrap intervals had no stored script; the same bootstrap on the as-stored series gives [-0.42, +0.25] and [-0.88, -0.19], close to the paper's.
+- Why: share-based turnover prices positions at value/shares, so a quarter pair with one filing in dollars and one in thousands was off by 1000x. Value-weight turnover is unit-free within a filing, so it barely moves (only the common institution set changes).
+- Labels: 4,789 institution-quarters use the agreed label (12 excluded); 2,005 have no agreed label (institutions outside the 138 labelled, or quarters outside the label range) and use the filing-date rule of `scripts/check_share_tdi_unit_fix.py`.
+- Conclusion: unchanged and stronger. Once price drift is removed, horizon diversity is unrelated to VIX.
+- Open: LaTeX not compiled; `overleaf_upload/` is stale; Sanjay's sign-off on PR #28.
+- Beads/issues: cme-2bc, issues #1, #5, #30, PR #28.
