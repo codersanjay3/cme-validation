@@ -248,10 +248,12 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 
 ## 14. Decisions needed for sign-off
 
-1. **Primary outcome:** net flow as % of net assets, with the section 5 data rules (proposed). Alternative: log(1 + flow) or flows scaled by trailing 12-month average assets.
-2. **Window:** months -6 to +5 around the N-CSR filing month (proposed).
-3. **Gap:** first broad and first additional index, 1-year returns over the fiscal year (proposed).
-4. **SESOI:** 0.02% of assets per month per point of gap (proposed).
-5. **Inference:** registrant clusters, equal weights (proposed).
-6. **Event:** first annual report (proposed) or first exposure (section 4).
+**Status 2026-12-10:** Sanjay accepted items 1 to 5 as proposed (issue #15, comment 7598316774; DECISIONS.md entry "Sanjay's sign-offs on the paper correction ... and idea 1"). Item 6 was not covered and is still open. Gate set by Sanjay: a person does the SSRN hand search and logs it on issue #15 before anything is committed as BINDING or run. This document stays a DRAFT until then.
+
+1. **Primary outcome:** net flow as % of net assets, with the section 5 data rules (proposed; **accepted 2026-12-10**). Alternative: log(1 + flow) or flows scaled by trailing 12-month average assets.
+2. **Window:** months -6 to +5 around the N-CSR filing month (proposed; **accepted 2026-12-10**).
+3. **Gap:** first broad and first additional index, 1-year returns over the fiscal year (proposed; **accepted 2026-12-10**).
+4. **SESOI:** 0.02% of assets per month per point of gap (proposed; **accepted 2026-12-10**).
+5. **Inference:** registrant clusters, equal weights (proposed; **accepted 2026-12-10**).
+6. **Event:** first annual report (proposed) or first exposure (section 4). **Still open.**
 7. **Still open:** the novelty gate (section 12, step 0). The semiannual check is done (section 4).

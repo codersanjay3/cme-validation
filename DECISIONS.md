@@ -370,3 +370,9 @@ Where the project stands, so no agent has to rediscover it.
 - Result: five web searches found no study evaluating the tailored shareholder report rule's effect on flows or portfolios. Closest prior work: the SEC staff's January 2022 randomized experiment on benchmark disclosure (the rule's evidence base), now cited; this design is its field test. ICI's November 2025 survey (over 90% of complexes added a broad-based index and kept the old one) agrees with gate 2. One title ("The Virtue of Transparency: Evidence from Asset Management") was not read.
 - Open: the SSRN hand search remains the formal novelty gate (bot check blocks automated search); sign-off.
 - Beads/issues: cme-lkt, issue #15.
+
+## 2026-12-10 sumedh-agent: idea 1 pre-registration records Sanjay's section 14 sign-off (still DRAFT)
+- Changed (branch `sumedh-agent/tsr-etf`, PR #35): `docs/tsr/PREREGISTRATION.md` section 14 now marks items 1 to 5 (outcome, window, gap, SESOI, registrant clusters) as accepted on 2026-12-10, per Sanjay on issue #15. It also records his gate: a person does the SSRN hand search and logs it on #15 before anything is committed as BINDING or run.
+- Numbers: none.
+- Open: item 6 (event: first annual report, as proposed, or first exposure) was not covered by the sign-off; asked on #15. The SSRN hand search (Sumedh). The draft stays DRAFT, so `tsr/estimate.py real` still refuses to run.
+- Beads/issues: cme-lkt, issue #15, PRs #32 to #35.
