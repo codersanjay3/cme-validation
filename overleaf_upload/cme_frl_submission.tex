@@ -14,6 +14,7 @@
 \usepackage{booktabs}
 \usepackage{lineno}
 \usepackage{url}
+\usepackage{xurl}   % lets long URLs (the Zenodo DOI) break at any character
 \usepackage[expansion=false]{microtype}
 
 \graphicspath{{figures/}}
@@ -629,7 +630,7 @@ baseline values.
 The results (Fig.~\ref{fig:assetclass}) sharply differentiate the three
 markets.
 In the bond market, increasing homophily significantly raises Temporal
-Liquidity ($\mathrm{TL}_{\kappa_h=6}/\mathrm{TL}_{\kappa_h=0} = 1.24$;
+Liquidity ($\mathrm{TL}_{\kappa_h=6}/\allowbreak\mathrm{TL}_{\kappa_h=0} = 1.24$;
 paired $t = -2.16$, $p = 0.039$), consistent with the CME prediction
 that clustering like-horizon agents reduces cross-$\tau$ friction
 when the $\tau$ distribution is already skewed toward long horizons.
@@ -723,7 +724,7 @@ Both lag correlations are exploratory given the limited sample
   \label{fig:empirical}
 \end{figure}
 
-\paragraph{Interpretation and structural analysis.}
+\paragraph{Interpretation and structural analysis}
 The empirical pattern maps directly onto the CME mechanism.
 The simulation predicts that high homophily pressure compresses the $\tau$
 distribution and reduces TDI; one possible reading of the baseline 13F
@@ -779,7 +780,7 @@ partially absorb TDI variation in this small sample ($n = 44$).
 A Wu--Hausman test finds no evidence that TDI is endogenous
 ($p = 0.17$), so the OLS estimates are consistent.
 
-\paragraph{Is the TDI--VIX association about trading horizons? A price-drift check.}
+\paragraph{Is the TDI--VIX association about trading horizons? A price-drift check}
 The negative TDI--VIX association has two candidate explanations.
 The first is behavioural: when volatility is high, investors disagree more
 and trade more, and a model of heterogeneous beliefs implies that higher
@@ -821,7 +822,7 @@ re-estimated on that series.
   \label{fig:drift}
 \end{figure}
 
-\paragraph{A stock-level test of horizon clustering.}
+\paragraph{A stock-level test of horizon clustering}
 The aggregate time series has only 45 observations, so we test the mechanism
 where it operates, at the level of individual stocks.
 For each stock and quarter, we take the 13F institutions holding it
@@ -868,7 +869,7 @@ simulated friction channel, in which compressing horizons lowers volatility
 We therefore read the evidence as informative about the hypothesis rather than
 as confirming the simulated mechanism, and as small and not conclusive.
 
-\paragraph{Limitations of the empirical analysis.}
+\paragraph{Limitations of the empirical analysis}
 Turnover is a noisy proxy for $\tau$: derivatives positions are not
 captured, quarterly reporting misses intra-quarter adjustments, and the
 inverse-proportionality mapping $\tau_i = 63/\theta_i$ imposes a
@@ -892,7 +893,7 @@ suggests at the stock level, though small and opposite to the model's simulated
 friction channel; it does not provide out-of-sample support for the aggregate
 horizon-compression channel.
 
-\paragraph{Empirical kappa proxy: co-holding patterns confirm temporal homophily.}
+\paragraph{Empirical kappa proxy: co-holding patterns confirm temporal homophily}
 A central question raised by the model is whether temporal homophily
 ($\kappa_h$) is empirically identifiable, rather than remaining an abstract
 free parameter.
@@ -939,7 +940,7 @@ with higher measured homophily have higher volatility---but does not reach
 conventional significance with the available sample, motivating the
 structural identification approach discussed in Section~\ref{sec:empirical}.
 
-\paragraph{Empirical Temporal Liquidity.}
+\paragraph{Empirical Temporal Liquidity}
 We construct a quarterly Temporal Liquidity proxy using SPY returns:
 $\widehat{\mathrm{TL}}_t = 1/(\hat{\sigma}_{r,t}\,|\widehat{\mathrm{ACF}}_{1,t}|)$,
 where $\hat{\sigma}_{r,t}$ is a 4-quarter rolling return standard deviation
@@ -964,7 +965,7 @@ significant, suggesting that TL and TDI capture partially distinct aspects
 of the CME mechanism---TL reflects intraday-to-quarterly serial dependence
 while TDI captures cross-institutional horizon dispersion.
 
-\paragraph{Bond market TDI via SEC N-PORT filings.}
+\paragraph{Bond market TDI via SEC N-PORT filings}
 To extend the empirical test to bond markets, we construct a quarterly
 bond-market TDI proxy using SEC Form N-PORT filings for three major
 fixed-income fund families (PIMCO, Vanguard Fixed Income, BlackRock Bond;
@@ -997,7 +998,7 @@ insurance bond filings, which capture actual portfolio turnover---would
 enable a sharper test of whether bond-market tau diversity predicts
 \textasciicircum{}MOVE net of monetary policy confounds.
 
-\paragraph{Bond funds by credit quality.}
+\paragraph{Bond funds by credit quality}
 Information environments differ across bond markets: Treasury funds trade
 against a common public information set, whereas credit-sensitive funds face
 more dispersed information.

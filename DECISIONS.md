@@ -389,3 +389,11 @@ Where the project stands, so no agent has to rediscover it.
 - Checked: every other script that reads SEC_CONTACT_EMAIL sends it only to sec.gov hosts. Every script in the repo, and in tsr/, lameduck/ and ideas3/ on the idea-1 branches, byte-compiles on Python 3.9.6.
 - Open: LaTeX compile by Sanjay, then #25 to main.
 - Beads/issues: cme-2bc, issue #15, PR #25.
+
+## 2026-12-10 sumedh-agent: paper compiled with tectonic; layout fixes; journal-fit problems found
+- Changed (branch `sumedh-agent/paper-fixups`, PR #37): `cme_frl_submission.tex` layout only, with no wording or number changes: `\allowbreak` in the bond TL ratio (55pt into the margin -> 5pt); `xurl` so the Zenodo DOI breaks (12pt -> 0); trailing periods dropped from the 8 `\paragraph` headings (elsarticle adds its own, so every heading printed ".."). `empirical_figures.py` label placement in Figure 5: mean label moved, right-edge labels in panel B no longer clipped, panel C legend replaced by a line label and the lead/lag captions moved so nothing overlaps; "p=0.000" shown as "p<0.001"; em dashes removed. `figures/empirical_tdi_validation.png` redrawn (same data). `overleaf_upload/` rebuilt. `cme_frl_submission.pdf` (tracked, was stale) replaced by the tectonic 0.17.0 build.
+- Numbers: none changed.
+- Compile: tectonic 0.17.0 (official release binary, SHA-256 checked). No undefined references or citations; 28 pages. Remaining warnings: the frontmatter is 41pt too tall, so the corresponding-author footnote prints over the "Preprint submitted to" footer on the title page (cause: the abstract length); two overfull lines under 6pt.
+- Journal fit (for Sanjay and Sumedh to decide; nothing changed): the abstract is about 430 words; the body from the Introduction to the end of the Conclusion is about 7,200 words. Secondary sources (Wikipedia, CASRAI) put the FRL limit at about 2,500 words and say JEL codes are expected; the paper has none. Elsevier's Guide for Authors could not be read (ScienceDirect refuses automated access), so the exact abstract limit is unconfirmed.
+- Open: decide whether to cut to FRL length or target a longer-format journal; shorten the abstract either way (that also fixes the title page). New bead filed.
+- Beads/issues: cme-2bc, issue #15, PR #25, PR #37.
