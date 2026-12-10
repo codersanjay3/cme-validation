@@ -333,3 +333,10 @@ Where the project stands, so no agent has to rediscover it.
 - Numbers (scoping counts, not paper numbers): idea 1, 4,617 non-ETF equity series by fiscal year-end month, totals identical to the first draft; four months move by one series because 29 series report two FYE months. Gate 1 passes: 7 non-December months with at least 150 series (6 needed), still 7 after a rough index-fund screen (July lowest at 156). Idea 3, 531 holdings-to-notice switch events across 500 filers (draft 516, rule not saved), 395 named in another filer's OTHERMANAGER2; 16,517 filer CIKs (draft 16,557 double-counted 40). Idea 2, 76 conversion candidate pairs (draft 81), unverified.
 - Open: idea 1 gates 2 to 4 need EDGAR downloads (Risk/Return Summary benchmark names, N-CSR XBRL index returns and filing dates); SSRN hand search; team decision (cme-x59).
 - Beads/issues: cme-lkt, cme-x59.
+
+## 2026-12-09 sumedh-agent: idea 1 count gates 2 to 4 pass (tailored shareholder reports)
+- Changed (branch `sumedh-agent/tsr-gates`, stacked on `sumedh-agent/idea-search-round3`): new `tsr/fetch.py`, `tsr/gates.py`, `tsr/test_fetch.py`, `tsr/README.md`, `results/tsr_gates.json`; `.gitignore` adds `tsr_cache/`; round-3 doc updated. No paper number changed; no fund flow, holding or own return kept.
+- Numbers (scoping gates, deterministic given the SEC files): 1,235 N-CSR filings from 788 registrants matched 4,214 of 4,617 series (3,842 of 4,220 active). Gate 2: 70.8% show an additional index (needs 25%). Gate 3: within style-by-cohort spread of the index gap 7.6 points (needs 3; median gap -3.0). Gate 4: 99.9% filed within one month of FYE + 2 months (needs 80%).
+- Blindness note: 4,477 rows that some filers (mostly Fidelity) tagged with an index axis were share-class returns; they entered one draft gate 3 computation before a filter was added, were never inspected row by row, and are purged.
+- Open: SSRN hand search for idea 1 (the remaining gate before a pre-registration); optional check of gate 2 against pre-rule prospectus benchmarks; team decision (cme-x59).
+- Beads/issues: cme-lkt, cme-x59, issue #15.

@@ -1,0 +1,122 @@
+{
+ "script": "tsr/gates.py",
+ "filings_parsed": 1235,
+ "universe": {
+  "series": 4617,
+  "active": 4220,
+  "matched_all": 4214,
+  "matched_active": 3842,
+  "matched_share_active": 0.9104265402843602,
+  "found_filing_but_no_index_rows": 152
+ },
+ "gate2_additional_index": {
+  "share_active_with_additional_index": 0.7077043206663196,
+  "pass_threshold": 0.25,
+  "pass": true,
+  "by_fye_month": {
+   "1": 0.793,
+   "2": 0.778,
+   "3": 0.77,
+   "4": 0.725,
+   "5": 0.842,
+   "6": 0.662,
+   "7": 0.83,
+   "8": 0.605,
+   "9": 0.704,
+   "10": 0.621,
+   "11": 0.627,
+   "12": 0.73
+  }
+ },
+ "gate3_gap_spread_pp": {
+  "series_with_gap": 2362,
+  "series_in_cells_of_5plus": 2201,
+  "cells": 107,
+  "sd_within_style_by_cohort": 7.633924464260401,
+  "sd_within_style": 7.733885111636524,
+  "sd_raw": 8.320771328581525,
+  "gap_quantiles": {
+   "0.05": -16.269999999999996,
+   "0.25": -9.190000000000001,
+   "0.5": -2.9199999999999946,
+   "0.75": 1.0299999999999996,
+   "0.95": 9.550000000000002
+  },
+  "pass_threshold": 3.0,
+  "pass": true,
+  "series_by_style": {
+   "allcap_blend": 508,
+   "sector": 293,
+   "allcap_value": 227,
+   "international": 200,
+   "global": 167,
+   "allcap_growth": 162,
+   "small_blend": 135,
+   "small_value": 114,
+   "small_growth": 103,
+   "large_growth": 81,
+   "large_value": 78,
+   "mid_value": 77,
+   "mid_growth": 74,
+   "mid_blend": 63,
+   "emerging": 52,
+   "large_blend": 28
+  }
+ },
+ "gate4_filing_timing": {
+  "share_within_one_month_of_fye_plus_2": 0.9986985944820406,
+  "pass_threshold": 0.8,
+  "pass": true,
+  "lag_months_distribution": {
+   "2": 1243,
+   "3": 2594,
+   "13": 3,
+   "14": 2
+  }
+ },
+ "broad_index_names_top": {
+  "S&P 500\u00ae Index": 441,
+  "S&P 500 Index": 279,
+  "Russell 3000\u00ae Index": 271,
+  "Russell 3000 Index": 216,
+  "Russell 1000\u00ae Index": 108,
+  "MSCI EAFE Index": 73,
+  "MSCI Emerging Markets Index": 66,
+  "Russell 3000 Index (Regulatory Benchmark)": 57,
+  "Bloomberg U.S. Aggregate Bond Index": 54,
+  "Russell 1000 Index": 50,
+  "MSCI World Index": 44,
+  "FT Wilshire 5000 Index": 32,
+  "Russell 3000 Index1": 30,
+  "Morningstar US Market Index": 27,
+  "S&P 500 Total Return Index": 27,
+  "Russell 3000": 27,
+  "MSCI All Country World Index": 26,
+  "Russell 3000\u00ae Index1": 24,
+  "MSCI ACWI Index": 24,
+  "Russell 3000\u00aeIndexFootnote Reference(a)": 24
+ },
+ "additional_index_names_top": {
+  "Russell 1000\u00ae Value Index": 103,
+  "Russell 1000\u00ae Growth Index": 90,
+  "S&P 500\u00ae Index": 63,
+  "Russell 1000 Value Index": 61,
+  "Russell 2000\u00ae Index": 56,
+  "Russell 2000\u00ae Value Index": 55,
+  "Russell 1000 Growth Index": 47,
+  "Russell Midcap\u00ae Value Index": 47,
+  "Russell 2000\u00ae Growth Index": 44,
+  "Russell Midcap\u00ae Growth Index": 41,
+  "Russell 3000 Index": 36,
+  "S&P 500 TR": 34,
+  "Russell 2000 Growth Index": 30,
+  "Russell 2000 Value Index": 28,
+  "Russell 2000 Index": 27,
+  "S&P 500 Index": 24,
+  "Russell Midcap Growth Index": 23,
+  "Russell 1000\u00ae Index": 21,
+  "Russell 3000\u00ae Index": 21,
+  "Morningstar U.S. Market Extended Index (reflects no deduction for fees, expenses, or taxes)": 21
+ },
+ "series_with_two_or_more_broad_1y": 319
+}

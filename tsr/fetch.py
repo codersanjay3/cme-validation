@@ -1,0 +1,260 @@
+"""
+fetch.py: the first annual tailored shareholder report (TSR) of each target fund series,
+for the count gates of idea 1 in docs/novelty-audit/ideas-round3-2026-12-08.md.
+
+The SEC tailored shareholder report rule (compliance 2024-07-24) requires an annual
+report that compares the fund's return with an "appropriate broad-based securities market
+index" and allows additional (narrower) indexes. Reports are filed inside Form N-CSR and
+tagged in Inline XBRL (oef taxonomy): index rows of the average annual return table carry
+oef:AvgAnnlRtrPct in a context whose only dimension is oef:BroadBasedIndexAxis or
+oef:AdditionalIndexAxis.
+
+What is read and kept (blindness, see tsr/README.md):
+- kept: filing date, report period, series and class ids (filing header), and for each
+  index row: axis (broad or additional), member, the name shown in the table row, period,
+  value. Index returns are public market data, not fund outcomes.
+- never kept: the fund's own returns (contexts with oef:ClassAxis), expenses, holdings,
+  flows. The HTML itself is not stored.
+
+Targets: non-ETF equity series on nport_cache/equity_series_2023q1.csv that filed N-PORT
+in 2024 (the idea 1 universe in ideas3/counts.py), each with its first fiscal year-end on
+or after 2024-07-25.
+
+Run from the repo root (needs SEC_CONTACT_EMAIL, see APIS.md; about 6 requests a second):
+    python tsr/fetch.py [--limit N]
+Cache: tsr_cache/ (gitignored): sub/ submissions JSON, hdr/ filing headers, ix/ one
+extracted JSON per filing. Resumable; deterministic given the SEC files.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+import pandas as pd
+import requests
+from lxml import etree
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "ideas3"))
+from counts import ETF_RE, load_nport  # noqa: E402
+
+CACHE = ROOT / "tsr_cache"
+PAUSE = 0.16
+RULE_DATE = pd.Timestamp("2024-07-25")   # first annual period ending after the 2024-07-24 compliance date
+IX = "{http://www.xbrl.org/2013/inlineXBRL}"
+XBRLI = "{http://www.xbrl.org/2003/instance}"
+XDI = "{http://xbrl.org/2006/xbrldi}"
+XHTML = "{http://www.w3.org/1999/xhtml}"
+FAILED = []
+INDEX_AXES = {"oef:BroadBasedIndexAxis": "broad", "oef:AdditionalIndexAxis": "additional"}
+CLASS_RE = re.compile(r"C\d{9}")
+# Some filers (mostly Fidelity: members like C000016598_NoLoadClassMember_1YRMember) tag a
+# share class's OWN return with an index axis. Those are fund returns, not index returns,
+# and are dropped: a member that embeds a class id and "Class", or a row label that names a
+# share class and no index.
+CLASS_MEMBER_RE = re.compile(r"C\d{9}.*Class", re.I)
+INDEX_WORDS = re.compile(r"INDEX|S&P|RUSSELL|MSCI|BLOOMBERG|FTSE|CRSP|WILSHIRE|DOW JONES|NASDAQ|BENCHMARK|COMPOSITE|"
+                         r"AVERAGE|ICE |BOFA|MORNINGSTAR|LIPPER|STOXX|NIKKEI|TOPIX|CPI|CONSUMER PRICE|TREASURY|BILL", re.I)
+CLASS_WORDS = re.compile(r"\bCLASS\b|SALES CHARGE|\bLOAD\b|\bSHARES\b|INVESTOR|INSTITUTIONAL|ADMIRAL|ADVISOR|\bNAV\b|"
+                         r"WITH(OUT)? |FUND\b|PORTFOLIO\b", re.I)
+
+
+def is_fund_row(r):
+    return bool(CLASS_MEMBER_RE.search(r.get("member") or "")) or bool(
+        CLASS_WORDS.search(r.get("name") or "") and not INDEX_WORDS.search(r.get("name") or ""))
+
+
+def session():
+    ua = os.environ.get("SEC_CONTACT_EMAIL")
+    if not ua:
+        sys.exit("Set SEC_CONTACT_EMAIL (see APIS.md).")
+    s = requests.Session()
+    s.headers["User-Agent"] = "CME-Validation " + ua
+    return s
+
+
+def get(s, url, path=None, binary=False, tries=4):
+    if path is not None and path.exists():
+        return path.read_bytes() if binary else path.read_text()
+    for t in range(tries):
+        time.sleep(PAUSE * (1 + 3 * t))
+        try:
+            r = s.get(url, timeout=60)
+            if r.status_code == 404:
+                return None
+            r.raise_for_status()
+            data = r.content if binary else r.text
+            if path is not None:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                (path.write_bytes if binary else path.write_text)(data)
+            return data
+        except requests.RequestException as e:
+            if t == tries - 1:   # give up on this URL, log it, carry on (rerun to retry)
+                FAILED.append({"url": url, "error": str(e)[:200]})
+                return None
+    return None
+
+
+def targets(nport_cache):
+    r, _ = load_nport(nport_cache)
+    eq = set(pd.read_csv(nport_cache / "equity_series_2023q1.csv", dtype=str, keep_default_na=False).SERIES_ID)
+    x = r[(r.filing_date.dt.year == 2024) & r.SERIES_ID.isin(eq)].dropna(subset=["fye"])
+    x = x.sort_values(["SERIES_ID", "filing_date", "ACCESSION_NUMBER"]).assign(m=x.fye.dt.month, d=x.fye.dt.day)
+    g = x.groupby("SERIES_ID")
+
+    def mode_last(s):   # same tie rule as ideas3/counts.py: mode, ties to the latest filing
+        vc = s.value_counts()
+        top = vc[vc == vc.max()].index
+        return s.iloc[-1] if len(top) > 1 and s.iloc[-1] in top else top.min()
+
+    t = pd.DataFrame({"fye_month": g.m.agg(mode_last), "series_name": g.SERIES_NAME.last(), "cik": g.CIK.last()})
+    t = t[~t.series_name.str.contains(ETF_RE, case=False, regex=True, na=False)]
+    end = [pd.Timestamp(2024, m, 1) + pd.offsets.MonthEnd(0) for m in t.fye_month]
+    end = [e if e >= RULE_DATE else e + pd.DateOffset(years=1) + pd.offsets.MonthEnd(0) for e in end]
+    t["target_end"] = [e.strftime("%Y-%m-%d") for e in end]
+    t["cik"] = t.cik.str.lstrip("0")
+    return t.reset_index()
+
+
+def ncsr_filings(s, cik):
+    raw = get(s, f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json", CACHE / "sub" / f"{cik}.json")
+    if raw is None:
+        return []
+    j = json.loads(raw)
+    blocks = [j["filings"]["recent"]]
+    for f in j["filings"].get("files", []):   # older pages, only if they reach back past mid-2024
+        if f.get("filingTo", "") >= "2024-07-01":
+            more = get(s, "https://data.sec.gov/submissions/" + f["name"], CACHE / "sub" / f["name"])
+            if more:
+                blocks.append(json.loads(more))
+    out = []
+    for b in blocks:
+        for i, form in enumerate(b["form"]):
+            if form == "N-CSR" and b["filingDate"][i] >= "2024-07-25":
+                out.append({"acc": b["accessionNumber"][i], "filed": b["filingDate"][i],
+                            "report": b.get("reportDate", [""] * len(b["form"]))[i],
+                            "doc": b["primaryDocument"][i], "cik": cik})
+    return out
+
+
+def header(s, f):
+    acc = f["acc"]
+    raw = get(s, f"https://www.sec.gov/Archives/edgar/data/{f['cik']}/{acc.replace('-', '')}/{acc}.hdr.sgml",
+              CACHE / "hdr" / f"{acc}.sgml")
+    if raw is None:
+        return {}
+    series = {}
+    for blk in re.findall(r"<SERIES>(.*?)</SERIES>", raw, re.S):
+        sid = re.search(r"<SERIES-ID>(S\d{9})", blk)
+        if sid:
+            series[sid.group(1)] = sorted(set(re.findall(r"<CLASS-CONTRACT-ID>(C\d{9})", blk)))
+    return series
+
+
+def row_name(el):
+    tr = el
+    while tr is not None and tr.tag != XHTML + "tr":
+        tr = tr.getparent()
+    if tr is None:
+        return ""
+    cells = [c for c in tr if c.tag in (XHTML + "td", XHTML + "th")]
+    return " ".join("".join(cells[0].itertext()).split()) if cells else ""
+
+
+def number(el):
+    txt = "".join(el.itertext()).strip().replace(",", "")
+    if txt in ("", "-", "\u2014"):   # blank, hyphen or em dash placeholder
+        return None
+    try:
+        v = float(txt) * 10 ** int(el.get("scale", "0"))
+    except ValueError:
+        return None
+    return -v if el.get("sign") == "-" else v
+
+
+def parse_ixbrl(html_bytes):
+    root = etree.fromstring(html_bytes, etree.XMLParser(recover=True, huge_tree=True))
+    ctx = {}
+    for c in root.iter(XBRLI + "context"):
+        dims = {m.get("dimension"): m.text for m in c.iter(XDI + "explicitMember")}
+        st, en, inst = (c.find(f".//{XBRLI}{k}") for k in ("startDate", "endDate", "instant"))
+        ctx[c.get("id")] = (dims, st.text if st is not None else None, (en if en is not None else inst).text)
+    rows, current, classes = [], None, []
+    for el in root.iter(IX + "nonFraction", IX + "nonNumeric"):
+        dims, st, en = ctx.get(el.get("contextRef"), ({}, None, None))
+        if "oef:ClassAxis" in dims:
+            m = CLASS_RE.search(dims["oef:ClassAxis"] or "")
+            current = m.group(0) if m else dims["oef:ClassAxis"]
+            if current not in classes:
+                classes.append(current)
+            continue   # fund facts: never kept
+        if el.get("name") != "oef:AvgAnnlRtrPct" or len(dims) != 1:
+            continue
+        (axis, member), = dims.items()
+        if axis not in INDEX_AXES:
+            continue
+        row = {"class": current, "axis": INDEX_AXES[axis], "member": member, "name": row_name(el), "start": st, "end": en}
+        if is_fund_row(row):
+            continue   # a fund's own return under an index axis: never kept
+        row["value"] = number(el)
+        rows.append(row)
+    return rows, classes
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--nport-cache", default=str(ROOT / "nport_cache"))
+    ap.add_argument("--limit", type=int, default=0, help="only the first N registrants (testing)")
+    ap.add_argument("--purge", action="store_true", help="drop fund rows from cached files (no network)")
+    a = ap.parse_args()
+    if a.purge:
+        n = 0
+        for f in sorted((CACHE / "ix").glob("*.json")):
+            j = json.loads(f.read_text())
+            keep = [r for r in j["index_rows"] if not is_fund_row(r)]
+            if len(keep) != len(j["index_rows"]):
+                n += len(j["index_rows"]) - len(keep)
+                j["index_rows"] = keep
+                f.write_text(json.dumps(j))
+        print(f"purged {n} fund rows from the cache")
+        return
+    s = session()
+    t = targets(Path(a.nport_cache))
+    t.to_csv(CACHE / "targets.csv", index=False) if CACHE.exists() else None
+    want = t.groupby("cik").apply(lambda g: dict(zip(g.SERIES_ID, g.target_end))).to_dict()
+    ciks = sorted(want)[: a.limit or None]
+    print(f"{len(t)} target series, {len(want)} registrants", flush=True)
+    n_fil = n_kept = 0
+    for k, cik in enumerate(ciks):
+        ends = set(want[cik].values())
+        for f in ncsr_filings(s, cik):
+            if f["report"] not in ends:
+                continue
+            n_fil += 1
+            out = CACHE / "ix" / f"{f['acc']}.json"
+            if out.exists():
+                n_kept += 1
+                continue
+            ser = header(s, f)
+            hit = {sid: cl for sid, cl in ser.items() if want[cik].get(sid) == f["report"]}
+            if not hit:
+                continue
+            raw = get(s, f"https://www.sec.gov/Archives/edgar/data/{cik}/{f['acc'].replace('-', '')}/{f['doc']}",
+                      binary=True)
+            rows, classes = parse_ixbrl(raw) if raw else ([], [])
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps({**f, "series": ser, "target_series": sorted(hit), "classes_in_doc": classes,
+                                       "index_rows": rows}))
+            n_kept += 1
+        if k % 50 == 0:
+            print(f"{k}/{len(ciks)} registrants, {n_fil} matching N-CSR, {n_kept} parsed", flush=True)
+    print(f"done: {n_fil} matching N-CSR filings, {n_kept} parsed", flush=True)
+    (CACHE / "failed.json").write_text(json.dumps(FAILED, indent=1))
+    print(f"{len(FAILED)} URLs failed after retries (tsr_cache/failed.json); rerun to retry them", flush=True)
+
+
+if __name__ == "__main__":
+    main()
