@@ -5,7 +5,7 @@
 - **Before that:** no flow, holding or fund return is read in event time, and nothing below may be changed silently. Any later change is a logged deviation (section 12).
 - **Drafted by:** sumedh-agent, following `docs/novelty-audit/ideas-round3-2026-12-08.md` (idea 1) and the count gates in `tsr/README.md` (all four pass).
 - **Choices still open:** items marked **[CHOICE]** have a proposed default; section 14 lists them. Items marked **[CHECK]** are facts to confirm before sign-off.
-- **Gate still open:** a hand search of SSRN for an existing evaluation of the rule (section 12, step 0). If one exists and answers the question below, stop.
+- **Gate still open:** a hand search of SSRN for an existing evaluation of the rule (section 12, step 0). If one exists and answers the question below, stop. A web check on 2026-12-09 found none (step 0).
 
 ## 1. Question and hypotheses
 
@@ -18,7 +18,7 @@ The SEC's tailored shareholder report rule (adopted October 2022, compliance 202
 
 **Question:** when the first new report reaches shareholders, do flows respond to the gap?
 
-- **H-attention (investors read the displayed comparison):** after the first report, monthly net flows fall more for funds with a more negative gap, so beta > 0 in section 6. This follows Sensoy (2009) and Mullally and Rossi (2025): investors respond to the benchmark they are shown.
+- **H-attention (investors read the displayed comparison):** after the first report, monthly net flows fall more for funds with a more negative gap, so beta > 0 in section 6. This follows Sensoy (2009) and Mullally and Rossi (2025): investors respond to the benchmark they are shown. The closest prior work is the SEC staff study that informed the rule, "Understanding Investment Quality and Performance Benchmarks" (January 2022, https://www.sec.gov/files/performance-benchmarks-2022-01.pdf). It is a randomized experiment in which investors' choices responded to the benchmark disclosed. This design tests that prediction in the field, on the actual rollout.
 - **H-null (investors ignore the report or already compared with the market):** beta = 0.
 - **Test:** H0, beta = 0, **two-sided**.
 
@@ -191,6 +191,13 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 ## 12. Procedure
 
 0. **Novelty gate:** hand search of SSRN for "tailored shareholder report" and "broad-based index", plus NBER and the 2026 AFA, WFA and EFA programs. Record what was found. If an existing paper answers the question, stop.
+   - **Web check, 2026-12-09 (sumedh-agent; not a substitute for the SSRN hand search):** five extended and standard web searches for evaluations of the rule, studies of benchmark disclosure and flows, and 2025 to 2026 working papers. No study evaluating the rule's effect on flows or portfolios was found.
+   - **Found:**
+     - the SEC staff experiment above (pre-rule, lab-style);
+     - an ICI survey (ICI Viewpoints, 2025-11-21, https://www.ici.org/ici-viewpoints/what-the-tailored-shareholder-report-rules-get-right-and-what-they-miss): more than 90% of surveyed fund complexes, over 2,000 funds, adopted a new broad-based index to comply and kept their previous index too. That agrees with gate 2;
+     - SEC staff guidance (ADI 2024-14);
+     - compliance guides.
+   - **Seen by title only, not read:** "The Virtue of Transparency: Evidence from Asset Management" (a PDF on a personal site; the title search returned unrelated older papers). Check it during the SSRN search.
 1. **Data:**
    - Extend `tsr/fetch.py` to keep line-graph index values (index rows only). **Done 2026-12-09.**
    - Build the monthly flow panel with the section 5 rules. **Done (`tsr/flows.py`).**

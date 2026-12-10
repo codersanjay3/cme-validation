@@ -364,3 +364,9 @@ Where the project stands, so no agent has to rediscover it.
 - Numbers: 237 ETF filings, 131 registrants, 1,135 of 1,367 ETF-named series matched (854 with a non-zero gap). ETF flow rows: 93,646, of which 762 dropped as errors. Non-ETF flow panel, its recorded check and the size check are unchanged byte for byte.
 - Open: SSRN hand search; sign-off on section 14; BINDING commit and one real run.
 - Beads/issues: cme-ci6 (done), cme-lkt, issue #15.
+
+## 2026-12-09 sumedh-agent: web novelty check for idea 1 (no evaluation of the rule found)
+- Changed: `docs/tsr/PREREGISTRATION.md` (sections 0 status, 1 and 12 step 0) on branch `sumedh-agent/tsr-etf`.
+- Result: five web searches found no study evaluating the tailored shareholder report rule's effect on flows or portfolios. Closest prior work: the SEC staff's January 2022 randomized experiment on benchmark disclosure (the rule's evidence base), now cited; this design is its field test. ICI's November 2025 survey (over 90% of complexes added a broad-based index and kept the old one) agrees with gate 2. One title ("The Virtue of Transparency: Evidence from Asset Management") was not read.
+- Open: the SSRN hand search remains the formal novelty gate (bot check blocks automated search); sign-off.
+- Beads/issues: cme-lkt, issue #15.
