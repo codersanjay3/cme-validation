@@ -63,12 +63,20 @@ def _value_at(lines, member, date, tol=7):
 
 
 def series_table():
-    """Index data and dates only (no flows, no fund returns)."""
-    t = pd.read_csv(gates.CACHE / "targets.csv", dtype={"cik": str})
+    """Index data and dates only (no flows, no fund returns). Non-ETF universe, plus the
+    ETF-named series (falsification F4) when their reports have been fetched."""
+    parts = [_series_table("targets.csv", "ix", False)]
+    if (gates.CACHE / "targets_etf.csv").exists() and (gates.CACHE / "ix_etf").exists():
+        parts.append(_series_table("targets_etf.csv", "ix_etf", True))
+    return pd.concat(parts, ignore_index=True)
+
+
+def _series_table(targets_file, ix_dir, etf):
+    t = pd.read_csv(gates.CACHE / targets_file, dtype={"cik": str})
     t["active"] = ~t.series_name.str.contains(r"\bINDEX\b", case=False, regex=True, na=False)
     t["style"] = t.series_name.fillna("").map(gates.style)
     best = {}
-    for f in sorted((gates.CACHE / "ix").glob("*.json")):
+    for f in sorted((gates.CACHE / ix_dir).glob("*.json")):
         j = json.loads(f.read_text())
         for sid in j["target_series"]:
             rows = None
@@ -111,13 +119,15 @@ def series_table():
     lag = (d.event - pd.to_datetime(d.report).dt.to_period("M")).apply(lambda x: x.n)
     d = d[lag <= MAX_LAG_MONTHS].copy()
     d["cohort"] = d.fye_month.astype(int)
-    d["etf"] = False
+    d["etf"] = etf
     return d.rename(columns={"cik": "registrant"}).reset_index(drop=True)
 
 
 def load_flows():
-    f = pd.read_parquet(gates.CACHE / "flows.parquet")
-    return f[["series_id", "month", "flow", "prev_na"]]
+    parts = [pd.read_parquet(gates.CACHE / "flows.parquet")]
+    if (gates.CACHE / "flows_etf.parquet").exists():
+        parts.append(pd.read_parquet(gates.CACHE / "flows_etf.parquet"))
+    return pd.concat(parts, ignore_index=True)[["series_id", "month", "flow", "prev_na"]]
 
 
 def load_returns():
@@ -205,7 +215,7 @@ def full_analysis(data, B=9999):
     o["F2_leads"] = leads_fit(data, samp)
     flat = samp[samp.gap.fillna(1) == 0]
     o["F3_broad_only_count"] = int(len(flat))
-    etf = S[S.etf]
+    etf = S[S.etf & S.active]
     o["F4_etf_named"] = main_fit(data, etf) if len(etf) else "not available: ETF-named reports not fetched"
     o["R1_asset_weights"] = main_fit(data, samp, weights="assets")
     o["R3_no_december"] = main_fit(data, samp[samp.cohort != 12])

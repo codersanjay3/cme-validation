@@ -11,6 +11,7 @@ Before any pre-registration, four count gates must pass. Gate 1 (cohort sizes) i
 | `fetch.py` | For each of the 4,617 non-ETF equity series, finds the N-CSR with its first annual report under the rule and parses the Inline XBRL index rows | `tsr_cache/` (gitignored) |
 | `gates.py` | Gates 2 to 4 from the cached index rows and filing dates | `results/tsr_gates.json` |
 | `test_fetch.py` | Synthetic Inline XBRL check of the parser (no network) | stdout |
+| `fetch.py --etf` | Same for the 1,367 ETF-named equity series (falsification F4) | `tsr_cache/targets_etf.csv`, `tsr_cache/ix_etf/` |
 | `fetch.py --extras` | Adds line-graph index values and prior semiannual flags to each cached report | `tsr_cache/ix/` |
 | `check_semiannual.py` | Whether semiannual reports carry the comparison (37 filings, counts only) | `results/tsr_semiannual_check.json` |
 | `flows.py` | Monthly flow panel with the pre-registered data rules, and a whole-panel check with no event alignment | `tsr_cache/flows.parquet`, `results/tsr_flow_panel_check.json` |

@@ -28,5 +28,11 @@
  "ar1_resid": 0.2583747501864654,
  "icc_resid_within_registrant_month": 0.2093871725957472,
  "series_per_registrant_mean": 5.846835443037975,
- "note": "whole panel, no alignment to report dates, cohorts or gaps"
+ "note": "whole panel, no alignment to report dates, cohorts or gaps",
+ "etf_named": {
+  "series": 1367,
+  "rows": 92884,
+  "rows_dropped_abs_over_100pct": 762,
+  "note": "same rules; clipped to the main panel's winsor bounds; no event alignment"
+ }
 }

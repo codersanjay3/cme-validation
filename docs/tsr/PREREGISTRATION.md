@@ -134,8 +134,10 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 **F3. Funds that show only a broad index (reported, does not decide the stop).** Within this group the gap is 0 for every fund, so their report changes no comparison. Report their post-event flow change against same-cohort, same-style gap-sample funds with a gap near 0.
 
 **F4. ETF-named series (reported).** ETF investors mostly do not receive annual reports by mail. The same estimate on the 1,367 ETF-named equity series should give a smaller beta.
-- Their reports are not fetched yet (`tsr/fetch.py` targets non-ETF series only).
-- If they are not fetched before the real run, F4 is reported as not available.
+- Fetched 2026-12-09 (`tsr/fetch.py --etf`, cache `tsr_cache/ix_etf/`): 237 filings from 131 registrants matched 1,135 of the 1,367 series, 854 of them with a non-zero gap.
+- Many ETFs show their own tracking index as the additional one.
+- Flows: `tsr_cache/flows_etf.parquet`, same rules, clipped to the main panel's winsor bounds.
+- F4 uses the ETF series whose name lacks INDEX (1,094).
 
 ## 9. Robustness (reported, does not decide the stop)
 
@@ -230,6 +232,7 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 - **Counts for coverage and semiannual exposure** (`results/tsr_coverage.json`, `results/tsr_semiannual_check.json`). No values were read.
 - **Flow-validation work:** the N-PORT panel validation, which used turnover only.
 
+- **ETF-named series (F4), 2026-12-09:** index rows and filing dates as for the main universe, and flow row counts only: 1,367 series, 762 of 93,646 rows dropped as errors (above 100% of assets). No ETF flow statistics were computed.
 - **Size check (2026-12-09):** 100 regressions of flows on permuted gaps around fake events in 2020-01 to 2022-12. Only the rejection rate, the spread of beta and the mean se were read.
 
 **Not seen:**

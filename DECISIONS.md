@@ -358,3 +358,9 @@ Where the project stands, so no agent has to rediscover it.
 - Numbers: synthetic beta 0.10 recovered as 0.099 (se 0.013, CLEAR EFFECT); null p 0.54 (bootstrap 0.51); planted pre-trend and placebo both caught; synthetic size 7.5%. Real blind size check (100 fake-event runs in 2020-2022, gaps permuted within cohort-style, seed 20261209): rejection 4% (pass, 2 to 8%), beta sd 0.0081 vs mean se 0.0087. Sample: 3,480 active series with a computable gap (2,350 non-zero).
 - Open: SSRN hand search; ETF-named reports for F4 not fetched; sign-off on section 14 choices; then BINDING commit and one real run.
 - Beads/issues: cme-lkt, issue #15.
+
+## 2026-12-09 sumedh-agent: ETF-named reports fetched for falsification F4 (idea 1, no real run)
+- Changed (branch `sumedh-agent/tsr-etf`, stacked on `sumedh-agent/tsr-estimator`): `tsr/fetch.py --etf` (separate target list and cache, `tsr_cache/ix_etf/`), `tsr/flows.py` (ETF flow panel with the same rules and the main panel's bounds), `tsr/estimate.py` (series table includes ETF series; F4 runs on ETF series without INDEX in the name), draft F4 text and blindness log, README.
+- Numbers: 237 ETF filings, 131 registrants, 1,135 of 1,367 ETF-named series matched (854 with a non-zero gap). ETF flow rows: 93,646, of which 762 dropped as errors. Non-ETF flow panel, its recorded check and the size check are unchanged byte for byte.
+- Open: SSRN hand search; sign-off on section 14; BINDING commit and one real run.
+- Beads/issues: cme-ci6 (done), cme-lkt, issue #15.

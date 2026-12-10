@@ -14,7 +14,7 @@ Universe: the 4,617 non-ETF equity series (tsr_cache/targets.csv), every month o
 panel; nothing is split by report date, cohort or gap.
 
 Run from the repo root:  python tsr/flows.py
-Outputs: tsr_cache/flows.parquet (gitignored), results/tsr_flow_panel_check.json
+Outputs: tsr_cache/flows.parquet and flows_etf.parquet (gitignored), results/tsr_flow_panel_check.json
 """
 import json
 from pathlib import Path
@@ -26,8 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "tsr_cache"
 
 
-def build():
-    t = pd.read_csv(CACHE / "targets.csv", dtype={"cik": str})
+def build(targets="targets.csv"):
+    t = pd.read_csv(CACHE / targets, dtype={"cik": str})
     r = pd.read_parquet(ROOT / "nport_panel_data" / "reports.parquet")
     r = r[r.series_id.isin(set(t.SERIES_ID))].sort_values(["series_id", "report_date", "filing_date"])
     r = r.drop_duplicates(["series_id", "report_date"], keep="last")
@@ -85,6 +85,15 @@ def main():
            "ar1_resid": ar1, "icc_resid_within_registrant_month": icc,
            "series_per_registrant_mean": float(p.groupby("registrant").series_id.nunique().mean()),
            "note": "whole panel, no alignment to report dates, cohorts or gaps"}
+    if (CACHE / "targets_etf.csv").exists():   # F4: ETF-named series, same rules, the main panel's bounds
+        e = build("targets_etf.csv")
+        bad_e = e.flow_pct.abs() > 100
+        e = e[~bad_e].copy()
+        e["flow"] = e.flow_pct.clip(lo, hi)
+        e.to_parquet(CACHE / "flows_etf.parquet")
+        out["etf_named"] = {"series": int(e.series_id.nunique()), "rows": int(len(e)),
+                            "rows_dropped_abs_over_100pct": int(bad_e.sum()),
+                            "note": "same rules; clipped to the main panel's winsor bounds; no event alignment"}
     (ROOT / "results" / "tsr_flow_panel_check.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
