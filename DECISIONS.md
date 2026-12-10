@@ -340,3 +340,9 @@ Where the project stands, so no agent has to rediscover it.
 - Blindness note: 4,477 rows that some filers (mostly Fidelity) tagged with an index axis were share-class returns; they entered one draft gate 3 computation before a filter was added, were never inspected row by row, and are purged.
 - Open: SSRN hand search for idea 1 (the remaining gate before a pre-registration); optional check of gate 2 against pre-rule prospectus benchmarks; team decision (cme-x59).
 - Beads/issues: cme-lkt, cme-x59, issue #15.
+
+## 2026-12-09 sumedh-agent: pre-registration drafted for idea 1 (tailored shareholder reports), DRAFT for sign-off
+- Changed: new `docs/tsr/PREREGISTRATION.md` (branch `sumedh-agent/tsr-prereg`, stacked on `sumedh-agent/tsr-gates`). No script or number changed; no flow, holding or fund return read in event time.
+- Design: within cohort (FYE month) and style, funds with different gaps (old benchmark minus broad index 1-year return, index data only) compared before and after the month their first annual report under the rule was filed; outcome monthly net flow % of assets; beta on Post x Gap, two-sided; prior-year placebo and leads decide the stop with the positive control (flow-performance slope) and the no-December check; SESOI 0.02% of assets per month per point of gap (choice); size check on fake 2020-2022 events.
+- Open: SSRN hand search (novelty gate); semiannual report content [CHECK]; data steps (line-graph index values, flow panel and whole-panel check, MDE); sign-off by Sanjay and Sumedh on issue #15 on the [CHOICE] items.
+- Beads/issues: cme-lkt, cme-x59, issue #15.
