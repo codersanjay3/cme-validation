@@ -49,7 +49,10 @@ The manager channel (portfolios move toward the broad index) is secondary (secti
   1. First report filed more than 4 months after the fiscal year-end (5 series).
   2. Net assets below $10M at the last report before the event window (counted before any flow is read).
   3. Fewer than 4 months of flows in the pre window or 3 in the post window.
-- **Gap sample:** series whose report shows both a broad and an additional index with 1-year returns (2,362 at the gate count). Series that show only a broad index have gap = 0 and stay in the sample.
+- **Gap sample:** series whose report shows both a broad and an additional index with 1-year returns. Series that show only a broad index have gap = 0 and stay in the sample.
+  - In `tsr/estimate.py` (`series_table`): 3,480 active series have a computable gap, 2,350 of them non-zero and 1,130 broad-only at 0.
+  - Another 362 show an additional index without a matching 1-year row, so they have no gap and are left out.
+  - The window and net-asset rules of this section apply on top.
 - **[CHOICE] gap for series with several indexes:** the first broad index and the first additional index, in document order (proposed). The alternative is the additional index closest to the fund's style.
 - **Cohorts:** fiscal year-end (FYE) month. Matched active series per cohort:
 
@@ -131,6 +134,8 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 **F3. Funds that show only a broad index (reported, does not decide the stop).** Within this group the gap is 0 for every fund, so their report changes no comparison. Report their post-event flow change against same-cohort, same-style gap-sample funds with a gap near 0.
 
 **F4. ETF-named series (reported).** ETF investors mostly do not receive annual reports by mail. The same estimate on the 1,367 ETF-named equity series should give a smaller beta.
+- Their reports are not fetched yet (`tsr/fetch.py` targets non-ETF series only).
+- If they are not fetched before the real run, F4 is reported as not available.
 
 ## 9. Robustness (reported, does not decide the stop)
 
@@ -190,9 +195,17 @@ Flows respond to the fund's own past performance; the flow-performance relation 
    - Report whole-panel flow distributions with no event alignment. **Done, recorded in section 13.**
    - Fill in section 11. **Done.**
 2. **Code:** write the estimator and test it on a synthetic panel with a known beta, a pre-trend and a placebo, as for the lame-duck test.
+   **Done 2026-12-09** (`tsr/estimate.py`, `tsr/test_estimate.py`). The regression engine is `lameduck/estimate.py` `fit`, unchanged. Results:
+   - beta 0.10 recovered as 0.099 (se 0.013), and the verdict is CLEAR EFFECT;
+   - a null panel gives p 0.54, and the bootstrap p 0.51 agrees;
+   - a planted pre-trend fails the leads test;
+   - a planted prior-year effect fails the placebo;
+   - synthetic size 7.5% (40 runs).
 3. **Size check, no real event:**
    - Run the full pipeline 100 times on fake events in 2020 to 2022, using real cohort timing and gaps permuted within cohort and style (seed 20261209). These months are outside every window used in sections 6 and 8.
    - Rejection at 5% must be between 2% and 8%. Otherwise fix the inference and log a deviation.
+   - **Done 2026-12-09** (`results/tsr_size_check.json`): rejection 4% (pass).
+   - The sd of beta across runs is 0.0081 against a mean standard error of 0.0087, so the errors are well calibrated. This implies an MDE of about 0.024, consistent with section 11.
 4. **Sign-off:** both authors approve this text on issue #15, and it is committed as BINDING.
 5. **One real run.** Outputs are committed unchanged with the pre-registration hash.
 6. **Results:** `docs/tsr/RESULTS.md` reports every quantity in sections 6 to 10, whatever they show.
@@ -216,6 +229,8 @@ Flows respond to the fund's own past performance; the flow-performance relation 
   - residual sd 4.42%, autocorrelation 0.26, within registrant-month correlation 0.21.
 - **Counts for coverage and semiannual exposure** (`results/tsr_coverage.json`, `results/tsr_semiannual_check.json`). No values were read.
 - **Flow-validation work:** the N-PORT panel validation, which used turnover only.
+
+- **Size check (2026-12-09):** 100 regressions of flows on permuted gaps around fake events in 2020-01 to 2022-12. Only the rejection rate, the spread of beta and the mean se were read.
 
 **Not seen:**
 - Any flow, holding or fund return aligned to a tailored report date, or split by gap.

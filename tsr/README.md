@@ -16,6 +16,8 @@ Before any pre-registration, four count gates must pass. Gate 1 (cohort sizes) i
 | `flows.py` | Monthly flow panel with the pre-registered data rules, and a whole-panel check with no event alignment | `tsr_cache/flows.parquet`, `results/tsr_flow_panel_check.json` |
 | `power.py` | Minimum detectable beta for `docs/tsr/PREREGISTRATION.md` section 11 | `results/tsr_power.json` |
 | `coverage.py` | Placebo line-graph coverage and semiannual exposure counts | `results/tsr_coverage.json` |
+| `estimate.py` | Pre-registered estimates: `size` runs the blind size check; `real --prereg <commit>` refuses unless that commit's pre-registration is BINDING | `results/tsr_size_check.json`, `results/tsr_estimate.json` |
+| `test_estimate.py` | Synthetic panels with a known beta, null, pre-trend, placebo, size and sign-off guard (about 10 s) | stdout |
 
 Run from the repo root (with `SEC_CONTACT_EMAIL` set, about 6 SEC requests a second, resumable):
 

@@ -352,3 +352,9 @@ Where the project stands, so no agent has to rediscover it.
 - Numbers (whole panel, no alignment to report dates): flow panel 4,616 series, 0.25% rows dropped as errors, residual sd 4.42% of assets per month, autocorrelation 0.26, within registrant-month correlation 0.21. MDE for beta 0.025 to 0.027 (1.3 x the proposed SESOI of 0.02), design effect 1.09. Placebo F1 coverage 1,819 of 2,362 gap series (77%). Semiannual reports: 6 of 37 sampled carry the comparison; 392 of 1,589 series showed index rows in a semiannual report before their first annual one, so the event definition becomes a sign-off choice (R8, R9).
 - Open: SSRN hand search; estimator code with a synthetic test; size check on fake 2020-2022 events; sign-off. One semiannual header failed (SEC 502, registrant 887340).
 - Beads/issues: cme-lkt, issue #15.
+
+## 2026-12-09 sumedh-agent: idea 1 estimator, synthetic tests and blind size check (no real run)
+- Changed (branch `sumedh-agent/tsr-estimator`, stacked on `sumedh-agent/tsr-data`): new `tsr/estimate.py` (main, positive control, prior-year placebo, leads, robustness R1/R3/R8/R9, wild bootstrap, verdict per section 10; `real` mode refuses unless the pre-registration is BINDING), `tsr/test_estimate.py`, `results/tsr_size_check.json`; draft sections 3, 8, 12, 13 updated. Regression engine reused unchanged from `lameduck/estimate.py`.
+- Numbers: synthetic beta 0.10 recovered as 0.099 (se 0.013, CLEAR EFFECT); null p 0.54 (bootstrap 0.51); planted pre-trend and placebo both caught; synthetic size 7.5%. Real blind size check (100 fake-event runs in 2020-2022, gaps permuted within cohort-style, seed 20261209): rejection 4% (pass, 2 to 8%), beta sd 0.0081 vs mean se 0.0087. Sample: 3,480 active series with a computable gap (2,350 non-zero).
+- Open: SSRN hand search; ETF-named reports for F4 not fetched; sign-off on section 14 choices; then BINDING commit and one real run.
+- Beads/issues: cme-lkt, issue #15.
