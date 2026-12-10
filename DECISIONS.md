@@ -365,3 +365,11 @@ Where the project stands, so no agent has to rediscover it.
 - Conclusion: unchanged and stronger. Once price drift is removed, horizon diversity is unrelated to VIX.
 - Open: LaTeX not compiled; `overleaf_upload/` is stale; Sanjay's sign-off on PR #28.
 - Beads/issues: cme-2bc, issues #1, #5, #30, PR #28.
+
+## 2026-12-10 sumedh-agent: static LaTeX check and a rebuilt Overleaf folder
+- Changed (branch `sumedh-agent/paper-fix-review`, PR #28): new `scripts/check_tex.py` (figures exist, every ref has a label, labels unique, every citation has a bibitem and every bibitem is cited, environments nest, braces balance, highlights at most 85 characters; em dashes reported as a warning) and `scripts/build_overleaf.py` (runs the check, then rebuilds `overleaf_upload/` from the current source: the .tex, the 7 included figures under `figures/`, and `highlights.txt` generated from the .tex). `REPRODUCE.md` gains a section listing the agreed-label scripts in run order.
+- Numbers: none changed.
+- Result: the current paper passes every structural check. The old `overleaf_upload/` was an earlier draft (old highlights with r = -0.526 and 1.29x, three uncited bibitems, missing fig5, asset_class_comparison and drift_check); it is replaced.
+- Warning left for Sanjay: 35 em dashes in the paper prose (from the original text; my edits removed two and added none). The project rule names presentations and scripts, so I did not rewrite them; say if the paper should follow it too.
+- Open: still not compiled with a real TeX engine (none on this machine; upload `overleaf_upload/` to Overleaf or install tectonic). Sanjay's sign-off on PR #28.
+- Beads/issues: cme-2bc, PR #28.
