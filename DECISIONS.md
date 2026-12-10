@@ -382,3 +382,10 @@ Where the project stands, so no agent has to rediscover it.
 - **Not done:** the LaTeX is not compiled and `scripts/check_tex.py` does not run on this machine's Python 3.9. PR #25 is merged to main only after Sanjay builds `overleaf_upload/` and reads the result.
 - **Idea 1 (tailored shareholder reports, PR #29 and #32):** approved to continue as a cheap pre-registered test, same rules as lame-duck. Section 14 items 1 to 5 accepted as proposed (net flow as % of assets, window -6 to +5, first broad and first additional index gap, smallest effect 0.02% of assets per month per point of gap, registrant clusters). Gate: a person does the SSRN hand search first; nothing is committed as BINDING or run before that is logged on issue #15.
 - Open: the SSRN search; compile the paper; Professor Chalmers.
+
+## 2026-12-10 sumedh-agent: check_tex.py runs on Python 3.9; causal_identification.py no longer sends the contact email to FRED
+- Changed (branch `sumedh-agent/paper-fixups`, PR into `sanjay-agent/paper-fix`): `scripts/check_tex.py` (a nested f-string needed Python 3.12; Sanjay reported it on issue #15); `causal_identification.py` now sends a generic User-Agent to FRED instead of SEC_CONTACT_EMAIL; `scripts/rerun_tdi_consumers.py` drops the substitution that did the same.
+- Numbers: none changed. `rerun_tdi_consumers.py agreed` and `as_stored` were rerun after the change. Granger, VAR, OLS and 2SLS output is identical apart from the date line, and r(TL, TDI) is 0.081 both times. SPY-based columns differ in the sixth decimal (live Yahoo data), so the committed outputs were kept.
+- Checked: every other script that reads SEC_CONTACT_EMAIL sends it only to sec.gov hosts. Every script in the repo, and in tsr/, lameduck/ and ideas3/ on the idea-1 branches, byte-compiles on Python 3.9.6.
+- Open: LaTeX compile by Sanjay, then #25 to main.
+- Beads/issues: cme-2bc, issue #15, PR #25.

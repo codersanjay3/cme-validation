@@ -66,8 +66,8 @@ for m in re.finditer(r"\\(begin|end)\{([^}]+)\}", src):
     if kind == "begin":
         stack.append((env, m.start()))
     elif not stack or stack[-1][0] != env:
-        problems.append(f"line {lineno(m.start())}: \\end{{{env}}} does not match "
-                        f"{'\\\\begin{' + stack[-1][0] + '} at line ' + str(lineno(stack[-1][1])) if stack else 'nothing open'}")
+        opened = ("\\begin{" + stack[-1][0] + "} at line " + str(lineno(stack[-1][1]))) if stack else "nothing open"
+        problems.append(f"line {lineno(m.start())}: \\end{{{env}}} does not match {opened}")
     else:
         stack.pop()
 for env, pos in stack:

@@ -120,7 +120,8 @@ for idx, val in spy_ret.items():
 print('Fetching EPU from FRED...')
 try:
     url = 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=USEPUINDXM'
-    req = urllib.request.Request(url, headers={'User-Agent': 'research ' + os.environ.get('SEC_CONTACT_EMAIL', 'set-SEC_CONTACT_EMAIL')})
+    # FRED needs no contact address; never send SEC_CONTACT_EMAIL to a non-SEC host
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (research script)'})
     with urllib.request.urlopen(req, timeout=20, context=ctx) as r:
         epu_text = r.read().decode()
     epu_rows = [line.split(',') for line in epu_text.strip().split('\n')[1:]]

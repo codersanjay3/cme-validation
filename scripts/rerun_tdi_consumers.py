@@ -12,9 +12,8 @@ hard-code another machine's folder), and saves what it prints:
                               (Granger, VAR, OLS with SPY and EPU controls, 2SLS)
   empirical_tl.py          -> results/tdi_agreed/empirical_tl.txt (+ csv, figure)
 
-One more substitution, for privacy: causal_identification.py puts SEC_CONTACT_EMAIL in
-its User-Agent when it downloads the EPU index from FRED. FRED is not the SEC and needs
-no contact address, so the runner sends a generic User-Agent instead.
+For privacy, causal_identification.py itself now sends a generic User-Agent to FRED
+(it used to send SEC_CONTACT_EMAIL); the runner also unsets SEC_CONTACT_EMAIL.
 
 Needs network for SPY (Yahoo Finance, via yfinance) and EPU (FRED), as the originals do.
 Run from the repo root:  python scripts/rerun_tdi_consumers.py [agreed|as_stored]
@@ -58,11 +57,7 @@ def main():
     os.environ.pop("SEC_CONTACT_EMAIL", None)
     OUTDIR.mkdir(parents=True, exist_ok=True)
     run("outlier_sensitivity.py", [(OLD, str(AGREED))])
-    run("causal_identification.py", [
-        (OLD, str(AGREED)),
-        ("headers={'User-Agent': 'research ' + os.environ.get('SEC_CONTACT_EMAIL', 'set-SEC_CONTACT_EMAIL')}",
-         "headers={'User-Agent': 'Mozilla/5.0 (research script)'}"),
-    ])
+    run("causal_identification.py", [(OLD, str(AGREED))])
     run("empirical_tl.py", [
         ('tdi_path: str = "empirical_tdi_results.csv"', f'tdi_path: str = "{AGREED}"'),
         ('"figures/empirical_tl.png"', f'"results/tdi_{MODE}/empirical_tl.png"'),
