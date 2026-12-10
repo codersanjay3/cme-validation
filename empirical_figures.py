@@ -27,9 +27,11 @@ from pathlib import Path
 
 # ── Load data ─────────────────────────────────────────────────────────────────
 
-CSV   = Path("/Users/sanjaysubramania/cme_validation/empirical_tdi_results.csv")
-CACHE = Path("/Users/sanjaysubramania/cme_validation/edgar_cache")
-OUT   = Path("/Users/sanjaysubramania/cme_validation/figures/empirical_tdi_validation.png")
+import sys
+ROOT  = Path(__file__).resolve().parent
+# Input series (default: the agreed-label series, issues #1 and #5) and output figure.
+CSV   = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "empirical_tdi_results_agreed.csv"
+OUT   = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "figures" / "empirical_tdi_validation.png"
 
 df = pd.read_csv(CSV)
 # Drop outlier 2013Q2 (only 9 institutions — too sparse) and any with n < 50
@@ -118,13 +120,15 @@ def shade_region(ax, label_start, label_end, color, text, text_y=0.95):
                 style="italic", zorder=5)
 
 # Key annotations
+# Values are read from the series, not typed in (the old labels carried the 2022Q4
+# unit artefact, TDI=1.021; on corrected units 2022Q4 is an ordinary quarter).
 events = {
-    "2020Q1": ("Covid crash\n TDI=1.550", "below"),
-    "2022Q2": ("Rate hike\n TDI=1.676", "below"),
-    "2022Q4": ("2022Q4 outlier\n TDI=1.021", "below"),
-    "2017Q4": ("Bull peak\n TDI=1.971", "above"),
-    "2024Q1": ("AI rally\n TDI=1.980", "above"),
+    "2020Q1": ("Covid crash", "below"),
+    "2022Q2": ("Rate hike", "below"),
+    "2017Q4": ("Bull peak", "above"),
+    "2024Q1": ("AI rally", "above"),
 }
+events = {q: (f"{name}\n TDI={tdi[labels.index(q)]:.3f}", pos) for q, (name, pos) in events.items() if q in labels}
 for ql, (txt, pos) in events.items():
     if ql not in labels:
         continue
@@ -258,7 +262,7 @@ for lag, r, p in zip(lags, xcorrs, xcorr_ps):
                  f"{r:.2f}*", ha="center", fontsize=7,
                  va="bottom" if r > 0 else "top", fontweight="bold")
 
-axC.set_xlabel("Lag (quarters, positive = VIX leads TDI)", fontsize=8.5)
+axC.set_xlabel("Lag k (quarters): r(TDI[t], VIX[t+k]); positive = TDI leads VIX", fontsize=8.5)
 axC.set_ylabel("Pearson r", fontsize=9)
 axC.set_xticks(lags)
 axC.set_xticklabels([f"{l:+d}Q" for l in lags], fontsize=7.5)
@@ -267,8 +271,8 @@ axC.legend(fontsize=7.5, loc="lower right")
 axC.set_title("C   Cross-Correlation: TDI ~ VIX", fontsize=10, fontweight="bold", loc="left")
 
 # Annotation
-axC.text(-3.8, -0.58, "← TDI leads", fontsize=7, color=GREY, style="italic")
-axC.text( 0.2, -0.58,  "VIX leads →", fontsize=7, color=GREY, style="italic")
+axC.text(-3.8, -0.58, "← VIX leads", fontsize=7, color=GREY, style="italic")
+axC.text( 0.2, -0.58,  "TDI leads →", fontsize=7, color=GREY, style="italic")
 
 # ══════════════════════════════════════════════════════════════════════════════
 # Panel D — TDI distribution over time (violin / box by VIX regime)
@@ -331,8 +335,8 @@ axD.text(2, 2.12, f"One-way ANOVA: F={f_stat:.1f}, p={p_anova:.4f}",
 
 fig.suptitle(
     "Empirical Validation of Chronotypic Market Ecology\n"
-    r"SEC 13-F Institutional Holdings  $\cdot$  Top 150 Filers  $\cdot$  2013 Q1 – 2024 Q3  $\cdot$  "
-    f"$r_{{\\mathrm{{TDI,VIX}}}}={r_main:.3f}$, $p={p_main:.4f}$, $n={n_q}$ quarters",
+    rf"SEC 13-F Institutional Holdings  $\cdot$  Top 150 Filers  $\cdot$  {labels[0][:4]} Q{labels[0][5]} – {labels[-1][:4]} Q{labels[-1][5]}  $\cdot$  "
+    f"$r_{{\\mathrm{{TDI,VIX}}}}={r_main:.3f}$, $p{('<0.0001' if p_main < 1e-4 else '=' + format(p_main, '.4f'))}$, $n={n_q}$ quarters",
     fontsize=10, fontweight="bold", y=0.97,
 )
 

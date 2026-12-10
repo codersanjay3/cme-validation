@@ -87,3 +87,20 @@ Set `numpy.random.seed(s)` before each `CMESimulation()` call for exact replicat
 
 Order: `empirical_tdi.py` (holdings cache) -> `price_adjusted_tdi.py` -> `map_cusips.py` -> `stock_prices.py` -> `stock_level_test.py`.
 Compile the paper locally with `tectonic cme_frl_submission.tex`.
+
+## Paper numbers on the agreed 13F unit labels (Dec 2026)
+
+The paper now uses the agreed unit labels (`results/unit_labels_agreed.csv`, issues #1 and #5). Each script first reproduces the old stored numbers with the as-stored units, then reports the corrected ones. Run from the repo root with `edgar_cache/` in place.
+
+| File | Purpose | Output |
+|------|---------|--------|
+| `scripts/paper_stock_level_numbers.py` | Stock-level paragraph (seed 7) | `results/paper_stock_level_numbers.json` |
+| `scripts/paper_tdi_agreed.py` | TDI series and TDI-VIX statistics | `results/paper_tdi_agreed.json`, `results/empirical_tdi_results_agreed.csv` |
+| `scripts/rerun_tdi_consumers.py agreed` | Granger, IV, controls and TL on the agreed series (`as_stored` reproduces the old ones) | `results/tdi_agreed/`, `results/tdi_as_stored/` |
+| `empirical_figures.py` | TDI validation figure | `figures/empirical_tdi_validation.png` |
+| `scripts/paper_drift_agreed.py` | Price-drift check, block bootstrap (seed 20261210) | `results/paper_drift_agreed.json`, `.csv` |
+| `make_drift_figure.py` | Price-drift figure from the agreed series | `figures/drift_check.png` |
+| `scripts/check_tex.py` | Static checks of the paper source (figures, refs, citations, environments, braces, highlight length) | stdout, exit code |
+| `scripts/build_overleaf.py` | Rebuild `overleaf_upload/` (runs `check_tex.py` first) | `overleaf_upload/` |
+
+Order: `paper_tdi_agreed.py` -> `rerun_tdi_consumers.py agreed` -> `empirical_figures.py`; `paper_drift_agreed.py` -> `make_drift_figure.py`; then `build_overleaf.py`.
