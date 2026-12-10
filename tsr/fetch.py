@@ -176,13 +176,21 @@ def number(el):
 
 
 def parse_ixbrl(html_bytes):
+    rows, classes, _ = parse_ixbrl_full(html_bytes)
+    return rows, classes
+
+
+def parse_ixbrl_full(html_bytes):
+    """Index rows of the average annual return table, the share classes in document order,
+    and index rows of the line graph (oef:AcctVal: growth of a fixed investment at each
+    plotted date). Fund rows are never kept in either table."""
     root = etree.fromstring(html_bytes, etree.XMLParser(recover=True, huge_tree=True))
     ctx = {}
     for c in root.iter(XBRLI + "context"):
         dims = {m.get("dimension"): m.text for m in c.iter(XDI + "explicitMember")}
         st, en, inst = (c.find(f".//{XBRLI}{k}") for k in ("startDate", "endDate", "instant"))
         ctx[c.get("id")] = (dims, st.text if st is not None else None, (en if en is not None else inst).text)
-    rows, current, classes = [], None, []
+    rows, lines, current, classes = [], [], None, []
     for el in root.iter(IX + "nonFraction", IX + "nonNumeric"):
         dims, st, en = ctx.get(el.get("contextRef"), ({}, None, None))
         if "oef:ClassAxis" in dims:
@@ -191,17 +199,56 @@ def parse_ixbrl(html_bytes):
             if current not in classes:
                 classes.append(current)
             continue   # fund facts: never kept
-        if el.get("name") != "oef:AvgAnnlRtrPct" or len(dims) != 1:
+        if el.get("name") not in ("oef:AvgAnnlRtrPct", "oef:AcctVal") or len(dims) != 1:
             continue
         (axis, member), = dims.items()
         if axis not in INDEX_AXES:
             continue
         row = {"class": current, "axis": INDEX_AXES[axis], "member": member, "name": row_name(el), "start": st, "end": en}
         if is_fund_row(row):
-            continue   # a fund's own return under an index axis: never kept
+            continue   # a fund's own figure under an index axis: never kept
         row["value"] = number(el)
-        rows.append(row)
-    return rows, classes
+        (rows if el.get("name") == "oef:AvgAnnlRtrPct" else lines).append(row)
+    return rows, classes, lines
+
+
+def extras(s):
+    """For each cached annual report: add its line-graph index rows, and flag which target
+    series had index rows in the latest semiannual report (N-CSRS) filed between the
+    compliance date and that annual report. Counts and index data only."""
+    files = sorted((CACHE / "ix").glob("*.json"))
+    for k, f in enumerate(files):
+        j = json.loads(f.read_text())
+        if "line_rows" in j and "prior_semiannual" in j:
+            continue
+        if "line_rows" not in j:
+            raw = get(s, f"https://www.sec.gov/Archives/edgar/data/{j['cik']}/{j['acc'].replace('-', '')}/{j['doc']}",
+                      binary=True)
+            j["line_rows"] = parse_ixbrl_full(raw)[2] if raw else None
+        sub = json.loads((CACHE / "sub" / f"{j['cik']}.json").read_text())["filings"]["recent"]
+        semi = [i for i, form in enumerate(sub["form"]) if form == "N-CSRS" and "2024-07-25" <= sub["filingDate"][i] < j["filed"]]
+        prior = None
+        if semi:
+            i = semi[0]   # newest first: the latest one before the annual report
+            sf = {"acc": sub["accessionNumber"][i], "filed": sub["filingDate"][i], "doc": sub["primaryDocument"][i],
+                  "cik": j["cik"]}
+            ser = header(s, sf)
+            overlap = {sid: cl for sid, cl in ser.items() if sid in j["target_series"]}
+            flagged = []
+            if overlap:
+                raw = get(s, f"https://www.sec.gov/Archives/edgar/data/{j['cik']}/{sf['acc'].replace('-', '')}/{sf['doc']}",
+                          binary=True)
+                srows = parse_ixbrl(raw)[0] if raw else []
+                have = {r["class"] for r in srows}
+                flagged = sorted(sid for sid, cl in overlap.items() if have & set(cl))
+            prior = {"acc": sf["acc"], "filed": sf["filed"], "series_overlap": sorted(overlap),
+                     "series_with_index_rows": flagged}
+        j["prior_semiannual"] = prior
+        f.write_text(json.dumps(j))
+        if k % 100 == 0:
+            print(f"extras {k}/{len(files)}", flush=True)
+    (CACHE / "failed.json").write_text(json.dumps(FAILED, indent=1))
+    print(f"extras done; {len(FAILED)} URLs failed", flush=True)
 
 
 def main():
@@ -209,7 +256,11 @@ def main():
     ap.add_argument("--nport-cache", default=str(ROOT / "nport_cache"))
     ap.add_argument("--limit", type=int, default=0, help="only the first N registrants (testing)")
     ap.add_argument("--purge", action="store_true", help="drop fund rows from cached files (no network)")
+    ap.add_argument("--extras", action="store_true", help="add line-graph index rows and prior semiannual flags")
     a = ap.parse_args()
+    if a.extras:
+        extras(session())
+        return
     if a.purge:
         n = 0
         for f in sorted((CACHE / "ix").glob("*.json")):

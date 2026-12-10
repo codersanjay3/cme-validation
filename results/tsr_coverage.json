@@ -1,0 +1,10 @@
+{
+ "script": "tsr/coverage.py",
+ "active_series_matched": 3973,
+ "gap_series": 2362,
+ "gap_series_with_line_graph_for_both_indexes": 1909,
+ "gap_series_with_values_at_E_minus_1_and_2_years": 1819,
+ "placebo_share_of_gap_series": 0.7701100762066045,
+ "semiannual_report_before_annual_series": 1589,
+ "semiannual_report_showed_index_rows_series": 392
+}

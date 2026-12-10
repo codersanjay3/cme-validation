@@ -37,6 +37,7 @@ DOC = b"""<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ix="http://www.xbrl.o
 <tr><td>S&amp;P 500 Index</td><td><ix:nonFraction name="oef:AvgAnnlRtrPct" contextRef="b1" scale="-2">25.02</ix:nonFraction></td></tr>
 <tr><td>Class A (incl. 5.75% sales charge)</td><td><ix:nonFraction name="oef:AvgAnnlRtrPct" contextRef="f1" scale="-2">88.8</ix:nonFraction></td></tr>
 <tr><td>Russell 2000 Value Index</td><td><ix:nonFraction name="oef:AvgAnnlRtrPct" contextRef="a1" scale="-2" sign="-">1.5</ix:nonFraction></td></tr></table>
+<table><tr><td>2024-12-31</td><td><ix:nonFraction name="oef:AcctVal" contextRef="b1">12502</ix:nonFraction></td><td><ix:nonFraction name="oef:AcctVal" contextRef="f1">77777</ix:nonFraction></td><td><ix:nonFraction name="oef:AcctVal" contextRef="cA">66666</ix:nonFraction></td></tr></table>
 <p><ix:nonNumeric name="oef:ClassName" contextRef="cB">Class B</ix:nonNumeric></p>
 <table><tr><td>S&amp;P 500 Index</td><td><ix:nonFraction name="oef:AvgAnnlRtrPct" contextRef="b1" scale="-2">25.02</ix:nonFraction></td></tr></table>
 </body></html>"""
@@ -52,7 +53,10 @@ def test_parse():
     assert abs(a[0]["value"] - 0.2502) < 1e-12 and abs(a[1]["value"] + 0.015) < 1e-12
     b = [r for r in rows if r["class"] == "C000000002"]
     assert len(b) == 1 and b[0]["axis"] == "broad"
-    print("parser: classes assigned, names read, scale and sign applied, fund return not kept")
+    _, _, lines = fetch.parse_ixbrl_full(DOC)
+    assert [(l["axis"], l["value"]) for l in lines] == [("broad", 12502.0)], lines
+    print("parser: classes assigned, names read, scale and sign applied, fund return not kept;")
+    print("        line graph keeps the index value only (fund lines dropped)")
 
 
 if __name__ == "__main__":

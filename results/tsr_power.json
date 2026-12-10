@@ -1,0 +1,34 @@
+{
+ "script": "tsr/power.py",
+ "inputs": {
+  "resid_sd_pct": 4.420293271765003,
+  "ar1": 0.2583747501864654,
+  "icc_flow": 0.2093871725957472,
+  "window_months": 6,
+  "sesoi": 0.02
+ },
+ "gap_sample_only": {
+  "series": 2189,
+  "registrants": 476,
+  "sd_gap_within_cell_pp": 7.466785906704513,
+  "icc_gap_within_registrant": 0.11955675001687997,
+  "series_per_registrant": 4.598739495798319,
+  "deff": 1.0900895844419556,
+  "ar1_inflation": 1.5402379192717854,
+  "se_beta": 0.009465833860205003,
+  "mde_beta": 0.026504334808574007,
+  "mde_over_sesoi": 1.3252167404287003
+ },
+ "gap_sample_plus_broad_only_at_zero": {
+  "series": 3331,
+  "registrants": 642,
+  "sd_gap_within_cell_pp": 6.325424245669884,
+  "icc_gap_within_registrant": 0.107220341522496,
+  "series_per_registrant": 5.188473520249222,
+  "deff": 1.094033593482673,
+  "ar1_inflation": 1.5402379192717854,
+  "se_beta": 0.00907450023197745,
+  "mde_beta": 0.025408600649536858,
+  "mde_over_sesoi": 1.270430032476843
+ }
+}

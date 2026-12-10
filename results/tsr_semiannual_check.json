@@ -1,0 +1,341 @@
+{
+ "filings_checked": 37,
+ "with_avg_annual_return_facts": 6,
+ "with_index_axis": 6,
+ "with_line_graph": 4,
+ "filings": [
+  {
+   "cik": "1000249",
+   "acc": "0001104659-24-097191",
+   "filed": "2024-09-05",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1013881",
+   "acc": "0001193125-25-049469",
+   "filed": "2025-03-07",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "102757",
+   "acc": "0001193125-24-215958",
+   "filed": "2024-09-09",
+   "avg_annual_return_facts": 18,
+   "index_axis_contexts": 468,
+   "line_graph_facts": 678,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1040612",
+   "acc": "0001753926-25-001062",
+   "filed": "2025-07-03",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "105563",
+   "acc": "0001104659-25-071829",
+   "filed": "2025-07-30",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1097293",
+   "acc": "0001193125-25-019804",
+   "filed": "2025-02-04",
+   "avg_annual_return_facts": 56,
+   "index_axis_contexts": 8,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1123460",
+   "acc": "0001580642-25-004840",
+   "filed": "2025-08-05",
+   "avg_annual_return_facts": 8,
+   "index_axis_contexts": 15,
+   "line_graph_facts": 22,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1196878",
+   "acc": "0001413042-24-000688",
+   "filed": "2024-09-04",
+   "avg_annual_return_facts": 27,
+   "index_axis_contexts": 84,
+   "line_graph_facts": 99,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1293210",
+   "acc": "0001293210-25-000008",
+   "filed": "2025-03-28",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1329954",
+   "acc": "0000898430-24-001092",
+   "filed": "2024-11-19",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1380175",
+   "acc": "0001145549-25-045907",
+   "filed": "2025-07-07",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1444822",
+   "acc": "0001981158-25-000012",
+   "filed": "2025-05-22",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1505064",
+   "acc": "0001133228-25-007749",
+   "filed": "2025-07-30",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1548609",
+   "acc": "0001133228-25-002417",
+   "filed": "2025-03-10",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1597389",
+   "acc": "0001171200-25-000037",
+   "filed": "2025-03-05",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1699360",
+   "acc": "0000898430-24-001673",
+   "filed": "2024-12-26",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "1848758",
+   "acc": "0001133228-25-001000",
+   "filed": "2025-02-06",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "217087",
+   "acc": "0001398344-25-017448",
+   "filed": "2025-09-03",
+   "avg_annual_return_facts": 32,
+   "index_axis_contexts": 380,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "313212",
+   "acc": "0001193125-25-144344",
+   "filed": "2025-06-23",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "35341",
+   "acc": "0000035341-24-000058",
+   "filed": "2024-09-20",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "44201",
+   "acc": "0001145549-25-028552",
+   "filed": "2025-04-30",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "707823",
+   "acc": "0000707823-25-000081",
+   "filed": "2025-07-23",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "723455",
+   "acc": "0001398344-25-011131",
+   "filed": "2025-06-03",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "746687",
+   "acc": "0001193125-25-190801",
+   "filed": "2025-08-28",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "772129",
+   "acc": "0001193125-24-253061",
+   "filed": "2024-11-07",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "793597",
+   "acc": "0000088053-24-000906",
+   "filed": "2024-09-06",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "803191",
+   "acc": "0001193125-25-096954",
+   "filed": "2025-04-25",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "811161",
+   "acc": "0001145549-25-053266",
+   "filed": "2025-08-25",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "819930",
+   "acc": "0001193125-25-184829",
+   "filed": "2025-08-21",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "832574",
+   "acc": "0001133228-25-005889",
+   "filed": "2025-06-02",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "857114",
+   "acc": "0000857114-25-000006",
+   "filed": "2025-06-30",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "88048",
+   "acc": "0000088053-24-000896",
+   "filed": "2024-09-06",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "889284",
+   "acc": "0001398344-25-011431",
+   "filed": "2025-06-06",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "894024",
+   "acc": "0001193125-25-184878",
+   "filed": "2025-08-21",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "916488",
+   "acc": "0001133228-25-004650",
+   "filed": "2025-04-29",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "923459",
+   "acc": "0001999371-24-011567",
+   "filed": "2024-09-06",
+   "avg_annual_return_facts": 64,
+   "index_axis_contexts": 92,
+   "line_graph_facts": 44,
+   "is_semiannual_report": true
+  },
+  {
+   "cik": "932471",
+   "acc": "0001104659-25-054806",
+   "filed": "2025-05-30",
+   "avg_annual_return_facts": 0,
+   "index_axis_contexts": 0,
+   "line_graph_facts": 0,
+   "is_semiannual_report": true
+  }
+ ]
+}

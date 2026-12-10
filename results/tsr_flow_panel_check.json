@@ -1,0 +1,32 @@
+{
+ "script": "tsr/flows.py",
+ "universe_series": 4616,
+ "months": [
+  "2019-08",
+  "2026-07"
+ ],
+ "rows_before_rules": 349433,
+ "rows_dropped_abs_over_100pct": 862,
+ "share_dropped": 0.0024668534454387538,
+ "winsor_bounds_pct": [
+  -12.148052659572722,
+  27.95686931500545
+ ],
+ "flow_pct_percentiles": {
+  "0.01": -12.147324149553546,
+  "0.05": -3.641396460864778,
+  "0.25": -0.9951724646239706,
+  "0.5": -0.04749088980297658,
+  "0.75": 2.0635757428564006,
+  "0.95": 10.092528203174721,
+  "0.99": 27.95686816976643
+ },
+ "mean": 1.1585298460725815,
+ "sd": 5.117827619600992,
+ "sd_within_series": 4.621401132192731,
+ "sd_resid_series_and_month_fe": 4.420293271765003,
+ "ar1_resid": 0.2583747501864654,
+ "icc_resid_within_registrant_month": 0.2093871725957472,
+ "series_per_registrant_mean": 5.846835443037975,
+ "note": "whole panel, no alignment to report dates, cohorts or gaps"
+}
