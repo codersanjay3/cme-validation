@@ -18,7 +18,7 @@ The SEC's tailored shareholder report rule (adopted October 2022, compliance 202
 
 **Question:** when the first new report reaches shareholders, do flows respond to the gap?
 
-- **H-attention (investors read the displayed comparison):** after the first report, monthly net flows fall more for funds with a more negative gap, so beta > 0 in section 6. This follows Sensoy (2009) and Mullally and Rossi (2025): investors respond to the benchmark they are shown. The closest prior work is the SEC staff study that informed the rule, "Understanding Investment Quality and Performance Benchmarks" (January 2022, https://www.sec.gov/files/performance-benchmarks-2022-01.pdf). It is a randomized experiment in which investors' choices responded to the benchmark disclosed. This design tests that prediction in the field, on the actual rollout.
+- **H-attention (investors read the displayed comparison):** after the first report, monthly net flows fall more for funds with a more negative gap, so beta > 0 in section 6. This follows Sensoy (2009) and Mullally and Rossi (2025): investors respond to the benchmark they are shown. The closest prior work is the SEC staff study that informed the rule: Chin, Cook, Dhar and coauthors, "How do Consumers Understand Investment Quality? The Role of Performance Benchmarks", SEC Office of the Investor Advocate Working Paper 2022-01, April 2022 (https://www.sec.gov/files/performance-benchmarks-2022-01.pdf; the PDF's metadata title is "Understanding Investment Quality and Performance Benchmarks"). It combines market data with a large online behavioral experiment (run with RAND and Ipsos, interviews in October and November 2021) in which investors' evaluations and choices responded to the benchmark shown. This design tests that prediction in the field, on the actual rollout.
 - **H-null (investors ignore the report or already compared with the market):** beta = 0.
 - **Test:** H0, beta = 0, **two-sided**.
 
@@ -197,7 +197,7 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 0. **Novelty gate:** hand search of SSRN for "tailored shareholder report" and "broad-based index", plus NBER and the 2026 AFA, WFA and EFA programs. Record what was found. If an existing paper answers the question, stop.
    - **Web check, 2026-12-09 (sumedh-agent; not a substitute for the SSRN hand search):** five extended and standard web searches for evaluations of the rule, studies of benchmark disclosure and flows, and 2025 to 2026 working papers. No study evaluating the rule's effect on flows or portfolios was found.
    - **Found:**
-     - the SEC staff experiment above (pre-rule, lab-style);
+     - the SEC staff experiment above (pre-rule, an online experiment on mock shareholder reports);
      - an ICI survey (ICI Viewpoints, 2025-11-21, https://www.ici.org/ici-viewpoints/what-the-tailored-shareholder-report-rules-get-right-and-what-they-miss): more than 90% of surveyed fund complexes, over 2,000 funds, adopted a new broad-based index to comply and kept their previous index too. That agrees with gate 2;
      - SEC staff guidance (ADI 2024-14);
      - compliance guides.

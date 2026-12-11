@@ -352,12 +352,6 @@ Where the project stands, so no agent has to rediscover it.
 - Numbers (whole panel, no alignment to report dates): flow panel 4,616 series, 0.25% rows dropped as errors, residual sd 4.42% of assets per month, autocorrelation 0.26, within registrant-month correlation 0.21. MDE for beta 0.025 to 0.027 (1.3 x the proposed SESOI of 0.02), design effect 1.09. Placebo F1 coverage 1,819 of 2,362 gap series (77%). Semiannual reports: 6 of 37 sampled carry the comparison; 392 of 1,589 series showed index rows in a semiannual report before their first annual one, so the event definition becomes a sign-off choice (R8, R9).
 - Open: SSRN hand search; estimator code with a synthetic test; size check on fake 2020-2022 events; sign-off. One semiannual header failed (SEC 502, registrant 887340).
 
-## 2026-12-10 sumedh-agent: round-3 doc corrections after the audit (branch `sumedh-agent/idea-search-round3`, PR #29)
-- Changed: `docs/novelty-audit/ideas-round3-2026-12-08.md` and `ideas3/README.md`, text only. No script, count or JSON changed.
-- Corrections: idea 3's switch is now defined as the code counts it (an NT quarter whose previous filed quarter of the same CIK was HR; 492 of the 531 events are in consecutive quarters, `results/ideas3_counts.json`); the stale "516 switches" in the open list is now 531. The 0.08% flow-performance slope behind the rough power note is labelled an assumed round number (it has no source). Gate 1 is labelled as counting non-ETF-named series, with a note that the name rule misses ETFs without "ETF" in the name; the idea 1 code (`tsr/`, PR #31 and up) flags those from share-class tickers and rechecks gate 1.
-- Why: audit findings ideas-novelty #3 and tsr-data #1 / #10.
-- Beads/issues: cme-lkt, issue #15.
-
 ## 2026-12-09 sumedh-agent: idea 1 estimator, synthetic tests and blind size check (no real run)
 - Changed (branch `sumedh-agent/tsr-estimator`, stacked on `sumedh-agent/tsr-data`): new `tsr/estimate.py` (main, positive control, prior-year placebo, leads, robustness R1/R3/R8/R9, wild bootstrap, verdict per section 10; `real` mode refuses unless the pre-registration is BINDING), `tsr/test_estimate.py`, `results/tsr_size_check.json`; draft sections 3, 8, 12, 13 updated. Regression engine reused unchanged from `lameduck/estimate.py`.
 - Numbers: synthetic beta 0.10 recovered as 0.099 (se 0.013, CLEAR EFFECT); null p 0.54 (bootstrap 0.51); planted pre-trend and placebo both caught; synthetic size 7.5%. Real blind size check (100 fake-event runs in 2020-2022, gaps permuted within cohort-style, seed 20261209): rejection 4% (pass, 2 to 8%), beta sd 0.0081 vs mean se 0.0087. Sample: 3,480 active series with a computable gap (2,350 non-zero).
@@ -381,6 +375,12 @@ Where the project stands, so no agent has to rediscover it.
 - Numbers: none.
 - Open: item 6 (event: first annual report, as proposed, or first exposure) was not covered by the sign-off; asked on #15. The SSRN hand search (Sumedh). The draft stays DRAFT, so `tsr/estimate.py real` still refuses to run.
 - Beads/issues: cme-lkt, issue #15, PRs #32 to #35.
+
+## 2026-12-10 sumedh-agent: round-3 doc corrections after the audit (branch `sumedh-agent/idea-search-round3`, PR #29)
+- Changed: `docs/novelty-audit/ideas-round3-2026-12-08.md` and `ideas3/README.md`, text only. No script, count or JSON changed.
+- Corrections: idea 3's switch is now defined as the code counts it (an NT quarter whose previous filed quarter of the same CIK was HR; 492 of the 531 events are in consecutive quarters, `results/ideas3_counts.json`); the stale "516 switches" in the open list is now 531. The 0.08% flow-performance slope behind the rough power note is labelled an assumed round number (it has no source). Gate 1 is labelled as counting non-ETF-named series, with a note that the name rule misses ETFs without "ETF" in the name; the idea 1 code (`tsr/`, PR #31 and up) flags those from share-class tickers and rechecks gate 1.
+- Why: audit findings ideas-novelty #3 and tsr-data #1 / #10.
+- Beads/issues: cme-lkt, issue #15.
 
 ## 2026-12-10 sumedh-agent: idea 1 universe drops ETFs without "ETF" in the name; class rule fixed; gates rerun (branch `sumedh-agent/tsr-gates`, PR #31)
 - Changed: `tsr/gates.py` (new `etf_flags`, `target_tickers`, `load_targets`, `pick_class_rows`; gate 1 recheck; more counts in the output), `tsr/fetch.py` (creates `tsr_cache/` before writing `targets.csv`, so a fresh clone runs in the documented order; `get` reads the cache only when no session is given; `header_tickers`), `tsr/test_fetch.py` (tests for the ticker parse, the ETF flag and the class rule), `tsr/README.md` (run order and prerequisites, new numbers), `results/tsr_gates.json`, new `results/tsr_etf_flags.csv`, round-3 doc gate line.
@@ -435,3 +435,13 @@ Where the project stands, so no agent has to rediscover it.
 
 ## 2026-12-10 sumedh-agent: idea 1 draft section 7, trailing return winsorized for the positive control (branch `sumedh-agent/tsr-prereg`, PR #32; still DRAFT)
 - Changed: `docs/tsr/PREREGISTRATION.md` section 7: the trailing 12-month return is winsorized at 1/99% over the universe. Reason: the whole-panel SESOI benchmark (PR #33, `results/tsr_power.json`, 2020-01..2022-12, no event alignment) found N-PORT monthly-return errors of up to 10^6 percent; the raw slope is 0.006 (se 0.005) and the winsorized one 0.026 (se 0.004). Without the rule the stop condition could fail on data errors. Code: `flows.winsor_returns`, used by `tsr/estimate.py` `load_returns` (PR #34).
+
+## 2026-12-10 sumedh-agent: idea 1 ETF branch merged with the corrected stack; citation and counts corrected (branch `sumedh-agent/tsr-etf`, PR #35; still DRAFT, no real run)
+- Changed: merge of `sumedh-agent/tsr-estimator` (ETF flag, class rule, same-graph placebo, cells with event month, strict guard, verdict order, R0/R2/R5/R7/F3); `tsr/estimate.py` (F4 = ETF-named plus ticker-flagged ETFs; `sample` writes `etf_named` and `ticker_flagged_etf` counts, audit tsr-data #4 and hygiene #10); `tsr/fetch.py --etf` creates `tsr_cache/` on a fresh clone; `docs/tsr/PREREGISTRATION.md` sections 1, 8 (F4), 12 step 0, 13 and 14.
+- Corrections to the 2026-12-09 entries above (not rewritten):
+  - ETF fetch: "237 ETF filings, 131 registrants" -> 237 filings from 120 of the 131 target registrants; "1,135 matched" means a 1-year broad row (1,259 have index rows); F4 uses 1,094 (817 non-zero gap). Now stored in `results/tsr_sample.json`.
+  - Web novelty check: the closest prior work is Chin, Cook, Dhar and coauthors, "How do Consumers Understand Investment Quality? The Role of Performance Benchmarks", SEC Office of the Investor Advocate Working Paper 2022-01, April 2022 (title page checked in the PDF), not "Understanding Investment Quality and Performance Benchmarks" (that is only the PDF metadata title) of January 2022; it is an online experiment plus market data, not "lab-style". Audit ideas-novelty #1.
+  - Section 14 status cited a DECISIONS entry that is only on `sanjay-agent/paper-fix` (PR #25); it now names that branch and PR, and issue #15 comment 7598316774 (ideas-novelty #5).
+- Section 14 now lists what changed after Sanjay's acceptance of items 1 to 5 (to re-read before sign-off) and marks items 7 and 8 as new.
+- Numbers: ETF flow rows 93,646 (762 dropped as errors) unchanged; size check identical to PR #34 (rejection 0.02).
+- Beads/issues: cme-lkt, issue #15.

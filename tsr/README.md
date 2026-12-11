@@ -128,3 +128,6 @@ index axis (members like `C000016598_NoLoadClassMember_1YRMember`).
   clusters): flow on the lagged trailing 12-month return, 0.026% of assets per point
   (se 0.004) with the return winsorized at 1% and 99%; 0.006 (se 0.005) raw, where a few
   N-PORT return errors dominate.
+- **ETF series for F4** (`results/tsr_sample.json`): ETF-named, 237 filings from 120 of the 131
+  target registrants, 1,135 of 1,367 series with a 1-year broad row, 1,094 without INDEX in the
+  name (817 with a non-zero gap); ticker-flagged, 123 kept without INDEX (116 non-zero gap).
