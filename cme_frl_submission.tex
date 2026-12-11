@@ -106,7 +106,7 @@ its sign.
 \item Homophily cuts simulated volatility 1.31$\times$ and fragmentation 14.25$\times$
 \item 13F data: like-horizon institutions co-hold more ($\hat{\kappa}_h = 0.097$)
 \item TDI--VIX correlation is a price-drift artefact; it vanishes with share turnover
-\item Clustered holder horizons go with higher volatility only cross-sectionally
+\item Clustered holder horizons: higher volatility only across stocks
 \end{highlights}
 
 %% -------------------------------------------------------
@@ -450,11 +450,11 @@ is about 206 days (30 seeds), the mean HFT shift is more modest
 \label{sec:sim}
 
 Table~\ref{tab:types} gives the four stylised agent types.
-The type shares (15/25/40/20\% of agents) are illustrative, chosen to give a
+The type shares (15, 25, 40 and 20\% of agents) are illustrative, chosen to give a
 mutual-fund-dominated mix with a minority of very short-horizon traders; they
 are not estimated from data, and Section~\ref{sec:asset} varies the mix.
-Pension funds are characterised as the longest-horizon agents ($\tau \in
-[400,\,2000]$~days), reflecting their buy-and-hold mandates and legal
+Pension funds are characterised as the longest-horizon agents
+($\tau$ from 400 to 2000~days), reflecting their buy-and-hold mandates and legal
 requirements that distinguish them from mutual funds in both incentive
 structure and portfolio behaviour \citep{delguercio2002}.
 
@@ -585,15 +585,15 @@ The key implication is that the long-run destabilising channel is not
 confined to high homophily: even weak temporal clustering is sufficient
 to drive substantial horizon compression.
 
-Temporal Liquidity shows no statistically reliable dependence on $\kappa_h$
-(Fig.~\ref{fig:TLsweep}): a Kruskal--Wallis test on $\log\mathrm{TL}$ across the nine plotted
+In Fig.~\ref{fig:TLsweep}, Temporal Liquidity shows no statistically reliable
+dependence on $\kappa_h$: a Kruskal--Wallis test on $\log\mathrm{TL}$ across the nine plotted
 values of $\kappa_h$ (30 seeds each) gives $H = 8.86$, $p = 0.35$ ($p = 0.90$ across all 25
 values), and a quadratic in $\kappa_h$ with seed effects finds no inverted U ($p = 0.73$).
 Median TL stays between $1.6\times10^4$ and $2.4\times10^4$; the mean is dominated by
 single-seed outliers and its argmax moves with the seed set.
 The simulation therefore identifies no liquidity-maximising level of homophily, while
-adaptation pressure remains substantial at every level ($\Delta\mathrm{TDI} = -0.295$
-at $\kappa_h = 3.0$).
+adaptation pressure remains substantial at every level
+(at $\kappa_h = 3.0$, $\Delta\mathrm{TDI} = -0.295$).
 
 \begin{figure}[htbp]
   \centering
@@ -873,8 +873,8 @@ Hypothesis: lower dispersion should predict higher next-quarter realized
 volatility.
 The sample is 63{,}197 stock-quarters covering 1{,}699 stocks over 48 quarters
 (2013~Q3--2025~Q4; 2024~Q4 is missing from the holdings data, so 2024~Q4 and
-2025~Q1 have no horizon estimates)
-(prices from Yahoo Finance for tickers mapped through OpenFIGI; delisted
+2025~Q1 have no horizon estimates;
+prices from Yahoo Finance for tickers mapped through OpenFIGI; delisted
 stocks are missing, so the sample is survivors only).
 Controls are the ownership-weighted mean holder horizon, the number of
 holders, holder concentration, the value held by the panel, and the stock's
