@@ -45,14 +45,15 @@ From `results/tsr_gates.json`:
   letters; 53 of them are Vanguard index funds with an ETF share class), and 5 have no ticker
   but sit in an ETF-only trust (WisdomTree, FlexShares). 132 of the 222 are active by the
   name screen (Select Sector SPDRs, ProShares, WisdomTree, First Trust AlphaDEX and others).
-  The universe is the other 4,395 series.
+  The universe is the other 4,394 series (one row of `targets.csv` has no series id and is
+  dropped).
 - **Gate 1 recheck:** 6 non-December FYE months still have at least 150 series (Mar, May,
   Jun, Aug, Sep, Oct), also among active series; 6 are needed. July falls to 148 (136
   active), so the gate now passes with no margin.
-- **Coverage:** 3,997 of the 4,395 series (91%), and 3,714 of the 4,088 active ones, were
+- **Coverage:** 3,997 of the 4,394 series (91%), and 3,714 of the 4,087 active ones, were
   matched to their first annual report under the rule with index rows. The 1,235 N-CSR
   filings parsed come from 764 registrants (of 788 target registrants before the ETF flag;
-  771 after it); the matched series come from 721 of them.
+  770 after it); the matched series come from 721 of them.
 
 | Gate | Value | Needed |
 |---|---|---|
