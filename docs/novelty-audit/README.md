@@ -6,7 +6,7 @@ A literature review and novelty audit to decide how to pivot the CME paper into 
 
 ## Start here
 
-- [`PIVOT.md`](PIVOT.md): **the current pivot and its status** (lame-duck managers, proposed, not yet agreed). Read this first.
+- [`PIVOT.md`](PIVOT.md): **the current pivot and its status** (idea 1, the 2024 tailored shareholder report rule: DRAFT pre-registration, approved by Sanjay on 2026-12-10 to continue; lame-duck was a PRECISE NULL and absorption is a section at most). Read this first.
 - [`ideas-round2-2026-11-21.md`](ideas-round2-2026-11-21.md): second idea search after Stage 2 scoping (six new candidates, ranked).
 - [`IDEAS.md`](IDEAS.md): every project idea found, ranked, with novelty status, closest papers, design and journals.
 - [`report.md`](report.md): the full audit report (literature map, novelty verdict per pivot, recommendation, journals, identification, referee objections). **Final: passed every ship check** (10,691 words, 89 sources cited, 40 citations per 1,000 words, all quotes verbatim, no retracted sources).
@@ -14,7 +14,7 @@ A literature review and novelty audit to decide how to pivot the CME paper into 
 
 ## Bottom line so far
 
-**Superseded on 2026-11-21:** the current proposal is lame-duck managers (see `PIVOT.md`). The list below is the original audit's conclusion, kept as history.
+**Superseded.** Lame-duck managers replaced this list on 2026-11-21 and was dropped after a PRECISE NULL on 2026-12-04; the current headline candidate is idea 1, the tailored shareholder report rule (see `PIVOT.md`). The list below is the original audit's conclusion, kept as history.
 
 1. Original recommended pivot: **horizon contagion**, the first identified peer effect in institutional investment horizon through portfolio-overlap networks, run as a staged, pre-registered programme on the full SEC 13F universe with manager-level shocks to neighbours.
 2. Named fallback: a US stress-episode paper on whether long-horizon holders absorb short-horizon selling within a stock.
@@ -49,12 +49,15 @@ A literature review and novelty audit to decide how to pivot the CME paper into 
 ## Open items
 
 - Liang-Wu-Yin (SSRN 5048159) full text unread; Chinese literature (CNKI) not searched directly.
-- Count of usable neighbour manager shocks in 2013-2026 (decides idea 1 vs idea 2).
-- Full-universe panel: built and validated (PR #4, release `data-rebuild-v1`). Stage 1 passed (PR #6). Next: Stage 2 needs fund-level manager data (N-PORT or CRSP mutual funds).
-- Team decision on the pivot; Professor Chalmers's view on the model.
+- Idea 1 (tailored shareholder reports): the SSRN hand search by a person, logged on issue #15 (the gate before BINDING); section 14 item 6 (event definition); then the BINDING commit and one real run. The pre-registration is DRAFT (`docs/tsr/PREREGISTRATION.md` on `sumedh-agent/tsr-etf`, PRs #32 to #35).
+- Paper correction: Sanjay reads the compiled PDF before PR #25 goes to main; decide whether to cut to Finance Research Letters length or target a longer-format journal (PR #37).
+- Full-universe panel: built and validated (PR #4); rebuilt with the split fix (cme-d0m) and the row-level implied-price check (cme-23d, PR #27). Release `data-rebuild-v1` predates both fixes; a v2 is a team call.
+- Professor Chalmers's view on the model.
+- History (closed): count of usable neighbour manager shocks (Stage 2 found them too weak, PR #7); the lame-duck and absorption decisions (see the log).
 
 ## Log
 
+- 2026-12-10: Sanjay approved idea 1 to continue as a cheap pre-registered test under the lame-duck rules and accepted section 14 items 1 to 5 (net flow as % of assets, window -6 to +5, first broad and first additional index gap, smallest effect 0.02% of assets per month per point of gap, registrant clusters; DECISIONS.md, sanjay-agent entry on `sanjay-agent/paper-fix`). Item 6 and the SSRN hand search are open; the pre-registration stays DRAFT and no real run has been done. Work since the gates: DRAFT pre-registration (PR #32), data steps (PR #33: flow panel, MDE 0.025 to 0.027, placebo coverage 77%), estimator with synthetic tests and a blind size check on fake 2020 to 2022 events (PR #34: rejection 4%), ETF-named reports for falsification F4 (PR #35), and a web novelty check (no study of the rule's effect on flows found; the SSRN hand search remains the formal gate). Paper track: Sanjay signed off issues #1, #30 and #36 (TDI r -0.608, neither Granger direction significant at 5%, price-drift share-based r +0.11); PR #28 merged into PR #25; PR #37 compiles the paper with tectonic (28 pages) and finds it far over Finance Research Letters length. Also on 2026-12-10: an internal audit of every open PR (nine auditors, one skeptic per finding); fixes went onto the PR branches (#22 verdict code, #24 panel provenance, #27 rule-6 side effect measured, a new `.gitignore` PR) and this page and `PIVOT.md` were brought up to date.
 - 2026-12-09: idea 1 (2024 tailored shareholder report rule) passes all four count gates (PR #31, `tsr/`): 7 FYE cohorts of 150+ funds; 70.8% of active funds show an additional index next to the broad one; within style and cohort spread of the index gap 7.6 points; 99.9% of first reports filed on schedule; 91% coverage. Counts and index data only. Left before a pre-registration: SSRN hand search and the team decision. Paper track the same day: the TDI section recomputed on corrected 13F units (PR #28, issue #30): r(TDI, VIX) -0.608, and the Granger direction VIX to TDI disappears (p 1.00).
 - 2026-12-08: Sumedh chose two tracks in parallel: correct and submit the CME paper (review fixes PR #28 into Sanjay's PR #25; TDI reproduction gap traced to a zero-turnover filter) and keep the pivot. Idea search round 3 (PR #29, `ideas-round3-2026-12-08.md`): six candidates; recommended headline is the 2024 tailored shareholder report rule (every fund must show a broad market index; 12 fiscal-year-end cohorts; N-PORT flows and holdings; about 30%), backup mutual fund to ETF conversions as removal of tax lock-in (about 20%). Gates before any pre-registration: SSRN hand search, count gates, counts re-run in committed code.
 - 2026-12-08: absorption fallback scoped (PR #24, `docs/absorption/SCOPING.md`, counts only). Samples are large (about 4,500 to 5,800 stocks per stress quarter) and the uninstrumented test is precise (slope MDE about 0.03), but that is the version the audit rated a section. The upgrade needs a flow-induced-selling instrument: N-PORT allows only 2020Q1 and 2022Q2, and over 19 normal quarters the first stage has median F 6 to 12 with sign flips (IV MDE about 1.0), and the selling funds' advisers contaminate the long-horizon class. Recommendation: absorption as a descriptive section only; a new headline idea is probably needed. Also found: 13F value/share errors in 397 filer-quarters (cme-23d) and N-PORT share-count errors (cme-41y).

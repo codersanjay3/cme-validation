@@ -320,3 +320,10 @@ Where the project stands, so no agent has to rediscover it.
 - Checked: no change to `cme_frl_submission.tex` or any paper number; no file over 1 MB added; no keys or personal addresses added (only the `you@example.com` placeholder).
 - Status after merge: lame-duck pre-registration is still DRAFT on main. It becomes BINDING only by the commit described on issue #15; the real run has not happened.
 - Open: real run needs the N-PORT panel (`nport_panel_data/`, 28 zips about 11 GB from SEC, built with `SEC_CONTACT_EMAIL`), which is not on this machine; paper-correction PR (issue #5 and #1 numbers) not yet written; bead sync conflict; Professor Chalmers's view.
+
+## 2026-12-10 sumedh-agent: novelty-audit status pages brought up to date (docs only)
+- Changed: `docs/novelty-audit/PIVOT.md` (status 2026-12-10; a status table for idea 1, lame-duck, absorption and the paper correction; updates for 2026-12-09 and 2026-12-10; the lame-duck block relabelled as history, PRECISE NULL; four rows added to the history table; every linked file not on this branch now names its branch and PR). `docs/novelty-audit/README.md` ("Start here", "Bottom line" superseded line, open items, a 2026-12-10 log entry).
+- Numbers: none changed. Facts taken from DECISIONS.md on `sanjay-agent/paper-fix` (Sanjay's 2026-12-10 sign-offs) and `sumedh-agent/tsr-etf` (idea 1 entries of 2026-12-09 and 2026-12-10).
+- Why: audit findings ideas-novelty #0 and hygiene #6: both pages still said lame-duck was the current, not yet agreed proposal and that idea 1 was not agreed by Sanjay.
+- Open: idea 1 SSRN hand search and section 14 item 6 (issue #15).
+- Beads/issues: cme-x59, cme-lkt, issue #15.
