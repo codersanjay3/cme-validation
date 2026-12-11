@@ -2,8 +2,10 @@
 placebo_seed_check.py: how unusual is the seed-7 placebo in stock_level_test.py?
 
 Loads the agreed unit labels (results/unit_labels_agreed.csv, from
-scripts/diagnose_unit_labels.py), runs stock_level_test.py once on them (unchanged
-apart from ROOT, the unit normalisation and the output), then repeats only the
+scripts/diagnose_unit_labels.py) and the holder horizons recomputed on agreed labels
+(edgar_cache/tau_by_inst_quarter_agreed.json, from scripts/paper_drift_agreed.py; share-based
+x with the price-confirmed split rule), runs stock_level_test.py once on them (unchanged
+apart from ROOT, the unit normalisation, the horizon file and the output), then repeats only the
 placebo (tau shuffled across institutions within quarter, Fama-MacBeth on log
 next-quarter realized volatility) for seeds 0..N-1 (default 500), plus seed 7.
 
@@ -29,8 +31,11 @@ src = (ROOT / "stock_level_test.py").read_text()
 src = re.sub(r'ROOT = Path\("[^"]+"\)', f"ROOT = Path({str(ROOT)!r})", src)
 load = 'db = json.load(open(ROOT / "edgar_cache" / "holdings_db.json"))'
 dump = 'json.dump(results, open(ROOT / "stock_level_results.json", "w"), indent=1)'
-assert load in src and dump in src
+taus_line = 'taus = json.load(open(ROOT / "tau_by_inst_quarter.json"))'
+assert load in src and dump in src and taus_line in src
 src = src.replace(load, load + "\ndb = __fix__(db)").replace(dump, "RESULTS_OUT.update(results)")
+# horizons on the same agreed labels (written by scripts/paper_drift_agreed.py)
+src = src.replace(taus_line, 'taus = json.load(open(ROOT / "edgar_cache" / "tau_by_inst_quarter_agreed.json"))')
 out = {}
 ns = {"__name__": "__placebo__", "RESULTS_OUT": out, "__fix__": fix}
 exec(compile(src, "stock_level_test_placebo", "exec"), ns)
@@ -47,6 +52,9 @@ res = {"seeds": N, "seed7_fm_t": t7, "script_placebo_fm_t": out["placebo"]["fm_t
        "mean": float(ts.mean()), "sd": float(ts.std()), "quantiles": {q: float(np.quantile(ts, q)) for q in (0.005, 0.025, 0.5, 0.975, 0.995)},
        "share_abs_t_above_1.96": float(np.mean(np.abs(ts) > 1.96)),
        "share_t_at_or_below_seed7": float(np.mean(ts <= t7)),
+       "real_fm_t": out["x:lrv_next"]["fm_t"],
+       "share_t_at_or_below_real_fm_t": float(np.mean(ts <= out["x:lrv_next"]["fm_t"])),
+       "horizons": "edgar_cache/tau_by_inst_quarter_agreed.json",
        "x_twoway_beta": out["x:twoway"]["beta"], "x_twoway_t": out["x:twoway"]["t"]}
 (ROOT / "results").mkdir(exist_ok=True)
 json.dump(res, open(ROOT / "results" / "placebo_seed_check.json", "w"), indent=1)
