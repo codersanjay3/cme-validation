@@ -51,6 +51,7 @@ The manager channel (portfolios move toward the broad index) is secondary (secti
   3. Fewer than 4 months of flows in the pre window or 3 in the post window.
 - **Gap sample:** series whose report shows both a broad and an additional index with 1-year returns (2,253 at the gate count). Series that show only a broad index have gap = 0 and stay in the sample.
 - **[CHOICE] series with no broad-axis row:** 341 matched active series tag every index, the broad one included, under the additional axis (`results/tsr_gates.json`). They have no computable gap. Proposed: leave them out (as the code does). The alternative is to treat the first index in document order as the broad one, after hand-checking about 20 such filings.
+- **Counts after the code's rules** (`results/tsr_sample.json`, written by `tsr/estimate.py sample`, index data and dates only, 2026-12-10): of the 3,714 matched active series, 3,364 are kept, 2,241 with a non-zero gap, 1,111 broad-only at gap 0 and 12 with a gap of exactly 0 against an additional index. Left out: 341 with no broad-axis row (the [CHOICE] below), 4 with a broad row but no 1-year broad return, 5 filed more than 4 months after the fiscal year-end (exclusion 1). The window and net-asset rules apply on top. (The 2026-12-09 text said 3,480 kept and that 362 "show an additional index without a matching 1-year row"; the reason was wrong: they had no broad-axis row or no 1-year broad row.)
 - **[CHOICE] gap for series with several indexes:** the first broad index and the first additional index, in document order (proposed). The alternative is the additional index closest to the fund's style.
 - **Cohorts:** fiscal year-end (FYE) month. Matched active series per cohort:
 
@@ -133,6 +134,7 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 **F3. Funds that show only a broad index (reported, does not decide the stop).** Within this group the gap is 0 for every fund, so their report changes no comparison. Report their post-event flow change against gap-sample funds in the same section 6 cells with a gap near 0, defined as |gap| < 1 point: the coefficient on Post x BroadOnly in the section 6 model on those two groups.
 
 **F4. ETF series (reported).** ETF investors mostly do not receive annual reports by mail. The same estimate on the ETF equity series (the 1,367 ETF-named ones and the 222 flagged from tickers, section 3) should give a smaller beta.
+- On this branch only the 222 ticker-flagged ETFs (cached in `tsr_cache/ix/`) have reports; the ETF-named ones come with `fetch.py --etf` (PR #35). Whatever is not fetched before the real run is reported as not available.
 
 ## 9. Robustness (reported, does not decide the stop)
 
@@ -196,9 +198,20 @@ Flows respond to the fund's own past performance; the flow-performance relation 
    - Report whole-panel flow distributions with no event alignment. **Done, recorded in section 13.**
    - Fill in section 11. **Done.**
 2. **Code:** write the estimator and test it on a synthetic panel with a known beta, a pre-trend and a placebo, as for the lame-duck test.
+   **Done 2026-12-09, redone 2026-12-10** with the section 6 cells, every section 8 and 9 estimate (R4 dropped), the section 10 verdict order and the strict sign-off guard (`tsr/estimate.py`, `tsr/test_estimate.py`). The regression engine is `lameduck/estimate.py` `fit`, unchanged. Results (seeded synthetic panels):
+   - beta 0.10 recovered as 0.098 (se 0.013), and the verdict is CLEAR EFFECT;
+   - a null panel gives p 0.30, and the bootstrap p 0.26 agrees;
+   - a planted pre-trend fails the leads test; a planted prior-year effect fails the placebo;
+   - R0, R2, R5 and R7 recover the planted beta; F3 finds no effect at gap 0; the F2 path has months -5 to +5;
+   - a failed or missing positive control gives STOP CONDITION FAILED (positive control) before any beta label;
+   - the guard refuses draft, qualified ("not yet", "pending", "once ...") or duplicated status lines, unknown or non-ancestor commits, and any uncommitted or later change to this file;
+   - synthetic size 0% in 40 runs (2026-12-09, cohort-by-style cells: 7.5%).
 3. **Size check, no real event:**
    - Run the full pipeline 100 times on fake events in 2020 to 2022, using real cohort timing and gaps permuted within cohort and style (seed 20261209). These months are outside every window used in sections 6 and 8.
    - Rejection at 5% must be between 2% and 8%. Otherwise fix the inference and log a deviation.
+   - **Done 2026-12-10** (`results/tsr_size_check.json`, seed 20261209, ETF-flagged universe, section 6 cells, fake events moved back by whole years per cohort so a cohort's real spread of filing months is kept): rejection 2% (pass, at the lower edge).
+   - The sd of beta across runs is 0.0080 against a mean standard error of 0.0091, so the errors are slightly conservative (ratio 1.13). This implies an MDE of about 0.025, consistent with section 11.
+   - (2026-12-09, cohort-by-style cells, fake events in one year per cohort, before the ETF flag: rejection 4%, sd 0.0081, mean se 0.0087.)
 4. **Sign-off:** both authors approve this text on issue #15, and it is committed as BINDING.
 5. **One real run.** Outputs are committed unchanged with the pre-registration hash.
 6. **Results:** `docs/tsr/RESULTS.md` reports every quantity in sections 6 to 10, whatever they show.
@@ -223,6 +236,8 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 - **Whole-panel flow-performance slope, 2020-01 to 2022-12** (SESOI benchmark, section 10): fund returns and flows in the size-check span, no report-date alignment, no gap.
 - **Counts for coverage and semiannual exposure** (`results/tsr_coverage.json`, `results/tsr_semiannual_check.json`). No values were read.
 - **Flow-validation work:** the N-PORT panel validation, which used turnover only.
+
+- **Size check (2026-12-09, rerun 2026-12-10):** 100 regressions of flows on permuted gaps around fake events in 2020-01 to 2022-12. Only the rejection rate, the spread of beta and the mean se were read.
 
 **Not seen:**
 - Any flow, holding or fund return aligned to a tailored report date, or split by gap.
