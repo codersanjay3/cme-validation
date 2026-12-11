@@ -91,11 +91,12 @@ Hypothesis suggests, although the within-stock effect is small, not significant 
 An empirical Temporal Liquidity proxy from SPY quarterly returns is
 negatively correlated with VIX ($r = -0.392$, $n = 45$), but this is largely
 mechanical because the proxy contains return volatility.
-A simulated cross-asset-class sweep finds the CME mechanism strongest in
-long-horizon-dominated bond markets (TL, $p = 0.039$) and nearly
-inert in short-horizon-dominated FX markets (all $p > 0.90$), implying
-that chronotype composition governs the magnitude
-of the stability--fragmentation effect in the model.
+A simulated sweep over three investor mixes finds that homophily lowers
+volatility and fragmentation in every mix, most in a short-horizon-dominated
+FX-like mix (volatility $1.43\times$, TMFI $61\times$) and least, for
+volatility, in a long-horizon-dominated bond-like mix ($1.20\times$), so
+chronotype composition changes the size of the effect in the model but not
+its sign.
 \end{abstract}
 
 %% -------------------------------------------------------
@@ -620,44 +621,50 @@ is also one in which horizon diversity erodes substantially over time.
 \subsection{Asset-class chronotype composition modulates the CME mechanism}
 \label{sec:asset}
 
-To test whether the stability--fragmentation dynamics vary systematically
-with chronotype composition, we replicate the $\kappa_h$ sweep under three alternative agent mixes calibrated
+To test whether the stability--fragmentation dynamics vary with chronotype
+composition, we rerun the $\kappa_h$ sweep under three agent mixes calibrated
 to distinct asset classes: a \emph{bond market} dominated by long-horizon
 institutions (45\% mutual-fund, 40\% pension-fund chronotypes),
 an \emph{equity market} using the baseline calibration,
 and an \emph{FX/derivatives market} dominated by short-horizon agents
 (40\% HFT, 35\% hedge-fund chronotypes).
-Each configuration runs $n = 10$ seeds at each of 25 equally spaced
-$\kappa_h \in [0,6]$ values; all other parameters are held at their
-baseline values.
+Only the type counts change ($n = 80$ in every mix); the type-level $\tau$
+distributions and all other parameters are held at their baseline values.
+Each configuration runs the same 30 seeds as the baseline sweep at each of 25
+equally spaced $\kappa_h \in [0,6]$ values, so the equity mix reproduces the
+baseline results exactly.
 
-The results (Fig.~\ref{fig:assetclass}) sharply differentiate the three
-markets.
-In the bond market, increasing homophily significantly raises Temporal
-Liquidity ($\mathrm{TL}_{\kappa_h=6}/\allowbreak\mathrm{TL}_{\kappa_h=0} = 1.24$;
-paired $t = -2.16$, $p = 0.039$), consistent with the CME prediction
-that clustering like-horizon agents reduces cross-$\tau$ friction
-when the $\tau$ distribution is already skewed toward long horizons.
-Volatility also falls $1.17\times$ (marginal, $p = 0.082$).
-In the FX/derivatives market, by contrast, all three metrics are
-essentially flat across the full $\kappa_h$ range (all $p > 0.90$):
-when the market is already dominated by short-horizon agents, further
-clustering within an already-homogeneous group alters little.
-The equity baseline lies between the two extremes, with no metric
-reaching significance ($p > 0.37$), consistent with stabilising and
-destabilising forces partially cancelling under mixed composition.
+Homophily lowers volatility and fragmentation in all three mixes
+(Fig.~\ref{fig:assetclass}), and the volatility effect is largest in the
+short-horizon FX/derivatives mix, not the bond mix.
+From $\kappa_h = 0$ to $\kappa_h = 6$, volatility falls $1.43\times$ in the FX
+mix (paired $t = 7.95$, $p < 10^{-8}$), $1.31\times$ in the equity mix
+($t = 5.57$) and $1.20\times$ in the bond mix ($t = 2.43$, $p = 0.022$);
+TMFI falls $61\times$, $14.2\times$ and $17.6\times$ respectively
+(all $p < 10^{-34}$).
+Only the bond--FX volatility contrast is significant (Welch $t = -2.36$,
+$p = 0.022$ on per-seed log ratios); neither mix differs significantly from
+equity ($p = 0.18$ and $p = 0.26$).
+Part of the FX TMFI collapse is mechanical: in 9 of 30 FX runs the
+$\kappa_h = 6$ network is disconnected ($\lambda_2 = 0$, so $c(\lambda_2) = 0$
+and TMFI is zero by construction); excluding them, the FX TMFI ratio is $42\times$.
+Temporal Liquidity shows no significant $\kappa_h$ effect in any mix
+(paired $p = 0.32$, $1.00$ and $0.45$ for bond, equity and FX).
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{asset_class_comparison}
-  \caption{Asset-class heterogeneity sweep.
-  Each panel shows return volatility (left), TMFI (centre), and Temporal
-  Liquidity (right) as a function of $\kappa_h$ for three chronotype
-  compositions: bond market (blue, long-horizon dominated), equity baseline
-  (gold), and FX/derivatives (orange, short-horizon dominated).
-  Bands show $\pm 1$ standard deviation across seeds.
-  The CME mechanism is strongest in the bond market (TL, $p = 0.039$) and
-  nearly inert in the FX market (all $p > 0.90$).}
+  \caption{Asset-class heterogeneity sweep (30 seeds per $\kappa_h$).
+  Return volatility (left; mean $\pm 1$ standard deviation), TMFI (centre;
+  median and interquartile range, log scale) and Temporal Liquidity (right;
+  median and interquartile range, log scale) against $\kappa_h$ for three
+  chronotype compositions: bond market (blue, long-horizon dominated), equity
+  baseline (gold) and FX/derivatives (red, short-horizon dominated).
+  Homophily lowers volatility and TMFI in every mix, most strongly in the FX
+  mix (volatility $1.43\times$, TMFI $61\times$ from $\kappa_h = 0$ to $6$);
+  TL shows no significant effect in any mix (all $p > 0.3$). FX runs whose
+  network is disconnected at high $\kappa_h$ have TMFI $\approx 0$ and fall
+  below the centre panel's axis.}
   \label{fig:assetclass}
 \end{figure}
 

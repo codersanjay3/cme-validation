@@ -56,20 +56,20 @@ We also swept the clustering strength and recorded temporal liquidity. Mean TL a
 \subsection{Result 5: market composition matters (asset-class sweep)}
 \label{sec:asset}
 
-Real markets differ in who trades them. To see whether the mechanism depends on the mix of horizons, we repeated the clustering sweep with three different investor mixes, using 10 seeds at each of 25 clustering strengths: a \emph{bond market} dominated by long-horizon investors (45\% mutual-fund type and 40\% pension-fund type), the \emph{equity baseline}, and a \emph{currency and derivatives market} dominated by short-horizon investors (40\% high-frequency type and 35\% hedge-fund type).
+Real markets differ in who trades them. To see whether the mechanism depends on the mix of horizons, we repeated the clustering sweep with three different investor mixes, using the same 30 seeds as the main sweep at each of 25 clustering strengths: a \emph{bond market} dominated by long-horizon investors (45\% mutual-fund type and 40\% pension-fund type), the \emph{equity baseline}, and a \emph{currency and derivatives market} dominated by short-horizon investors (40\% high-frequency type and 35\% hedge-fund type).
 
 \begin{itemize}[leftmargin=*]
-\item In the \textbf{bond-like} mix, clustering raises temporal liquidity by a factor of $1.24$ (paired $t=-2.16$, $p=0.039$), and volatility falls by a factor of $1.17$ (marginal, $p=0.082$).
-\item In the \textbf{currency-like} mix, all three measures are essentially flat across the whole range (all $p>0.90$): when everyone is already short-horizon, extra clustering changes little.
-\item The \textbf{equity baseline} lies between the two, with no measure reaching significance ($p>0.37$).
+\item In the \textbf{currency-like} mix the effect is largest: clustering cuts volatility by a factor of $1.43$ (paired $t=7.95$, $p<10^{-8}$) and belief fragmentation by a factor of about $61$ (about $42$ if the 9 runs whose network splits apart are left out).
+\item The \textbf{equity baseline} gives the main result: volatility falls by a factor of $1.31$ and fragmentation by $14.2$.
+\item In the \textbf{bond-like} mix the effect is smallest for volatility (factor $1.20$, $p=0.022$); fragmentation falls by a factor of $17.6$. No mix shows a significant change in temporal liquidity (all $p>0.3$).
 \end{itemize}
 
-These are simulation results, so they show that the model's effect depends on market composition, not that real bond and currency markets behave this way. They do suggest a testable implication: the mechanism should matter most in long-horizon-dominated markets.
+These are simulation results, so they show that the model's effect depends on market composition, not that real bond and currency markets behave this way. In the model, composition changes the size of the effect but not its sign.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{asset_class_comparison}
-\caption{Simulated asset-class comparison. Panels show volatility (left), belief fragmentation (centre) and temporal liquidity (right) against clustering strength for a bond-like mix (blue), equity baseline (gold) and currency-like mix (orange). Bands are one standard deviation across runs.}
+\caption{Simulated asset-class comparison. Panels show volatility (left), belief fragmentation (centre) and temporal liquidity (right) against clustering strength for a bond-like mix (blue), equity baseline (gold) and currency-like mix (red). Volatility bands are one standard deviation across runs; fragmentation and temporal liquidity are shown as median and interquartile range on log scales.}
 \label{fig:assetclass}
 \end{figure}
 
