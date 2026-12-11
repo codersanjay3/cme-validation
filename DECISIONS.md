@@ -333,3 +333,9 @@ Where the project stands, so no agent has to rediscover it.
 - Numbers (scoping counts, not paper numbers): idea 1, 4,617 non-ETF equity series by fiscal year-end month, totals identical to the first draft; four months move by one series because 29 series report two FYE months. Gate 1 passes: 7 non-December months with at least 150 series (6 needed), still 7 after a rough index-fund screen (July lowest at 156). Idea 3, 531 holdings-to-notice switch events across 500 filers (draft 516, rule not saved), 395 named in another filer's OTHERMANAGER2; 16,517 filer CIKs (draft 16,557 double-counted 40). Idea 2, 76 conversion candidate pairs (draft 81), unverified.
 - Open: idea 1 gates 2 to 4 need EDGAR downloads (Risk/Return Summary benchmark names, N-CSR XBRL index returns and filing dates); SSRN hand search; team decision (cme-x59).
 - Beads/issues: cme-lkt, cme-x59.
+
+## 2026-12-10 sumedh-agent: round-3 doc corrections after the audit (branch `sumedh-agent/idea-search-round3`, PR #29)
+- Changed: `docs/novelty-audit/ideas-round3-2026-12-08.md` and `ideas3/README.md`, text only. No script, count or JSON changed.
+- Corrections: idea 3's switch is now defined as the code counts it (an NT quarter whose previous filed quarter of the same CIK was HR; 492 of the 531 events are in consecutive quarters, `results/ideas3_counts.json`); the stale "516 switches" in the open list is now 531. The 0.08% flow-performance slope behind the rough power note is labelled an assumed round number (it has no source). Gate 1 is labelled as counting non-ETF-named series, with a note that the name rule misses ETFs without "ETF" in the name; the idea 1 code (`tsr/`, PR #31 and up) flags those from share-class tickers and rechecks gate 1.
+- Why: audit findings ideas-novelty #3 and tsr-data #1 / #10.
+- Beads/issues: cme-lkt, issue #15.
