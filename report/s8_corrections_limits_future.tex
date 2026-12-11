@@ -3,28 +3,36 @@
 
 Several earlier claims did not survive closer examination. We list them together so that a reader can see exactly what changed. Each was corrected in the paper.
 
-\begin{table}[htbp]
-\centering
+\begingroup\small
+\begin{longtable}{p{0.03\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}
 \caption{Earlier claims, what we found, and what the text now says.}
-\label{tab:corr}
-\small
-\begin{tabular}{p{0.07\linewidth}p{0.27\linewidth}p{0.30\linewidth}p{0.28\linewidth}}
+\label{tab:corr}\\
 \toprule
  & \textbf{Earlier claim} & \textbf{What we found} & \textbf{Now}\\
 \midrule
-1 & Corrected statistic for the clustering score is about 15, with an effective sample of 17 (``17 lags'') & Never computed. Real Newey--West: $t=19.0$ at 3 lags, $16.3$ at 8; effective sample about 24 & Reported with a lag table and lag-choice rules\\
-2 & Clustering significant at $p<0.001$ in every quarter & The pairwise test overstates significance. Permutation test: 48 of 50 quarters at 5\%, 47 of 50 at 1\% & Reported as 48 of 50\\
-3 & Horizon diversity versus VIX ($r=-0.53$) validates the model & Largely price drift. Share-based turnover gives $r=-0.06$ & Reframed as a measurement artifact\\
-4 & Granger result ``confirms'' the model's channel & Direction is the reverse of the model, and does not reproduce on a rebuilt series & Marked suggestive\\
-5 & Temporal liquidity versus VIX validates the model; sample of 36 quarters & Sample is 45 quarters; correlation is mostly mechanical because volatility is inside TL; autocorrelation part unrelated to VIX ($+0.04$) & Reported as mechanical\\
-6 & The MOVE index was ours & It is a published ICE Bank of America index & Described correctly\\
-7 & Compressing horizons raises simulated volatility & The sweep never fed the compressed horizons into the simulation. Properly done, volatility falls & Replaced with the real result\\
-8 & The uniform price mode bounded by $0.0016$ with no derivation & Derived gain is $\lambda n\bar\beta/\bar p\approx 0.0013$ & Derivation added\\
-9 & Temporal liquidity peaks at moderate clustering & Very large run-to-run spread; peak not statistically reliable & Treated with caution\\
-10 & Related work & Closest empirical overlap (Cella et al., 2013) was not cited & Cited and differences stated\\
+\endfirsthead
+\toprule
+ & \textbf{Earlier claim} & \textbf{What we found} & \textbf{Now}\\
+\midrule
+\endhead
+1 & Corrected statistic for the clustering score is about 15, with an effective sample of 17 (``17 lags'') & Never computed. On the earlier series the real Newey--West $t$ was about 19 at 3 lags. On the current share-based series: $t=15.2$ at 3 lags, $14.2$ at 8; effective sample about 32 & Reported with a lag table and lag-choice rules\\
+2 & Clustering significant at $p<0.001$ in every quarter & The pairwise test overstates significance. Permutation test (earlier series): 48 of 50 quarters at 5\%. Current series: 43 of 49 at 5\%, 30 of 49 at 1\% & Reported as 43 of 49\\
+3 & Clustering score averages $+0.158$ over 50 quarters, with VIX correlation $r=+0.14$ & That series used value-weight horizons, which move with prices. On share-based horizons with reporting units identified: average $+0.097$ over 49 quarters, VIX correlation $r=+0.00$ ($p=0.997$) & Share-based score reported throughout; value-weight average ($+0.144$) given for comparison\\
+4 & Horizon diversity versus VIX ($r=-0.53$) validates the model & Part of the earlier series was a reporting-unit artifact (2022 Q4 at $1.02$); with units identified $r=-0.61$. Most of the association is price drift: share-based turnover gives $r=-0.06$ on the earlier data, then $+0.11$ after unit identification, and $+0.03$ on the final horizons (95\% range $-0.34$ to $+0.32$) & Reframed as a measurement artifact\\
+5 & Granger result ``confirms'' the model's channel; later, volatility drives diversity ($p=0.049$) & The VIX-to-diversity lead came from the unit artifact. With units identified neither direction is significant at 5\% (diversity to VIX $p=0.060$) & Marked suggestive; causal direction not claimed\\
+6 & Temporal liquidity versus VIX validates the model; sample of 36 quarters & Sample is 45 quarters; correlation is mostly mechanical because volatility is inside TL; autocorrelation part unrelated to VIX ($+0.04$) & Reported as mechanical\\
+7 & The MOVE index was ours & It is a published ICE Bank of America index & Described correctly\\
+8 & Compressing horizons raises simulated volatility & The sweep never fed the compressed horizons into the simulation. Properly done, volatility falls & Replaced with the real result\\
+9 & The uniform price mode bounded by $0.0016$ with no derivation & Derived gain is $\lambda n\bar\beta/\bar p\approx 0.0013$ & Derivation added\\
+10 & Temporal liquidity peaks at moderate clustering (a ``Goldilocks'' zone) & The mean is driven by single runs and its peak moves with the seeds; Kruskal--Wallis on log TL finds no dependence ($p=0.35$) & Peak withdrawn; no liquidity-maximising clustering level\\
+11 & Horizon compression under adaptation is strongest at the lowest clustering tested ($\kappa_h=0.5$) & $\kappa_h=0$ had not been tested. Including it, compression is strongest with no clustering ($-1.07$), weakens up to $\kappa_h\approx2$, and is roughly flat beyond & Corrected; not monotone\\
+12 & Asset-class sweep: mechanism strongest in the bond mix (TL rises, $p=0.039$) and inert in the FX mix & That sweep used a different simulation routine and 10 seeds. Rerun on the canonical model with 30 seeds: clustering lowers volatility and fragmentation in every mix, most in the FX-like mix; no TL effect in any mix & Bond and FX claims withdrawn; new results reported\\
+13 & Stock-level: owner spread predicts volatility, strongly across stocks ($t=-6.2$) and significantly within a stock ($p=0.016$); placebo exactly zero & With reporting units identified: Fama--MacBeth $t=-2.66$, pooled $p=0.26$, within-stock $p=0.087$. The placebo over 500 seeds has standard deviation $1.08$, and the real $t$ is at its 2.2nd percentile & Pooled and within-stock results reported as not significant; cross-sectional result judged against the placebo distribution\\
+14 & Bond-market diversity from fund average maturities is unrelated to MOVE ($r=-0.213$, 12 quarters) & The number could not be reproduced from stored code and outputs & Removed from the paper and this document\\
+15 & Related work & Closest empirical overlap (Cella et al., 2013) was not cited & Cited and differences stated\\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}
+\endgroup
 
 \section{Limitations and Threats to Validity}
 \label{sec:limits}
@@ -33,9 +41,9 @@ We collect here the main reasons the results should be read with care.
 
 \begin{enumerate}[leftmargin=*]
 \item \textbf{Horizons are inferred, not observed.} The mapping $\tau=63/\theta$ from turnover to a horizon is a rough device. It cannot see trading within a quarter, short positions or derivatives, and the sample is tilted toward slow institutions.
-\item \textbf{The share-based turnover result rests on our own rebuild.} The rebuilt diversity series correlates only $0.50$ with the original, with a particularly large gap in 2022 Q4. We have not identified the source. An independent check by someone else on the team is warranted before the conclusion is relied upon.
+\item \textbf{The price-drift check uses a different set of managers from the baseline.} It keeps every filer-quarter for which both turnover measures can be computed (114 to 134 managers per quarter against 93 to 108), so its diversity series differs from the baseline's (they correlate about $0.56$). The large 2022 Q4 gap reported earlier was the reporting-unit artifact and is resolved. Some filer-quarters in the drift check have no agreed unit label and use a rule based on the filing date; a check without these fallback labels gives the same correlations.
 \item \textbf{The stock-level sample is survivors only.} Free price data omit delisted and acquired companies, and only about 60\% of securities could be matched to tickers.
-\item \textbf{The stock-level effect is small.} Within a stock, one standard deviation of owner spread moves next-quarter volatility by about 1\% of a standard deviation, and only with share-based horizons.
+\item \textbf{The stock-level effect is small and borderline.} Within a stock, one standard deviation of owner spread moves next-quarter volatility by about 0.6\% of a standard deviation, not significant at 5\%; the cross-sectional estimate only just clears a placebo distribution that is wider than a well-behaved test would give.
 \item \textbf{The panel is limited.} The holdings cover 150 managers. The clustering score and the owner-spread measure are computed from those managers only.
 \item \textbf{Holdings are not trades.} The clustering score measures similarity of holdings, not of purchases.
 \item \textbf{The model and the stock-level result disagree in sign} (Section~\ref{sec:tension}). Whether this is a flaw in the model, in the data, or in how the hypothesis maps onto the model is open.
@@ -60,7 +68,7 @@ This is the single step most likely to settle whether the small stock-level effe
 
 \subsection{Other next steps}
 \begin{itemize}[leftmargin=*]
-\item \textbf{Rebuild the aggregate diversity measure from share-based turnover throughout}, and resolve the discrepancy with the original series.
+\item \textbf{Rebuild the aggregate diversity measure from share-based turnover throughout}, on one set of managers, and re-estimate the Granger and regression results on it.
 \item \textbf{Decide on the model change} described in Section~\ref{sec:tension}, and if one is made, re-verify every simulation result.
 \item \textbf{Use trade-level data} to separate the behavioural link between volatility and trading speed from price drift, and to test whether like-horizon investors \emph{buy} the same securities.
 \item \textbf{Improve the bond test} with insurer bond filings (NAIC Schedule D), which record actual portfolio turnover, and with a larger set of bond funds across families.
@@ -73,6 +81,6 @@ This is the single step most likely to settle whether the small stock-level effe
 
 We set out to ask whether the diversity of investor time horizons matters for market stability, and to make the Fractal Market Hypothesis concrete. We built a model in which investors with similar horizons cluster and drift together. In the model, clustering lowers volatility and nearly eliminates belief fragmentation, while drift steadily erodes horizon diversity.
 
-The real-data results are more mixed than we first believed. The model's central assumption holds: investors with similar horizons really do hold more similar portfolios, an effect that is modest but consistent and robust to careful statistical correction. Our first headline empirical result, a link between horizon diversity and the VIX, does not survive when price movements are removed from the turnover measure, and we report it as a measurement artifact. At the level of individual stocks, similar-horizon owners go with slightly higher volatility, as the hypothesis predicts, though the effect is small and opposite in sign to what our own model simulates.
+The real-data results are more mixed than we first believed. The model's central assumption holds: investors with similar horizons really do hold more similar portfolios, an effect that is modest but consistent and robust to careful statistical correction. Our first headline empirical result, a link between horizon diversity and the VIX, does not survive when price movements are removed from the turnover measure, and we report it as a measurement artifact. At the level of individual stocks, similar-horizon owners go with slightly higher volatility when stocks are compared with each other, as the hypothesis predicts, though the effect is small, borderline against a placebo test, not significant within a stock, and opposite in sign to what our own model simulates.
 
 We think the most useful outcome of this work is an honest map of what is and is not established: a clean test of the model's key assumption, a demonstration of a measurement trap that affects any study inferring horizons from holdings, and a clearly identified gap between the model's simulated channel and the fragility the hypothesis is about. Closing that gap, with better data and a revised model, is the next step.

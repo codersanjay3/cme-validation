@@ -3,7 +3,7 @@
 
 \subsection{How the simulations were run}
 
-Each simulation run lasts $T=500$ trading periods with $n=80$ investors, after a burn-in of 500 periods whose results are discarded so that prices settle. Because the simulation uses random numbers, a single run is only one possible outcome, so we repeat each experiment with 30 different random seeds and report averages. The main experiment sweeps the clustering strength $\kappa_h$ from 0 to 6 in 25 steps and reports results at $\kappa_h\in\{0,0.5,1,2,3,6\}$.
+Each simulation run lasts $T=500$ trading periods with $n=80$ investors, after a burn-in of 500 periods whose results are discarded so that prices settle. Because the simulation uses random numbers, a single run is only one possible outcome, so we repeat each experiment with 30 different random seeds and report averages. The main experiment sweeps the clustering strength $\kappa_h$ from 0 to 6 in steps of 0.25 (25 values); headline numbers compare $\kappa_h=0$ with $\kappa_h=6$, and the figures use the nine values $\kappa_h\in\{0,0.5,1,1.5,2,3,4,5,6\}$ with the same seeds.
 
 The fixed parameters are: price impact $\lambda=0.008$; value-investing weight $\bar\alpha=0.30$; trend weight $\bar\beta=0.20$; base noise $\sigma_0=1.0$; observation noise $\sigma_{\mathrm{obs}}=0.008$; friction coefficient $\gamma=0.20$; adaptation rate $\eta=0.06$; fundamental volatility $0.010$. To compare two settings fairly, we use a \emph{paired} design: the run at $\kappa_h=0$ and the run at $\kappa_h=6$ with the same seed share the same randomness except for the clustering strength.
 
@@ -36,7 +36,7 @@ When adaptation is switched on (Eq.~\eqref{eq:adapt}), horizon diversity falls a
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.78\linewidth]{fig6a}
-\caption{Change in horizon diversity over ten adaptation cycles at three clustering strengths (30-run mean and spread): nine clustering strengths from 0 to 6, e.g.\ $-0.740$, $-0.295$ and $-0.306$ at $\kappa_h=0.5,3,6$. Every setting shows compression.}
+\caption{Change in horizon diversity over ten adaptation cycles at nine clustering strengths from 0 to 6 (30-run mean and spread), e.g.\ $-0.740$, $-0.295$ and $-0.306$ at $\kappa_h=0.5,3,6$. Every setting shows compression; it is strongest at $\kappa_h=0$ ($-1.074$), weakens up to $\kappa_h\approx2$ and is roughly flat beyond.}
 \label{fig:deltaTDI}
 \end{figure}
 
@@ -44,12 +44,12 @@ Together, Results 1 and 3 give the dual-channel picture that motivates the proje
 
 \subsection{Result 4: temporal liquidity}
 
-We also swept the clustering strength and recorded temporal liquidity. An earlier version of the figure showed mean TL peaking at a moderate $\kappa_h$ near 3, which we initially described as a ``Goldilocks'' zone of connectivity. That peak is not real: the run-to-run spread is enormous because TL divides by a quantity that can be very small, the mean is driven by single runs, and the location of the maximum moves with the set of seeds. Figure~\ref{fig:TLsweep} now shows the median and interquartile range, and a Kruskal--Wallis test on log TL across the nine plotted clustering strengths (30 seeds each) finds no dependence ($p = 0.35$).
+We also swept the clustering strength and recorded temporal liquidity. An earlier version of the figure showed mean TL peaking at a moderate $\kappa_h$ near 3, which we initially described as a ``Goldilocks'' zone of connectivity. That peak is not real: the run-to-run spread is enormous because TL divides by a quantity that can be very small, the mean is driven by single runs, and the location of the maximum moves with the set of seeds. Figure~\ref{fig:TLsweep} now shows the median and interquartile range, and a Kruskal--Wallis test on log TL across the nine plotted clustering strengths (30 seeds each) finds no dependence ($H=8.86$, $p = 0.35$; $p=0.90$ across all 25 values). A quadratic in $\kappa_h$ with seed effects finds no inverted U ($p=0.73$). Median TL stays between $1.6\times10^4$ and $2.4\times10^4$. The model therefore identifies no liquidity-maximising level of clustering; we have withdrawn the peak.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.7\linewidth]{fig6b}
-\caption{Simulated temporal liquidity against clustering strength (mean and spread over 30 runs). The mean peaks near $\kappa_h=3$ but the spread is very large, so the peak is not statistically reliable.}
+\caption{Simulated temporal liquidity against clustering strength: median and interquartile range over 30 runs (log scale). TL shows no significant dependence on clustering strength (Kruskal--Wallis on log TL, $p=0.35$); no liquidity-maximising clustering strength is identified.}
 \label{fig:TLsweep}
 \end{figure}
 
@@ -62,9 +62,10 @@ Real markets differ in who trades them. To see whether the mechanism depends on 
 \item In the \textbf{currency-like} mix the effect is largest: clustering cuts volatility by a factor of $1.43$ (paired $t=7.95$, $p<10^{-8}$) and belief fragmentation by a factor of about $61$ (about $42$ if the 9 runs whose network splits apart are left out).
 \item The \textbf{equity baseline} gives the main result: volatility falls by a factor of $1.31$ and fragmentation by $14.2$.
 \item In the \textbf{bond-like} mix the effect is smallest for volatility (factor $1.20$, $p=0.022$); fragmentation falls by a factor of $17.6$. No mix shows a significant change in temporal liquidity (all $p>0.3$).
+\item Only the bond-versus-currency difference in the volatility effect is significant ($p=0.022$); neither mix differs significantly from the equity baseline ($p=0.18$ and $p=0.26$).
 \end{itemize}
 
-These are simulation results, so they show that the model's effect depends on market composition, not that real bond and currency markets behave this way. In the model, composition changes the size of the effect but not its sign.
+These are simulation results, so they show that the model's effect depends on market composition, not that real bond and currency markets behave this way. In the model, composition changes the size of the effect but not its sign. An earlier version of this sweep, run with a different simulation routine and 10 seeds, reported that the mechanism was strongest in the bond mix (temporal liquidity rising, $p=0.039$) and inert in the currency mix; those claims did not hold on the canonical model and are withdrawn.
 
 \begin{figure}[htbp]
 \centering
