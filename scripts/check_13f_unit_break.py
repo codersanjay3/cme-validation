@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 UNIT_CHANGE_FIRST_Q = "2022Q4"   # first quarter whose filings were made after 2023-01-03
 
 # Pull the original functions and constants out of empirical_tdi.py without
-# importing it (its module-level code runs the whole pipeline on import).
+# importing it (importing would run its module-level code).
 src = (ROOT / "empirical_tdi.py").read_text()
 tree = ast.parse(src)
 keep = []
