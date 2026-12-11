@@ -15,6 +15,20 @@ Method (Chalmers suggestion):
   institutions genuinely cluster together — the CME homophily mechanism
   exists in the data, not just the model.
 
+Horizons (fixed Dec 2026, audit paper-empirical #4 and #6):
+  tau_i is the share-based, split-rebased horizon on the agreed 13F unit labels
+  (key "x" of edgar_cache/tau_by_inst_quarter_agreed.json, written by
+  scripts/paper_drift_agreed.py: share changes valued at one price per CUSIP, so price
+  drift cannot create turnover; splits rebased only when the filer's own price confirms
+  them), clamped to [5, 2000] trading days as in the TDI and stock-level pipelines.
+  That store pairs each quarter with the previous CALENDAR quarter, so 2025Q1 (no
+  2024Q4 filings in the cache, bead cme-4ul) has no tau and drops out.
+  Earlier versions used value-weight turnover from holdings_db.json, which mixes in
+  price drift (CLAUDE.md rule), had no clamp, and paired each quarter with the previous
+  AVAILABLE quarter (two-quarter turnover for 2025Q1). That value-weight measure, with
+  prev_quarter() and the clamp, is kept as the robustness column kappa_hat_value_weight.
+  Portfolio similarity still uses the holdings_db.json value weights of quarter t.
+
 Output:
   - quarterly κ̂_h time series
   - Correlation of κ̂_h with VIX (does measured homophily predict volatility?)
@@ -28,7 +42,9 @@ import numpy as np
 from scipy import stats
 import yfinance as yf
 
-CACHE_DIR = Path("/Users/sanjaysubramania/cme_validation/edgar_cache")
+ROOT = Path(__file__).resolve().parent
+CACHE_DIR = ROOT / "edgar_cache"
+TAU_LO, TAU_HI = 5.0, 2000.0
 
 
 # ─── load holdings database ──────────────────────────────────────────────────
@@ -84,21 +100,60 @@ def prev_quarter(q):
     return f"{year}Q{qn-1}"
 
 
-# ─── step 1: compute tau per institution per quarter ─────────────────────────
-print("\nComputing per-institution tau from Q-over-Q turnover...")
-tau_db = defaultdict(dict)   # tau_db[cik][quarter] = tau (trading days)
+def clamp(t):
+    return min(max(t, TAU_LO), TAU_HI)
 
+
+# ─── step 1: tau per institution per quarter ─────────────────────────────────
+# headline: share-based split-rebased tau on agreed unit labels (previous calendar quarter)
+print("\nLoading share-based tau on agreed unit labels...")
+store = json.load(open(CACHE_DIR / "tau_by_inst_quarter_agreed.json"))["x"]
+tau_db = defaultdict(dict)   # tau_db[cik][quarter] = tau (trading days)
+for q, byinst in store.items():
+    for inst, t in byinst.items():
+        cik = inst.lstrip("0")
+        if cik in db and q in db[cik]:
+            tau_db[cik][q] = clamp(t)
+
+# robustness: value-weight tau from holdings_db, previous calendar quarter, clamped
+tau_vw = defaultdict(dict)
 for cik in all_ciks:
-    qtrs = sorted(db[cik].keys())
-    for i, q in enumerate(qtrs[1:], 1):
-        q_prev = qtrs[i - 1]
-        to = quarterly_turnover(cik, q, q_prev)
+    for q in db[cik]:
+        qp = prev_quarter(q)
+        if qp not in db[cik]:
+            continue
+        to = quarterly_turnover(cik, q, qp)
         if to is not None:
-            tau_db[cik][q] = 63.0 / to
+            tau_vw[cik][q] = clamp(63.0 / to)
 
 tau_counts = {q: sum(1 for cik in tau_db if q in tau_db[cik]) for q in all_qtrs}
 qtrs_usable = [q for q in all_qtrs if tau_counts.get(q, 0) >= 10]
 print(f"  {len(qtrs_usable)} quarters with ≥10 institutions having tau estimates")
+
+
+def kappa_for(q, tdb):
+    """Pearson and Spearman correlation of tau proximity with portfolio similarity in quarter q."""
+    inst_list, weights = [], {}
+    for cik in all_ciks:
+        if q in tdb[cik] and q in db.get(cik, {}):
+            w = portfolio_weights(db[cik][q])
+            if w:
+                inst_list.append(cik)
+                weights[cik] = w
+    n = len(inst_list)
+    if n < 8:
+        return None
+    sim_vals, prox_vals = [], []
+    for i in range(n):
+        for j in range(i + 1, n):
+            ci, cj = inst_list[i], inst_list[j]
+            sim_vals.append(cosine_sim(weights[ci], weights[cj]))
+            prox_vals.append(math.exp(-abs(math.log(tdb[ci][q] + 1) - math.log(tdb[cj][q] + 1))))
+    if len(sim_vals) < 20:
+        return None
+    r, p = stats.pearsonr(prox_vals, sim_vals)
+    rho, p_s = stats.spearmanr(prox_vals, sim_vals)
+    return r, rho, p, p_s, n, len(sim_vals)
 
 
 # ─── step 2: compute κ̂_h per quarter ────────────────────────────────────────
@@ -107,47 +162,11 @@ print("\nComputing quarterly κ̂_h (tau-proximity ↔ portfolio-similarity corr
 kappa_results = []
 
 for q in qtrs_usable:
-    # Collect institutions with both tau and holdings in this quarter
-    institutions = [
-        cik for cik in all_ciks
-        if q in tau_db[cik] and q in db.get(cik, {})
-    ]
-    if len(institutions) < 8:
+    res = kappa_for(q, tau_db)
+    if res is None:
         continue
-
-    # Build weight vectors and tau values
-    weights = {}
-    taus    = {}
-    for cik in institutions:
-        w = portfolio_weights(db[cik][q])
-        if w:
-            weights[cik] = w
-            taus[cik]    = tau_db[cik][q]
-
-    inst_list = [c for c in institutions if c in weights]
-    n = len(inst_list)
-    if n < 8:
-        continue
-
-    # Pairwise: portfolio cosine similarity and tau proximity
-    sim_vals   = []
-    prox_vals  = []
-
-    for i in range(n):
-        for j in range(i + 1, n):
-            ci, cj = inst_list[i], inst_list[j]
-            sim  = cosine_sim(weights[ci], weights[cj])
-            # tau proximity = exp(-|log τ_i - log τ_j|), same formula as CME
-            tau_i, tau_j = taus[ci], taus[cj]
-            prox = math.exp(-abs(math.log(tau_i + 1) - math.log(tau_j + 1)))
-            sim_vals.append(sim)
-            prox_vals.append(prox)
-
-    if len(sim_vals) < 20:
-        continue
-
-    r, p = stats.pearsonr(prox_vals, sim_vals)
-    rho, p_s = stats.spearmanr(prox_vals, sim_vals)
+    r, rho, p, p_s, n, npairs = res
+    vw = kappa_for(q, tau_vw)
     kappa_results.append({
         "quarter": q,
         "kappa_hat": r,
@@ -155,9 +174,11 @@ for q in qtrs_usable:
         "p_pearson": p,
         "p_spearman": p_s,
         "n_institutions": n,
-        "n_pairs": len(sim_vals),
+        "n_pairs": npairs,
+        "kappa_hat_value_weight": vw[0] if vw else "",
+        "n_institutions_value_weight": vw[4] if vw else "",
     })
-    print(f"  {q}: n={n:3d}  κ̂={r:+.3f}  p={p:.3f}  ρ={rho:+.3f}")
+    print(f"  {q}: n={n:3d}  κ̂={r:+.3f}  p={p:.3f}  ρ={rho:+.3f}  (value-weight κ̂={vw[0] if vw else float('nan'):+.3f})")
 
 
 # ─── step 3: correlate κ̂_h with VIX ─────────────────────────────────────────
@@ -209,11 +230,11 @@ else:
     print("  => κ̂_h not significantly different from 0")
 
 # ─── step 5: save results ────────────────────────────────────────────────────
-out_path = Path("/Users/sanjaysubramania/cme_validation/kappa_empirical_results.csv")
+out_path = ROOT / "kappa_empirical_results.csv"
 with open(out_path, "w", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=[
         "quarter", "kappa_hat", "kappa_spearman", "p_pearson", "p_spearman",
-        "n_institutions", "n_pairs", "VIX"
+        "n_institutions", "n_pairs", "kappa_hat_value_weight", "n_institutions_value_weight", "VIX"
     ])
     writer.writeheader()
     vix_lookup = dict(zip(quarters_used, vix_vals))
