@@ -1,5 +1,5 @@
 """
-CME Paper Validation v2 — calibration-corrected simulation.
+CME Paper Validation v2 - calibration-corrected simulation.
 
 Key fix from v1:
   sigma0 must be ~1.0 (not 0.00012). The friction mechanism (Eq. 5)
@@ -89,7 +89,7 @@ def community_assignments(tau: np.ndarray) -> np.ndarray:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Core simulation  (sigma0 = 1.0 — calibrated to match paper's vol scale)
+# Core simulation  (sigma0 = 1.0 - calibrated to match paper's vol scale)
 # ─────────────────────────────────────────────────────────────────────────────
 
 def simulate_one_run(
@@ -279,7 +279,7 @@ def report_kh_sweep(results):
     norm_vol_drop  = (vol_0 - vol_6)  / (vol_range  + 1e-30)
     norm_tmfi_drop = (tmfi_0 - tmfi_6) / (tmfi_range + 1e-30)
 
-    print("\n=== κh Sweep — v2 Results ===")
+    print("\n=== κh Sweep - v2 Results ===")
     print(f"  Assortativity kh=0  : {asr_0:+.4f}  [paper: −0.02]")
     print(f"  Assortativity kh=6  : {asr_6:+.4f}  [paper: +0.994]")
     print(f"  Volatility kh=0     : {vol_0:.6f}  [paper: ~0.00080]")
@@ -353,7 +353,7 @@ def report_internal_inconsistencies():
                      "uniform mode is unstable the whole claim fails. Needs a complete "
                      "proof covering all modes."),
         ("MINOR",    "t-statistic: abstract/body say t=12.6; Fig 2b annotation says "
-                     "t=13. Rounding inconsistency — should be consistent throughout."),
+                     "t=13. Rounding inconsistency - should be consistent throughout."),
         ("MINOR",    "c(λ2)=log(1+λ2)/log2: at λ2>1 this exceeds 1, making the "
                      "global-price weight (1−c) negative. This edge case is not "
                      "discussed and could produce unstable prices."),

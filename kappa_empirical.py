@@ -1,5 +1,5 @@
 """
-kappa_empirical.py — Empirical κ_h proxy from SEC 13-F co-holding patterns.
+kappa_empirical.py - Empirical κ_h proxy from SEC 13-F co-holding patterns.
 
 Method (Chalmers suggestion):
   For each quarter, measure the degree to which institutions with similar tau
@@ -12,7 +12,7 @@ Method (Chalmers suggestion):
   computed over all institution pairs (i,j) in quarter t.
 
   A positive and significant quarterly κ̂_h series means like-horizon
-  institutions genuinely cluster together — the CME homophily mechanism
+  institutions genuinely cluster together - the CME homophily mechanism
   exists in the data, not just the model.
 
 Horizons (fixed Dec 2026, audit paper-empirical #4 and #6):

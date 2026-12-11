@@ -1,5 +1,5 @@
 """
-sim_concentration_check.py — Does compressing the horizon distribution raise simulated volatility?
+sim_concentration_check.py - Does compressing the horizon distribution raise simulated volatility?
 
 The old sweep (simulate.py: tdi_concentration_sweep) built a compressed tau
 distribution but never passed it to simulate_one_run, which draws its own tau.

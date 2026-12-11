@@ -1,5 +1,5 @@
 """
-bond_by_type.py — Bond funds split by credit quality (Chalmers suggestion).
+bond_by_type.py - Bond funds split by credit quality (Chalmers suggestion).
 
 Funds: Vanguard Treasury (short/intermediate/long), investment-grade corporate
 (short/intermediate/long), and high-yield corporate, from N-PORT filings.

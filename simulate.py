@@ -195,7 +195,7 @@ def simulate_one_run(
     gamma: float = 0.20,
     price_impact: float = 0.008,
     sigma_F: float = 0.010,
-    sigma0: float = 0.00012,   # base noise — calibrated below
+    sigma0: float = 0.00012,   # base noise - calibrated below
     alpha_bar: float = 0.30,
     beta_bar: float = 0.20,
 ) -> Dict:
@@ -457,7 +457,7 @@ def report_adaptation():
 
 
 def report_internal_inconsistencies():
-    """Flag issues found by close reading — no simulation needed."""
+    """Flag issues found by close reading - no simulation needed."""
     print("\n=== Internal Inconsistencies Found by Close Reading ===")
     issues = [
         ("MINOR",    "t-statistic: Abstract + Fig caption body say t=12.6; "
@@ -471,7 +471,7 @@ def report_internal_inconsistencies():
                      "annotation disagree on the exact peak."),
         ("MODERATE", "Figure 4 TDI label discrepancy: caption says 'low TDI = 1.88' "
                      "but the legend in Fig 4a shows 'TDI=1.85'. The figure note says "
-                     "'previous versions had labels inverted' — the fix introduced a "
+                     "'previous versions had labels inverted' - the fix introduced a "
                      "new numeric inconsistency (1.85 vs 1.88)."),
         ("MINOR",    "TDI formula (Eq. 1) writes 'log' without specifying the base. "
                      "Shannon entropy conventionally uses ln or log2; the value 2.36 "

@@ -1,5 +1,5 @@
 """
-worked_example.py — Show, for two real institutions in one quarter, exactly what
+worked_example.py - Show, for two real institutions in one quarter, exactly what
 the data look like and how tau, horizon proximity, cosine similarity are built.
 Used for the "what does the data look like" slide.
 """

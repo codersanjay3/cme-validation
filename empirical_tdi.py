@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-empirical_tdi.py — Empirical Temporal Diversity Index from SEC 13-F filings
+empirical_tdi.py - Empirical Temporal Diversity Index from SEC 13-F filings
 
 Method:
   1. Download quarterly 13-F-HR filings for top ~150 institutional filers from EDGAR
@@ -52,10 +52,10 @@ END_QUARTER  = 3      # last complete quarter as of mid-2024
 # How many institutions to track (sorted by filing consistency)
 TOP_N_FILERS = 150
 
-# TDI parameters — must match cme_canonical.py exactly
+# TDI parameters - must match cme_canonical.py exactly
 TDI_K    = 16
 TAU_MIN  = 1.0    # trading days
-TAU_MAX  = 2000.0 # ~8 years — matches Definition 2 upper bound ln(2000)
+TAU_MAX  = 2000.0 # ~8 years - matches Definition 2 upper bound ln(2000)
 
 # τ bounds after turnover mapping
 TAU_FLOOR = 5.0    # 1 week minimum
@@ -438,7 +438,7 @@ def get_quarterly_vix():
     vix = yf.download("^VIX", start=f"{START_YEAR}-01-01", end=f"{END_YEAR}-12-31",
                       progress=False, auto_adjust=True)
     if vix.empty:
-        print("  VIX download failed — trying CBOE direct CSV ...")
+        print("  VIX download failed - trying CBOE direct CSV ...")
         url = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
         try:
             vix = pd.read_csv(url, parse_dates=["DATE"], index_col="DATE")
@@ -578,17 +578,17 @@ def main():
     # ── 6. Merge and correlate ───────────────────────────────────────────────
     common_quarters = sorted(set(tdi_series) & set(vix_quarterly))
     if len(common_quarters) < 4:
-        print(f"\nOnly {len(common_quarters)} quarters in common — too few to correlate.")
+        print(f"\nOnly {len(common_quarters)} quarters in common - too few to correlate.")
         return
 
     tdi_vals = [tdi_series[q] for q in common_quarters]
     vix_vals = [vix_quarterly[q] for q in common_quarters]
     labels   = [f"{y}Q{q}" for y, q in common_quarters]
 
-    # ── Apply n≥50 filter FIRST — this is the primary analysis series ─────────
+    # ── Apply n≥50 filter FIRST - this is the primary analysis series ─────────
     # All downstream statistics (contemporaneous, lags, exclusions) use this
     # filtered series only.  The raw 46-quarter series is NOT used for any
-    # reported statistic — doing so would include e.g. 2013Q2 with n=9.
+    # reported statistic - doing so would include e.g. 2013Q2 with n=9.
     quarters_n50 = [q for q in common_quarters if tau_count_series.get(q, 0) >= 50]
     tdi_n50 = np.array([tdi_series[q] for q in quarters_n50])
     vix_n50 = np.array([vix_quarterly[q] for q in quarters_n50])
@@ -600,13 +600,13 @@ def main():
     n = n_n50
     print(f"Main r(TDI,VIX) = {r:.4f}, p = {p:.4f}, n = {n}")
 
-    # 2. Forward-lag: TDI[t] → VIX[t+1] — CME causal prediction
+    # 2. Forward-lag: TDI[t] → VIX[t+1] - CME causal prediction
     fwd_tdi = tdi_n50[:-1]
     fwd_vix = vix_n50[1:]
     r_fwd, p_fwd = stats.pearsonr(fwd_tdi, fwd_vix)
     print(f"Forward-lag r(TDI[t], VIX[t+1]) = {r_fwd:.4f}, p = {p_fwd:.4f}, n = {len(fwd_tdi)}")
 
-    # 3. Reverse-lag: VIX[t] → TDI[t+1] — reverse causation test
+    # 3. Reverse-lag: VIX[t] → TDI[t+1] - reverse causation test
     rev_vix = vix_n50[:-1]
     rev_tdi = tdi_n50[1:]
     r_rev, p_rev = stats.pearsonr(rev_vix, rev_tdi)
@@ -706,7 +706,7 @@ def _plot_results(labels, tdi_vals, vix_vals, r, p, n):
     ax3.set_title("Key statistics", fontsize=10, fontweight="bold")
 
     fig.suptitle(
-        "Chronotypic Market Ecology — Empirical Validation\n"
+        "Chronotypic Market Ecology - Empirical Validation\n"
         f"TDI computed from SEC 13-F-HR holdings ({n} quarters, top-{TOP_N_FILERS} institutions)",
         fontsize=11, fontweight="bold", y=0.99,
     )
