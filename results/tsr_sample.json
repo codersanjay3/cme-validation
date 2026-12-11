@@ -1,0 +1,21 @@
+{
+ "script": "tsr/estimate.py sample",
+ "note": "index data and dates only; no flow or fund return read",
+ "active_non_etf_universe": 4087,
+ "matched_with_index_rows": 3714,
+ "no_report_found": 242,
+ "excluded": {
+  "no_index_rows": 131,
+  "no_broad_axis_row": 341,
+  "broad_row_without_1y_return": 4,
+  "filed_more_than_4_months_after_fye": 5
+ },
+ "kept": 3364,
+ "gap_nonzero": 2241,
+ "broad_only_gap_0": 1111,
+ "gap_zero_with_additional": 12,
+ "no_gap_additional_without_1y_return": 0,
+ "with_gap": 3364,
+ "placebo_gap_available": 1390,
+ "semiannual_exposed_lower_bound": 368
+}

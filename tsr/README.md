@@ -17,8 +17,8 @@ ETFs whose names lack the word ETF, and rechecks gate 1 on what is left.
 | `flows.py` | Monthly flow panel with the pre-registered data rules, and a whole-panel check with no event alignment | `tsr_cache/flows.parquet`, `results/tsr_flow_panel_check.json` |
 | `power.py` | Minimum detectable beta for `docs/tsr/PREREGISTRATION.md` section 11 | `results/tsr_power.json` |
 | `coverage.py` | Placebo line-graph coverage (both values from one graph) and semiannual exposure counts (lower bounds) | `results/tsr_coverage.json` |
-| `estimate.py` | Pre-registered estimates: `size` runs the blind size check; `real --prereg <commit>` refuses unless that commit's pre-registration is BINDING | `results/tsr_size_check.json`, `results/tsr_estimate.json` |
-| `test_estimate.py` | Synthetic panels with a known beta, null, pre-trend, placebo, size and sign-off guard (about 10 s) | stdout |
+| `estimate.py` | Pre-registered estimates: `sample` counts the sample by exclusion reason (no flow read); `size` runs the blind size check; `real --prereg <commit>` refuses unless the strict sign-off guard passes (see its docstring) | `results/tsr_sample.json`, `results/tsr_size_check.json`, `results/tsr_estimate.json`, `figures/tsr_leads.png` |
+| `test_estimate.py` | Synthetic panels with a known beta, null, pre-trend, placebo, every robustness estimate, the verdict order, size, and the sign-off guard on a temporary git repo (about 15 s) | stdout |
 
 Run from the repo root, in this order. `fetch.py` and `check_semiannual.py` need
 `SEC_CONTACT_EMAIL` (see `APIS.md`; about 6 SEC requests a second, resumable); `fetch.py`
@@ -35,7 +35,12 @@ python tsr/check_semiannual.py      # network: 37 semiannual filings
 python tsr/flows.py                 # tsr_cache/flows.parquet, results/tsr_flow_panel_check.json
 python tsr/coverage.py              # results/tsr_coverage.json
 python tsr/power.py                 # results/tsr_power.json (needs flows.parquet)
+python tsr/test_estimate.py         # synthetic, no real data
+python tsr/estimate.py sample       # results/tsr_sample.json
+python tsr/estimate.py size         # results/tsr_size_check.json (seed 20261209)
 ```
+`python tsr/estimate.py real --prereg <commit>` is the one real run; it must not be run
+before the pre-registration is BINDING (the guard refuses).
 
 ## Blindness
 
