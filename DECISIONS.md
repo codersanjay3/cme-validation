@@ -361,3 +361,16 @@ Where the project stands, so no agent has to rediscover it.
 - Corrections to the 2026-12-09 gates entry above: the 1,235 filings came from 764 registrants, not 788 (788 was the number of target registrants); the median gap was -2.9, not -3.0 (rounding slip).
 - Why: audit findings tsr-data #1, #2, #3, #6, #9, ideas-novelty #4, hygiene #2.
 - Beads/issues: cme-lkt, issue #15.
+
+## 2026-12-10 sumedh-agent: idea 1 draft pre-registration amended after the audit (branch `sumedh-agent/tsr-prereg`, PR #32; still DRAFT)
+- Changed: `docs/tsr/PREREGISTRATION.md`, text only on this branch (the code follows on PR #33 and #34).
+- Amendments, all before any outcome was read:
+  - Section 3: universe is now the non-ETF series after the ticker-based ETF flag (4,395 series; 3,714 matched active from 703 registrants; cohort table updated); one-class rule stated; new [CHOICE] for the 341 matched active series that tag no broad-axis row (proposed: leave out), also added to section 14 as item 7.
+  - Section 6: cells are cohort by event month by style (was cohort by style). Within a cohort the filing month takes two values, so in the old cells Post varied within a cell in one month per cohort with no main effect in the model, and the text's claim that gamma absorbs the report's main effect was false for those cells (audit tsr-design #2).
+  - Section 5: the secondary outcomes are not part of the one real run (no code or 13F market weights yet); if built later they are labelled exploratory. The lame-duck citation now names PR #22 and its branch, since `docs/lameduck/RESULTS.md` is not on this stack.
+  - Sections 8 and 9: F2 path plot named; F3 made an estimate (|gap| < 1 point comparison group); F4 covers ETF-named plus ticker-flagged ETFs; R0, R5 and R7 specified so they can be coded before the run; R4 (prospectus event) dropped because per-series prospectus dates are not in the frozen data; December share 34% -> 35%.
+  - Section 10: the 0.08% flow-performance slope behind the SESOI is labelled an assumed round number (no source was ever given).
+  - Section 13: median gap -3.0 -> -3.1 (-2.9 before the ETF flag).
+- Why: audit findings tsr-design #1, #2, #3, tsr-data #1, #2, #10, hygiene #8, ideas-novelty #4.
+- Sign-off: Sanjay accepted section 14 items 1 to 5 on the earlier text; the amendments touch the sample (item 3's inputs), the cells of section 6 and the SESOI rationale, so they need his re-read on issue #15 before anything is BINDING.
+- Beads/issues: cme-lkt, issue #15.
