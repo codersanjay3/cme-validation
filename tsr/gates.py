@@ -147,6 +147,7 @@ def etf_flags(t, tick):
 def load_targets(with_etf=False):
     """tsr_cache/targets.csv with active, style and the ETF flag. Default: the non-ETF universe."""
     t = pd.read_csv(CACHE / "targets.csv", dtype={"cik": str})
+    t = t[t.SERIES_ID.notna()].reset_index(drop=True)   # one N-PORT row has no series id
     t["active"] = ~t.series_name.str.contains(r"\bINDEX\b", case=False, regex=True, na=False)
     t["style"] = t.series_name.fillna("").map(style)
     fl = etf_flags(t, target_tickers(t))
@@ -217,7 +218,8 @@ def main():
     out = {
         "script": "tsr/gates.py", "filings_parsed": len(files),
         "filing_registrants": int(fil.cik.astype(str).str.lstrip("0").nunique()) if len(fil) else 0,
-        "etf_flag": {"target_series_name_rule": int(len(t_all)), "flagged_etf": int(len(flagged)),
+        "etf_flag": {"target_series_name_rule": int(len(t_all)),
+                     "targets_rows_without_series_id_dropped": int(pd.read_csv(CACHE / "targets.csv").SERIES_ID.isna().sum()), "flagged_etf": int(len(flagged)),
                      "by_rule": flagged.etf_rule.value_counts().to_dict(),
                      "flagged_active": int(flagged.active.sum()),
                      "flagged_with_mutual_fund_ticker_too": int(flagged.tickers.str.contains(r"\b[A-Z]{4}X\b").sum()),

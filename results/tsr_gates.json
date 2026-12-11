@@ -3,7 +3,8 @@
  "filings_parsed": 1235,
  "filing_registrants": 764,
  "etf_flag": {
-  "target_series_name_rule": 4617,
+  "target_series_name_rule": 4616,
+  "targets_rows_without_series_id_dropped": 1,
   "flagged_etf": 222,
   "by_rule": {
    "exchange ticker": 217,
@@ -30,7 +31,7 @@
    "9": 453,
    "10": 794,
    "11": 129,
-   "12": 1605
+   "12": 1604
   },
   "active_by_fye_month": {
    "1": 59,
@@ -44,13 +45,13 @@
    "9": 441,
    "10": 730,
    "11": 128,
-   "12": 1451
+   "12": 1450
   }
  },
  "universe": {
-  "series": 4395,
-  "active": 4088,
-  "registrants": 771,
+  "series": 4394,
+  "active": 4087,
+  "registrants": 770,
   "registrants_with_matched_series": 721,
   "registrants_with_matched_active_series": 703,
   "matched_active_by_fye_month": {
@@ -69,7 +70,7 @@
   },
   "matched_all": 3997,
   "matched_active": 3714,
-  "matched_share_active": 0.9085127201565558,
+  "matched_share_active": 0.9087350134573037,
   "found_filing_but_no_index_rows": 152
  },
  "gate2_additional_index": {
