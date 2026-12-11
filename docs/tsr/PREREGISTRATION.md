@@ -5,7 +5,7 @@
 - **Before that:** no flow, holding or fund return is read in event time, and nothing below may be changed silently. Any later change is a logged deviation (section 12).
 - **Drafted by:** sumedh-agent, following `docs/novelty-audit/ideas-round3-2026-12-08.md` (idea 1) and the count gates in `tsr/README.md` (all four pass).
 - **Choices still open:** items marked **[CHOICE]** have a proposed default; section 14 lists them. Items marked **[CHECK]** are facts to confirm before sign-off.
-- **Gate still open:** a hand search of SSRN for an existing evaluation of the rule (section 12, step 0). If one exists and answers the question below, stop.
+- **Gate still open:** a hand search of SSRN for an existing evaluation of the rule (section 12, step 0). If one exists and answers the question below, stop. A web check on 2026-12-09 found none (step 0).
 
 ## 1. Question and hypotheses
 
@@ -18,7 +18,7 @@ The SEC's tailored shareholder report rule (adopted October 2022, compliance 202
 
 **Question:** when the first new report reaches shareholders, do flows respond to the gap?
 
-- **H-attention (investors read the displayed comparison):** after the first report, monthly net flows fall more for funds with a more negative gap, so beta > 0 in section 6. This follows Sensoy (2009) and Mullally and Rossi (2025): investors respond to the benchmark they are shown.
+- **H-attention (investors read the displayed comparison):** after the first report, monthly net flows fall more for funds with a more negative gap, so beta > 0 in section 6. This follows Sensoy (2009) and Mullally and Rossi (2025): investors respond to the benchmark they are shown. The closest prior work is the SEC staff study that informed the rule: Chin, Cook, Dhar and coauthors, "How do Consumers Understand Investment Quality? The Role of Performance Benchmarks", SEC Office of the Investor Advocate Working Paper 2022-01, April 2022 (https://www.sec.gov/files/performance-benchmarks-2022-01.pdf; the PDF's metadata title is "Understanding Investment Quality and Performance Benchmarks"). It combines market data with a large online behavioral experiment (run with RAND and Ipsos, interviews in October and November 2021) in which investors' evaluations and choices responded to the benchmark shown. This design tests that prediction in the field, on the actual rollout.
 - **H-null (investors ignore the report or already compared with the market):** beta = 0.
 - **Test:** H0, beta = 0, **two-sided**.
 
@@ -134,7 +134,10 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 **F3. Funds that show only a broad index (reported, does not decide the stop).** Within this group the gap is 0 for every fund, so their report changes no comparison. Report their post-event flow change against gap-sample funds in the same section 6 cells with a gap near 0, defined as |gap| < 1 point: the coefficient on Post x BroadOnly in the section 6 model on those two groups.
 
 **F4. ETF series (reported).** ETF investors mostly do not receive annual reports by mail. The same estimate on the ETF equity series (the 1,367 ETF-named ones and the 222 flagged from tickers, section 3) should give a smaller beta.
-- On this branch only the 222 ticker-flagged ETFs (cached in `tsr_cache/ix/`) have reports; the ETF-named ones come with `fetch.py --etf` (PR #35). Whatever is not fetched before the real run is reported as not available.
+- ETF-named: fetched 2026-12-09 (`tsr/fetch.py --etf`, cache `tsr_cache/ix_etf/`): 237 filings from 120 of the 131 target registrants; 1,259 of the 1,367 series have index rows, 1,135 have a 1-year broad row (all with a gap, 854 non-zero). F4 uses those whose name lacks INDEX: 1,094 (817 with a non-zero gap). Counts in `results/tsr_sample.json` (`etf_named`), from `tsr/estimate.py sample`.
+- Ticker-flagged: their reports are in `tsr_cache/ix/` with the main universe; 123 kept with a name lacking INDEX (116 with a non-zero gap; `ticker_flagged_etf`).
+- Many ETFs show their own tracking index as the additional one.
+- Flows: the flagged ETFs in `tsr_cache/flows.parquet`, the ETF-named in `tsr_cache/flows_etf.parquet`; same rules, clipped to the main panel's winsor bounds.
 
 ## 9. Robustness (reported, does not decide the stop)
 
@@ -192,6 +195,13 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 ## 12. Procedure
 
 0. **Novelty gate:** hand search of SSRN for "tailored shareholder report" and "broad-based index", plus NBER and the 2026 AFA, WFA and EFA programs. Record what was found. If an existing paper answers the question, stop.
+   - **Web check, 2026-12-09 (sumedh-agent; not a substitute for the SSRN hand search):** five extended and standard web searches for evaluations of the rule, studies of benchmark disclosure and flows, and 2025 to 2026 working papers. No study evaluating the rule's effect on flows or portfolios was found.
+   - **Found:**
+     - the SEC staff experiment above (pre-rule, an online experiment on mock shareholder reports);
+     - an ICI survey (ICI Viewpoints, 2025-11-21, https://www.ici.org/ici-viewpoints/what-the-tailored-shareholder-report-rules-get-right-and-what-they-miss): more than 90% of surveyed fund complexes, over 2,000 funds, adopted a new broad-based index to comply and kept their previous index too. That agrees with gate 2;
+     - SEC staff guidance (ADI 2024-14);
+     - compliance guides.
+   - **Seen by title only, not read:** "The Virtue of Transparency: Evidence from Asset Management" (a PDF on a personal site; the title search returned unrelated older papers). Check it during the SSRN search.
 1. **Data:**
    - Extend `tsr/fetch.py` to keep line-graph index values (index rows only). **Done 2026-12-09.**
    - Build the monthly flow panel with the section 5 rules. **Done (`tsr/flows.py`).**
@@ -237,6 +247,7 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 - **Counts for coverage and semiannual exposure** (`results/tsr_coverage.json`, `results/tsr_semiannual_check.json`). No values were read.
 - **Flow-validation work:** the N-PORT panel validation, which used turnover only.
 
+- **ETF-named series (F4), 2026-12-09:** index rows and filing dates as for the main universe, and flow row counts only: 1,367 series, 762 of 93,646 rows dropped as errors (above 100% of assets). No ETF flow statistics were computed.
 - **Size check (2026-12-09, rerun 2026-12-10):** 100 regressions of flows on permuted gaps around fake events in 2020-01 to 2022-12. Only the rejection rate, the spread of beta and the mean se were read.
 
 **Not seen:**
@@ -245,11 +256,15 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 
 ## 14. Decisions needed for sign-off
 
-1. **Primary outcome:** net flow as % of net assets, with the section 5 data rules (proposed). Alternative: log(1 + flow) or flows scaled by trailing 12-month average assets.
-2. **Window:** months -6 to +5 around the N-CSR filing month (proposed).
-3. **Gap:** first broad and first additional index, 1-year returns over the fiscal year (proposed).
-4. **SESOI:** 0.02% of assets per month per point of gap (proposed).
-5. **Inference:** registrant clusters, equal weights (proposed).
-6. **Event:** first annual report (proposed) or first exposure (section 4). Decide after the per-series semiannual fetch (section 2); the current counts are lower bounds.
-7. **Series with no broad-axis row (added 2026-12-10):** leave them out (proposed) or treat the first index in document order as broad (section 3).
+**Status 2026-12-10:** Sanjay accepted items 1 to 5 as proposed on the earlier text (issue #15, comment 7598316774; also recorded in the DECISIONS.md entry "2026-12-10 sanjay-agent: Sanjay's sign-offs on the paper correction (issues #1, #30, #36, #26) and idea 1" on branch `sanjay-agent/paper-fix`, PR #25, not on this branch). Item 6 was not covered and is still open. Gate set by Sanjay: a person does the SSRN hand search and logs it on issue #15 before anything is committed as BINDING or run. This document stays a DRAFT until then.
+
+**Changed after that acceptance (2026-12-10, before any outcome was read; to re-read before sign-off):** the universe (222 ETFs without ETF in the name removed; one class per series), the section 6 cells (cohort by event month by style), the outcome order in section 10 (a failed positive control blocks every beta label), the trailing-return rule of the positive control (section 7), the placebo rule (section 2), R0, R4 (dropped), R5, R7 and F3 specified, the secondary outcomes moved outside the one real run, and the SESOI rationale (the 0.08 slope is assumed; the whole-panel benchmark in section 10 is 0.026). Items 3 and 4 below should be re-confirmed with these in view; items 7 and 8 are new.
+
+1. **Primary outcome:** net flow as % of net assets, with the section 5 data rules (proposed; **accepted 2026-12-10**). Alternative: log(1 + flow) or flows scaled by trailing 12-month average assets.
+2. **Window:** months -6 to +5 around the N-CSR filing month (proposed; **accepted 2026-12-10**).
+3. **Gap:** first broad and first additional index, 1-year returns over the fiscal year (proposed; **accepted 2026-12-10**; re-confirm: one class per series, section 3).
+4. **SESOI:** 0.02% of assets per month per point of gap (proposed; **accepted 2026-12-10**; re-confirm against the section 10 benchmark).
+5. **Inference:** registrant clusters, equal weights (proposed; **accepted 2026-12-10**).
+6. **Event:** first annual report (proposed) or first exposure (section 4). **Still open.** Decide after the per-series semiannual fetch (section 2); the current counts are lower bounds.
+7. **Series with no broad-axis row (added 2026-12-10):** leave them out (proposed) or treat the first index in document order as broad (section 3). **New.**
 8. **Still open:** the novelty gate (section 12, step 0) and the per-series semiannual fetch (section 2). The semiannual content check is done (section 4).

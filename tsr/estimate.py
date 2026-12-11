@@ -189,14 +189,39 @@ def _series_table(t, ix_dir="ix"):
 
 def series_table(with_counts=False):
     """Index data and dates only (no flows, no fund returns). Universe after the ETF flag;
-    the ticker-flagged ETFs are kept with etf=True for falsification F4."""
+    the ticker-flagged ETFs are kept with etf=True, and the ETF-named series are added
+    (etf=True) when their reports have been fetched (`fetch.py --etf`): falsification F4."""
     d, counts = _series_table(gates.load_targets(with_etf=True))
+    fa = d[d.etf & d.active]
+    counts["ticker_flagged_etf"] = {"kept_active": int(len(fa)), "gap_nonzero": int((fa.gap.notna() & (fa.gap != 0)).sum())}
+    if (gates.CACHE / "targets_etf.csv").exists() and (gates.CACHE / "ix_etf").exists():
+        te = pd.read_csv(gates.CACHE / "targets_etf.csv", dtype={"cik": str})
+        te = te[te.SERIES_ID.notna()].copy()
+        te["active"] = ~te.series_name.str.contains(r"\bINDEX\b", case=False, regex=True, na=False)
+        te["style"] = te.series_name.fillna("").map(gates.style)
+        te["etf"] = True
+        e, ce = _series_table(te, "ix_etf")
+        d = pd.concat([d, e], ignore_index=True)
+        fil = [json.loads(f.read_text()) for f in sorted((gates.CACHE / "ix_etf").glob("*.json"))]
+        rows = {sid for j in fil for sid in j["target_series"] if gates.pick_class_rows(j, sid)}
+        ea = e[e.active]
+        counts["etf_named"] = {
+            "targets": int(len(te)), "target_registrants": int(te.cik.nunique()),
+            "filings": len(fil), "filing_registrants": len({j["cik"] for j in fil}),
+            "series_with_index_rows": len(rows & set(te.SERIES_ID)),
+            "kept_with_broad_row": int(len(e)), "with_gap": int(e.gap.notna().sum()),
+            "gap_nonzero": int((e.gap.notna() & (e.gap != 0)).sum()),
+            "f4_active_kept": int(len(ea)), "f4_active_gap_nonzero": int((ea.gap.notna() & (ea.gap != 0)).sum()),
+            "note": "ETF-named series from fetch.py --etf; the 222 ticker-flagged ETFs are counted in ticker_flagged_etf"}
+
     return (d, counts) if with_counts else d
 
 
 def load_flows():
-    f = pd.read_parquet(gates.CACHE / "flows.parquet")
-    return f[["series_id", "month", "flow", "prev_na"]]
+    parts = [pd.read_parquet(gates.CACHE / "flows.parquet")]
+    if (gates.CACHE / "flows_etf.parquet").exists():
+        parts.append(pd.read_parquet(gates.CACHE / "flows_etf.parquet"))
+    return pd.concat(parts, ignore_index=True)[["series_id", "month", "flow", "prev_na"]]
 
 
 def load_returns():

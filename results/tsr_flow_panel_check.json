@@ -34,5 +34,11 @@
   "rows": 17015,
   "rows_dropped_abs_over_100pct": 74,
   "note": "ticker-flagged ETFs (F4), same rules, the universe's bounds; not in any moment above"
+ },
+ "etf_named": {
+  "series": 1367,
+  "rows": 92884,
+  "rows_dropped_abs_over_100pct": 762,
+  "note": "same rules; clipped to the main panel's winsor bounds; no event alignment"
  }
 }

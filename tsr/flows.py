@@ -12,7 +12,9 @@ percentiles of the whole panel.
 Universe: the non-ETF equity series after the ticker flag (tsr/gates.py load_targets; the
 4,616 series of tsr_cache/targets.csv minus 222 flagged ETFs). The winsor bounds and every
 moment of the check come from the universe only. The panel file also holds the flagged ETFs
-(same rules, clipped to the universe's bounds) so that falsification F4 can use them.
+(same rules, clipped to the universe's bounds) so that falsification F4 can use them, and
+the ETF-named series (tsr_cache/targets_etf.csv, after fetch.py --etf) go to
+flows_etf.parquet with the same rules and bounds.
 Flow months run from 2019-08 to 2026-07, from reports filed between 2019-10 and 2026-09;
 not every series covers every month. The check reports distributions and residual moments
 over the whole panel; nothing is split by report date, cohort or gap.
@@ -22,7 +24,7 @@ SESOI benchmark), built only from 12 consecutive monthly returns.
 
 Needs nport_panel_data/reports.parquet (built by the nport_panel pipeline; see DATA.md).
 Run from the repo root:  python tsr/flows.py
-Outputs: tsr_cache/flows.parquet (gitignored), results/tsr_flow_panel_check.json
+Outputs: tsr_cache/flows.parquet and flows_etf.parquet (gitignored), results/tsr_flow_panel_check.json
 """
 import json
 import sys
@@ -139,6 +141,15 @@ def main():
            "etf_flagged_in_file": {"series": int(fl.series_id.nunique()), "rows": int(len(fl)),
                                    "rows_dropped_abs_over_100pct": int(bad_fl.sum()),
                                    "note": "ticker-flagged ETFs (F4), same rules, the universe's bounds; not in any moment above"}}
+    if (CACHE / "targets_etf.csv").exists():   # F4: ETF-named series, same rules, the main panel's bounds
+        e = build("targets_etf.csv")
+        bad_e = e.flow_pct.abs() > 100
+        e = e[~bad_e].copy()
+        e["flow"] = e.flow_pct.clip(lo, hi)
+        e.to_parquet(CACHE / "flows_etf.parquet")
+        out["etf_named"] = {"series": int(e.series_id.nunique()), "rows": int(len(e)),
+                            "rows_dropped_abs_over_100pct": int(bad_e.sum()),
+                            "note": "same rules; clipped to the main panel's winsor bounds; no event alignment"}
     (ROOT / "results" / "tsr_flow_panel_check.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

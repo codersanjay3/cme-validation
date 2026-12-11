@@ -17,5 +17,22 @@
  "no_gap_additional_without_1y_return": 0,
  "with_gap": 3364,
  "placebo_gap_available": 1390,
- "semiannual_exposed_lower_bound": 368
+ "semiannual_exposed_lower_bound": 368,
+ "ticker_flagged_etf": {
+  "kept_active": 123,
+  "gap_nonzero": 116
+ },
+ "etf_named": {
+  "targets": 1367,
+  "target_registrants": 131,
+  "filings": 237,
+  "filing_registrants": 120,
+  "series_with_index_rows": 1259,
+  "kept_with_broad_row": 1135,
+  "with_gap": 1135,
+  "gap_nonzero": 854,
+  "f4_active_kept": 1094,
+  "f4_active_gap_nonzero": 817,
+  "note": "ETF-named series from fetch.py --etf; the 222 ticker-flagged ETFs are counted in ticker_flagged_etf"
+ }
 }
