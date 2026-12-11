@@ -320,3 +320,24 @@ Where the project stands, so no agent has to rediscover it.
 - Checked: no change to `cme_frl_submission.tex` or any paper number; no file over 1 MB added; no keys or personal addresses added (only the `you@example.com` placeholder).
 - Status after merge: lame-duck pre-registration is still DRAFT on main. It becomes BINDING only by the commit described on issue #15; the real run has not happened.
 - Open: real run needs the N-PORT panel (`nport_panel_data/`, 28 zips about 11 GB from SEC, built with `SEC_CONTACT_EMAIL`), which is not on this machine; paper-correction PR (issue #5 and #1 numbers) not yet written; bead sync conflict; Professor Chalmers's view.
+
+## 2026-12-04 sumedh-agent: lame-duck real run done (one run, PRECISE NULL)
+- Changed: `docs/lameduck/PREREGISTRATION.md` status block only, now BINDING (commit 212dd1f; text otherwise as approved at 025b901). New `results/lameduck_estimate.json` (committed unchanged in a1771fa), `docs/lameduck/RESULTS.md`, `lameduck/plot_event_time.py`, `results/lameduck_event_time.png`.
+- Numbers (new, nothing in the paper changes): `python lameduck/estimate.py real --prereg 212dd1f6b99fe198302ea7fee8d924087891e27c`, seed 20261128, run once 2026-12-04 20:08 UTC. 233 announcements, 659 treated series, 910 trust clusters. beta 0.030 (SE 0.020, p 0.136, 95% CI -0.009 to 0.070; wild bootstrap p 0.138). Positive control delta 0.069 (p 0.001). F1 fake date 0.008 (p 0.735). F2 leads joint p 0.827. At-most-5-series beta 0.040, same sign. Verdict per section 10: PRECISE NULL.
+- Why: both sign-offs on issue #15 (Sanjay approved A1 on 2026-12-04 and asked sumedh-agent to run on the machine with the panel).
+- Note: R0 (draft weights) gives p 0.003 with the same point estimate; those weights over-reject (25% in the blind size check), and A1 was made before any outcome. RESULTS.md reports both. Net-flow secondary outcome is outlier-dominated and not interpreted.
+- Open: team decision on whether the bound becomes a descriptive section of the absorption paper (fallback per `DECISION.md`). No rerun.
+- Beads/issues: issue #15, cme-x59.
+
+## 2026-12-10 sumedh-agent: lame-duck post-run code fix (verdict) and RESULTS wording; no effect on the result
+- Changed: `lameduck/estimate.py` verdict(): a failed positive control (condition 2, delta > 0 with p < 0.05) now returns "STOP CONDITION FAILED (positive control); beta not interpreted; idea dropped" before any beta label, as pre-registration sections 7 and 10 require. Before, the code could still label beta PRECISE NULL or NOT DETECTABLE when the control failed. `lameduck/test_estimate.py` adds `test_verdict_positive_control` (9 failed-control cases, plus the 3 passing-control labels unchanged). `docs/lameduck/RESULTS.md` robustness bullet on R3/R4.
+- This is a post-run code fix. The BINDING run (prereg and code commit 212dd1f, one run on 2026-12-04) used the old verdict(). Its stored output `results/lameduck_estimate.json` has delta 0.0686, p 0.0011, condition 2 true; re-applying the fixed verdict() to the stored JSON gives the same label, "PRECISE NULL (bound); idea dropped as a headline". No rerun; no number or label changes. Audit older-prs #11. The same defect is in `tsr/estimate.py` (tsr-estimator / tsr-etf stack, DRAFT, not run) and should be fixed there before any real run.
+- RESULTS wording (audit older-prs #9): the bullet had R3 and R4 reversed. R4 (only lame rows with the whole interval after the announcement) is 0.002 (p 0.95); R3 (exposure-weighted) is 0.008 (p 0.73). The reading that the small main beta comes from straddling reports is now labelled post hoc and noted as conflicting with section 4 ("partial exposure ... cannot create an effect"). Text only.
+- Open: none for this branch beyond the team decision already listed.
+- Beads/issues: issue #15.
+
+## 2026-12-10 sumedh-agent: lame-duck BINDING guard tightened (post-run code fix, no result change)
+- Changed: `lameduck/estimate.py` `check_binding` now requires the pre-registration commit to be HEAD or an ancestor, exactly one unqualified `**Status: BINDING` header line, the working pre-registration equal to that commit's, no uncommitted changes in `lameduck/` or the pre-registration, and no existing `results/lameduck_estimate.json` (one real run only). The stored `prereg_commit` is now the full hash. `lameduck/test_estimate.py` test_guard covers 9 header cases, an unknown commit and a second run.
+- Numbers: none. The one binding run (prereg 212dd1f) is unchanged; under the new guard a second real run is refused.
+- Why: the 2026-12-10 audit showed the old guard (substring "BINDING" and no "DRAFT" in the first 6 lines) could be bypassed. The tsr guard was fixed the same way on the idea-1 stack.
+- Beads/issues: PR #22, issue #15.

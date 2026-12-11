@@ -109,6 +109,28 @@ def test_pretrend_detected():
     assert not o["verdict"]["conditions"]["4_leads_joint_p_ge_0.05"]
 
 
+def _verdict_input(lame_p, lame_ci, delta_b, delta_p):
+    c = lambda b, p, ci=(-0.05, 0.05): {"b": b, "p": p, "ci95": list(ci)}
+    return {"main": {"coef": {"lame": c(0.01, lame_p, lame_ci), "post": c(delta_b, delta_p)}},
+            "F1_fake_date": {"coef": {"lame": c(0.0, 0.9)}}, "F2_leads": {"joint": {"p": 0.5}},
+            "R1_at_most_5_series": {"coef": {"lame": c(0.01, 0.5)}}}
+
+
+def test_verdict_positive_control():
+    """Section 7: a failed positive control means beta is not interpreted, whatever beta's interval."""
+    failed = "STOP CONDITION FAILED (positive control); beta not interpreted; idea dropped"
+    for d_b, d_p in ((0.07, 0.30), (-0.07, 0.001), (0.0, 1.0)):
+        for p, ci in ((0.5, (-0.05, 0.05)), (0.5, (-0.2, 0.2)), (0.01, (0.002, 0.018))):
+            assert est.verdict(_verdict_input(p, ci, d_b, d_p))["label"] == failed
+    # Control passes: the old labels are unchanged (the binding run's case is the first one).
+    assert est.verdict(_verdict_input(0.136, (-0.009, 0.070), 0.069, 0.001))["label"] == \
+        "PRECISE NULL (bound); idea dropped as a headline"
+    assert est.verdict(_verdict_input(0.5, (-0.2, 0.2), 0.069, 0.001))["label"] == \
+        "NOT DETECTABLE AT THIS SIZE; idea dropped"
+    assert est.verdict(_verdict_input(0.01, (0.002, 0.018), 0.069, 0.001))["label"] == "CLEAR EFFECT"
+    print("verdict: failed positive control -> beta not interpreted")
+
+
 def test_weights_monte_carlo(reps=100):
     """Fixed fake-event design, iid noise redrawn per (series, date). Compares the true spread
     of beta with the mean CR1 standard error for each weighting scheme. This is what found
@@ -154,16 +176,31 @@ def test_size_check_synthetic(runs=40):
 
 
 def test_guard():
-    for txt, ok in [("# Pre-registration (DRAFT for sign-off)\n\n**Status: DRAFT.**", False),
-                    ("# Pre-registration\n\n**Status: BINDING (approved 2026-12-01).**", True),
-                    ("# Pre-registration\n\nno status", False)]:
+    cases = [("# Pre-registration (DRAFT for sign-off)\n\n**Status: DRAFT.**", False),
+             ("# Pre-registration\n\n**Status: BINDING (approved 2026-12-01).**", True),
+             ("# Pre-registration\n\nno status", False),
+             ("# Pre-registration\n\n**Status: DRAFT. Becomes BINDING once signed.**", False),
+             ("# Pre-registration\n\n**Status: BINDING once Sanjay signs.**", False),
+             ("# Pre-registration\n\n**Status: BINDING?**", False),
+             ("# Pre-registration (draft)\n\n**Status: BINDING.**", False),
+             ("# Pre-registration\n\n**Status: BINDING.**\n**Status: DRAFT.**", False),
+             ("# Pre-registration\n\nBINDING in prose only", False)]
+    for txt, ok in cases:
         try:
-            est.check_binding(txt)
+            est.check_binding_text(txt)
             passed = True
         except SystemExit:
             passed = False
-        assert passed == ok
-    print("sign-off guard: refuses DRAFT, accepts BINDING")
+        assert passed == ok, txt
+    # the binding commit's text passes; an unknown commit, and (after the one run) a second run, are refused
+    for commit in ("0000000000000000000000000000000000000000", "212dd1f"):
+        try:
+            est.check_binding(commit)
+            refused = False
+        except SystemExit:
+            refused = True
+        assert refused, commit
+    print("sign-off guard: refuses DRAFT, qualified and duplicate status lines, unknown commits and a second run")
 
 
 def test_blind_loader():
@@ -179,6 +216,7 @@ def test_blind_loader():
 
 if __name__ == "__main__":
     test_demean_matches_dummies()
+    test_verdict_positive_control()
     test_guard()
     test_recovers_effects()
     test_null_panel()
