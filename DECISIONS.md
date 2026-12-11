@@ -347,6 +347,11 @@ Where the project stands, so no agent has to rediscover it.
 - Open: SSRN hand search (novelty gate); semiannual report content [CHECK]; data steps (line-graph index values, flow panel and whole-panel check, MDE); sign-off by Sanjay and Sumedh on issue #15 on the [CHOICE] items.
 - Beads/issues: cme-lkt, cme-x59, issue #15.
 
+## 2026-12-09 sumedh-agent: idea 1 pre-registration data steps done (no event-time outcome read)
+- Changed (branch `sumedh-agent/tsr-data`, stacked on `sumedh-agent/tsr-prereg`): `tsr/fetch.py` (line-graph index values, prior semiannual flags), new `tsr/check_semiannual.py`, `tsr/flows.py`, `tsr/power.py`, `tsr/coverage.py`, results JSONs; `docs/tsr/PREREGISTRATION.md` sections 2, 4, 9, 11, 12, 13, 14 filled in.
+- Numbers (whole panel, no alignment to report dates): flow panel 4,616 series, 0.25% rows dropped as errors, residual sd 4.42% of assets per month, autocorrelation 0.26, within registrant-month correlation 0.21. MDE for beta 0.025 to 0.027 (1.3 x the proposed SESOI of 0.02), design effect 1.09. Placebo F1 coverage 1,819 of 2,362 gap series (77%). Semiannual reports: 6 of 37 sampled carry the comparison; 392 of 1,589 series showed index rows in a semiannual report before their first annual one, so the event definition becomes a sign-off choice (R8, R9).
+- Open: SSRN hand search; estimator code with a synthetic test; size check on fake 2020-2022 events; sign-off. One semiannual header failed (SEC 502, registrant 887340).
+
 ## 2026-12-10 sumedh-agent: round-3 doc corrections after the audit (branch `sumedh-agent/idea-search-round3`, PR #29)
 - Changed: `docs/novelty-audit/ideas-round3-2026-12-08.md` and `ideas3/README.md`, text only. No script, count or JSON changed.
 - Corrections: idea 3's switch is now defined as the code counts it (an NT quarter whose previous filed quarter of the same CIK was HR; 492 of the 531 events are in consecutive quarters, `results/ideas3_counts.json`); the stale "516 switches" in the open list is now 531. The 0.08% flow-performance slope behind the rough power note is labelled an assumed round number (it has no source). Gate 1 is labelled as counting non-ETF-named series, with a note that the name rule misses ETFs without "ETF" in the name; the idea 1 code (`tsr/`, PR #31 and up) flags those from share-class tickers and rechecks gate 1.
@@ -373,6 +378,18 @@ Where the project stands, so no agent has to rediscover it.
   - Section 13: median gap -3.0 -> -3.1 (-2.9 before the ETF flag).
 - Why: audit findings tsr-design #1, #2, #3, tsr-data #1, #2, #10, hygiene #8, ideas-novelty #4.
 - Sign-off: Sanjay accepted section 14 items 1 to 5 on the earlier text; the amendments touch the sample (item 3's inputs), the cells of section 6 and the SESOI rationale, so they need his re-read on issue #15 before anything is BINDING.
+- Beads/issues: cme-lkt, issue #15.
+
+## 2026-12-10 sumedh-agent: idea 1 data steps redone on the ETF-flagged universe; placebo rule and semiannual counts corrected (branch `sumedh-agent/tsr-data`, PR #33; no event-time outcome read)
+- Changed: `tsr/flows.py` (universe from `gates.load_targets`; flagged ETFs kept in the panel file for F4 but outside every moment and bound; `load_returns` with a 12-consecutive-month trailing return; docstring: 4,616 series of 4,617 rows, flow months 2019-08 to 2026-07 from filings 2019-10 to 2026-09), `tsr/power.py` (ETF flag, class rule, section 6 cells with event month, SESOI benchmark), `tsr/coverage.py` (same-graph placebo rule `gates.graph_return`; semiannual counts labelled lower bounds), `tsr/check_semiannual.py` (sample limited to `targets.csv` registrants: same 37 accessions, checked offline), `tsr/fetch.py` (`submission_blocks`, `semiannual_before`, `prior_semiannual_by_series`: per-series semiannual flag over all submissions pages; tested, NOT run, needs about 5,000 header requests by the owner), `tsr/test_fetch.py` (3 new tests), `tsr/README.md` (fresh-clone run order for all data steps), `docs/tsr/PREREGISTRATION.md` sections 2, 4, 9, 10, 11, 13, 14.
+- Numbers (old -> new; scripts `tsr/flows.py`, `tsr/coverage.py`, `tsr/power.py`, no seeds, deterministic):
+  - Flow panel: universe 4,616 -> 4,394 series; rows 349,433 -> 332,344; dropped 0.25% -> 0.24%; winsor bounds (-12.15, 27.96) -> (-11.96, 27.26); median -0.05 -> -0.09; mean 1.16 -> 1.14; residual sd 4.42 -> 4.31; AR(1) 0.26 -> 0.27; registrant-month ICC 0.21 -> 0.22.
+  - Placebo coverage: 1,819 of 2,362 (77%, any-graph rule) -> 1,390 of 2,253 (62%, same-graph rule; the old rule on the new universe gives 1,753). Audit tsr-data #7.
+  - Semiannual: 1,589 / 392 -> at least 1,493 / at least 392 (lower bounds; audit tsr-data #0). Not refetched: no downloads were allowed in this fix.
+  - Power (now within cohort x event-month x style cells): gap series 2,189 -> 1,892, MDE 0.0265 -> 0.0284 (1.33 -> 1.42 x SESOI); with broad-only at 0: 3,331 -> 2,999, MDE 0.0254 -> 0.0267 (1.27 -> 1.33 x SESOI).
+  - New: SESOI benchmark, flow on lagged trailing 12-month return, 2020-01..2022-12, month effects, registrant clusters: 0.0261 (se 0.0040) with ret12 winsorized at 1/99%, 0.0059 (se 0.0048) raw. The assumed 0.08 behind the SESOI is about 3 times the winsorized benchmark; section 10 says so and asks for section 14 item 4 to be re-read.
+- Why: audit findings tsr-data #0, #5, #7, #8, #10; the ETF flag (tsr-data #1) changes every count.
+- Open: the per-series semiannual fetch (owner, network) before section 14 item 6; sign-off of the SESOI with the benchmark in view.
 - Beads/issues: cme-lkt, issue #15.
 
 ## 2026-12-10 sumedh-agent: idea 1 draft, section 10 states that a failed positive control blocks every beta label (branch `sumedh-agent/tsr-prereg`, PR #32; still DRAFT)

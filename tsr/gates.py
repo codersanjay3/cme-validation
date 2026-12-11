@@ -116,6 +116,36 @@ def pick_class_rows(j, sid):
     return cand[0]
 
 
+def _value_near(rows, date, tol=7):
+    t = pd.Timestamp(date)
+    v = [r["value"] for r in rows if r["end"] and r["value"] not in (None, 0)
+         and abs((pd.Timestamp(r["end"]) - t).days) <= tol]
+    return v[0] if v else None
+
+
+def graph_return(j, sid, member, one_year_value, check=0.01):
+    """Placebo index return over the previous fiscal year (E-2 to E-1) for one index member,
+    read within ONE line graph of the annual report (line rows with the same class label),
+    so that both values share a starting amount. Graphs of the series' own classes are tried
+    first (by class id), then the others. If the graph also plots E, its implied last-year
+    return must be within `check` (1 point) of the index row's 1-year return, else the next
+    graph is tried. None if no graph qualifies. Index rows only; no fund value is read."""
+    e = pd.Timestamp(j["report"])
+    lines = [r for r in (j.get("line_rows") or []) if r["member"] == member and not is_fund_row(r)]
+    own = sorted(j["series"].get(sid, []))
+    order = own + sorted({str(r["class"]) for r in lines} - set(own))
+    for c in order:
+        g = [r for r in lines if str(r["class"]) == c]
+        v1, v2 = _value_near(g, e - pd.DateOffset(years=1)), _value_near(g, e - pd.DateOffset(years=2))
+        if not (v1 and v2):
+            continue
+        v0 = _value_near(g, e)
+        if v0 is not None and abs(v0 / v1 - 1 - one_year_value) > check:
+            continue
+        return v1 / v2 - 1
+    return None
+
+
 def target_tickers(t):
     """Ticker symbols per series from the cached headers of the N-CSR filings fetch.py
     considered for the targets (report period = a target fiscal year-end of the registrant).
