@@ -304,6 +304,8 @@ The directed tie probability from agent $i$ to agent $j$ is
   P(i \to j) \propto
   \exp\!\bigl(-\kappa_h\,|\log(\tau_i+1)-\log(\tau_j+1)|\bigr).
 \]
+Each agent draws $D = 12$ out-neighbours without replacement from this
+distribution (no self-loops).
 \end{definition}
 
 Let $\lambda_2$ denote the Fiedler eigenvalue of the graph Laplacian.
@@ -436,11 +438,11 @@ Under high homophily, where neighbours already share similar $\tau$,
 convergence is gradual; under low homophily, cross-chronotype ties can
 produce rapid horizon drift.
 In the extreme case of a single pension-fund neighbour ($\tau_{\text{nbr}}=1000$),
-an HFT agent shifts by $\Delta\tau = 0.06 \times (1000 - 5) \approx 60$
-(a $13\times$ increase: $\tau_{\text{new}} = 65$).
-In the full network at $\kappa_h = 0$, where the average neighbour $\tau$
-across all four agent types is approximately 200--350 days, the mean HFT
-shift is more modest ($\Delta\tau \approx 15$ per cycle).
+an HFT agent near the HFT mean horizon ($\tau \approx 2$) shifts by
+$\Delta\tau = 0.06 \times (1000 - 2) \approx 60$ in one cycle ($\tau_{\text{new}} \approx 62$).
+In the full network at $\kappa_h = 0$, where the mean neighbour $\tau$ of HFT agents
+is about 206 days (30 seeds), the mean HFT shift is more modest
+($\Delta\tau \approx 12$ in the first cycle, falling to about 7 by the tenth).
 
 %% ============================================================
 \section{Simulation Design}
@@ -475,9 +477,15 @@ Pension     & 400--2000\,d & (6.0, 0.8)                & 20\%& 16    \\
 \end{tabular}}
 \end{table}
 
-We run $T = 500$ trading periods, $n = 80$ agents, 30~seeds for primary
-statistics, sweeping $\kappa_h$ from 0 to 6 in steps of 0.25 (25 values);
-key results are reported at $\kappa_h \in \{0,\,0.5,\,1,\,2,\,3,\,6\}$.
+We run $T = 500$ trading periods after a 500-period burn-in from which no
+statistics are collected, with $n = 80$ agents.
+Because burn-in plus sample give 1000 periods of price history, lookbacks longer
+than the available history (Pension $\tau > 1000$) are truncated to it.
+The main sweep runs $\kappa_h$ from 0 to 6 in steps of 0.25 (25 values) with
+seeds 0--29; headline statistics compare $\kappa_h = 0$ and $\kappa_h = 6$,
+paired by seed.
+Figures~\ref{fig:vol_tmfi}--\ref{fig:TLsweep} use the subset
+$\kappa_h \in \{0,\,0.5,\,1,\,1.5,\,2,\,3,\,4,\,5,\,6\}$ with the same seeds.
 Global parameters: $\lambda = 0.008$, $\bar{\alpha} = 0.30$,
 $\bar{\beta} = 0.20$, $\sigma_0 = 1.0$, $\sigma_{\mathrm{obs}} = 0.008$,
 $\gamma = 0.20$, $\eta = 0.06$ (adaptation rate).
@@ -529,11 +537,11 @@ Homophily therefore \emph{nearly eliminates} temporal fragmentation while
 only modestly suppressing aggregate volatility: the ecosystem becomes
 temporally homogenised at high $\kappa_h$.
 
-Robustness checks at $n \in \{160,\,320\}$ confirm the direction of
+Robustness checks at $n \in \{160,\,320\}$ (10 seeds each, Welch $t$-test) confirm the direction of
 volatility suppression ($1.30\times$ and $1.34\times$, both $p < 0.01$),
 with Fiedler values $\lambda_2 = 0.629$ and $0.617$ at $\kappa_h = 0$
 respectively, slightly relaxing the stability constraint at scale.
-Mean TDI rises modestly with $n$ ($2.43,\,2.44,\,2.46$ for
+Mean TDI rises modestly with $n$ ($2.44,\,2.46,\,2.48$ for
 $n = 80,\,160,\,320$), consistent with greater log-$\tau$ diversity in
 larger draws from the calibrated distributions; qualitative conclusions
 are robust.
@@ -554,19 +562,18 @@ concentration, which remains a verbal hypothesis.
 
 \subsection{$\tau$-Adaptation produces echo chambers}
 
-$\tau$-adaptation compresses horizon diversity under all homophily levels
-tested: $\Delta\mathrm{TDI} = -0.740$ ($\pm\,0.052$, 30 seeds) at
-$\kappa_h = 0.5$, $-0.295$ ($\pm\,0.061$) at $\kappa_h = 3.0$, and
-$-0.306$ ($\pm\,0.063$) at $\kappa_h = 6.0$ over ten adaptation cycles
-(Fig.~\ref{fig:deltaTDI}).
-Compression is strongest at the lowest homophily tested ($\kappa_h = 0.5$),
-where the near-random network maintains abundant cross-$\tau$ connections,
-maximising the adaptation pull $\bar{\tau}_{\mathcal{N}(i)} - \tau_i$.
-Under higher homophily ($\kappa_h \in \{3,\,6\}$), agents reside in tight
-$\tau$-cliques whose members share nearly identical chronotypes, so
-the adaptation pull attenuates and the TDI decline is more modest.
+$\tau$-adaptation compresses horizon diversity at every homophily level tested
+($\kappa_h \in \{0,\,0.5,\,1,\,1.5,\,2,\,3,\,4,\,5,\,6\}$, 30 seeds, negative in every seed):
+$\Delta\mathrm{TDI} = -0.740$ ($\pm\,0.052$) at $\kappa_h = 0.5$, $-0.295$ ($\pm\,0.061$)
+at $\kappa_h = 3.0$, and $-0.306$ ($\pm\,0.063$) at $\kappa_h = 6.0$ over ten adaptation
+cycles (Fig.~\ref{fig:deltaTDI}; $\pm$ is the cross-seed standard deviation).
+Compression is strongest without homophily ($\kappa_h = 0$: $-1.074 \pm 0.053$), where the
+random network maintains abundant cross-$\tau$ connections, maximising the adaptation pull
+$\bar{\tau}_{\mathcal{N}(i)} - \tau_i$; it weakens steeply up to $\kappa_h \approx 2$
+($-0.246 \pm 0.060$) and is roughly flat beyond ($-0.295$ to $-0.314$ for $\kappa_h \in [3, 6]$),
+once agents reside in tight $\tau$-cliques whose members share nearly identical chronotypes.
 
-This monotone attenuation is consistent with \citet{golub2012}'s finding
+This attenuation at low-to-moderate homophily is consistent with \citet{golub2012}'s finding
 that greater homophily reduces cross-type contact and thereby slows
 convergence dynamics; in CME the same mechanism means that strong
 $\tau$-cliques \emph{slow} echo-chamber formation relative to weaker
@@ -577,13 +584,15 @@ The key implication is that the long-run destabilising channel is not
 confined to high homophily: even weak temporal clustering is sufficient
 to drive substantial horizon compression.
 
-Temporal Liquidity peaks at moderate $\kappa_h$ (measured from simulation;
-Fig.~\ref{fig:TLsweep}), marking a connectivity optimum where cross-$\tau$
-price discovery is maximised before $\tau$-cliques fragment the network.
-This moderate-$\kappa_h$ zone also sustains meaningful adaptation pressure
-($\Delta\mathrm{TDI} = -0.295$ at $\kappa_h = 3.0$), illustrating the
-stability--fragmentation trade-off: the zone of highest short-run liquidity
-is also one in which horizon diversity erodes substantially over time.
+Temporal Liquidity shows no statistically reliable dependence on $\kappa_h$
+(Fig.~\ref{fig:TLsweep}): a Kruskal--Wallis test on $\log\mathrm{TL}$ across the nine plotted
+values of $\kappa_h$ (30 seeds each) gives $H = 8.86$, $p = 0.35$ ($p = 0.90$ across all 25
+values), and a quadratic in $\kappa_h$ with seed effects finds no inverted U ($p = 0.73$).
+Median TL stays between $1.6\times10^4$ and $2.4\times10^4$; the mean is dominated by
+single-seed outliers and its argmax moves with the seed set.
+The simulation therefore identifies no liquidity-maximising level of homophily, while
+adaptation pressure remains substantial at every level ($\Delta\mathrm{TDI} = -0.295$
+at $\kappa_h = 3.0$).
 
 \begin{figure}[htbp]
   \centering
@@ -599,21 +608,21 @@ is also one in which horizon diversity erodes substantially over time.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\linewidth]{fig6a}
-  \caption{$\Delta$TDI over ten adaptation cycles at
-  $\kappa_h \in \{0.5,\,3,\,6\}$:
-  $-0.740$, $-0.295$, $-0.306$ respectively (30-seed mean $\pm$ std).
-  All homophily levels produce horizon compression; compression is
-  strongest at $\kappa_h = 0.5$ where cross-$\tau$ contact is most abundant.}
+  \caption{$\Delta$TDI over ten adaptation cycles for
+  $\kappa_h \in \{0,\,0.5,\,1,\,1.5,\,2,\,3,\,4,\,5,\,6\}$ (30-seed mean $\pm$ std; bar
+  labels give the means), e.g.\ $-0.740$, $-0.295$, $-0.306$ at $\kappa_h = 0.5$, 3, 6.
+  All homophily levels produce horizon compression; it is strongest at $\kappa_h = 0$
+  ($-1.074$), weakens up to $\kappa_h \approx 2$ and is roughly flat beyond.}
   \label{fig:deltaTDI}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\linewidth]{fig6b}
-  \caption{Temporal Liquidity (TL) sweep (30-seed mean $\pm$ std).
-  TL peaks at moderate $\kappa_h$ (measured from simulation), marking a
-  connectivity optimum where cross-$\tau$ price discovery is maximised
-  before $\tau$-cliques fragment the network.}
+  \caption{Temporal Liquidity (TL) vs.\ $\kappa_h$: median and interquartile range
+  across 30 seeds (log scale). TL shows no significant dependence on $\kappa_h$
+  (Kruskal--Wallis on $\log\mathrm{TL}$, $H = 8.86$, $p = 0.35$); no
+  liquidity-maximising $\kappa_h$ is identified.}
   \label{fig:TLsweep}
 \end{figure}
 
@@ -1069,8 +1078,8 @@ The most productive extensions are:
 in return frequencies so the $\tau$ distribution emerges as equilibrium;
 (b) developing observable proxies for TMFI and TL that can be computed from
 transaction-level data;
-(c) testing whether the monotone attenuation of echo-chamber formation with
-increasing homophily holds in richer models with strategic agents, including
+(c) testing whether the attenuation of echo-chamber formation with increasing
+homophily, and its plateau beyond $\kappa_h \approx 2$, holds in richer models with strategic agents, including
 the \citet{kyle1985} and \citet{akerlof1970} information-asymmetry channel
 in which agents shade prices based on beliefs about counterparty information
 quality;
@@ -1080,17 +1089,15 @@ turnover for many more institutions than the seven N-PORT funds used here;
 (e) repeating the stock-level test with CRSP returns and market capitalisation,
 which would remove the survivorship limitation of our free-data sample, and
 rebuilding the aggregate TDI from share-based turnover throughout.
-On the policy side, the Goldilocks finding---Temporal Liquidity peaks at
-moderate homophily while echo-chamber formation remains substantial
-($\Delta\mathrm{TDI} = -0.295$ at $\kappa_h = 3.0$)---implies
-that the optimal connectivity zone for short-run liquidity is simultaneously
-a zone of meaningful long-run fragility.
-Market designs that preserve diverse-horizon participation therefore face a
-genuine trade-off: preserving low-$\kappa_h$ diversity maximises long-run
-stability (FMH channel) at the cost of higher short-run volatility.
-Whether regulatory instruments such as cross-horizon market-maker
-obligations or $\tau$-diversity disclosure requirements can shift
-$\kappa_h$ toward this optimal zone is a question for future empirical work.
+On the policy side, the model identifies no liquidity-maximising level of
+homophily: Temporal Liquidity does not vary significantly with $\kappa_h$.
+What it does show is a tension between the two channels: higher $\kappa_h$
+lowers short-run volatility and fragmentation, while horizon compression under
+adaptation occurs at every $\kappa_h$ and is fastest when cross-horizon contact
+is most abundant ($\kappa_h = 0$).
+Whether regulatory instruments such as cross-horizon market-maker obligations or
+$\tau$-diversity disclosure requirements can preserve horizon diversity without
+giving up the short-run stabilisation is a question for future empirical work.
 
 %% ============================================================
 \section*{Acknowledgements}

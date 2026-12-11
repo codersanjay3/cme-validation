@@ -44,7 +44,7 @@ Together, Results 1 and 3 give the dual-channel picture that motivates the proje
 
 \subsection{Result 4: temporal liquidity}
 
-We also swept the clustering strength and recorded temporal liquidity. Mean TL appears to peak at a moderate $\kappa_h$ near 3 (Figure~\ref{fig:TLsweep}), which we initially described as a ``Goldilocks'' zone of connectivity. We now treat this cautiously: the run-to-run spread is enormous (the shaded band in the figure spans from near zero to more than five times the mean at the peak), because TL divides by a quantity that can be very small. The apparent peak is therefore not statistically distinguishable from the surrounding values, and we do not rely on it.
+We also swept the clustering strength and recorded temporal liquidity. An earlier version of the figure showed mean TL peaking at a moderate $\kappa_h$ near 3, which we initially described as a ``Goldilocks'' zone of connectivity. That peak is not real: the run-to-run spread is enormous because TL divides by a quantity that can be very small, the mean is driven by single runs, and the location of the maximum moves with the set of seeds. Figure~\ref{fig:TLsweep} now shows the median and interquartile range, and a Kruskal--Wallis test on log TL across the nine plotted clustering strengths (30 seeds each) finds no dependence ($p = 0.35$).
 
 \begin{figure}[htbp]
 \centering
