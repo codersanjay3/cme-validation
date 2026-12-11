@@ -31,12 +31,12 @@ Belief fragmentation (TMFI) falls by a factor of $14.25$ from $\kappa_h=0$ to $\
 \subsection{Result 3: horizons drift together}
 \label{sec:res3}
 
-When adaptation is switched on (Eq.~\eqref{eq:adapt}), horizon diversity falls at every clustering strength tested. Over ten adaptation cycles the change in diversity is $-0.740$ ($\pm0.052$) at $\kappa_h=0.5$, $-0.295$ ($\pm0.061$) at $\kappa_h=3$, and $-0.306$ ($\pm0.063$) at $\kappa_h=6$ (Figure~\ref{fig:deltaTDI}). The compression is strongest when clustering is \emph{weakest}. The reason is that with weak clustering, investors are still linked to many investors with very different horizons, so the pull toward neighbours' average horizon is large; with strong clustering, neighbours already have similar horizons, so there is little to adapt toward. This is consistent in spirit with \citet{golub2012}: homophily slows convergence. The practical conclusion is that even weak clustering is enough to erode diversity, so the erosion is not confined to extreme settings.
+When adaptation is switched on (Eq.~\eqref{eq:adapt}), horizon diversity falls at every clustering strength tested. Over ten adaptation cycles the change in diversity is $-0.740$ ($\pm0.052$) at $\kappa_h=0.5$, $-0.295$ ($\pm0.061$) at $\kappa_h=3$, and $-0.306$ ($\pm0.063$) at $\kappa_h=6$ (Figure~\ref{fig:deltaTDI}). The compression is strongest with no clustering at all ($-1.074$ at $\kappa_h=0$), weakens steeply up to $\kappa_h\approx2$ ($-0.246$), and is roughly flat beyond ($-0.295$ to $-0.314$ for $\kappa_h$ from 3 to 6), so it is not monotone. The reason is that with weak clustering, investors are still linked to many investors with very different horizons, so the pull toward neighbours' average horizon is large; with strong clustering, neighbours already have similar horizons, so there is little to adapt toward. This is consistent in spirit with \citet{golub2012}: homophily slows convergence. The practical conclusion is that even weak clustering is enough to erode diversity, so the erosion is not confined to extreme settings.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.78\linewidth]{fig6a}
-\caption{Change in horizon diversity over ten adaptation cycles at three clustering strengths (30-run mean and spread): $-0.740$, $-0.295$ and $-0.306$ at $\kappa_h=0.5,3,6$. Every setting shows compression.}
+\caption{Change in horizon diversity over ten adaptation cycles at three clustering strengths (30-run mean and spread): nine clustering strengths from 0 to 6, e.g.\ $-0.740$, $-0.295$ and $-0.306$ at $\kappa_h=0.5,3,6$. Every setting shows compression.}
 \label{fig:deltaTDI}
 \end{figure}
 
@@ -75,7 +75,7 @@ These are simulation results, so they show that the model's effect depends on ma
 
 \subsection{Robustness of the simulation results}
 
-We repeated the main experiment with larger markets. At $n=160$ and $n=320$ investors, volatility still falls ($1.30\times$ and $1.34\times$ respectively, both $p<0.01$), and the Fiedler values are $0.629$ and $0.617$ at $\kappa_h=0$. Average horizon diversity rises only slightly with market size ($2.43$, $2.44$, $2.46$ for $n=80,160,320$), as expected when more investors are drawn from the same distributions. The qualitative conclusions do not change.
+We repeated the main experiment with larger markets. At $n=160$ and $n=320$ investors, volatility still falls ($1.30\times$ and $1.34\times$ respectively, both $p<0.01$), and the Fiedler values are $0.629$ and $0.617$ at $\kappa_h=0$. Average horizon diversity rises only slightly with market size ($2.44$, $2.46$, $2.48$ for $n=80,160,320$; 10 seeds each, Welch $t$-test), as expected when more investors are drawn from the same distributions. The qualitative conclusions do not change.
 
 \subsection{A check on horizon concentration (and a correction)}
 \label{sec:conc_sim}
