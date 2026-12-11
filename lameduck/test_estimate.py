@@ -176,16 +176,31 @@ def test_size_check_synthetic(runs=40):
 
 
 def test_guard():
-    for txt, ok in [("# Pre-registration (DRAFT for sign-off)\n\n**Status: DRAFT.**", False),
-                    ("# Pre-registration\n\n**Status: BINDING (approved 2026-12-01).**", True),
-                    ("# Pre-registration\n\nno status", False)]:
+    cases = [("# Pre-registration (DRAFT for sign-off)\n\n**Status: DRAFT.**", False),
+             ("# Pre-registration\n\n**Status: BINDING (approved 2026-12-01).**", True),
+             ("# Pre-registration\n\nno status", False),
+             ("# Pre-registration\n\n**Status: DRAFT. Becomes BINDING once signed.**", False),
+             ("# Pre-registration\n\n**Status: BINDING once Sanjay signs.**", False),
+             ("# Pre-registration\n\n**Status: BINDING?**", False),
+             ("# Pre-registration (draft)\n\n**Status: BINDING.**", False),
+             ("# Pre-registration\n\n**Status: BINDING.**\n**Status: DRAFT.**", False),
+             ("# Pre-registration\n\nBINDING in prose only", False)]
+    for txt, ok in cases:
         try:
-            est.check_binding(txt)
+            est.check_binding_text(txt)
             passed = True
         except SystemExit:
             passed = False
-        assert passed == ok
-    print("sign-off guard: refuses DRAFT, accepts BINDING")
+        assert passed == ok, txt
+    # the binding commit's text passes; an unknown commit, and (after the one run) a second run, are refused
+    for commit in ("0000000000000000000000000000000000000000", "212dd1f"):
+        try:
+            est.check_binding(commit)
+            refused = False
+        except SystemExit:
+            refused = True
+        assert refused, commit
+    print("sign-off guard: refuses DRAFT, qualified and duplicate status lines, unknown commits and a second run")
 
 
 def test_blind_loader():

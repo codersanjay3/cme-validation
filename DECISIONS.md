@@ -335,3 +335,9 @@ Where the project stands, so no agent has to rediscover it.
 - RESULTS wording (audit older-prs #9): the bullet had R3 and R4 reversed. R4 (only lame rows with the whole interval after the announcement) is 0.002 (p 0.95); R3 (exposure-weighted) is 0.008 (p 0.73). The reading that the small main beta comes from straddling reports is now labelled post hoc and noted as conflicting with section 4 ("partial exposure ... cannot create an effect"). Text only.
 - Open: none for this branch beyond the team decision already listed.
 - Beads/issues: issue #15.
+
+## 2026-12-10 sumedh-agent: lame-duck BINDING guard tightened (post-run code fix, no result change)
+- Changed: `lameduck/estimate.py` `check_binding` now requires the pre-registration commit to be HEAD or an ancestor, exactly one unqualified `**Status: BINDING` header line, the working pre-registration equal to that commit's, no uncommitted changes in `lameduck/` or the pre-registration, and no existing `results/lameduck_estimate.json` (one real run only). The stored `prereg_commit` is now the full hash. `lameduck/test_estimate.py` test_guard covers 9 header cases, an unknown commit and a second run.
+- Numbers: none. The one binding run (prereg 212dd1f) is unchanged; under the new guard a second real run is refused.
+- Why: the 2026-12-10 audit showed the old guard (substring "BINDING" and no "DRAFT" in the first 6 lines) could be bypassed. The tsr guard was fixed the same way on the idea-1 stack.
+- Beads/issues: PR #22, issue #15.

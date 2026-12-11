@@ -9,7 +9,7 @@ Modes (run from the repo root):
       the series are drawn from equity funds that never appear in lameduck_events.csv.
       Reports the share of runs with p < 0.05 for beta. Output: results/lameduck_size_check.json
   python lameduck/estimate.py real --prereg <commit>
-      Step 3. Refuses to run unless PREREGISTRATION.md at <commit> is marked BINDING.
+      Step 3. Refuses to run unless PREREGISTRATION.md at <commit> is marked BINDING (see check_binding).
       Output: results/lameduck_estimate.json
 
 Blindness. In size mode the outcome columns (turnover, flows) of every series in
@@ -589,11 +589,48 @@ def run_size(runs, workers):
 
 # ---------------------------------------------------------------- guard and CLI
 
-def check_binding(text):
-    """The real run needs a pre-registration marked BINDING and no longer DRAFT."""
-    head = "\n".join(text.splitlines()[:6])
-    if "DRAFT" in head or "BINDING" not in head:
-        raise SystemExit("PREREGISTRATION.md at that commit is not marked BINDING; real run refused.")
+_NOT_BINDING = ("draft", "not binding", "not yet", "pending", "once", "?", "proposed")
+
+
+def check_binding_text(text):
+    """The header must carry exactly one '**Status: BINDING' line with no qualifier,
+    and the title must not say draft."""
+    lines = text.splitlines()
+    head = lines[:6]
+    status = [l for l in head if l.strip().startswith("**Status:")]
+    if len(status) != 1 or not status[0].strip().startswith("**Status: BINDING"):
+        raise SystemExit("PREREGISTRATION.md at that commit has no single '**Status: BINDING' line; real run refused.")
+    low = status[0].lower()
+    if any(q in low for q in _NOT_BINDING) or (lines and "draft" in lines[0].lower()):
+        raise SystemExit("PREREGISTRATION.md status line is qualified or the title says draft; real run refused.")
+
+
+def _git(*args):
+    return subprocess.run(["git", *args], capture_output=True, text=True, cwd=ROOT)
+
+
+def check_binding(commit):
+    """Real run guard (tightened 2026-12-10, after the one binding run, audit vsev finding):
+    the commit must exist and be HEAD or an ancestor of HEAD, its pre-registration must be
+    BINDING, the working copy must equal it, the tree must be clean, and no real-run output
+    may exist yet (one real run only)."""
+    full = _git("rev-parse", "--verify", f"{commit}^{{commit}}")
+    if full.returncode:
+        raise SystemExit(f"unknown commit {commit}; real run refused.")
+    full = full.stdout.strip()
+    if _git("merge-base", "--is-ancestor", full, "HEAD").returncode:
+        raise SystemExit(f"{commit} is not HEAD or an ancestor of HEAD; real run refused.")
+    txt = _git("show", f"{full}:{PREREG}")
+    if txt.returncode:
+        raise SystemExit(f"cannot read {PREREG} at {commit}")
+    check_binding_text(txt.stdout)
+    if (ROOT / PREREG).read_text() != txt.stdout:
+        raise SystemExit("working PREREGISTRATION.md differs from the binding commit; real run refused.")
+    if _git("status", "--porcelain", "--", PREREG, "lameduck").stdout.strip():
+        raise SystemExit("uncommitted changes in lameduck/ or the pre-registration; real run refused.")
+    if (ROOT / "results" / "lameduck_estimate.json").exists():
+        raise SystemExit("results/lameduck_estimate.json exists: the one real run has already been made.")
+    return full
 
 
 def main():
@@ -608,12 +645,9 @@ def main():
         return
     if not a.prereg:
         raise SystemExit("--prereg <commit> required")
-    txt = subprocess.run(["git", "show", f"{a.prereg}:{PREREG}"], capture_output=True, text=True, cwd=ROOT)
-    if txt.returncode:
-        raise SystemExit(f"cannot read {PREREG} at {a.prereg}")
-    check_binding(txt.stdout)
+    full = check_binding(a.prereg)
     out = full_analysis(load_real_data())
-    out["prereg_commit"] = a.prereg
+    out["prereg_commit"] = full
     code = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     out["code_commit"] = code
     json.dump(out, open(ROOT / "results" / "lameduck_estimate.json", "w"), indent=1, default=float)
