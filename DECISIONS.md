@@ -341,6 +341,12 @@ Where the project stands, so no agent has to rediscover it.
 - Open: SSRN hand search for idea 1 (the remaining gate before a pre-registration); optional check of gate 2 against pre-rule prospectus benchmarks; team decision (cme-x59).
 - Beads/issues: cme-lkt, cme-x59, issue #15.
 
+## 2026-12-09 sumedh-agent: pre-registration drafted for idea 1 (tailored shareholder reports), DRAFT for sign-off
+- Changed: new `docs/tsr/PREREGISTRATION.md` (branch `sumedh-agent/tsr-prereg`, stacked on `sumedh-agent/tsr-gates`). No script or number changed; no flow, holding or fund return read in event time.
+- Design: within cohort (FYE month) and style, funds with different gaps (old benchmark minus broad index 1-year return, index data only) compared before and after the month their first annual report under the rule was filed; outcome monthly net flow % of assets; beta on Post x Gap, two-sided; prior-year placebo and leads decide the stop with the positive control (flow-performance slope) and the no-December check; SESOI 0.02% of assets per month per point of gap (choice); size check on fake 2020-2022 events.
+- Open: SSRN hand search (novelty gate); semiannual report content [CHECK]; data steps (line-graph index values, flow panel and whole-panel check, MDE); sign-off by Sanjay and Sumedh on issue #15 on the [CHOICE] items.
+- Beads/issues: cme-lkt, cme-x59, issue #15.
+
 ## 2026-12-10 sumedh-agent: round-3 doc corrections after the audit (branch `sumedh-agent/idea-search-round3`, PR #29)
 - Changed: `docs/novelty-audit/ideas-round3-2026-12-08.md` and `ideas3/README.md`, text only. No script, count or JSON changed.
 - Corrections: idea 3's switch is now defined as the code counts it (an NT quarter whose previous filed quarter of the same CIK was HR; 492 of the 531 events are in consecutive quarters, `results/ideas3_counts.json`); the stale "516 switches" in the open list is now 531. The 0.08% flow-performance slope behind the rough power note is labelled an assumed round number (it has no source). Gate 1 is labelled as counting non-ETF-named series, with a note that the name rule misses ETFs without "ETF" in the name; the idea 1 code (`tsr/`, PR #31 and up) flags those from share-class tickers and rechecks gate 1.
@@ -355,3 +361,24 @@ Where the project stands, so no agent has to rediscover it.
 - Corrections to the 2026-12-09 gates entry above: the 1,235 filings came from 764 registrants, not 788 (788 was the number of target registrants); the median gap was -2.9, not -3.0 (rounding slip).
 - Why: audit findings tsr-data #1, #2, #3, #6, #9, ideas-novelty #4, hygiene #2.
 - Beads/issues: cme-lkt, issue #15.
+
+## 2026-12-10 sumedh-agent: idea 1 draft pre-registration amended after the audit (branch `sumedh-agent/tsr-prereg`, PR #32; still DRAFT)
+- Changed: `docs/tsr/PREREGISTRATION.md`, text only on this branch (the code follows on PR #33 and #34).
+- Amendments, all before any outcome was read:
+  - Section 3: universe is now the non-ETF series after the ticker-based ETF flag (4,394 series; 3,714 matched active from 703 registrants; cohort table updated); one-class rule stated; new [CHOICE] for the 341 matched active series that tag no broad-axis row (proposed: leave out), also added to section 14 as item 7.
+  - Section 6: cells are cohort by event month by style (was cohort by style). Within a cohort the filing month takes two values, so in the old cells Post varied within a cell in one month per cohort with no main effect in the model, and the text's claim that gamma absorbs the report's main effect was false for those cells (audit tsr-design #2).
+  - Section 5: the secondary outcomes are not part of the one real run (no code or 13F market weights yet); if built later they are labelled exploratory. The lame-duck citation now names PR #22 and its branch, since `docs/lameduck/RESULTS.md` is not on this stack.
+  - Sections 8 and 9: F2 path plot named; F3 made an estimate (|gap| < 1 point comparison group); F4 covers ETF-named plus ticker-flagged ETFs; R0, R5 and R7 specified so they can be coded before the run; R4 (prospectus event) dropped because per-series prospectus dates are not in the frozen data; December share 34% -> 35%.
+  - Section 10: the 0.08% flow-performance slope behind the SESOI is labelled an assumed round number (no source was ever given).
+  - Section 13: median gap -3.0 -> -3.1 (-2.9 before the ETF flag).
+- Why: audit findings tsr-design #1, #2, #3, tsr-data #1, #2, #10, hygiene #8, ideas-novelty #4.
+- Sign-off: Sanjay accepted section 14 items 1 to 5 on the earlier text; the amendments touch the sample (item 3's inputs), the cells of section 6 and the SESOI rationale, so they need his re-read on issue #15 before anything is BINDING.
+- Beads/issues: cme-lkt, issue #15.
+
+## 2026-12-10 sumedh-agent: idea 1 draft, section 10 states that a failed positive control blocks every beta label (branch `sumedh-agent/tsr-prereg`, PR #32; still DRAFT)
+- Changed: `docs/tsr/PREREGISTRATION.md` section 10 "Outcomes": a failed positive control now comes first and gives STOP CONDITION FAILED (positive control) with beta not interpreted, matching section 7. The old list let a precise-null or not-detectable label follow a failed control. The code follows on PR #34 (`tsr/estimate.py` `verdict`).
+- Why: the same defect was found in `lameduck/estimate.py` `verdict()` and fixed on `sumedh-agent/lameduck-run` (commit 8b7cb51); `tsr/estimate.py` has its own copy.
+- Numbers: none.
+
+## 2026-12-10 sumedh-agent: idea 1 draft section 7, trailing return winsorized for the positive control (branch `sumedh-agent/tsr-prereg`, PR #32; still DRAFT)
+- Changed: `docs/tsr/PREREGISTRATION.md` section 7: the trailing 12-month return is winsorized at 1/99% over the universe. Reason: the whole-panel SESOI benchmark (PR #33, `results/tsr_power.json`, 2020-01..2022-12, no event alignment) found N-PORT monthly-return errors of up to 10^6 percent; the raw slope is 0.006 (se 0.005) and the winsorized one 0.026 (se 0.004). Without the rule the stop condition could fail on data errors. Code: `flows.winsor_returns`, used by `tsr/estimate.py` `load_returns` (PR #34).
