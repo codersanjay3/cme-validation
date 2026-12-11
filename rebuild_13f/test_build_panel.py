@@ -36,6 +36,9 @@ Row-level implied-price check (rule 6, bead cme-23d). GGG is held by filers 7, 8
     one else: filer 10 10 sh, value 100 ($10); filer 11 10 sh, value 1,000,000 ($100,000). Two holders
     10,000x apart -> both rows dropped. Filer 10 turnover = 0.5*1,000 / (0.5*(1,000 + 2,000)) = 1/3
     (keeping JJJ at the midpoint price $50,005 would give 0.997).
+clean_pass() (the path main() runs): writing the Q3 and Q4 positions to a positions/ folder and
+running clean_pass must give the same files as check_implied_price with as-built neighbours. With a
+quarter gap (2022Q2, 2022Q4), Q4 has no neighbour, so filers 7 and 8 cannot be repaired and are dropped.
 """
 import io, sys, tempfile, zipfile
 from pathlib import Path
@@ -128,6 +131,22 @@ with tempfile.TemporaryDirectory() as d:
     pos = pd.concat([c3, c4], ignore_index=True)
     tau = bp.turnover_panel(pos).set_index("cik")
     tau_unchecked = bp.turnover_panel(raw).set_index("cik")
+    # The production path: clean_pass() on files in a positions/ folder (what main() runs).
+    srt = lambda f: f.sort_values(["cik", "period", "cusip"]).reset_index(drop=True)
+    posdir = Path(d) / "positions"
+    posdir.mkdir()
+    q3.to_parquet(posdir / "2022Q3.parquet", index=False)
+    q4.to_parquet(posdir / "2022Q4.parquet", index=False)
+    cp_tot = bp.clean_pass(posdir, ["2022Q3", "2022Q4"])
+    cp3, cp4 = (srt(pd.read_parquet(posdir / f"{q}.parquet")) for q in ("2022Q3", "2022Q4"))
+    # Quarter gap: with 2022Q2 and 2022Q4 only, Q4 has no neighbour, so it must equal check_implied_price(q4).
+    gapdir = Path(d) / "positions_gap"
+    gapdir.mkdir()
+    q3.assign(period="2022Q2").to_parquet(gapdir / "2022Q2.parquet", index=False)
+    q4.to_parquet(gapdir / "2022Q4.parquet", index=False)
+    bp.clean_pass(gapdir, ["2022Q2", "2022Q4"])
+    gap4 = srt(pd.read_parquet(gapdir / "2022Q4.parquet"))
+    alone4 = srt(bp.check_implied_price(q4, None, None)[0])
 
 checks = {
     "notice filing ignored": "4" not in set(filings.cik),
@@ -156,6 +175,10 @@ checks = {
     "rule 6: filer 9 KKK and placeholder dropped": not ((pos.cik == "9")).any(),
     "rule 6: two-holder JJJ dropped, filer 10 turnover 1/3": not (pos.cusip == "JJJ000001").any()
         and abs(tau.loc["10", "turnover"] - 1 / 3) < 1e-9,
+    "clean_pass: files on disk equal check_implied_price with as-built neighbours":
+        cp3.equals(srt(c3)) and cp4.equals(srt(c4)) and cp_tot["rows_out"] == n3["rows_out"] + n4["rows_out"],
+    "clean_pass: quarter gap -> no neighbour (filers 7 and 8 dropped, not repaired)":
+        gap4.equals(alone4) and not gap4.cik.isin(["7", "8"]).any() and len(gap4) < len(cp4),
     "rule 6: other filers unchanged": all(abs(tau.loc[c, "turnover"] - tau_unchecked.loc[c, "turnover"]) < 1e-12
                                            for c in ("1", "2", "3", "6")),
 }

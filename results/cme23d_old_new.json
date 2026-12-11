@@ -30,6 +30,12 @@
    "rows_dropped_two_holder_spread": 1706,
    "filer_quarters_touched": 14762,
    "rows_out": 75893996
+  },
+  "tau_split_old_vs_new": {
+   "n_joined": 287161,
+   "n_finite": 279587,
+   "corr_log_tau_split": 0.993,
+   "share_abs_dlog_gt_log1_5": 0.0066
   }
  },
  "validate_vs_top150": {

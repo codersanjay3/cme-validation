@@ -1,10 +1,10 @@
 # Stage 1 results (2026-11-19)
 
-Pre-registration: `docs/stage1/PREREGISTRATION.md`, commit `c14dba7` (12:34 PT). Code committed before the Stage 1b run: commit `d23862d` (12:36 PT). Nothing in the specification was changed after seeing results. Data: full-universe 13F panel (release `data-rebuild-v1`).
+Pre-registration: `docs/stage1/PREREGISTRATION.md`, commit `c14dba7` (12:34 PT). Code committed before the Stage 1b run: commit `d23862d` (12:36 PT). Nothing in the specification was changed after seeing results. Data: full-universe 13F panel. The original 2026-11-19 run used release `data-rebuild-v1`. The tables below come from the panel rebuilt locally by `rebuild_13f/build_panel.py` on this branch (split rule from cme-d0m, implied-price rule 6 from cme-23d; build report `results/rebuild_13f_build_report.json`), which is not in any release yet. Release `data-rebuild-v1` (uploaded 2026-11-19) predates both fixes: its tau.parquet is the panel behind the 'Original' column of the 2026-11-22 correction table (30.4%, b +0.0324), not the tables below.
 
 ## Correction (2026-12-08): row-level implied-price check, Stage 1 rerun
 
-In 397 of 302,093 filer-quarters of the panel, reported value and shares x the CUSIP's common price differed by more than 10x (bead cme-23d): values up to 10^6x too large (CIK 1589176 in 2018Q2-Q3 was 84-90% of panel value) and share counts far too large (one filer was 99.8% of 2017Q3 value at common prices). Value errors moved AUM (a control, a filter and a style-cell input) and the value weights that choose overlap neighbours; share errors moved turnover. The panel builder now checks every row's implied price against the CUSIP-quarter median and repairs the side the filer's adjacent report confirms, or drops the row (rule 6 in `rebuild_13f/build_panel.py`; list in `results/scoping_implied_price_errors.json`). 103,346 of 75,963,777 rows were flagged: 24,156 values repaired, 11,486 share counts repaired, 67,704 dropped; plus 1,706 two-holder rows and 371 placeholder-CUSIP rows dropped. Filer-quarters off by more than 10x: 397 before, 1 after. Old and new log tau_split correlate at 0.993; 0.7% of institution-quarters move by more than a factor of 1.5. Specification, code and seed (20261119) unchanged. All tables below show this rerun. Values before it:
+In 397 of 302,093 filer-quarters of the panel, reported value and shares x the CUSIP's common price differed by more than 10x (bead cme-23d): values up to 10^6x too large (CIK 1589176 in 2018Q2-Q3 was 84-90% of panel value) and share counts far too large (one filer was 99.8% of 2017Q3 value at common prices). Value errors moved AUM (a control, a filter and a style-cell input) and the value weights that choose overlap neighbours; share errors moved turnover. The panel builder now checks every row's implied price against the CUSIP-quarter median and repairs the side the filer's adjacent report confirms, or drops the row (rule 6 in `rebuild_13f/build_panel.py`; list in `results/scoping_implied_price_errors.json`). 103,346 of 75,963,777 rows were flagged: 24,156 values repaired, 11,486 share counts repaired, 67,704 dropped; plus 1,706 two-holder rows and 371 placeholder-CUSIP rows dropped. Filer-quarters off by more than 10x: 397 before, 1 after. Old and new log tau_split correlate at 0.993; 0.7% of institution-quarters move by more than a factor of 1.5 (`panel.tau_split_old_vs_new` in `results/cme23d_old_new.json`). Specification, code and seed (20261119) unchanged. All tables below show this rerun. Values before it:
 
 | Quantity | Before (2026-11-22) | After (2026-12-08) |
 |---|---|---|
@@ -19,6 +19,8 @@ In 397 of 302,093 filer-quarters of the panel, reported value and shares x the C
 | Gates 1a and 1b | pass | pass |
 
 Script: `scoping/cme23d_compare.py`, output `results/cme23d_old_new.json`.
+
+Known side effect of rule 6 (measured 2026-12-10, `scoping/rule6_continuing_drops.py`, `results/scoping_rule6_continuing_drops.json`): dropping a whole row whose share count was right, in a position the filer also holds at t-1 and t+1, adds a fake sale and rebuy. This affects 422 rows in 284 filer-quarters. Keeping their shares would move tau_split in 474 of 287,161 horizons (24 by more than 1.5x) and the median from 652.8 to 652.9 days, so the tables above are not rerun.
 
 ## Correction (2026-11-22): split rule fixed, Stage 1 rerun
 
