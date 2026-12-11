@@ -15,9 +15,14 @@ holdings by horizon class in a stress quarter. So this script:
   in any quarter, because that relation is the test;
 - in stress quarters, reads N-PORT fund flows only to size the instrument.
 
-Run from the repo root (no network): python absorption/scope.py
+Run from the repo root (no network): python absorption/scope.py [--panel DIR] [--out FILE]
+  --panel  13F panel folder (default panel_13f/; e.g. panel_13f/pre_cme-23d for the
+           build before rule 6). The output's "panel_13f" key records which build
+           was read (folder, sha256 of its build_report.json, whether rule 6 ran).
 Output: results/absorption_scoping.json. Deterministic (no randomness).
 """
+import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -277,7 +282,26 @@ def fund_response(a, b):
 
 # ---------------------------------------------------------------- main
 
+def panel_identity(p13):
+    """Which 13F panel build was read: folder, build_report.json hash, rule-6 flag."""
+    rp = p13 / "build_report.json"
+    rep = json.loads(rp.read_text()) if rp.exists() else {}
+    try:
+        rel = str(p13.resolve().relative_to((ROOT / "panel_13f").resolve().parent))
+    except ValueError:
+        rel = p13.name
+    return {"dir": rel, "build_report_sha256": hashlib.sha256(rp.read_bytes()).hexdigest() if rp.exists() else None,
+            "rule6_implied_price_check": "implied_price_check" in rep, "positions": rep.get("positions"),
+            "tau_rows": rep.get("tau_rows")}
+
+
 def main():
+    global P13
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--panel", default=str(ROOT / "panel_13f"))
+    ap.add_argument("--out", default=str(ROOT / "results" / "absorption_scoping.json"))
+    args = ap.parse_args()
+    P13 = Path(args.panel) if Path(args.panel).is_absolute() else ROOT / args.panel
     out = {"rules": {"episodes": EPISODES, "alternates": ALTERNATES, "quarantine": sorted(QUARANTINE),
                      "min_13f_value": MIN_13F_VALUE, "lookback": [LOOKBACK, MIN_LOOKBACK], "outflow": OUTFLOW},
            "episodes": {}, "normal_quarters": {}, "nport_price_check": {}}
@@ -345,7 +369,8 @@ def main():
     out["power"] = pw
     out["13f_row_check"] = LEVEL_LOG
     out["fund_level_flow_check"] = {b: fund_response(qs(qi(b) - 1), b) for b in ("2021Q2", "2023Q4", "2024Q4", "2025Q3")}
-    (ROOT / "results" / "absorption_scoping.json").write_text(json.dumps(out, indent=1, default=float))
+    out["panel_13f"] = panel_identity(P13)
+    Path(args.out).write_text(json.dumps(out, indent=1, default=float))
     print(json.dumps(pw, indent=1, default=float))
 
 

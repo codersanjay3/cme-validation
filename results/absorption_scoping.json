@@ -1532,5 +1532,12 @@
    "t": 23.527479017067193,
    "r2": 0.12050056728124181
   }
+ },
+ "panel_13f": {
+  "dir": "panel_13f/pre_cme-23d",
+  "build_report_sha256": "a37debd6110ca8d833c7d07e74cc22588bb044293012aba37d4b3393811e92ba",
+  "rule6_implied_price_check": false,
+  "positions": 75963777,
+  "tau_rows": 287197
  }
 }

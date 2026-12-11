@@ -6,6 +6,7 @@
 - **The audit's verdict on that paper** (`docs/novelty-audit/investigations/interim-report-dispersion-and-absorption-beyond-chan-cheng-hameed.md`): it is a section, not a paper for a journal with impact factor above 4. One result would upgrade it: long-horizon 13F holders are net *buyers* in stocks that short-horizon holders sell, in at least two stress episodes, robust to a flow-induced-selling instrument.
 - **What this note answers:** could we run that test with our data, and how precise would it be? No outcome of the test was read (see Blindness below).
 - **Code and output:** `absorption/scope.py`, `absorption/test_scope.py`, `results/absorption_scoping.json`. Deterministic; about 1 minute.
+- **Which 13F panel (added 2026-12-10).** All numbers below are on the panel built before the row-level implied-price check (rule 6, bead cme-23d, PR #27), kept as `panel_13f/pre_cme-23d`: `python absorption/scope.py --panel panel_13f/pre_cme-23d` reproduces the committed JSON, whose `panel_13f` key records the build (sha256 of its `build_report.json`, `rule6_implied_price_check: false`). The numbers change once PR #27 merges and the panel is rebuilt with rule 6. On that panel (`results/absorption_scoping_rule6_panel.json`, same script, default `--panel`): stocks per stress quarter move by at most 15 (2015Q3 4,498 -> 4,483); L share of 13F value falls by up to 0.03 (2020Q1 0.58 -> 0.55); median first-stage F 6.2 -> 5.6 (S), 11.5 -> 12.4 (all but L), 8.7 -> 8.2 (total), with the same 8, 10 and 9 of 19 quarters at F >= 10 and signs still flipping; IV MDE 0.94 to 1.05 (was 0.95 to 1.06); OLS MDEs unchanged; `scope.py`'s own 13F row filter drops 26 rows instead of 83,748. No conclusion changes. After #27 merges, the tables should be rerun on the rebuilt panel and the row filter can go.
 - **Beads:** cme-01l (this note); cme-23d and cme-41y (data errors found on the way).
 
 ## The test, as it would be pre-registered
@@ -74,10 +75,10 @@ From the 34 normal quarters (2015Q2 to 2026Q2, quarantine excluded), each spread
 ## Data errors found (outside this test)
 
 - **13F panel, cme-23d (P1).** In 397 of 302,093 filer-quarters, reported value and shares x the common price differ by more than 10x.
-  - CIK 1589176 reports holdings of $259 trillion in 2018Q2 and 2018Q3 (500,000x), 90% of the panel's reported value. The builder's unit check only catches 1,000x.
+  - CIK 1589176 reports holdings of $147 trillion in 2018Q2 and $259 trillion in 2018Q3 (500,000x), 84% and 90% of the panel's reported value. The builder's per-filing unit check only catches 1,000x; rule 6 (PR #27) now repairs or drops such rows.
   - Share-count errors are larger in some quarters. In 2017Q3 one filer's shares at market prices make up 99.8% of share-weighted value.
   - Share-based turnover (Stage 1) is exposed. `scope.py` drops rows whose implied price is more than 10x off (83,748 of 62.4 million rows read).
-- **N-PORT holdings, cme-41y (P2).** 0.04% of rows have share counts that do not fit their values (one fund reports 506 million Costco shares worth $600 million). They carry 8% of all shares.
+- **N-PORT holdings, cme-41y (P2).** In the 2019-12 holdings file, 0.04% of rows (253 of 583,255) have implied prices more than 2x off the CUSIP median, i.e. share counts that do not fit their values (one fund reports 506 million Costco shares worth $600 million). They carry 8% of that month's shares. Over the 23 quarters `scope.py` reads, the same 2x rule drops 0.12% to 0.55% of rows per quarter, carrying 0.12% to 6.7% of shares (`nport_price_check` in `results/absorption_scoping.json`).
   - The lame-duck turnover could be touched; the bead says how to check without reading outcomes. `scope.py` drops rows more than 2x off.
 
 ## Blindness
