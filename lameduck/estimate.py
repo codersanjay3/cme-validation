@@ -495,7 +495,14 @@ def verdict(o):
     }
     cond = {k: bool(v) for k, v in cond.items()}
     lo, hi = b["ci95"]
-    if all(cond.values()):
+    if not cond["2_delta_positive_p_lt_0.05"]:
+        # Pre-registration section 7: if the positive control fails, the dates or
+        # the data are wrong and beta is not interpreted (no bound, no "not
+        # detectable"). Added 2026-12-10 after the binding run (audit older-prs
+        # #11); that run's control passed (delta 0.069, p 0.001), so its label is
+        # unchanged.
+        label = "STOP CONDITION FAILED (positive control); beta not interpreted; idea dropped"
+    elif all(cond.values()):
         label = "CLEAR EFFECT"
     elif b["p"] >= 0.05 and -0.10 < lo and hi < 0.10:
         label = "PRECISE NULL (bound); idea dropped as a headline"
