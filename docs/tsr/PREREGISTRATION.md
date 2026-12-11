@@ -41,7 +41,7 @@ The manager channel (portfolios move toward the broad index) is secondary (secti
 
 ## 3. Sample
 
-- **Universe:** the non-ETF equity series of gate 1: the 4,617 non-ETF-named series of `tsr_cache/targets.csv` minus 222 ETFs whose names lack the word ETF, flagged from share-class tickers in the cached N-CSR headers (`tsr/gates.py` `etf_flags`, list in `results/tsr_etf_flags.csv`; a series is an ETF if any class has an exchange-style ticker of 1 to 4 letters, or if it has no ticker and its registrant is an ETF-only trust). 4,395 series. (Changed 2026-12-10, before any outcome was read; `DECISIONS.md`.)
+- **Universe:** the non-ETF equity series of gate 1: the 4,617 non-ETF-named rows of `tsr_cache/targets.csv` (4,616 series; one row has no series id) minus 222 ETFs whose names lack the word ETF, flagged from share-class tickers in the cached N-CSR headers (`tsr/gates.py` `etf_flags`, list in `results/tsr_etf_flags.csv`; a series is an ETF if any class has an exchange-style ticker of 1 to 4 letters, or if it has no ticker and its registrant is an ETF-only trust). 4,394 series. (Changed 2026-12-10, before any outcome was read; `DECISIONS.md`.)
 - **Primary sample:** "active" series (name without the word INDEX) matched to their first annual report under the rule with index rows: 3,714 series from 703 registrants (`results/tsr_gates.json`). Index rows come from one share class per series: the first class (by class id) with both a 1-year broad and a 1-year additional row, else the first with a 1-year broad row (`gates.pick_class_rows`).
 - **Exclusions, fixed now:**
   1. First report filed more than 4 months after the fiscal year-end (5 series).
