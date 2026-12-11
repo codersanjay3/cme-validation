@@ -177,7 +177,7 @@ axA.text(12, mean_tdi + 0.02, f"mean={mean_tdi:.2f}", fontsize=7,   # mid-sample
          color=GREY, ha="center", va="bottom")
 
 axA.set_title(
-    "A   Empirical TDI vs. Market Volatility: SEC 13-F Institutional Holdings (2013–2024)",
+    "A   Empirical TDI vs. Market Volatility: SEC Form 13F Institutional Holdings (2013–2024)",
     fontsize=10, fontweight="bold", loc="left", pad=6,
 )
 legend_handles = [lTDI, lVIX,
@@ -336,7 +336,7 @@ axD.text(2, 2.12, f"One-way ANOVA: F={f_stat:.1f}, p={p_anova:.4f}",
 
 fig.suptitle(
     "Empirical Validation of Chronotypic Market Ecology\n"
-    rf"SEC 13-F Institutional Holdings  $\cdot$  Top 150 Filers  $\cdot$  {labels[0][:4]} Q{labels[0][5]} – {labels[-1][:4]} Q{labels[-1][5]}  $\cdot$  "
+    rf"SEC Form 13F Institutional Holdings  $\cdot$  Top 150 Filers  $\cdot$  {labels[0][:4]} Q{labels[0][5]} – {labels[-1][:4]} Q{labels[-1][5]}  $\cdot$  "
     f"$r_{{\\mathrm{{TDI,VIX}}}}={r_main:.3f}$, $p{('<0.0001' if p_main < 1e-4 else '=' + format(p_main, '.4f'))}$, $n={n_q}$ quarters",
     fontsize=10, fontweight="bold", y=0.97,
 )

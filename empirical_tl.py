@@ -7,9 +7,15 @@ TL = 1 / (σ_r * |ACF_1|) where:
 
 Uses SPY quarterly returns (Yahoo Finance) aligned to the existing
 TDI/VIX panel (empirical_tdi_results.csv, 2013Q3-2024Q3).
+Quarters with |ACF_1| < ACF_FLOOR (0.05) get no TL value, since TL -> infinity as
+ACF_1 -> 0. On the paper's 45 quarters none is excluded (the smallest |ACF_1| is 0.075).
 
 Run: python empirical_tl.py
-Requires: pip install yfinance
+     (downloads SPY, writes empirical_tl_results.csv and figures/empirical_tl.png)
+     python empirical_tl.py --from-csv results/tdi_agreed/empirical_tl_results.csv
+     (no download: prints the decomposition of the TL-VIX correlation that the paper
+      quotes, from a stored results CSV, so the numbers do not drift with live data)
+Requires: pip install yfinance (live mode only)
 """
 
 import numpy as np
@@ -18,8 +24,13 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from scipy import stats
+import sys
 import warnings
 warnings.filterwarnings('ignore')
+
+ACF_FLOOR = 0.05   # quarters with |ACF_1| below this get TL = NaN (paper, Definition of TL)
+FIG_PATH = "figures/empirical_tl.png"
+CSV_OUT = "empirical_tl_results.csv"
 
 try:
     import yfinance as yf
@@ -76,7 +87,7 @@ def compute_empirical_tl(qreturns: pd.Series,
         else:
             acf1 = np.nan
 
-        if not np.isnan(sigma_r) and not np.isnan(acf1) and abs(acf1) > 1e-8 and sigma_r > 1e-8:
+        if not np.isnan(sigma_r) and not np.isnan(acf1) and abs(acf1) >= ACF_FLOOR and sigma_r > 1e-8:
             tl = 1.0 / (sigma_r * abs(acf1))
         else:
             tl = np.nan
@@ -114,6 +125,31 @@ def print_correlations(merged: pd.DataFrame):
         print(f"  r(TDI[t], TL[t+1]) = {r_fwd:.3f}  p = {p_fwd:.4f}  n = {len(tdi_vals)-1}")
 
 
+def print_decomposition(merged: pd.DataFrame):
+    """Split r(TL, VIX) into its volatility and autocorrelation parts.
+
+    log TL = -log sigma_r - log|ACF_1|, so the TL-VIX link can come from sigma_r
+    (which VIX tracks) or from |ACF_1| (the cross-horizon synchronisation term).
+    """
+    d = merged.dropna(subset=["tl", "sigma_r", "acf1", "VIX_avg"])
+    abs_acf = d["acf1"].abs()
+    print("\n=== Decomposition of r(TL, VIX) ===")
+    print(f"  n = {len(d)} quarters")
+
+    def line(name, x, y):
+        r, p = stats.pearsonr(x, y)
+        print(f"  {name:<34s} r = {r:+.3f}  p = {p:.4f}")
+
+    line("r(TL, VIX_avg)", d["tl"], d["VIX_avg"])
+    line("r(log TL, -log sigma_r)", np.log(d["tl"]), -np.log(d["sigma_r"]))
+    line("r(log TL, -log |ACF_1|)", np.log(d["tl"]), -np.log(abs_acf))
+    line("r(sigma_r, VIX_avg)", d["sigma_r"], d["VIX_avg"])
+    line("r(|ACF_1|, VIX_avg)  [as in TL]", abs_acf, d["VIX_avg"])
+    line("r(ACF_1, VIX_avg)    [signed]", d["acf1"], d["VIX_avg"])
+    print(f"  min |ACF_1| = {abs_acf.min():.4f} ({abs_acf.idxmin()}); "
+          f"quarters below the {ACF_FLOOR} floor: {int((abs_acf < ACF_FLOOR).sum())}")
+
+
 def make_figure(merged: pd.DataFrame):
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
     fig.suptitle("Empirical Temporal Liquidity vs. TDI and VIX", fontsize=13)
@@ -146,11 +182,18 @@ def make_figure(merged: pd.DataFrame):
     ax2.grid(True, alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig("figures/empirical_tl.png", dpi=150, bbox_inches="tight")
-    print("Saved: figures/empirical_tl.png")
+    plt.savefig(FIG_PATH, dpi=150, bbox_inches="tight")
+    print(f"Saved: {FIG_PATH}")
 
 
 def main():
+    if "--from-csv" in sys.argv:
+        path = sys.argv[sys.argv.index("--from-csv") + 1]
+        stored = pd.read_csv(path, index_col="label")
+        print(f"Read {len(stored)} quarters from {path} (no download)")
+        print_decomposition(stored)
+        return
+
     if not HAVE_YF:
         print("Install yfinance to run this script: pip install yfinance")
         return
@@ -181,9 +224,9 @@ def main():
     print_correlations(merged)
     make_figure(merged)
 
-    # Save merged data
-    merged.to_csv("empirical_tl_results.csv")
-    print("Saved: empirical_tl_results.csv")
+    # Save merged data (the decomposition is printed from this file with --from-csv)
+    merged.to_csv(CSV_OUT)
+    print(f"Saved: {CSV_OUT}")
     print("\nDone.")
 
 
