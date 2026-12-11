@@ -22,4 +22,4 @@ Put the three paths in the same locations inside your checkout. For a git worktr
 ln -s /path/to/main/cme_validation/edgar_cache edgar_cache
 ```
 
-Never commit these. Do not put API keys in the repo; use environment variables.
+Never commit these. The cache names in `.gitignore` have no trailing slash on purpose: `name/` matches only a real directory, so a symlinked cache would show as untracked and `git add -A` would commit the link (and its absolute target path). Do not put API keys in the repo; use environment variables.

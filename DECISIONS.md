@@ -320,3 +320,11 @@ Where the project stands, so no agent has to rediscover it.
 - Checked: no change to `cme_frl_submission.tex` or any paper number; no file over 1 MB added; no keys or personal addresses added (only the `you@example.com` placeholder).
 - Status after merge: lame-duck pre-registration is still DRAFT on main. It becomes BINDING only by the commit described on issue #15; the real run has not happened.
 - Open: real run needs the N-PORT panel (`nport_panel_data/`, 28 zips about 11 GB from SEC, built with `SEC_CONTACT_EMAIL`), which is not on this machine; paper-correction PR (issue #5 and #1 numbers) not yet written; bead sync conflict; Professor Chalmers's view.
+
+## 2026-12-10 sumedh-agent: .gitignore also ignores symlinked caches
+- Changed: `.gitignore` cache patterns lose their trailing slash (edgar_cache, bond_cache, sec13f_cache, panel_13f, stage2_cache, nport_cache, nport_panel_data); adds `.venv` and `tsr_cache` (the tsr branches add `tsr_cache/` with a slash). `DATA.md` says why. Branch `sumedh-agent/gitignore-symlinks`, PR into main.
+- Why: a pattern ending in `/` matches only a real directory, never a symlink. Worktrees symlink the caches and `.venv` from the main checkout (DATA.md, `scripts/new_worktree.sh`), so they showed as untracked and `git add -A` would have committed links whose targets are absolute home paths. Only an uncommitted, per-machine `.git/info/exclude` hid most of them. Nothing of this kind was ever committed. Audit findings older-prs #12 and hygiene #9.
+- Checked: in a scratch repo with the 10 names as symlinks and as real directories, the old `.gitignore` left 9 symlinks plus real `.venv/` and `tsr_cache/` untracked (`git add -A --dry-run` would add 11 paths); the new one ignores all of them (`git check-ignore -v --no-index` matches every name; dry run adds nothing).
+- Numbers: none.
+- Open: the stacked branches that add `tsr_cache/` (tsr-gates to tsr-etf) get the slash-less line when they rebase on main after this merges.
+- Beads/issues: none.

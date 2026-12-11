@@ -1,8 +1,11 @@
 # Large or regenerable data (share out of band, see DATA.md)
-edgar_cache/
-bond_cache/
+# No trailing slash: "name/" matches only a real directory, never a symlink, and
+# worktrees symlink these caches from the main checkout (DATA.md).
+edgar_cache
+bond_cache
 stock_prices.pkl
 *.pkl
+.venv
 
 # Build and tool noise
 __pycache__/
@@ -31,12 +34,15 @@ report/*.toc
 *.gate.lock*
 
 # Full-universe 13F rebuild (see rebuild_13f/README.md)
-sec13f_cache/
-panel_13f/
+sec13f_cache
+panel_13f
 
 # Stage 2 scoping caches (see stage2/)
-stage2_cache/
-nport_cache/
+stage2_cache
+nport_cache
 
 # N-PORT fund panel (see nport_panel/)
-nport_panel_data/
+nport_panel_data
+
+# Idea 1 (tailored shareholder reports) fetch cache (see tsr/)
+tsr_cache
