@@ -11,9 +11,19 @@ and f the AR(1) inflation of a 6-month mean. Then
     MDE = 2.8 * se(beta)                           (80% power, 5% two-sided).
 sd_gap and icc_gap are within cohort-by-style cells (the comparison the design uses).
 The pre and post means are treated as independent, which overstates the variance a little.
+Gap sd is taken within the section 6 cells (cohort by event month by style, cells of 5 or
+more). Universe and rows as in tsr/gates.py (ETF flag, one class per series by pick_class_rows).
+
+SESOI benchmark (section 10): the whole-panel slope of monthly flow (% of assets, the
+section 5 panel) on the fund's lagged trailing 12-month return (12 consecutive months),
+with calendar-month effects (cross-sectional, as the positive control) and registrant
+clusters, over 2020-01 to 2022-12 only: the size-check span, outside every window of
+sections 6 and 8, with no alignment to report dates and no gap. Needs tsr_cache/flows.parquet
+(tsr/flows.py) and nport_panel_data/reports.parquet.
 
 Run from the repo root:  python tsr/power.py      Output: results/tsr_power.json
 """
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -24,24 +34,19 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gates  # noqa: E402
+import flows  # noqa: E402
 
 W, SESOI = 6, 0.02
+BENCH_SPAN = (pd.Period("2020-01", "M"), pd.Period("2022-12", "M"))
 
 
 def gaps():
-    t = pd.read_csv(gates.CACHE / "targets.csv", dtype={"cik": str})
-    t["active"] = ~t.series_name.str.contains(r"\bINDEX\b", case=False, regex=True, na=False)
-    t["style"] = t.series_name.fillna("").map(gates.style)
+    t = gates.load_targets()
     rec = {}
     for f in sorted((gates.CACHE / "ix").glob("*.json")):
         j = json.loads(f.read_text())
         for sid in j["target_series"]:
-            rows = None
-            for c in sorted(j["series"].get(sid, [])):
-                rc = [r for r in j["index_rows"] if r["class"] == c and not gates.is_fund_row(r)]
-                if rc:
-                    rows = rc
-                    break
+            rows = gates.pick_class_rows(j, sid)
             prev = rec.get(sid)
             if prev is not None and (prev["rows"] or not rows) and prev["filed"] <= j["filed"]:
                 continue
@@ -52,7 +57,7 @@ def gaps():
         b = [r for r in yr if r["axis"] == "broad"]
         a = [r for r in yr if r["axis"] == "additional"]
         if v["rows"]:
-            out.append({"SERIES_ID": sid, "gap": 100 * (a[0]["value"] - b[0]["value"]) if a and b else
+            out.append({"SERIES_ID": sid, "event_month": str(v["filed"])[:7], "gap": 100 * (a[0]["value"] - b[0]["value"]) if a and b else
                         (0.0 if b and not any(r["axis"] == "additional" for r in v["rows"]) else np.nan)})
     d = t.merge(pd.DataFrame(out), on="SERIES_ID")
     return d[d.active]
@@ -71,13 +76,36 @@ def mde(s, rho, sd_gap, n, deff):
     return float(2.8 * se), float(se), float(f)
 
 
+def flow_performance_benchmark():
+    spec = importlib.util.spec_from_file_location("lameduck_estimate", ROOT / "lameduck" / "estimate.py")
+    lde = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lde)
+    uni = set(gates.load_targets().SERIES_ID)
+    f = pd.read_parquet(gates.CACHE / "flows.parquet")
+    f = f[f.series_id.isin(uni) & (f.month >= BENCH_SPAN[0]) & (f.month <= BENCH_SPAN[1])]
+    r = flows.load_returns()
+    rw, bounds = flows.winsor_returns(r, uni)
+    out = {"span": [str(BENCH_SPAN[0]), str(BENCH_SPAN[1])],
+           "note": "month effects only, registrant clusters; no report-date alignment, no gap"}
+    for label, rr in (("raw_ret12", r), ("ret12_winsorized_1_99", rw)):
+        df = f.merge(rr, on=["series_id", "month"]).dropna(subset=["ret12"])
+        n_series = int(df.series_id.nunique())
+        df = df.assign(stack="all", series_id="all", q=df.month.astype(str), cik=df.registrant, treated=1, w=1.0)
+        c = lde.fit(df.reset_index(drop=True), "flow", ["ret12"], weighted=False)["coef"]["ret12"]
+        out[label] = {"rows": int(len(df)), "series": n_series, "slope_pct_assets_per_month_per_point": c["b"],
+                      "se": c["se"], "p": c["p"], "ci95": c["ci95"]}
+    out["ret12_winsor_bounds_pct"] = list(bounds)
+    return out
+
+
 def main():
     fl = json.loads((ROOT / "results" / "tsr_flow_panel_check.json").read_text())
     d = gaps()
     res = {}
     for label, sub in (("gap_sample_only", d.dropna(subset=["gap"])[lambda x: x.gap != 0]),
                        ("gap_sample_plus_broad_only_at_zero", d.dropna(subset=["gap"]))):
-        sub = sub.assign(cell=sub["style"] + "|" + sub.fye_month.astype(str))
+        # section 6 cells: cohort (FYE month) by event month (N-CSR filing month) by style
+        sub = sub.assign(cell=sub["style"] + "|" + sub.fye_month.astype(str) + "|" + sub.event_month)
         sub = sub[sub.groupby("cell").SERIES_ID.transform("size") >= 5]
         g = sub.gap - sub.groupby("cell").gap.transform("mean")
         sd_gap, icc_gap = float(g.std()), icc(g, sub.cik)
@@ -87,6 +115,7 @@ def main():
         res[label] = {"series": int(len(sub)), "registrants": int(sub.cik.nunique()), "sd_gap_within_cell_pp": sd_gap,
                       "icc_gap_within_registrant": icc_gap, "series_per_registrant": m, "deff": float(deff),
                       "ar1_inflation": f, "se_beta": se, "mde_beta": mde_v, "mde_over_sesoi": mde_v / SESOI}
+    res["sesoi_benchmark_flow_performance"] = flow_performance_benchmark()
     out = {"script": "tsr/power.py", "inputs": {"resid_sd_pct": fl["sd_resid_series_and_month_fe"], "ar1": fl["ar1_resid"],
                                                 "icc_flow": fl["icc_resid_within_registrant_month"], "window_months": W,
                                                 "sesoi": SESOI}, **res}

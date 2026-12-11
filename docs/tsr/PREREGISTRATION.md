@@ -37,8 +37,8 @@ The manager channel (portfolios move toward the broad index) is secondary (secti
 - **Line-graph index values, for the placebo (section 8, F1):** the annual report's line graph tags the growth of a fixed investment in the fund and in each index at each plotted date (`oef:AcctVal`).
   - `tsr/fetch.py --extras` keeps the index rows of that table, keyed by index member, and drops fund rows by the same rule (`fetch.is_fund_row`).
   - Built 2026-12-09: 1,074 of the 1,235 reports have line-graph index rows.
-  - 1,819 of the 2,362 gap series (77%) have values for both of their indexes at the two previous fiscal year-ends (`results/tsr_coverage.json`). F1 runs on those series.
-- **Prior semiannual reports (robustness R8):** for each annual report, the latest semiannual tailored report filed between 2024-07-25 and it, and which target series showed index rows in it (a flag, no values).
+  - Placebo rule (`tsr/gates.py` `graph_return`): an index's previous-year return (E-2 to E-1) is read within one line graph (rows with the same class label), so both values share a starting amount; the series' own classes are tried first; if the graph also plots E, its implied last-year return must match the index row within 1 point. 1,390 of the 2,253 gap series (62%) have it for both of their indexes (`results/tsr_coverage.json`, 2026-12-10). F1 runs on those series. (The 2026-12-09 rule took each date's value from anywhere in the filing, which can mix graphs; it gave 1,819 of 2,362 before the ETF flag, 1,753 of 2,253 after.)
+- **Prior semiannual reports (robustness R8, R9):** for each target series, the newest semiannual tailored report (N-CSRS) filed between 2024-07-25 and its annual report whose header lists the series, and whether its index rows cover the series' classes (a flag, no values; `fetch.py --extras`, field `prior_semiannual_by_series`). **Not fetched yet** (about 5,000 header requests, owner run). The cached 2026-12-09 flag opened only each registrant's latest N-CSRS and read only the submissions "recent" block, so its counts are lower bounds.
 - **Equity series list:** `nport_cache/equity_series_2023q1.csv`.
 
 ## 3. Sample
@@ -67,7 +67,7 @@ The manager channel (portfolios move toward the broad index) is secondary (secti
 - **Window:** months -6 to +5. Pre = -6 to -1. Post = 0 to +5, before the next semiannual report.
 - **Semiannual reports (checked 2026-12-09, `tsr/check_semiannual.py`, `tsr/coverage.py`):** the comparison is required only in annual reports, but some funds show it in semiannual reports too.
   - In a fixed sample of 37 semiannual filings, 31 carry no performance table and 6 do.
-  - Of the 1,589 active matched series that had a semiannual tailored report before their first annual one, 392 (25%) showed index rows in it.
+  - From the cached lower-bound flag (section 2): at least 1,493 active matched series had a semiannual tailored report before their first annual one, and at least 392 showed index rows in it (1,589 and 392 before the ETF flag). The per-series fetch gives the exact counts; section 14 item 6 is decided only after it.
   - **[CHOICE] event:** the first annual report, the one the rule requires (proposed). The alternative is each series' first exposure: its semiannual report where that showed the index rows, else its annual report. Whichever is not chosen is robustness R8, and R9 drops the 392 series.
 - **Prospectus:** the annual prospectus update also shows the broad index, about 4 months after the fiscal year-end. It falls inside the post window, so it is part of the treatment and is not separated in the primary estimate. Per-series prospectus dates are not in the frozen data, so the former robustness R4 is dropped (section 9).
 
@@ -144,7 +144,7 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 6. Wild cluster bootstrap p for beta.
 7. Registrant-by-month fixed effects added (family-wide shocks), absorbed together with the section 6 effects; same clusters.
 8. The other event definition of section 4 (first exposure, or first annual report).
-9. Drop the 392 series whose semiannual report already showed index rows.
+9. Drop the series whose semiannual report already showed index rows (per-series flag, section 2; at least 392 in the cached lower-bound flag).
 
 ## 10. Stopping rule (numeric)
 
@@ -165,21 +165,24 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 - Assume a flow-performance slope of about 0.08% of assets per month per point of annual return. This is an assumed round number: it is not taken from a published table and was not estimated (section 11 gives a whole-panel benchmark from this data, where computed).
 - If investors gave the new comparison a quarter of the weight they give past returns, beta would be 0.02.
 - This is a judgement; section 14 asks for it.
+- **Benchmark from this data (`tsr/power.py`, `results/tsr_power.json`, 2026-12-10):** over 2020-01 to 2022-12 (outside every window of sections 6 and 8, no report-date alignment, no gap), the slope of monthly flow on the lagged trailing 12-month return, with month effects and registrant clusters, is 0.026% of assets per point (se 0.004) with the return winsorized at 1% and 99%, and 0.006 (se 0.005) raw. A quarter of 0.026 is 0.0065, a third of the proposed SESOI. Section 14 item 4 should be re-read with this.
 
 ## 11. Power (whole-panel flow variance, no event alignment; `tsr/power.py`, `results/tsr_power.json`)
 
 **Inputs:**
-- Residual monthly flow sd after series and month effects: 4.42% of assets. First-order autocorrelation 0.26; intraclass correlation within registrant-month 0.21 (`results/tsr_flow_panel_check.json`).
-- Gap sd within cohort-style cells: 7.5 points among gap series, 6.3 points with broad-only series at gap 0. Gap intraclass correlation within registrant: 0.11 to 0.12, so the design effect is only 1.09.
-- Formula: se(beta) = sqrt(2 x s^2 x f / 6) / (sd_gap x sqrt(N)) x sqrt(design effect), where f = 1.54 inflates a 6-month mean for the autocorrelation. MDE = 2.8 x se (80% power, 5% two-sided).
+- Residual monthly flow sd after series and month effects: 4.31% of assets. First-order autocorrelation 0.27; intraclass correlation within registrant-month 0.22 (`results/tsr_flow_panel_check.json`, ETF-flagged universe, 2026-12-10).
+- Gap sd within the section 6 cells (cohort by event month by style): 7.3 points among gap series, 6.2 points with broad-only series at gap 0. Gap intraclass correlation within registrant: 0.09 to 0.10, so the design effect is only 1.08.
+- Formula: se(beta) = sqrt(2 x s^2 x f / 6) / (sd_gap x sqrt(N)) x sqrt(design effect), where f = 1.56 inflates a 6-month mean for the autocorrelation. MDE = 2.8 x se (80% power, 5% two-sided).
 
 | Sample | Series | se(beta) | MDE | MDE / SESOI |
 |---|---|---|---|---|
-| Gap series, cells of 5 or more | 2,189 | 0.0095 | 0.027 | 1.33 |
-| Plus broad-only series at gap 0 | 3,331 | 0.0091 | 0.025 | 1.27 |
+| Gap series, cells of 5 or more | 1,892 | 0.0101 | 0.028 | 1.42 |
+| Plus broad-only series at gap 0 | 2,999 | 0.0095 | 0.027 | 1.33 |
+
+(2026-12-09, cohort-by-style cells, before the ETF flag: 2,189 and 3,331 series, MDE 0.027 and 0.025.)
 
 - **The MDE is under 2 x SESOI, so the rule above does not stop the run.**
-- **What it can and cannot show:** the design can detect an effect about 1.3 times the smallest effect of interest. A precise null (95% interval inside +-0.02) is possible only if beta is close to 0, because the interval half-width is about 0.018.
+- **What it can and cannot show:** the design can detect an effect about 1.3 to 1.4 times the smallest effect of interest. A precise null (95% interval inside +-0.02) is possible only if beta is close to 0, because the interval half-width is about 0.019 to 0.020.
 - **Caveat:** the formula treats the pre and post means as independent and uses whole-panel moments; the size check (section 12, step 3) tests the real inference.
 
 ## 12. Procedure
@@ -210,11 +213,12 @@ Flows respond to the fund's own past performance; the flow-performance relation 
   - They were not looked at row by row, and are purged (`tsr/README.md`).
   - They are fund returns, not flows.
 - **N-PORT flows in other designs:** the lame-duck test, aligned to retirement announcements, not to report dates.
-- **Whole-panel flow moments for the 4,616 universe series, 2019-08 to 2026-07, with no alignment to report dates, cohorts or gaps** (`results/tsr_flow_panel_check.json`, 2026-12-09):
-  - 0.25% of rows dropped as errors (above 100% of assets);
-  - winsor bounds -12.1% and +28.0%;
-  - median -0.05%, mean +1.16%;
-  - residual sd 4.42%, autocorrelation 0.26, within registrant-month correlation 0.21.
+- **Whole-panel flow moments for the 4,394 universe series, 2019-08 to 2026-07, with no alignment to report dates, cohorts or gaps** (`results/tsr_flow_panel_check.json`, 2026-12-10; the 2026-12-09 run on 4,616 series before the ETF flag gave 0.25%, -12.1% and +28.0%, -0.05% and +1.16%, 4.42%, 0.26, 0.21):
+  - 0.24% of rows dropped as errors (above 100% of assets);
+  - winsor bounds -12.0% and +27.3%;
+  - median -0.09%, mean +1.14%;
+  - residual sd 4.31%, autocorrelation 0.27, within registrant-month correlation 0.22.
+- **Whole-panel flow-performance slope, 2020-01 to 2022-12** (SESOI benchmark, section 10): fund returns and flows in the size-check span, no report-date alignment, no gap.
 - **Counts for coverage and semiannual exposure** (`results/tsr_coverage.json`, `results/tsr_semiannual_check.json`). No values were read.
 - **Flow-validation work:** the N-PORT panel validation, which used turnover only.
 
@@ -229,6 +233,6 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 3. **Gap:** first broad and first additional index, 1-year returns over the fiscal year (proposed).
 4. **SESOI:** 0.02% of assets per month per point of gap (proposed).
 5. **Inference:** registrant clusters, equal weights (proposed).
-6. **Event:** first annual report (proposed) or first exposure (section 4).
+6. **Event:** first annual report (proposed) or first exposure (section 4). Decide after the per-series semiannual fetch (section 2); the current counts are lower bounds.
 7. **Series with no broad-axis row (added 2026-12-10):** leave them out (proposed) or treat the first index in document order as broad (section 3).
-8. **Still open:** the novelty gate (section 12, step 0). The semiannual check is done (section 4).
+8. **Still open:** the novelty gate (section 12, step 0) and the per-series semiannual fetch (section 2). The semiannual content check is done (section 4).

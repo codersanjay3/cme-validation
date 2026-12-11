@@ -12,20 +12,27 @@ ETFs whose names lack the word ETF, and rechecks gate 1 on what is left.
 | `fetch.py` | For each of the 4,617 non-ETF-named equity series, finds the N-CSR with its first annual report under the rule and parses the Inline XBRL index rows | `tsr_cache/` (gitignored) |
 | `gates.py` | ETF flag from share-class tickers, gate 1 recheck, gates 2 to 4 from the cached index rows and filing dates (no network) | `results/tsr_gates.json`, `results/tsr_etf_flags.csv` |
 | `test_fetch.py` | Synthetic checks of the parser, the header tickers, the ETF flag and the class rule (no network) | stdout |
-| `fetch.py --extras` | Adds line-graph index values and prior semiannual flags to each cached report | `tsr_cache/ix/` |
+| `fetch.py --extras` | Adds line-graph index values and prior semiannual flags to each cached report (the per-series semiannual field, added 2026-12-10, has not been fetched yet) | `tsr_cache/ix/` |
 | `check_semiannual.py` | Whether semiannual reports carry the comparison (37 filings, counts only) | `results/tsr_semiannual_check.json` |
 | `flows.py` | Monthly flow panel with the pre-registered data rules, and a whole-panel check with no event alignment | `tsr_cache/flows.parquet`, `results/tsr_flow_panel_check.json` |
 | `power.py` | Minimum detectable beta for `docs/tsr/PREREGISTRATION.md` section 11 | `results/tsr_power.json` |
-| `coverage.py` | Placebo line-graph coverage and semiannual exposure counts | `results/tsr_coverage.json` |
+| `coverage.py` | Placebo line-graph coverage (both values from one graph) and semiannual exposure counts (lower bounds) | `results/tsr_coverage.json` |
 
-Run from the repo root, in this order. `fetch.py` needs `SEC_CONTACT_EMAIL` (see `APIS.md`;
-about 6 SEC requests a second, resumable) and creates `tsr_cache/` on a fresh clone. It needs
-the N-PORT data set zips in `nport_cache/` (see `DATA.md`). `gates.py` reads the cache only.
+Run from the repo root, in this order. `fetch.py` and `check_semiannual.py` need
+`SEC_CONTACT_EMAIL` (see `APIS.md`; about 6 SEC requests a second, resumable); `fetch.py`
+creates `tsr_cache/` on a fresh clone and needs the N-PORT data set zips in `nport_cache/`
+(see `DATA.md`). `flows.py` needs `nport_panel_data/reports.parquet` (the N-PORT panel; see
+`DATA.md`). The other steps read the cache only.
 
 ```bash
-python tsr/test_fetch.py
-python tsr/fetch.py
-python tsr/gates.py
+python tsr/test_fetch.py            # no network
+python tsr/fetch.py                 # network
+python tsr/gates.py                 # writes results/tsr_gates.json, results/tsr_etf_flags.csv
+python tsr/fetch.py --extras        # network: line graphs, prior semiannual reports
+python tsr/check_semiannual.py      # network: 37 semiannual filings
+python tsr/flows.py                 # tsr_cache/flows.parquet, results/tsr_flow_panel_check.json
+python tsr/coverage.py              # results/tsr_coverage.json
+python tsr/power.py                 # results/tsr_power.json (needs flows.parquet)
 ```
 
 ## Blindness
@@ -92,3 +99,24 @@ index axis (members like `C000016598_NoLoadClassMember_1YRMember`).
   (7.7 points) before `fetch.is_fund_row` was added.
 - No value was looked at row by row.
 - They were purged from the cache (`fetch.py --purge`), and the parser now drops them.
+
+## Data steps (2026-12-09, recomputed 2026-12-10 on the ETF-flagged universe)
+
+- **Flow panel** (`results/tsr_flow_panel_check.json`): 4,394 universe series, flow months
+  2019-08 to 2026-07. 0.24% of rows dropped (above 100% of assets); winsor bounds -12.0% and
+  +27.3%; residual sd 4.31%, autocorrelation 0.27, within registrant-month correlation 0.22.
+  The panel file also holds the 222 flagged ETFs (same rules, the universe's bounds) for F4.
+- **Placebo coverage** (`results/tsr_coverage.json`): of 2,253 gap series, 1,390 (62%) have a
+  previous-year return for both indexes from one line graph (rule in `gates.graph_return`).
+  The 2026-12-09 rule (values at each date from any graph of the filing) gave 1,753 here and
+  1,819 of 2,362 before the ETF flag; it could mix graphs with different starting amounts.
+- **Semiannual exposure:** at least 1,493 active matched series had a semiannual tailored
+  report before their first annual one, and at least 392 showed index rows in it. Lower
+  bounds: the cached flag opened only each registrant's latest N-CSRS and read only the
+  submissions 'recent' block. The per-series field fixes both but needs an owner fetch.
+- **Power** (`results/tsr_power.json`, section 6 cells): MDE 0.028 (gap series, 1,892) and
+  0.027 (with broad-only series at gap 0, 2,999); SESOI 0.02.
+- **SESOI benchmark** (`results/tsr_power.json`, 2020-01 to 2022-12, month effects, registrant
+  clusters): flow on the lagged trailing 12-month return, 0.026% of assets per point
+  (se 0.004) with the return winsorized at 1% and 99%; 0.006 (se 0.005) raw, where a few
+  N-PORT return errors dominate.

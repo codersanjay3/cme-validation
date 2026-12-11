@@ -1,34 +1,67 @@
 {
  "script": "tsr/power.py",
  "inputs": {
-  "resid_sd_pct": 4.420293271765003,
-  "ar1": 0.2583747501864654,
-  "icc_flow": 0.2093871725957472,
+  "resid_sd_pct": 4.308269410510807,
+  "ar1": 0.2662128463626414,
+  "icc_flow": 0.21780096953683586,
   "window_months": 6,
   "sesoi": 0.02
  },
  "gap_sample_only": {
-  "series": 2189,
-  "registrants": 476,
-  "sd_gap_within_cell_pp": 7.466785906704513,
-  "icc_gap_within_registrant": 0.11955675001687997,
-  "series_per_registrant": 4.598739495798319,
-  "deff": 1.0900895844419556,
-  "ar1_inflation": 1.5402379192717854,
-  "se_beta": 0.009465833860205003,
-  "mde_beta": 0.026504334808574007,
-  "mde_over_sesoi": 1.3252167404287003
+  "series": 1892,
+  "registrants": 428,
+  "sd_gap_within_cell_pp": 7.312750813669038,
+  "icc_gap_within_registrant": 0.1039266832253336,
+  "series_per_registrant": 4.420560747663552,
+  "deff": 1.0774255294056492,
+  "ar1_inflation": 1.5608407465151926,
+  "se_beta": 0.010140837256487652,
+  "mde_beta": 0.028394344318165423,
+  "mde_over_sesoi": 1.4197172159082712
  },
  "gap_sample_plus_broad_only_at_zero": {
-  "series": 3331,
-  "registrants": 642,
-  "sd_gap_within_cell_pp": 6.325424245669884,
-  "icc_gap_within_registrant": 0.107220341522496,
-  "series_per_registrant": 5.188473520249222,
-  "deff": 1.094033593482673,
-  "ar1_inflation": 1.5402379192717854,
-  "se_beta": 0.00907450023197745,
-  "mde_beta": 0.025408600649536858,
-  "mde_over_sesoi": 1.270430032476843
+  "series": 2999,
+  "registrants": 601,
+  "sd_gap_within_cell_pp": 6.1866268931877615,
+  "icc_gap_within_registrant": 0.09149630664173523,
+  "series_per_registrant": 4.990016638935108,
+  "deff": 1.0795129889199198,
+  "ar1_inflation": 1.5608407465151926,
+  "se_beta": 0.009530008788021896,
+  "mde_beta": 0.026684024606461305,
+  "mde_over_sesoi": 1.3342012303230653
+ },
+ "sesoi_benchmark_flow_performance": {
+  "span": [
+   "2020-01",
+   "2022-12"
+  ],
+  "note": "month effects only, registrant clusters; no report-date alignment, no gap",
+  "raw_ret12": {
+   "rows": 118170,
+   "series": 4285,
+   "slope_pct_assets_per_month_per_point": 0.005868048148847319,
+   "se": 0.004840743621206941,
+   "p": 0.22580374702681827,
+   "ci95": [
+    -0.0036347288504001846,
+    0.015370825148094822
+   ]
+  },
+  "ret12_winsorized_1_99": {
+   "rows": 118170,
+   "series": 4285,
+   "slope_pct_assets_per_month_per_point": 0.02610133031438579,
+   "se": 0.003982153077679781,
+   "p": 1.0278556735728659e-10,
+   "ci95": [
+    0.018284037015009802,
+    0.03391862361376178
+   ]
+  },
+  "ret12_winsor_bounds_pct": [
+   -32.768077547123774,
+   72.45710102693343
+  ]
  }
 }

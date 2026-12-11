@@ -379,3 +379,15 @@ Where the project stands, so no agent has to rediscover it.
 - Why: audit findings tsr-design #1, #2, #3, tsr-data #1, #2, #10, hygiene #8, ideas-novelty #4.
 - Sign-off: Sanjay accepted section 14 items 1 to 5 on the earlier text; the amendments touch the sample (item 3's inputs), the cells of section 6 and the SESOI rationale, so they need his re-read on issue #15 before anything is BINDING.
 - Beads/issues: cme-lkt, issue #15.
+
+## 2026-12-10 sumedh-agent: idea 1 data steps redone on the ETF-flagged universe; placebo rule and semiannual counts corrected (branch `sumedh-agent/tsr-data`, PR #33; no event-time outcome read)
+- Changed: `tsr/flows.py` (universe from `gates.load_targets`; flagged ETFs kept in the panel file for F4 but outside every moment and bound; `load_returns` with a 12-consecutive-month trailing return; docstring: 4,616 series of 4,617 rows, flow months 2019-08 to 2026-07 from filings 2019-10 to 2026-09), `tsr/power.py` (ETF flag, class rule, section 6 cells with event month, SESOI benchmark), `tsr/coverage.py` (same-graph placebo rule `gates.graph_return`; semiannual counts labelled lower bounds), `tsr/check_semiannual.py` (sample limited to `targets.csv` registrants: same 37 accessions, checked offline), `tsr/fetch.py` (`submission_blocks`, `semiannual_before`, `prior_semiannual_by_series`: per-series semiannual flag over all submissions pages; tested, NOT run, needs about 5,000 header requests by the owner), `tsr/test_fetch.py` (3 new tests), `tsr/README.md` (fresh-clone run order for all data steps), `docs/tsr/PREREGISTRATION.md` sections 2, 4, 9, 10, 11, 13, 14.
+- Numbers (old -> new; scripts `tsr/flows.py`, `tsr/coverage.py`, `tsr/power.py`, no seeds, deterministic):
+  - Flow panel: universe 4,616 -> 4,394 series; rows 349,433 -> 332,344; dropped 0.25% -> 0.24%; winsor bounds (-12.15, 27.96) -> (-11.96, 27.26); median -0.05 -> -0.09; mean 1.16 -> 1.14; residual sd 4.42 -> 4.31; AR(1) 0.26 -> 0.27; registrant-month ICC 0.21 -> 0.22.
+  - Placebo coverage: 1,819 of 2,362 (77%, any-graph rule) -> 1,390 of 2,253 (62%, same-graph rule; the old rule on the new universe gives 1,753). Audit tsr-data #7.
+  - Semiannual: 1,589 / 392 -> at least 1,493 / at least 392 (lower bounds; audit tsr-data #0). Not refetched: no downloads were allowed in this fix.
+  - Power (now within cohort x event-month x style cells): gap series 2,189 -> 1,892, MDE 0.0265 -> 0.0284 (1.33 -> 1.42 x SESOI); with broad-only at 0: 3,331 -> 2,999, MDE 0.0254 -> 0.0267 (1.27 -> 1.33 x SESOI).
+  - New: SESOI benchmark, flow on lagged trailing 12-month return, 2020-01..2022-12, month effects, registrant clusters: 0.0261 (se 0.0040) with ret12 winsorized at 1/99%, 0.0059 (se 0.0048) raw. The assumed 0.08 behind the SESOI is about 3 times the winsorized benchmark; section 10 says so and asks for section 14 item 4 to be re-read.
+- Why: audit findings tsr-data #0, #5, #7, #8, #10; the ETF flag (tsr-data #1) changes every count.
+- Open: the per-series semiannual fetch (owner, network) before section 14 item 6; sign-off of the SESOI with the benchmark in view.
+- Beads/issues: cme-lkt, issue #15.
