@@ -26,13 +26,15 @@ Defaults are `nport_cache/` and `sec13f_cache/` in the repo root. The equity lis
 - FYE: `SUBMISSION.REPORT_ENDING_PERIOD`, which the data-set readme defines as Item A.3.a,
   "Date of fiscal year-end". There is no other fiscal-year-end field. A series' FYE month is
   the most common month across its 2024 filings, with ties going to its latest filing.
-- ETF-named: the series name on its latest 2024 filing contains the word `ETF`.
+- ETF-named: the series name on its latest 2024 filing contains the word `ETF`. This misses ETFs whose
+  names lack the word (for example the Select Sector SPDRs, ProShares, WisdomTree); idea 1's
+  `tsr/` code on the stacked branches flags those from share-class tickers.
 - Gate 1: non-December months with at least 150 non-ETF-named series. A rough variant also drops
   names containing `INDEX`. That is a name screen only, not a verified index-fund flag.
 
 **Idea 3, 13F holdings-to-notice switches.**
 - Type per (CIK, quarter) comes from the latest original 13F-HR or 13F-NT. A switch is an NT quarter
-  that follows an HR quarter. Linked means another filer's 13F-HR for the same or the next quarter lists
+  whose previous filed quarter (same CIK) is HR; 492 of the 531 are adjacent quarters. Linked means another filer's 13F-HR for the same or the next quarter lists
   the switcher in `OTHERMANAGER2`, matched by CIK or 13F file number.
 - Coverage limit: the cache has no 2013Q1 13F zip, and 2026 runs only through filings made by August 2026.
 

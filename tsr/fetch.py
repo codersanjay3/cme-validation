@@ -16,9 +16,10 @@ What is read and kept (blindness, see tsr/README.md):
 - never kept: the fund's own returns (contexts with oef:ClassAxis), expenses, holdings,
   flows. The HTML itself is not stored.
 
-Targets: non-ETF equity series on nport_cache/equity_series_2023q1.csv that filed N-PORT
-in 2024 (the idea 1 universe in ideas3/counts.py), each with its first fiscal year-end on
-or after 2024-07-25.
+Targets: non-ETF-named equity series on nport_cache/equity_series_2023q1.csv that filed
+N-PORT in 2024 (the idea 1 universe in ideas3/counts.py), each with its first fiscal
+year-end on or after 2024-07-25. ETFs whose names lack the word ETF are removed afterwards
+from share-class tickers in the cached headers (tsr/gates.py, etf_flags).
 
 Run from the repo root (needs SEC_CONTACT_EMAIL, see APIS.md; about 6 requests a second):
     python tsr/fetch.py [--limit N]
@@ -77,8 +78,11 @@ def session():
 
 
 def get(s, url, path=None, binary=False, tries=4):
+    """Cached GET. With s=None it reads the cache only (no network) and returns None on a miss."""
     if path is not None and path.exists():
         return path.read_bytes() if binary else path.read_text()
+    if s is None:
+        return None
     for t in range(tries):
         time.sleep(PAUSE * (1 + 3 * t))
         try:
@@ -119,7 +123,8 @@ def targets(nport_cache):
     return t.reset_index()
 
 
-def ncsr_filings(s, cik):
+def submission_blocks(s, cik):
+    """The submissions 'recent' block plus every older page that reaches back past mid-2024."""
     raw = get(s, f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json", CACHE / "sub" / f"{cik}.json")
     if raw is None:
         return []
@@ -130,6 +135,44 @@ def ncsr_filings(s, cik):
             more = get(s, "https://data.sec.gov/submissions/" + f["name"], CACHE / "sub" / f["name"])
             if more:
                 blocks.append(json.loads(more))
+    return blocks
+
+
+def semiannual_before(blocks, cik, annual_filed, start="2024-07-25"):
+    """Every N-CSRS with start <= filing date < annual_filed, from all blocks, newest first."""
+    out = {}
+    for b in blocks:
+        for i, form in enumerate(b["form"]):
+            if form == "N-CSRS" and start <= b["filingDate"][i] < annual_filed:
+                out[b["accessionNumber"][i]] = {"acc": b["accessionNumber"][i], "filed": b["filingDate"][i],
+                                                "doc": b["primaryDocument"][i], "cik": cik}
+    return sorted(out.values(), key=lambda f: (f["filed"], f["acc"]), reverse=True)
+
+
+def prior_semiannual_by_series(target_series, candidates, header_fn, class_rows_fn):
+    """For each target series: the newest candidate N-CSRS whose header lists that series, and
+    whether that filing's index rows cover one of the series' classes. header_fn(f) gives
+    {sid: [class ids]}; class_rows_fn(f) gives the set of classes with index rows (called only
+    for filings that list a target series). Returns {sid: {acc, filed, has_index_rows}}."""
+    out, rows_cache = {}, {}
+    for f in candidates:
+        left = [sid for sid in target_series if sid not in out]
+        if not left:
+            break
+        ser = header_fn(f)
+        hit = [sid for sid in left if sid in ser]
+        if not hit:
+            continue
+        if f["acc"] not in rows_cache:
+            rows_cache[f["acc"]] = set(class_rows_fn(f))
+        for sid in hit:
+            out[sid] = {"acc": f["acc"], "filed": f["filed"],
+                        "has_index_rows": bool(rows_cache[f["acc"]] & set(ser[sid]))}
+    return out
+
+
+def ncsr_filings(s, cik):
+    blocks = submission_blocks(s, cik)
     out = []
     for b in blocks:
         for i, form in enumerate(b["form"]):
@@ -152,6 +195,17 @@ def header(s, f):
         if sid:
             series[sid.group(1)] = sorted(set(re.findall(r"<CLASS-CONTRACT-ID>(C\d{9})", blk)))
     return series
+
+
+def header_tickers(raw):
+    """Share-class ticker symbols per series in a filing header (SGML): {series id: [tickers]}."""
+    out = {}
+    for blk in re.findall(r"<SERIES>(.*?)</SERIES>", raw or "", re.S):
+        sid = re.search(r"<SERIES-ID>(S\d{9})", blk)
+        if sid:
+            out[sid.group(1)] = sorted({t.strip().upper() for t in
+                                        re.findall(r"<CLASS-CONTRACT-TICKER-SYMBOL>([^\s<]+)", blk)})
+    return out
 
 
 def row_name(el):
@@ -213,13 +267,19 @@ def parse_ixbrl_full(html_bytes):
 
 
 def extras(s):
-    """For each cached annual report: add its line-graph index rows, and flag which target
-    series had index rows in the latest semiannual report (N-CSRS) filed between the
-    compliance date and that annual report. Counts and index data only."""
+    """For each cached annual report: add its line-graph index rows, and for each target series
+    the newest semiannual report (N-CSRS) filed between the compliance date and that annual
+    report whose header lists the series, with a flag for index rows covering the series'
+    classes (prior_semiannual_by_series, 2026-12-10). Counts and index data only.
+
+    The 2026-12-09 run wrote only `prior_semiannual`: the registrant's single latest N-CSRS,
+    from the submissions 'recent' block only. Its counts are lower bounds. The per-series
+    field needs an owner run (about 5,000 more header requests, SEC_CONTACT_EMAIL set); it
+    has not been run yet."""
     files = sorted((CACHE / "ix").glob("*.json"))
     for k, f in enumerate(files):
         j = json.loads(f.read_text())
-        if "line_rows" in j and "prior_semiannual" in j:
+        if "line_rows" in j and "prior_semiannual" in j and "prior_semiannual_by_series" in j:
             continue
         if "line_rows" not in j:
             raw = get(s, f"https://www.sec.gov/Archives/edgar/data/{j['cik']}/{j['acc'].replace('-', '')}/{j['doc']}",
@@ -244,6 +304,15 @@ def extras(s):
             prior = {"acc": sf["acc"], "filed": sf["filed"], "series_overlap": sorted(overlap),
                      "series_with_index_rows": flagged}
         j["prior_semiannual"] = prior
+
+        def class_rows(sf):
+            raw = get(s, f"https://www.sec.gov/Archives/edgar/data/{sf['cik']}/{sf['acc'].replace('-', '')}/{sf['doc']}",
+                      binary=True)
+            return {r["class"] for r in (parse_ixbrl(raw)[0] if raw else [])}
+
+        cands = semiannual_before(submission_blocks(s, j["cik"]), j["cik"], j["filed"])
+        j["prior_semiannual_by_series"] = prior_semiannual_by_series(
+            j["target_series"], cands, lambda sf: header(s, sf), class_rows)
         f.write_text(json.dumps(j))
         if k % 100 == 0:
             print(f"extras {k}/{len(files)}", flush=True)
@@ -274,7 +343,8 @@ def main():
         return
     s = session()
     t = targets(Path(a.nport_cache))
-    t.to_csv(CACHE / "targets.csv", index=False) if CACHE.exists() else None
+    CACHE.mkdir(parents=True, exist_ok=True)   # a fresh clone has no tsr_cache/ yet
+    t.to_csv(CACHE / "targets.csv", index=False)
     want = t.groupby("cik").apply(lambda g: dict(zip(g.SERIES_ID, g.target_end))).to_dict()
     ciks = sorted(want)[: a.limit or None]
     print(f"{len(t)} target series, {len(want)} registrants", flush=True)

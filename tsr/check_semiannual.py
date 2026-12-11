@@ -2,8 +2,10 @@
 check_semiannual.py: do semiannual tailored shareholder reports (Form N-CSRS) carry the
 broad-index performance comparison? (PREREGISTRATION.md section 4, [CHECK].)
 
-Takes a fixed sample of N-CSRS filings made after 2024-09-01 by registrants in
-tsr_cache/sub/ (every 20th registrant in sorted order, its first such filing) and counts,
+Takes a fixed sample of N-CSRS filings made after 2024-09-01 by the registrants of
+tsr_cache/targets.csv whose submissions file is in tsr_cache/sub/ (every 20th such file in
+sorted order, its first such filing; restricted to targets.csv because later fetches, such
+as fetch.py --etf, add other registrants' files to sub/) and counts,
 per filing, the average-annual-return facts (oef:AvgAnnlRtrPct), the index-axis contexts
 and the line-graph facts. Counts only: no value is read or stored.
 
@@ -15,14 +17,21 @@ import re
 import sys
 from pathlib import Path
 
+import pandas as pd
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch  # noqa: E402
 
 
+def sample_files():
+    tg = set(pd.read_csv(fetch.CACHE / "targets.csv", dtype=str).cik.dropna().str.lstrip("0"))
+    return [p for p in sorted((fetch.CACHE / "sub").glob("[0-9]*.json")) if p.stem.lstrip("0") in tg][::20]
+
+
 def main():
     s = fetch.session()
-    subs = sorted((fetch.CACHE / "sub").glob("[0-9]*.json"))[::20]
+    subs = sample_files()
     out = []
     for p in subs:
         j = json.loads(p.read_text())
