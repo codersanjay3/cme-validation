@@ -157,7 +157,7 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 - **Clear effect:** the next step is a full paper plan, by team decision.
 
 **[CHOICE] smallest effect of interest (SESOI):** 0.02% of assets per month per percentage point of gap (proposed).
-- Assume a flow-performance slope of about 0.08% of assets per month per point of annual return. This is an assumed round number: it is not taken from a published table and was not estimated (section 11 gives a whole-panel benchmark from this data, where computed).
+- Assume a flow-performance slope of about 0.08% of assets per month per point of annual return. This is an assumed round number: it is not taken from a published table and was not estimated. A whole-panel benchmark from this data is added below once computed (PR #33).
 - If investors gave the new comparison a quarter of the weight they give past returns, beta would be 0.02.
 - This is a judgement; section 14 asks for it.
 
