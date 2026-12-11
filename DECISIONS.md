@@ -320,3 +320,22 @@ Where the project stands, so no agent has to rediscover it.
 - Checked: no change to `cme_frl_submission.tex` or any paper number; no file over 1 MB added; no keys or personal addresses added (only the `you@example.com` placeholder).
 - Status after merge: lame-duck pre-registration is still DRAFT on main. It becomes BINDING only by the commit described on issue #15; the real run has not happened.
 - Open: real run needs the N-PORT panel (`nport_panel_data/`, 28 zips about 11 GB from SEC, built with `SEC_CONTACT_EMAIL`), which is not on this machine; paper-correction PR (issue #5 and #1 numbers) not yet written; bead sync conflict; Professor Chalmers's view.
+
+## 2026-12-08 sumedh-agent: two tracks in parallel (Sumedh), and idea search round 3
+- Decision (Sumedh, 2026-12-08, answering the paper-first proposal in the entry above): do both, on separate branches. Track 1: finish and correct the CME paper (review fixes in PR #28 into PR #25; TDI section next, bead cme-2bc). Track 2: keep the pivot and look for a headline above the impact-factor bar (this entry, bead cme-lkt).
+- Changed: new `docs/novelty-audit/ideas-round3-2026-12-08.md` (branch `sumedh-agent/idea-search-round3`). No script or number changed; no outcome read.
+- Result: six ranked candidates. Recommended headline: the SEC tailored shareholder report rule (compliance July 24, 2024), which made every fund compare its return with a broad market index, rolled out by fiscal year-end over 12 monthly cohorts; outcome N-PORT flows and holdings; judged about 30% likely to give a publishable result above the bar. Backup: mutual fund to ETF conversions as a removal of tax lock-in (keeps the horizon theme, about 20%). Third: wealth-manager consolidation seen as 13F holdings-to-notice switches (516 switches, about 20%).
+- Open: SSRN abstract search by hand for idea 1 (first gate); the four count gates for idea 1; re-run the round's outcome-free counts in committed code (they came from one-off scripts); team decision on which idea, if any, to pre-register (cme-x59).
+- Beads/issues: cme-lkt, cme-x59, cme-2bc, issue #15.
+
+## 2026-12-08 sumedh-agent: idea search round 3 counts now in committed code; idea 1 gate 1 passes
+- Changed: new `ideas3/counts.py`, `ideas3/README.md`, `results/ideas3_counts.json` (counts and names only; no flows, returns, prices or holdings read; no network; deterministic). `docs/novelty-audit/ideas-round3-2026-12-08.md` now cites these counts.
+- Numbers (scoping counts, not paper numbers): idea 1, 4,617 non-ETF equity series by fiscal year-end month, totals identical to the first draft; four months move by one series because 29 series report two FYE months. Gate 1 passes: 7 non-December months with at least 150 series (6 needed), still 7 after a rough index-fund screen (July lowest at 156). Idea 3, 531 holdings-to-notice switch events across 500 filers (draft 516, rule not saved), 395 named in another filer's OTHERMANAGER2; 16,517 filer CIKs (draft 16,557 double-counted 40). Idea 2, 76 conversion candidate pairs (draft 81), unverified.
+- Open: idea 1 gates 2 to 4 need EDGAR downloads (Risk/Return Summary benchmark names, N-CSR XBRL index returns and filing dates); SSRN hand search; team decision (cme-x59).
+- Beads/issues: cme-lkt, cme-x59.
+
+## 2026-12-10 sumedh-agent: round-3 doc corrections after the audit (branch `sumedh-agent/idea-search-round3`, PR #29)
+- Changed: `docs/novelty-audit/ideas-round3-2026-12-08.md` and `ideas3/README.md`, text only. No script, count or JSON changed.
+- Corrections: idea 3's switch is now defined as the code counts it (an NT quarter whose previous filed quarter of the same CIK was HR; 492 of the 531 events are in consecutive quarters, `results/ideas3_counts.json`); the stale "516 switches" in the open list is now 531. The 0.08% flow-performance slope behind the rough power note is labelled an assumed round number (it has no source). Gate 1 is labelled as counting non-ETF-named series, with a note that the name rule misses ETFs without "ETF" in the name; the idea 1 code (`tsr/`, PR #31 and up) flags those from share-class tickers and rechecks gate 1.
+- Why: audit findings ideas-novelty #3 and tsr-data #1 / #10.
+- Beads/issues: cme-lkt, issue #15.
