@@ -1,5 +1,5 @@
 """
-verify_numbers.py — Run canonical CME simulation (30 seeds, kh=0 vs kh=6)
+verify_numbers.py - Run canonical CME simulation (30 seeds, kh=0 vs kh=6)
 and output the exact TMFI ratio and paired t-stat for paper.
 
 This resolves issues 3.1 and 7.1 identified in the fundamental audit.

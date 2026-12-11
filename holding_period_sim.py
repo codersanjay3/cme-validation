@@ -1,6 +1,6 @@
 """
-holding_period_sim.py — Holding Period Model (HPM)
-Subramanian & Seetharaman (2026) — exploratory extension
+holding_period_sim.py - Holding Period Model (HPM)
+Subramanian & Seetharaman (2026) - exploratory extension
 
 MOTIVATION
 ----------
@@ -29,8 +29,8 @@ New parameter: PHI (heterogeneity coupling, default 0.4)
 
 OUTPUT
 ------
-  holding_period_results.csv  — raw sweep data
-  hpm_comparison.png          — 4-panel figure vs CME baseline
+  holding_period_results.csv  - raw sweep data
+  hpm_comparison.png          - 4-panel figure vs CME baseline
 """
 
 import numpy as np
@@ -209,7 +209,7 @@ def simulate_hpm(kh: float, seed: int,
 
         F *= np.exp(rng.normal(0.0, SIGMA_F))
 
-        # τ_i-period moving average (fundamentalist reference — each agent's own window)
+        # τ_i-period moving average (fundamentalist reference - each agent's own window)
         p_bar = np.array([
             p_hist[max(0, idx - tau[i]):idx].mean()
             if idx > 0 else 100.0
@@ -330,7 +330,7 @@ if __name__ == "__main__":
     N_SEEDS   = 10
 
     print("=" * 60)
-    print("HOLDING PERIOD MODEL (HPM)  —  κ_h sweep")
+    print("HOLDING PERIOD MODEL (HPM)  -  κ_h sweep")
     print("=" * 60)
 
     # Run CME baseline (φ=0)

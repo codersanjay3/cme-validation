@@ -1,5 +1,5 @@
 """
-kappa_hac_tests.py — Proper inference for the quarterly kappa-hat series.
+kappa_hac_tests.py - Proper inference for the quarterly kappa-hat series.
 
 Addresses Chalmers' question: how many lags are in the Newey-West estimate, and
 are there tests for how many are needed?  Also addresses cross-sectional

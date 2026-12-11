@@ -44,8 +44,9 @@ def normalise(db):
 
 
 src = (ROOT / "stock_level_test.py").read_text()
-src = src.replace('ROOT = Path("/Users/sanjaysubramania/cme_validation")', f'ROOT = Path({str(ROOT)!r})')
-assert "sanjaysubramania" not in src
+ROOT_LINE = "ROOT = Path(__file__).resolve().parent"   # stock_level_test.py finds its folder; exec has no __file__
+assert src.count(ROOT_LINE) == 1, "stock_level_test.py ROOT line changed; update this script"
+src = src.replace(ROOT_LINE, f"ROOT = Path({str(ROOT)!r})")
 TAU_LINE = 'taus = json.load(open(ROOT / "tau_by_inst_quarter.json"))'
 DB_LINE = 'db = json.load(open(ROOT / "edgar_cache" / "holdings_db.json"))'
 OUT_LINE = 'json.dump(results, open(ROOT / "stock_level_results.json", "w"), indent=1)'

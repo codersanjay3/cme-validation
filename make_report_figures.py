@@ -1,10 +1,11 @@
 """Figures for the long-form report: clustering score series and concentration check."""
 import json
+from pathlib import Path
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-R = "/Users/sanjaysubramania/cme_validation/"
+R = str(Path(__file__).resolve().parent) + "/"
 k = pd.read_csv(R + "kappa_empirical_results.csv")
 h = json.load(open(R + "kappa_hac_results.json"))
 fig, ax = plt.subplots(figsize=(8.2, 3.6))

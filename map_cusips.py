@@ -2,7 +2,7 @@
 import json, ssl, time, urllib.request, urllib.error
 from pathlib import Path
 
-ROOT = Path("/Users/sanjaysubramania/cme_validation")
+ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "cusip_ticker.json"
 ctx = ssl._create_unverified_context()
 cusips = json.load(open(ROOT / "stock_level_cusips.json"))

@@ -1,5 +1,5 @@
 """
-robustness_n.py — Robustness checks at n=80, 160, 320.
+robustness_n.py - Robustness checks at n=80, 160, 320.
 
 For each n, scales type counts proportionally:
   HFT 15%, Hedge 25%, Mutual 40%, Pension 20%

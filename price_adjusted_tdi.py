@@ -1,5 +1,5 @@
 """
-price_adjusted_tdi.py — Does VIX -> TDI survive removing price-drift from turnover?
+price_adjusted_tdi.py - Does VIX -> TDI survive removing price-drift from turnover?
 
 Chalmers' mechanism question: when volatility is high, people trade more, so
 tau = 63/turnover falls. But value-weight turnover (used in empirical_tdi.py)
@@ -19,7 +19,7 @@ from scipy import stats
 import yfinance as yf
 from statsmodels.tsa.api import VAR
 
-ROOT = Path("/Users/sanjaysubramania/cme_validation")
+ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "edgar_cache"
 K, TAU_LO, TAU_HI = 16, 5.0, 2000.0
 

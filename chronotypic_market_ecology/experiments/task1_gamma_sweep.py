@@ -1,5 +1,5 @@
 """
-Task 1 — Gamma Sensitivity Analysis
+Task 1 - Gamma Sensitivity Analysis
 =====================================
 CME Project Briefing Section 6, Task 1 (CRITICAL priority).
 
@@ -108,7 +108,7 @@ def style_ax(ax, title='', xlabel='', ylabel=''):
 # ─────────────────────────────────────────────────────────────────────────────
 
 print("=" * 72)
-print("  CME — Task 1: Gamma Sensitivity Analysis")
+print("  CME - Task 1: Gamma Sensitivity Analysis")
 print("=" * 72)
 print(f"  N={N}, T={T}, kh: {N_KH} levels × {N_SEEDS} seeds = {N_KH*N_SEEDS} runs/gamma")
 print(f"  Gamma values: {GAMMAS}")
@@ -116,7 +116,7 @@ total_runs = len(GAMMAS) * N_KH * N_SEEDS
 print(f"  Total runs: {len(GAMMAS)} × {N_KH} × {N_SEEDS} = {total_runs:,}")
 print()
 
-# Sample tau distribution once — fixed across all gamma values
+# Sample tau distribution once - fixed across all gamma values
 # (tau values are fixed in main sweep; only gamma changes)
 taus_base, labels_base = sample_taus(N, seed=42)
 print(f"  Baseline tau distribution: N={len(taus_base)}, TDI={tdi(taus_base):.3f}")
@@ -198,13 +198,13 @@ for gamma in GAMMAS:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# FIGURE A — 8-panel grid: normalised σ and TMFI divergence per gamma
+# FIGURE A - 8-panel grid: normalised σ and TMFI divergence per gamma
 # ─────────────────────────────────────────────────────────────────────────────
 print("Generating Figure A...")
 
 fig, axes = plt.subplots(2, 4, figsize=(16, 8))
 fig.suptitle(
-    'Figure A — Gamma Sensitivity: Volatility–Fragmentation Divergence\n'
+    'Figure A - Gamma Sensitivity: Volatility–Fragmentation Divergence\n'
     r'(normalised $\sigma$ and TMFI vs $\kappa_h$; shaded = calm-fragmented zone)',
     fontsize=13, fontweight='bold', y=1.01
 )
@@ -277,13 +277,13 @@ print("  Figure A saved.")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# FIGURE B — Residual fragility gap overlay (all gammas on one plot)
+# FIGURE B - Residual fragility gap overlay (all gammas on one plot)
 # ─────────────────────────────────────────────────────────────────────────────
 print("Generating Figure B...")
 
 fig, (ax_main, ax_inset) = plt.subplots(1, 2, figsize=(14, 6))
 fig.suptitle(
-    r'Figure B — Residual Fragility Gap (norm. TMFI $-$ norm. $\sigma$) vs $\kappa_h$'
+    r'Figure B - Residual Fragility Gap (norm. TMFI $-$ norm. $\sigma$) vs $\kappa_h$'
     '\nPositive = calm-fragmented regime (core result holds above zero)',
     fontsize=13, fontweight='bold'
 )
@@ -370,7 +370,7 @@ print("  Figure B saved.")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# FIGURE C — Heatmap: gamma × kappa_h → TMFI and volatility
+# FIGURE C - Heatmap: gamma × kappa_h → TMFI and volatility
 # ─────────────────────────────────────────────────────────────────────────────
 print("Generating Figure C...")
 
@@ -385,7 +385,7 @@ for gi, gamma in enumerate(GAMMAS):
 
 fig, axes = plt.subplots(1, 3, figsize=(18, 5))
 fig.suptitle(
-    r'Figure C — Parameter Space ($\gamma \times \kappa_h$): TMFI, Volatility, and Residual Fragility',
+    r'Figure C - Parameter Space ($\gamma \times \kappa_h$): TMFI, Volatility, and Residual Fragility',
     fontsize=13, fontweight='bold'
 )
 
@@ -473,7 +473,7 @@ print("  Figure C saved.")
 total_time = time.time() - t_start
 print()
 print("=" * 72)
-print("TASK 1 — GAMMA SENSITIVITY ANALYSIS: SUMMARY")
+print("TASK 1 - GAMMA SENSITIVITY ANALYSIS: SUMMARY")
 print("=" * 72)
 print(f"  Total runtime: {total_time/60:.1f} minutes  ({total_done:,} runs)\n")
 

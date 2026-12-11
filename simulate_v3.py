@@ -1,5 +1,5 @@
 """
-CME Paper Validation v3 — architecture-corrected model.
+CME Paper Validation v3 - architecture-corrected model.
 
 Key insight from v2 failure:
   The paper's friction mechanism (Eq. 5) enters as *demand noise* (ε), NOT
@@ -97,7 +97,7 @@ def community_assignments(tau: np.ndarray) -> np.ndarray:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Core simulation — v3 (architecture-corrected)
+# Core simulation - v3 (architecture-corrected)
 # ─────────────────────────────────────────────────────────────────────────────
 
 def simulate_one_run(
@@ -166,7 +166,7 @@ def simulate_one_run(
             p_past_global > 0,
             np.log(max(p_global, 1e-6) / np.maximum(p_past_global, 1e-6)), 0.0)
 
-        # Friction-amplified demand noise (Eq. 5 — main mechanism)
+        # Friction-amplified demand noise (Eq. 5 - main mechanism)
         eps = rng.normal(0.0, sigma_eff)   # shape (n,)
 
         demand = (alpha_bar * (F - p_bar_global) / max(p_global, 1e-3)
