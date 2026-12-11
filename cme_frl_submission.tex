@@ -368,7 +368,7 @@ TL is undefined when $|\mathrm{ACF}_1| \to 0$; in the empirical
 implementation we exclude quarters where $|\widehat{\mathrm{ACF}}_1| < 0.05$.
 SPY history from 2011 supplies the rolling windows, so TL is available for
 all 45 quarters of the 13F sample; no quarter falls below the floor (the
-smallest $|\widehat{\mathrm{ACF}}_1|$ is 0.075).
+smallest $|\widehat{\mathrm{ACF}}_1|$ is 0.075, in 2015~Q2).
 \end{definition}
 
 \subsection{Stability and $\tau$-Adaptation}
@@ -974,7 +974,9 @@ Return volatility sits in the denominator of TL: $\log\widehat{\mathrm{TL}}$ and
 $-\log\hat{\sigma}_r$ correlate at $0.90$, and $\hat{\sigma}_r$ itself
 correlates with VIX at $0.76$ because VIX tracks realised volatility.
 The autocorrelation term, which carries the cross-$\tau$ synchronisation
-mechanism, is unrelated to VIX ($r = +0.04$, $p = 0.81$).
+mechanism, is unrelated to VIX ($r = +0.14$, $p = 0.37$ for
+$|\widehat{\mathrm{ACF}}_1|$ as it enters TL; $r = +0.04$, $p = 0.81$ for the
+signed autocorrelation).
 The negative TL--VIX correlation is therefore not independent support for that
 mechanism.
 The correlation with the institutional TDI series is
