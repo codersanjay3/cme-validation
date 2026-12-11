@@ -481,12 +481,13 @@ def adaptation_sweep(
     variance estimate.  Now averages over n_seeds (default 10) seeds per κ_h so
     that the adaptation curve has a proper mean and variance estimate.
 
-    With adapt_rate=0.06 and n_seeds=30, verified ∆TDI (final−initial):
-      κ_h=0.5 → ∆TDI = −0.740 ± 0.052  (strongest; cross-τ contact maximises pull)
-      κ_h=3.0 → ∆TDI = −0.295 ± 0.061  (attenuated; τ-cliques reduce pull)
-      κ_h=6.0 → ∆TDI = −0.306 ± 0.063  (similar to κ_h=3.0)
-    All three are negative: echo chambers form at all tested homophily levels.
-    Compression attenuates with κ_h because tight cliques reduce cross-τ contact.
+    With adapt_rate=0.06, seed=0, n_seeds=30 (seeds 0..29), ∆TDI (final−initial):
+      κ_h=0.0 → −1.074,  0.5 → −0.740,  1.0 → −0.433,  1.5 → −0.326,
+      κ_h=2.0 → −0.246,  3.0 → −0.295,  4.0 → −0.307,  5.0 → −0.314,  6.0 → −0.306
+    (full table with sd: results/sim_paper_numbers.json).  All are negative:
+    echo chambers form at every tested homophily level.  Compression is
+    strongest at κ_h=0, weakens steeply up to κ_h≈2 and is roughly flat
+    beyond; it is not monotone in κ_h.
     """
     out: Dict[float, List[float]] = {}
     for kh in kh_values:
@@ -556,99 +557,117 @@ def verify_e2_tdi() -> Dict:
 # 8.  Reports
 # ══════════════════════════════════════════════════════════════════════════════
 
-def report_kh_sweep(results: List[Dict]) -> Dict:
+def tl_kruskal(results: List[Dict]) -> Dict:
+    """
+    Does Temporal Liquidity vary with kappa_h?  Kruskal-Wallis test on log TL
+    across all kappa_h values in `results` (finite TL only), plus the per-kappa_h
+    median and mean.  The mean is dominated by single-seed outliers, so the
+    argmax of the mean is reported only to show that it is not a stable peak.
+    """
     kh_vals = sorted(set(r["kh"] for r in results))
+    groups = []
+    med, mean = {}, {}
+    for kh in kh_vals:
+        v = np.array([r["temporal_liquidity"] for r in results
+                      if r["kh"] == kh and np.isfinite(r["temporal_liquidity"])
+                      and r["temporal_liquidity"] > 0])
+        groups.append(np.log(v))
+        med[kh] = float(np.median(v)) if len(v) else float("nan")
+        mean[kh] = float(np.mean(v)) if len(v) else float("nan")
+    H, p = sp_stats.kruskal(*groups)
+    return dict(
+        H=float(H), p=float(p), n_kh=len(kh_vals),
+        n_per_kh=[int(len(g)) for g in groups],
+        median=med, mean=mean,
+        argmax_mean=max(mean, key=mean.__getitem__),
+        argmax_median=max(med, key=med.__getitem__),
+    )
+
+
+def report_kh_sweep(results: List[Dict]) -> Dict:
+    """
+    Headline statistics of a kappa_h sweep.  Volatility and TMFI compare the
+    two grid endpoints exactly (kappa_h == min vs kappa_h == max, normally 0
+    and 6); the t-test is paired by seed on those two cells only.
+    """
+    kh_vals = sorted(set(r["kh"] for r in results))
+    kh_lo, kh_hi = kh_vals[0], kh_vals[-1]
 
     def mean_kh(key, kh):
         return float(np.mean([r[key] for r in results if r["kh"] == kh]))
 
-    def mean_finite(key, kh):
-        vals = [r[key] for r in results
-                if r["kh"] == kh and np.isfinite(r[key])]
-        return float(np.mean(vals)) if vals else float("nan")
+    vol_0  = mean_kh("volatility",    kh_lo)
+    vol_6  = mean_kh("volatility",    kh_hi)
+    tmfi_0 = mean_kh("tmfi",          kh_lo)
+    tmfi_6 = mean_kh("tmfi",          kh_hi)
+    asr_0  = mean_kh("assortativity", kh_lo)
+    asr_6  = mean_kh("assortativity", kh_hi)
 
-    vol_0  = mean_kh("volatility",    kh_vals[0])
-    vol_6  = mean_kh("volatility",    kh_vals[-1])
-    tmfi_0 = mean_kh("tmfi",          kh_vals[0])
-    tmfi_6 = mean_kh("tmfi",          kh_vals[-1])
-    asr_0  = mean_kh("assortativity", kh_vals[0])
-    asr_6  = mean_kh("assortativity", kh_vals[-1])
+    # Volatility t-test: paired by seed, exact endpoints only
+    lo = {r["seed"]: r["volatility"] for r in results if r["kh"] == kh_lo}
+    hi = {r["seed"]: r["volatility"] for r in results if r["kh"] == kh_hi}
+    seeds = sorted(set(lo) & set(hi))
+    t_stat, p_val = sp_stats.ttest_rel([lo[s] for s in seeds],
+                                       [hi[s] for s in seeds])
 
-    # Volatility t-test: paired across seeds (kh=0 vs kh=6, same 30 seeds)
-    vols_lo = [r["volatility"] for r in sorted(results, key=lambda r: r["seed"])
-               if r["kh"] < 0.5]
-    vols_hi = [r["volatility"] for r in sorted(results, key=lambda r: r["seed"])
-               if r["kh"] > 5.5]
-    t_stat, p_val = sp_stats.ttest_rel(vols_lo, vols_hi)
+    # Normalised to the kappa_h = min baseline (paper: vol 0.763, TMFI 0.070)
+    norm_vol  = vol_6  / max(vol_0,  1e-30)
+    norm_tmfi = tmfi_6 / max(tmfi_0, 1e-30)
 
-    # Normalised drops
-    all_vols  = np.array([r["volatility"] for r in results])
-    all_tmfis = np.array([r["tmfi"]       for r in results])
-    vol_range  = all_vols.max()  - all_vols.min()
-    tmfi_range = all_tmfis.max() - all_tmfis.min()
-    norm_vol  = (vol_0  - vol_6)  / (vol_range  + 1e-30)
-    norm_tmfi = (tmfi_0 - tmfi_6) / (tmfi_range + 1e-30)
+    tl = tl_kruskal(results)
 
-    # ── E1: TL peak ────────────────────────────────────────────────────────────
-    tl_means = {}
-    for kh in kh_vals:
-        vals = [r["temporal_liquidity"] for r in results
-                if r["kh"] == kh and np.isfinite(r["temporal_liquidity"])]
-        tl_means[kh] = float(np.mean(vals)) if vals else float("nan")
-
-    finite_tl = {k: v for k, v in tl_means.items() if np.isfinite(v)}
-    if finite_tl:
-        tl_peak_kh    = max(finite_tl, key=finite_tl.__getitem__)
-        tl_peak_value = finite_tl[tl_peak_kh]
-    else:
-        tl_peak_kh, tl_peak_value = float("nan"), float("nan")
-
-    print("\n=== κ_h Sweep (canonical) ===")
-    print(f"  Assortativity κ_h=0     : {asr_0:+.4f}   [paper: −0.02]")
-    print(f"  Assortativity κ_h=6     : {asr_6:+.4f}   [paper: +0.953]")
-    print(f"  Volatility    κ_h=0     : {vol_0:.6f}  [paper: ~0.00080]")
-    print(f"  Volatility    κ_h=6     : {vol_6:.6f}  [paper: ~0.00064]")
+    print(f"\n=== κ_h Sweep (canonical; {len(kh_vals)} κ_h values, "
+          f"{len(seeds)} paired seeds, κ_h={kh_lo:g} vs κ_h={kh_hi:g}) ===")
+    print(f"  Assortativity κ_h={kh_lo:g}     : {asr_0:+.4f}   [paper: −0.02]")
+    print(f"  Assortativity κ_h={kh_hi:g}     : {asr_6:+.4f}   [paper: +0.953]")
+    print(f"  Volatility    κ_h={kh_lo:g}     : {vol_0:.6f}")
+    print(f"  Volatility    κ_h={kh_hi:g}     : {vol_6:.6f}")
     dir_v = "✓" if vol_0 > vol_6 else "✗ WRONG DIRECTION"
     print(f"  Volatility ratio        : {vol_0/max(vol_6,1e-30):.4f}×   "
-          f"[paper: 1.310×]  {dir_v}")
-    print(f"  t-statistic             : {t_stat:.2f}      [paper: 5.57]")
+          f"[paper: 1.310×, 30 seeds]  {dir_v}")
+    print(f"  Paired t-statistic      : {t_stat:.3f}     [paper: 5.57, 30 seeds]")
     print(f"  p-value                 : {p_val:.2e}   [paper: 5.22e-06]")
-    print(f"  TMFI  κ_h=0             : {tmfi_0:.6f}  [paper: ~0.018]")
-    print(f"  TMFI  κ_h=6             : {tmfi_6:.6f}  [paper: ~0.009]")
+    print(f"  TMFI  κ_h={kh_lo:g}             : {tmfi_0:.6f}")
+    print(f"  TMFI  κ_h={kh_hi:g}             : {tmfi_6:.6f}")
     dir_t = "✓" if tmfi_0 > tmfi_6 else "✗ WRONG DIRECTION"
     print(f"  TMFI ratio              : {tmfi_0/max(tmfi_6,1e-30):.4f}×   "
           f"[paper: 14.25×]  {dir_t}")
-    print(f"  Norm σ drop             : {norm_vol:.4f}    [paper: 0.763]")
-    print(f"  Norm TMFI drop          : {norm_tmfi:.4f}    [paper: 0.070]")
+    print(f"  Vol  at κ_h={kh_hi:g} / κ_h={kh_lo:g}   : {norm_vol:.4f}    [paper: 0.763]")
+    print(f"  TMFI at κ_h={kh_hi:g} / κ_h={kh_lo:g}   : {norm_tmfi:.4f}    [paper: 0.070]")
 
-    print(f"\n  ── E1 FIX: Temporal Liquidity peak ──")
-    print(f"  TL peak at κ_h = {tl_peak_kh:.2f}  (TL = {tl_peak_value:.4e})")
-    print(f"  Paper text/caption says: κ_h ≈ 0.75")
-    print(f"  Paper figure annotation: κ_h = 0.50")
-    if abs(tl_peak_kh - 0.50) < 0.15:
-        print(f"  VERDICT: Figure annotation (0.50) is correct. Text/caption must be fixed.")
-    elif abs(tl_peak_kh - 0.75) < 0.15:
-        print(f"  VERDICT: Text/caption (0.75) is correct. Figure annotation must be fixed.")
-    else:
-        print(f"  VERDICT: Measured peak {tl_peak_kh:.2f} — both values in paper need update.")
+    print(f"\n  ── Temporal Liquidity vs κ_h ──")
+    print(f"  Kruskal-Wallis on log TL across {tl['n_kh']} κ_h values: "
+          f"H = {tl['H']:.2f}, p = {tl['p']:.3f}")
+    print(f"  median TL by κ_h: " + ", ".join(
+        f"{k:g}:{v:.3g}" for k, v in tl["median"].items()))
+    print(f"  argmax of mean TL = {tl['argmax_mean']:g}, "
+          f"argmax of median TL = {tl['argmax_median']:g} "
+          f"(not a peak unless the test rejects flatness)")
 
     return dict(
-        # vol_ratio: kh=0 / kh=max (>1 means low-kh is more volatile)
+        # vol_ratio: kh=min / kh=max (>1 means low-kh is more volatile)
         vol_ratio=vol_0 / max(vol_6, 1e-30),
-        t_stat=t_stat, p_val=p_val,
+        tmfi_ratio=tmfi_0 / max(tmfi_6, 1e-30),
+        t_stat=float(t_stat), p_val=float(p_val), n_paired=len(seeds),
         norm_vol=norm_vol, norm_tmfi=norm_tmfi,
-        tl_peak_kh=tl_peak_kh,
+        tl_kruskal_H=tl["H"], tl_kruskal_p=tl["p"],
+        tl_argmax_mean=tl["argmax_mean"],
     )
 
 
-def report_adaptation(adapt_results: Dict[float, List[float]]) -> None:
+def report_adaptation(adapt_results: Dict[float, np.ndarray]) -> None:
+    """
+    Print Delta TDI (final minus initial) per kappa_h.  Accepts the output of
+    adaptation_sweep(..., return_all=True) (seeds x steps arrays), so the
+    cross-seed sd (np.std, ddof=0, as in the paper) can be reported.
+    """
     print("\n=== τ-Adaptation / Echo Chambers ===")
-    for kh, series in sorted(adapt_results.items()):
-        delta = series[-1] - series[0]
-        print(f"  κ_h={kh:.1f}: start={series[0]:.4f}  end={series[-1]:.4f}"
-              f"  ∆TDI={delta:+.4f}")
-    print("  Paper: κ_h=0.5→+0.061; κ_h=3.0→−0.114; κ_h=6.0→−0.102")
-    print("  Abstract claims ∆TDI=−0.10 (silent average of those two)")
+    for kh, arr in sorted(adapt_results.items()):
+        arr = np.atleast_2d(np.asarray(arr, dtype=float))
+        delta = arr[:, -1] - arr[:, 0]
+        print(f"  κ_h={kh:.2f}: start={arr[:, 0].mean():.4f}  end={arr[:, -1].mean():.4f}"
+              f"  ∆TDI={delta.mean():+.3f} ± {delta.std():.3f}  ({arr.shape[0]} seeds)")
+    print("  Paper (30 seeds 0-29): κ_h=0.5 → −0.740; κ_h=3.0 → −0.295; κ_h=6.0 → −0.306")
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -659,6 +678,10 @@ def write_paper_patches(tl_peak_kh: float, mean_tdi: float) -> None:
     """
     Produce exact text patches for the three major errors.
     Each patch shows OLD text → NEW text.
+
+    Historical: these patches predate the current paper text (the E1 "TL peak"
+    patch is superseded, since TL shows no significant dependence on κ_h; see
+    tl_kruskal).  No longer called from main(); writes next to this script.
     """
     patch_text = f"""# Paper Text Patches — E1, E2, E3
 Generated by cme_canonical.py
@@ -739,7 +762,7 @@ ALSO FIX Theorem 1 remark:
    the fundamentalist restoring force (ᾱ = 0.30) slightly dominates
    the momentum feedback (β̄ = 0.20) at all simulated κ_h values."
 """
-    path = "/Users/sanjaysubramania/cme_validation/PAPER_PATCHES.md"
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PAPER_PATCHES.md")
     with open(path, "w") as f:
         f.write(patch_text)
     print(f"\n  Patches written to {path}")
@@ -960,9 +983,10 @@ def generate_figures(out_dir: str = "figures") -> None:
     # ─────────────────────────────────────────────────────────────────────────
     # Fig 2a: Return volatility σ_r vs κ_h (9 points, 30 seeds, ±1 std band)
     # ─────────────────────────────────────────────────────────────────────────
+    # Paper Figure 1 stacks fig2a (top) and fig5 (bottom) and its caption says
+    # Top/Bottom, so neither panel carries a letter.
     fig, ax = plt.subplots(figsize=(5.0, 3.5))
     clean_spines(ax)
-    label_panel(ax, "A")
 
     ax.plot(kh_list, vol_mean, color=BLUE, **LINE_STYLE)
     ax.fill_between(kh_list, vol_mean - vol_std, vol_mean + vol_std,
@@ -970,9 +994,9 @@ def generate_figures(out_dir: str = "figures") -> None:
     ax.axvline(0.0, color=GREY, linestyle=":", linewidth=1.0)
     ax.axvline(6.0, color=GREY, linestyle=":", linewidth=1.0)
 
-    # "1.31× reduction" annotation
+    # "×1.310 reduction" annotation (κ_h=0 mean / κ_h=6 mean, 30 seeds)
     ax.annotate(
-        f"$\\times{vol_reduction:.2f}$ reduction",
+        f"$\\times{vol_reduction:.3f}$ reduction",
         xy=(6.0, float(vol_mean[-1])),
         xytext=(3.5, float((vol_mean[0] + vol_mean[-1]) / 2)),
         arrowprops=dict(arrowstyle="->", color=GREY, lw=1.0),
@@ -984,7 +1008,7 @@ def generate_figures(out_dir: str = "figures") -> None:
     fig.tight_layout()
     fig.savefig(os.path.join(out_dir, "fig2a.png"), dpi=PUB_DPI, bbox_inches="tight")
     plt.close(fig)
-    print(f"  Saved fig2a.png  vol reduction {vol_reduction:.2f}×")
+    print(f"  Saved fig2a.png  vol reduction {vol_reduction:.4f}×")
 
     # ─────────────────────────────────────────────────────────────────────────
     # Fig 2b: Volatility ratio (κ_h=6 / κ_h=0) — bar chart with error bar
@@ -1116,19 +1140,18 @@ def generate_figures(out_dir: str = "figures") -> None:
 
     fig, ax = plt.subplots(figsize=(5.0, 3.5))
     clean_spines(ax)
-    label_panel(ax, "A")
 
     ax.plot(kh_list, tmfi_ratio_mean, color=BLUE, **LINE_STYLE)
     ax.fill_between(kh_list,
                     tmfi_ratio_mean - tmfi_ratio_std,
                     tmfi_ratio_mean + tmfi_ratio_std,
                     alpha=FILL_ALPHA, color=BLUE)
-    # Mark κ_h=0 explicitly
+    # Mark κ_h=0 explicitly; label at the top of the guide line, clear of the curve
     ax.axvline(0.0, color=GREY, linestyle=":", linewidth=1.0)
-    ax.text(0.05, float(tmfi_ratio_mean[0]) * 0.98, r"$\kappa_h=0$",
-            fontsize=8, color=GREY, ha="left")
+    ax.text(0.08, 0.97, r"$\kappa_h=0$", transform=ax.get_xaxis_transform(),
+            fontsize=8, color=GREY, ha="left", va="top")
 
-    note = f"TMFI ratio at $\\kappa_h=6$: {tmfi_ratio_at_6:.1f}×"
+    note = f"TMFI ratio at $\\kappa_h=6$: {tmfi_ratio_at_6:.2f}×"
     ax.text(0.97, 0.97, note, transform=ax.transAxes, ha="right", va="top",
             fontsize=8, color=GREY,
             bbox=dict(boxstyle="round,pad=0.3", facecolor="lightyellow",
@@ -1138,7 +1161,7 @@ def generate_figures(out_dir: str = "figures") -> None:
     fig.tight_layout()
     fig.savefig(os.path.join(out_dir, "fig5.png"), dpi=PUB_DPI, bbox_inches="tight")
     plt.close(fig)
-    print(f"  Saved fig5.png  TMFI ratio at κ_h=6: {tmfi_ratio_at_6:.1f}×")
+    print(f"  Saved fig5.png  TMFI ratio at κ_h=6: {tmfi_ratio_at_6:.4f}×")
 
     # ─────────────────────────────────────────────────────────────────────────
     # Fig 6a: ∆TDI vs κ_h bar chart — mean ± std across 30 seeds
@@ -1166,22 +1189,22 @@ def generate_figures(out_dir: str = "figures") -> None:
         for d in delta_mean
     ]
 
+    # Paper Figure 2 is a single panel: no panel letter.
     fig, ax = plt.subplots(figsize=(5.5, 3.5))
     clean_spines(ax)
-    label_panel(ax, "A")
 
     bars = ax.bar(kh_list, delta_mean, yerr=delta_std, color=bar_colors,
                   width=0.35, capsize=CAPSIZE, error_kw=dict(elinewidth=1.2),
                   zorder=3)
     ax.axhline(0.0, color="black", linewidth=0.8, label="No change", zorder=2)
-    ax.text(kh_list[-1] * 0.5, 0.002, "No change", fontsize=8, color="black",
-            ha="center")
 
-    # Annotate "−0.10 to −0.11" for κ_h=3 and κ_h=6
-    for kh_ann, label_ann in [(3.0, r"$-0.10$"), (6.0, r"$-0.11$")]:
-        idx_ann = kh_list.index(kh_ann)
-        ax.text(kh_ann, delta_mean[idx_ann] - delta_std[idx_ann] - 0.005,
-                label_ann, ha="center", va="top", fontsize=8, color="black")
+    # Label every bar with its computed 30-seed mean (below the error bar)
+    y_span = float(abs(delta_mean.min()) + delta_std.max())
+    for k, d, sd in zip(kh_list, delta_mean, delta_std):
+        ax.text(k, d - sd - 0.02 * y_span, f"{d:.3f}",
+                ha="center", va="top", fontsize=6.5, color="black")
+    ax.set_ylim(min(0.0, float((delta_mean - delta_std).min())) - 0.12 * y_span,
+                0.05 * y_span)
 
     ax.set_xlabel(r"$\kappa_h$")
     ax.set_ylabel(r"$\Delta$TDI (after 10 cycles)")
@@ -1190,61 +1213,46 @@ def generate_figures(out_dir: str = "figures") -> None:
     fig.savefig(os.path.join(out_dir, "fig6a.png"), dpi=PUB_DPI, bbox_inches="tight")
     plt.close(fig)
     print(f"  Saved fig6a.png  ∆TDI range [{delta_mean.min():.3f}, {delta_mean.max():.3f}]")
+    for k, d, sd in zip(kh_list, delta_mean, delta_std):
+        print(f"    κ_h={k:.1f}  ∆TDI={d:+.3f} ± {sd:.3f}")
 
     # ─────────────────────────────────────────────────────────────────────────
-    # Fig 6b: Temporal Liquidity vs κ_h (log-Y if values span orders of magnitude)
+    # Fig 6b: Temporal Liquidity vs κ_h.  The mean of TL is dominated by
+    # single-seed outliers (one run reaches ~1e7), so plot the median and
+    # interquartile range on a log axis and report a Kruskal-Wallis test on
+    # log TL across κ_h.  No "peak" is marked: the test does not reject
+    # flatness and the argmax of the mean moves with the seed set.
     # ─────────────────────────────────────────────────────────────────────────
-    tl_finite = tl_mean[np.isfinite(tl_mean)]
-    use_log_y = (tl_finite.max() / max(tl_finite.min(), 1e-30)) > 100
+    tl_test = tl_kruskal(sweep)
+    tl_med = np.array([tl_test["median"][k] for k in kh_list])
+    tl_q25 = np.array([np.percentile(
+        [r["temporal_liquidity"] for r in sweep
+         if r["kh"] == k and np.isfinite(r["temporal_liquidity"])], 25) for k in kh_list])
+    tl_q75 = np.array([np.percentile(
+        [r["temporal_liquidity"] for r in sweep
+         if r["kh"] == k and np.isfinite(r["temporal_liquidity"])], 75) for k in kh_list])
 
+    # Paper Figure 3 is a single panel: no panel letter.
     fig, ax = plt.subplots(figsize=(5.0, 3.5))
     clean_spines(ax)
-    label_panel(ax, "B")
-
-    tl_plot = tl_mean.copy()
-    tl_std_plot = tl_std.copy()
-    # Replace inf/nan with NaN for plotting
-    tl_plot[~np.isfinite(tl_plot)] = np.nan
-    tl_std_plot[~np.isfinite(tl_std_plot)] = 0.0
-
-    valid = np.isfinite(tl_plot)
-    ax.plot(np.array(kh_list)[valid], tl_plot[valid], color="#8c564b", **LINE_STYLE)
-    lo = np.maximum(tl_plot[valid] - tl_std_plot[valid], 1e-20 if use_log_y else 0.0)
-    ax.fill_between(np.array(kh_list)[valid],
-                    lo,
-                    tl_plot[valid] + tl_std_plot[valid],
-                    alpha=FILL_ALPHA, color="#8c564b")
-
-    if use_log_y:
-        ax.set_yscale("log")
-
-    # BUG 6 fix: compute TL peak from actual simulation results rather than
-    # hardcoding kh=3.0.  Find the κ_h with the highest finite mean TL.
-    finite_mask = np.isfinite(tl_plot)
-    if finite_mask.any():
-        tl_peak_idx_tmp = int(np.argmax(np.where(finite_mask, tl_plot, -np.inf)))
-        tl_peak_kh_fig = float(kh_list[tl_peak_idx_tmp])
-    else:
-        tl_peak_kh_fig = float(kh_list[0])
-    tl_peak_idx = list(KH_VALS).index(tl_peak_kh_fig) if tl_peak_kh_fig in list(KH_VALS) else None
-    if tl_peak_idx is not None and np.isfinite(tl_plot[tl_peak_idx]):
-        ax.plot(tl_peak_kh_fig, tl_plot[tl_peak_idx], marker="*",
-                markersize=14, color="#8c564b", zorder=5,
-                label=rf"Peak $\kappa_h = {tl_peak_kh_fig}$")
-        ax.annotate(
-            rf"Peak $\kappa_h = {tl_peak_kh_fig:.1f}$",
-            xy=(tl_peak_kh_fig, tl_plot[tl_peak_idx]),
-            xytext=(tl_peak_kh_fig + 0.6,
-                    tl_plot[tl_peak_idx] * (0.7 if use_log_y else 0.95)),
-            arrowprops=dict(arrowstyle="->", color="#8c564b", lw=1.0),
-            fontsize=8, color="#8c564b",
-        )
+    ax.plot(kh_list, tl_med, color="#8c564b", **LINE_STYLE)
+    ax.fill_between(kh_list, tl_q25, tl_q75, alpha=FILL_ALPHA, color="#8c564b")
+    ax.set_yscale("log")
+    ax.text(0.97, 0.97,
+            f"Kruskal-Wallis on log TL across {tl_test['n_kh']} $\\kappa_h$ values:\n"
+            f"$H = {tl_test['H']:.2f}$, $p = {tl_test['p']:.2f}$",
+            transform=ax.transAxes, ha="right", va="top", fontsize=8, color=GREY,
+            bbox=dict(boxstyle="round,pad=0.3", facecolor="white",
+                      edgecolor=GREY, alpha=0.9))
     ax.set_xlabel(r"$\kappa_h$")
-    ax.set_ylabel("Temporal Liquidity (TL)")
+    ax.set_ylabel("Temporal Liquidity (TL), median and IQR")
+    ax.set_ylim(top=float(tl_q75.max()) * 4.0)
     fig.tight_layout()
     fig.savefig(os.path.join(out_dir, "fig6b.png"), dpi=PUB_DPI, bbox_inches="tight")
     plt.close(fig)
-    print("  Saved fig6b.png (Temporal Liquidity vs κ_h)")
+    print(f"  Saved fig6b.png  TL median/IQR; Kruskal-Wallis on log TL: "
+          f"H={tl_test['H']:.2f}, p={tl_test['p']:.3f}; "
+          f"argmax mean TL={tl_test['argmax_mean']:g}, argmax median TL={tl_test['argmax_median']:g}")
 
     print(f"\nAll figures saved to {os.path.abspath(out_dir)}/")
 
@@ -1256,40 +1264,56 @@ def generate_figures(out_dir: str = "figures") -> None:
 # MAIN
 # ══════════════════════════════════════════════════════════════════════════════
 
+FULL_SWEEP_KH    = np.linspace(0, 6, 25)   # 0, 0.25, ..., 6 (paper Section 4)
+FULL_SWEEP_SEEDS = 30                      # seeds 0..29
+ADAPT_KH         = (0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0)  # fig6a grid
+
+
+def full_sweep(out_path: str = None) -> List[Dict]:
+    """
+    The paper's main sweep: κ_h = linspace(0, 6, 25) × seeds 0..29 (750 runs).
+    Writes the per-run records to out_path (default:
+    results/full_sweep_25x30.json next to this script) and reports the headline
+    statistics (exact κ_h = 0 vs 6, paired by seed).  The committed
+    full_sweep_results_v3.json is this sweep: same 750 records, same key order,
+    largest relative difference below 1e-12 (floating-point noise only).
+    """
+    import json
+    if out_path is None:
+        out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "results", "full_sweep_25x30.json")
+    print(f"=== Full κ_h sweep: {len(FULL_SWEEP_KH)} κ_h values × seeds 0..{FULL_SWEEP_SEEDS - 1} ===")
+    sweep = kh_sweep(kh_values=FULL_SWEEP_KH, n_seeds=FULL_SWEEP_SEEDS)
+    with open(out_path, "w") as f:
+        json.dump([{k: float(v) if k != "seed" else int(v) for k, v in r.items()}
+                   for r in sweep], f, indent=2)
+    print(f"  wrote {len(sweep)} records to {out_path}")
+    report_kh_sweep(sweep)
+    return sweep
+
+
 def main():
     print("=" * 65)
     print("CME CANONICAL SIMULATION  — Major Error Fixes E1 / E2 / E3")
     print("=" * 65)
 
     # ── E2: verify TDI ─────────────────────────────────────────────────────────
-    e2_result = verify_e2_tdi()
+    verify_e2_tdi()
 
-    # ── Full κ_h sweep (250 runs) ──────────────────────────────────────────────
-    print("\n=== κ_h sweep (250 runs) … ===")
-    # BUG 8 note: primary analysis uses paper-stated κ_h ∈ {0,0.5,1,2,3,6}.
-    # The 25-point linspace below provides finer resolution for summary statistics;
-    # the six paper-primary values are a subset.  See generate_figures() for the
-    # 9-point figure grid.
-    PAPER_PRIMARY_KH = [0.0, 0.5, 1.0, 2.0, 3.0, 6.0]
-    kh_values  = np.linspace(0, 6, 25)
-    print(f"  Primary κ_h values (paper-stated): {PAPER_PRIMARY_KH}")
-    print(f"  Full sweep grid (25 points):        linspace(0, 6, 25)")
-    sweep_data = kh_sweep(kh_values=kh_values, n_seeds=10)
-    sweep_summary = report_kh_sweep(sweep_data)
+    # ── Full κ_h sweep (25 × 30 = 750 runs, same as --full-sweep) ─────────────
+    print(f"\n=== κ_h sweep ({len(FULL_SWEEP_KH)} values × {FULL_SWEEP_SEEDS} seeds) … ===")
+    print("  Grid: linspace(0, 6, 25); headline statistics use κ_h = 0 vs 6 exactly")
+    sweep_data = kh_sweep(kh_values=FULL_SWEEP_KH, n_seeds=FULL_SWEEP_SEEDS)
+    report_kh_sweep(sweep_data)
 
-    # ── Adaptation (echo chambers) ─────────────────────────────────────────────
+    # ── Adaptation (echo chambers), seeds 0..29 ───────────────────────────────
     print("\n=== τ-adaptation sweep … ===")
-    adapt_data = adaptation_sweep(kh_values=(0.5, 3.0, 6.0), n_steps=10)
+    adapt_data = adaptation_sweep(kh_values=ADAPT_KH, n_steps=10, seed=0,
+                                  n_seeds=30, return_all=True)
     report_adaptation(adapt_data)
 
     # ── γ=0 robustness (BUG 7 fix) ────────────────────────────────────────────
     gamma_zero_robustness_sweep(kh_values=(0.0, 6.0), n_seeds=10)
-
-    # ── Paper patches ──────────────────────────────────────────────────────────
-    write_paper_patches(
-        tl_peak_kh=sweep_summary["tl_peak_kh"],
-        mean_tdi=e2_result["mean_tdi"],
-    )
 
     print("\n" + "=" * 65)
     print("CANONICAL RUN COMPLETE")
@@ -1298,8 +1322,11 @@ def main():
 
 if __name__ == "__main__":
     import sys
+    _here = os.path.dirname(os.path.abspath(__file__))
     if "--figures" in sys.argv:
-        os.makedirs("figures", exist_ok=True)
-        generate_figures("figures")
+        generate_figures(os.path.join(_here, "figures"))
+    elif "--full-sweep" in sys.argv:
+        i = sys.argv.index("--full-sweep")
+        full_sweep(sys.argv[i + 1] if len(sys.argv) > i + 1 else None)
     else:
         main()

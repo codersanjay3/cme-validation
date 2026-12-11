@@ -12,7 +12,8 @@ import numpy as np
 from scipy import stats as sp_stats
 
 # ── Import canonical building blocks ─────────────────────────────────────────
-sys.path.insert(0, "/Users/sanjaysubramania/cme_validation")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # repo root; works under python -I
 
 from cme_canonical import (
     TYPE_MU, TYPE_SIGMA, TYPE_BOUNDS,
