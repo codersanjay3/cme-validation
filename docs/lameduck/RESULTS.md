@@ -93,7 +93,7 @@ Lame 3 to 5 rest on few funds (wide intervals). The first lame report is up 6.5%
 | R7 sole vs team | dropped (amendment A1) | | | | | | |
 
 - **R0 reads p = 0.003, and it should not be believed.** The point estimate is the same as the main one (0.031 vs 0.030); only the standard error halves. The blind size check found that these weights reject a true null 25% of the time on real control funds (`results/lameduck_size_check.json`), against 6% for the primary weights. Amendment A1 was made on synthetic data and control funds before any treated outcome was read (issue #15), so it was not chosen to produce this null. A reader will still ask, so the paper must show both lines and the size check together.
-- The pattern across R3 and R4 points the same way as the event-time path: where the whole report interval is after the announcement, the lame-duck coefficient is about zero (0.002 and 0.008). The small positive main beta appears to come from reports that straddle the announcement.
+- R4 (lame rows only where the whole report interval is after the announcement, s = 1) gives 0.002 (p = 0.95), and R3 (exposure-weighted Lame, s in place of the 0/1 indicator) gives 0.008 (p = 0.73). **This reading is post hoc:** both are smaller than the main 0.030, which suggests the small positive main beta comes from reports that straddle the announcement, as the event-time path also hints. That conflicts with the pre-registration's assumption (section 4) that partial exposure can only dilute beta toward zero. None of these estimates is significant, so it is not evidence either way.
 - delta is positive and significant in every specification.
 
 ## Stopping rule (section 10)
