@@ -21,7 +21,7 @@ import numpy as np
 from scipy import stats
 import yfinance as yf
 
-ROOT = Path("/Users/sanjaysubramania/cme_validation")
+ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "bond_cache"
 ctx = ssl._create_unverified_context()
 H = {"User-Agent": "research " + os.environ.get("SEC_CONTACT_EMAIL", "set-SEC_CONTACT_EMAIL")}

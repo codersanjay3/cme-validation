@@ -39,8 +39,9 @@ from scipy import stats
 
 # ── Configuration ────────────────────────────────────────────────────────────
 
-CACHE_DIR = Path("/Users/sanjaysubramania/cme_validation/edgar_cache")
-OUT_DIR   = Path("/Users/sanjaysubramania/cme_validation/figures")
+ROOT      = Path(__file__).resolve().parent
+CACHE_DIR = ROOT / "edgar_cache"
+OUT_DIR   = ROOT / "figures"
 CACHE_DIR.mkdir(exist_ok=True)
 OUT_DIR.mkdir(exist_ok=True)
 
@@ -619,7 +620,7 @@ def main():
     print(f"Excl 2022Q4 r = {r_ex:.4f}, p = {p_ex:.6f}, n = {len(tdi_excl)}")
 
     # ── 7. Save CSV ──────────────────────────────────────────────────────────
-    csv_path = Path("/Users/sanjaysubramania/cme_validation/empirical_tdi_results.csv")
+    csv_path = ROOT / "empirical_tdi_results.csv"
     rows = []
     for (y, q), tdi, vix in zip(common_quarters, tdi_vals, vix_vals):
         rows.append({

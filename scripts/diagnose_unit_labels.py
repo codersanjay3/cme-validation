@@ -394,7 +394,9 @@ OUT["rowfix"] = {"rows_flipped": dict(row_flips),
 
 # ---------------- issue #5 rerun on each label set ----------------
 src = (ROOT / "stock_level_test.py").read_text()
-src = re.sub(r'ROOT = Path\("[^"]+"\)', f"ROOT = Path({str(ROOT)!r})", src)
+ROOT_LINE = "ROOT = Path(__file__).resolve().parent"   # stock_level_test.py finds its folder; exec has no __file__
+assert src.count(ROOT_LINE) == 1, "stock_level_test.py ROOT line changed; update this script"
+src = src.replace(ROOT_LINE, f"ROOT = Path({str(ROOT)!r})")
 load = 'db = json.load(open(ROOT / "edgar_cache" / "holdings_db.json"))'
 dump = 'json.dump(results, open(ROOT / "stock_level_results.json", "w"), indent=1)'
 assert load in src and dump in src

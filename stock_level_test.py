@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
-ROOT = Path("/Users/sanjaysubramania/cme_validation")
+ROOT = Path(__file__).resolve().parent
 rng = np.random.default_rng(7)
 MIN_HOLDERS = 10
 

@@ -10,16 +10,18 @@ Problem with prior sweep:
     - Filtered TL using only runs where |ACF_lag1| > 0.01
 
 Usage:
-    cd /Users/sanjaysubramania/cme_validation
+    cd <repository root>
     python tl_sweep_v2.py
 """
 
 import sys
 import os
+from pathlib import Path
 import numpy as np
 
 # Ensure we import from the right directory
-sys.path.insert(0, "/Users/sanjaysubramania/cme_validation")
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
 from cme_canonical import simulate_one_run
 
 # ── Grid ──────────────────────────────────────────────────────────────────────
@@ -118,7 +120,7 @@ print(f"VERDICT (filtered median):  closest to → {verdict(peak_kh_v)}")
 canonical_peak = peak_kh_v  # ACF-filtered is more reliable
 
 # ── Update PAPER_PATCHES.md ──────────────────────────────────────────────────
-patches_path = "/Users/sanjaysubramania/cme_validation/PAPER_PATCHES.md"
+patches_path = str(ROOT / "PAPER_PATCHES.md")
 
 # Read existing content (if any) to preserve E2/E3 patches
 existing = ""

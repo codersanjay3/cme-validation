@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
-ROOT = Path("/Users/sanjaysubramania/cme_validation")
+ROOT = Path(__file__).resolve().parent
 m = json.load(open(ROOT / "cusip_ticker.json"))
 tickers = sorted({t for t in m.values() if t})
 print(len(tickers), "tickers", flush=True)

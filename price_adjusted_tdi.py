@@ -19,7 +19,7 @@ from scipy import stats
 import yfinance as yf
 from statsmodels.tsa.api import VAR
 
-ROOT = Path("/Users/sanjaysubramania/cme_validation")
+ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "edgar_cache"
 K, TAU_LO, TAU_HI = 16, 5.0, 2000.0
 

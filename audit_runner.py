@@ -3,7 +3,9 @@ Independent audit runner for CME paper claims.
 Runs all 10 claims independently and reports exact values.
 """
 import sys
-sys.path.insert(0, "/Users/sanjaysubramania/cme_validation")
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
 
 import numpy as np
 import pandas as pd
@@ -168,7 +170,7 @@ print(f"  p-value (30 seeds): {p_val_30:.4e}")
 # CLAIM 7: Empirical correlation r = −0.526, p = 0.0002, n = 45
 # ===========================================================================
 print("\n--- CLAIM 7: Empirical correlation ---")
-df = pd.read_csv("/Users/sanjaysubramania/cme_validation/empirical_tdi_results.csv")
+df = pd.read_csv(ROOT / "empirical_tdi_results.csv")
 print(f"  Total rows in CSV: {len(df)}")
 print(f"  Columns: {list(df.columns)}")
 

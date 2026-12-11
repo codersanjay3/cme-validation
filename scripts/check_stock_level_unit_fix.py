@@ -54,8 +54,9 @@ def unit_states(db):
     return states, flips
 
 src = (ROOT / "stock_level_test.py").read_text()
-src = src.replace('ROOT = Path("/Users/sanjaysubramania/cme_validation")', f'ROOT = Path({str(ROOT)!r})')
-assert "ROOT = Path(" in src and "sanjaysubramania" not in src
+ROOT_LINE = "ROOT = Path(__file__).resolve().parent"   # stock_level_test.py finds its folder; exec has no __file__
+assert src.count(ROOT_LINE) == 1, "stock_level_test.py ROOT line changed; update this script"
+src = src.replace(ROOT_LINE, f"ROOT = Path({str(ROOT)!r})")
 
 def run(fix):
     s = src
