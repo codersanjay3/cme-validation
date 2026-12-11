@@ -169,7 +169,7 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 - **Clear effect:** the next step is a full paper plan, by team decision.
 
 **[CHOICE] smallest effect of interest (SESOI):** 0.02% of assets per month per percentage point of gap (proposed).
-- Assume a flow-performance slope of about 0.08% of assets per month per point of annual return. This is an assumed round number: it is not taken from a published table and was not estimated (section 11 gives a whole-panel benchmark from this data, where computed).
+- Assume a flow-performance slope of about 0.08% of assets per month per point of annual return. This is an assumed round number: it is not taken from a published table and was not estimated. A whole-panel benchmark from this data is added below once computed (PR #33).
 - If investors gave the new comparison a quarter of the weight they give past returns, beta would be 0.02.
 - This is a judgement; section 14 asks for it.
 - **Benchmark from this data (`tsr/power.py`, `results/tsr_power.json`, 2026-12-10):** over 2020-01 to 2022-12 (outside every window of sections 6 and 8, no report-date alignment, no gap), the slope of monthly flow on the lagged trailing 12-month return, with month effects and registrant clusters, is 0.026% of assets per point (se 0.004) with the return winsorized at 1% and 99%, and 0.006 (se 0.005) raw. A quarter of 0.026 is 0.0065, a third of the proposed SESOI. Section 14 item 4 should be re-read with this.
