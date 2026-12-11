@@ -9,7 +9,7 @@ H0: TDI does NOT Granger-cause VIX:
   lag=1: F=0.126, p=0.7241  
   lag=2: F=0.689, p=0.5085  
 H0: VIX does NOT Granger-cause TDI:
-  lag=1: F=4.128, p=0.0487  => REJECT H0 (VIX Granger-causes TDI)
+  lag=1: F=4.128, p=0.0487  => reject H0 at 5% (VIX Granger-causes TDI)
   lag=2: F=1.952, p=0.1560  
 
 --- VAR model ---
@@ -86,7 +86,7 @@ Second stage: VIX ~ TDI_hat + VIX(t-1)
   TDI(2SLS) coeff = 36.780  t = 0.390  p = 0.6988
   R² = 0.494  (n=43)
 Wu-Hausman endogeneity test: t=-0.583  p=0.5630
-  => TDI not significantly endogenous; OLS is consistent
+  => weak instrument (first-stage F = 0.08 < 10): test uninformative; endogeneity can be neither confirmed nor ruled out
 
 --- Summary ---
 Granger causality: does lagged TDI predict VIX after controlling for lagged VIX?

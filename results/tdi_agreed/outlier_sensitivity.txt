@@ -1,9 +1,9 @@
-Loaded 46 quarters from results/empirical_tdi_results_agreed.csv
+Loaded 46 quarters from empirical_tdi_results_agreed.csv; 45 kept with n_institutions >= 50
 
-Full sample (n=46):
-  r(TDI, VIX) = -0.349  (p = 0.0175)
+Full sample (n=45):
+  r(TDI, VIX) = -0.608  (p = 0.0000)
 
-Excluding 2022 Q4 (n=45):
-  r(TDI, VIX) = -0.357  (p = 0.0161)
+Excluding 2022 Q4 (n=44):
+  r(TDI, VIX) = -0.617  (p = 0.0000)
 
-Change in r: -0.349 -> -0.357  (delta = -0.008)
+Change in r: -0.608 -> -0.617  (delta = -0.009)
