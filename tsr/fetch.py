@@ -16,9 +16,10 @@ What is read and kept (blindness, see tsr/README.md):
 - never kept: the fund's own returns (contexts with oef:ClassAxis), expenses, holdings,
   flows. The HTML itself is not stored.
 
-Targets: non-ETF equity series on nport_cache/equity_series_2023q1.csv that filed N-PORT
-in 2024 (the idea 1 universe in ideas3/counts.py), each with its first fiscal year-end on
-or after 2024-07-25.
+Targets: non-ETF-named equity series on nport_cache/equity_series_2023q1.csv that filed
+N-PORT in 2024 (the idea 1 universe in ideas3/counts.py), each with its first fiscal
+year-end on or after 2024-07-25. ETFs whose names lack the word ETF are removed afterwards
+from share-class tickers in the cached headers (tsr/gates.py, etf_flags).
 
 Run from the repo root (needs SEC_CONTACT_EMAIL, see APIS.md; about 6 requests a second):
     python tsr/fetch.py [--limit N]
@@ -77,8 +78,11 @@ def session():
 
 
 def get(s, url, path=None, binary=False, tries=4):
+    """Cached GET. With s=None it reads the cache only (no network) and returns None on a miss."""
     if path is not None and path.exists():
         return path.read_bytes() if binary else path.read_text()
+    if s is None:
+        return None
     for t in range(tries):
         time.sleep(PAUSE * (1 + 3 * t))
         try:
@@ -154,6 +158,17 @@ def header(s, f):
     return series
 
 
+def header_tickers(raw):
+    """Share-class ticker symbols per series in a filing header (SGML): {series id: [tickers]}."""
+    out = {}
+    for blk in re.findall(r"<SERIES>(.*?)</SERIES>", raw or "", re.S):
+        sid = re.search(r"<SERIES-ID>(S\d{9})", blk)
+        if sid:
+            out[sid.group(1)] = sorted({t.strip().upper() for t in
+                                        re.findall(r"<CLASS-CONTRACT-TICKER-SYMBOL>([^\s<]+)", blk)})
+    return out
+
+
 def row_name(el):
     tr = el
     while tr is not None and tr.tag != XHTML + "tr":
@@ -223,7 +238,8 @@ def main():
         return
     s = session()
     t = targets(Path(a.nport_cache))
-    t.to_csv(CACHE / "targets.csv", index=False) if CACHE.exists() else None
+    CACHE.mkdir(parents=True, exist_ok=True)   # a fresh clone has no tsr_cache/ yet
+    t.to_csv(CACHE / "targets.csv", index=False)
     want = t.groupby("cik").apply(lambda g: dict(zip(g.SERIES_ID, g.target_end))).to_dict()
     ciks = sorted(want)[: a.limit or None]
     print(f"{len(t)} target series, {len(want)} registrants", flush=True)
