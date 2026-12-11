@@ -93,18 +93,18 @@
 | Series | 71 | 115 | 315 | 130 | 211 | 264 | 168 | 274 | 468 | 829 | 131 | 1,641 |
 
   29 series report more than one FYE month in 2024, which moves one series each in July, August, September and December relative to the first draft.
-- **Gate 1 (counts only): passes.** 7 non-December months have at least 150 non-ETF equity series (Mar, May, Jun, Jul, Aug, Sep, Oct; the gate needs 6). The data do not flag index funds; dropping names containing "INDEX" as a rough screen still leaves 7 months, with July lowest at 156. Gates 2 to 4 (`tsr/`, run 2026-12-09 from the first annual tailored reports in N-CSR Inline XBRL; index rows and filing dates only): **all pass.** Gate 2: 70.8% of matched active series show an additional index next to the broad one (needs 25%). Gate 3: the spread of (additional minus broad index 1-year return) within style and FYE cohort is 7.6 points (needs 3). Gate 4: 99.9% of first reports were filed within one month of FYE plus 2 months (needs 80%). Coverage 91% of the 4,617 series. Details and limits in `tsr/README.md`.
+- **Gate 1 (counts only): passes.** 7 non-December months have at least 150 non-ETF-named equity series (Mar, May, Jun, Jul, Aug, Sep, Oct; the gate needs 6). The data do not flag index funds; dropping names containing "INDEX" as a rough screen still leaves 7 months, with July lowest at 156. The name rule misses ETFs whose names lack the word ETF (for example the Select Sector SPDRs); `tsr/` flags them from share-class tickers and rechecks this gate (see `tsr/README.md`). Gates 2 to 4 (`tsr/`, run 2026-12-09 from the first annual tailored reports in N-CSR Inline XBRL; index rows and filing dates only): **all pass.** Gate 2: 70.8% of matched active series show an additional index next to the broad one (needs 25%). Gate 3: the spread of (additional minus broad index 1-year return) within style and FYE cohort is 7.6 points (needs 3). Gate 4: 99.9% of first reports were filed within one month of FYE plus 2 months (needs 80%). Coverage 91% of the 4,617 series. Details and limits in `tsr/README.md`.
 
   ETF-named equity series: 1,367 more. December is 36% of the sample, so the non-December cohorts carry the staggered design.
 - **Data we lack:** share-class flows (N-PORT flows are series-level) and a vendor index database. The XBRL index return tables replace the latter.
 
 **Power and kill criterion.**
 - **Rough power:**
-  - A typical monthly flow-performance slope is about 0.08% of assets per 1 point of annual return.
+  - Assume a monthly flow-performance slope of about 0.08% of assets per 1 point of annual return. This is an assumed round number, not taken from a published table or computed here.
   - Assume about 3,000 active equity series, 3 to 6 post months, a monthly flow s.d. near 2% of assets, a within-style s.d. of the broad-index gap near 6 to 8 points, and a five-fold loss from clustering.
   - The minimum detectable change in that slope is then roughly 25% to 50% of its baseline. Smaller effects would be a bound, not a finding.
 - **Kill criterion (counts only, before any flow is read):**
-  1. At least 6 non-December FYE cohorts each with at least 150 active (non-index, non-ETF) equity series.
+  1. At least 6 non-December FYE cohorts each with at least 150 active (non-index, non-ETF) equity series (here: non-ETF-named; see Gate 1).
   2. At least 25% of active equity series changed their primary index to a broad one between the last pre-rule prospectus and the first new report. This is a count of names.
   3. The within-style s.d. of (old benchmark return minus broad index return) at report date is at least 3 points. Index returns only.
   4. N-CSR filing dates put at least 80% of first reports in the predicted month, plus or minus one.
@@ -204,7 +204,7 @@
 **Feasibility.**
 - **Event detection from 13F alone:** a filer switches from a holdings report to a "13F notice" (its holdings now reported by another manager), and the acquirer lists it in `OTHERMANAGER2`.
 - **Tracking the target's book:** the 13F information table's `OTHERMANAGER` field can tag positions by included manager, which would keep the target's book separable inside the acquirer's filing. Not checked how often acquirers tag positions.
-- **Counts (outcome-free, `ideas3/counts.py`):** 16,517 distinct filer CIKs in 2013Q2 to 2026 [first draft: 16,557, which counted 40 CIKs twice with and without leading zeros]. 531 switch events across 500 filers, where a switch is a quarter filed as a notice right after a quarter filed as a holdings report [first draft: 516; its rule was not saved, and 8 rule variants in the JSON give 439 to 571]. Per year 2013 to 2026: 22, 37, 30, 37, 36, 36, 30, 37, 42, 39, 37, 60, 56, 32 (2026 is partial). 395 of the 531 are named in another filer's included-manager list (`OTHERMANAGER2`) in the same or next quarter. Not all are acquisitions; some are restructurings.
+- **Counts (outcome-free, `ideas3/counts.py`):** 16,517 distinct filer CIKs in 2013Q2 to 2026 [first draft: 16,557, which counted 40 CIKs twice with and without leading zeros]. 531 switch events across 500 filers, where a switch is a quarter filed as a notice whose previous filed quarter (same CIK) was a holdings report; 492 of the 531 are in consecutive quarters [first draft: 516; its rule was not saved, and 8 rule variants in the JSON give 439 to 571]. Per year 2013 to 2026: 22, 37, 30, 37, 36, 36, 30, 37, 42, 39, 37, 60, 56, 32 (2026 is partial). 395 of the 531 are named in another filer's included-manager list (`OTHERMANAGER2`) in the same or next quarter. Not all are acquisitions; some are restructurings.
 - **Must build:**
   - Classify switches as unaffiliated acquisitions, using names, the included-manager link and Form ADV control persons from SEC bulk ADV data (to download).
   - Prices for small caps. yfinance covers survivors only, so price tests are secondary.
@@ -363,7 +363,7 @@ Make idea 1 the headline.
   - whether semiannual tailored reports carry the performance comparison or only annual ones (check Form N-1A Item 27A);
   - whether the S&P 500 qualifies as "broad-based" under the SEC FAQ;
   - whether Risk/Return Summary data sets exist for fiscal 2024 onward (the team's README says fiscal 2024 is missing).
-- For idea 3: how often acquirers tag included-manager positions in the 13F information table; the share of the 516 switches that are true acquisitions.
+- For idea 3: how often acquirers tag included-manager positions in the 13F information table; the share of the 531 switch events that are true acquisitions.
 - For idea 2: the exact count of equity conversions, including renamed ones such as Dimensional's.
 - For idea 4: whether the per-fund days-above-10% item is public in any table.
 - For idea 6: the Names Rule compliance status after the March 2026 SEC review.

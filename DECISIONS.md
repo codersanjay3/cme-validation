@@ -340,3 +340,9 @@ Where the project stands, so no agent has to rediscover it.
 - Blindness note: 4,477 rows that some filers (mostly Fidelity) tagged with an index axis were share-class returns; they entered one draft gate 3 computation before a filter was added, were never inspected row by row, and are purged.
 - Open: SSRN hand search for idea 1 (the remaining gate before a pre-registration); optional check of gate 2 against pre-rule prospectus benchmarks; team decision (cme-x59).
 - Beads/issues: cme-lkt, cme-x59, issue #15.
+
+## 2026-12-10 sumedh-agent: round-3 doc corrections after the audit (branch `sumedh-agent/idea-search-round3`, PR #29)
+- Changed: `docs/novelty-audit/ideas-round3-2026-12-08.md` and `ideas3/README.md`, text only. No script, count or JSON changed.
+- Corrections: idea 3's switch is now defined as the code counts it (an NT quarter whose previous filed quarter of the same CIK was HR; 492 of the 531 events are in consecutive quarters, `results/ideas3_counts.json`); the stale "516 switches" in the open list is now 531. The 0.08% flow-performance slope behind the rough power note is labelled an assumed round number (it has no source). Gate 1 is labelled as counting non-ETF-named series, with a note that the name rule misses ETFs without "ETF" in the name; the idea 1 code (`tsr/`, PR #31 and up) flags those from share-class tickers and rechecks gate 1.
+- Why: audit findings ideas-novelty #3 and tsr-data #1 / #10.
+- Beads/issues: cme-lkt, issue #15.
