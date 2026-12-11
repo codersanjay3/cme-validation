@@ -1,0 +1,275 @@
+{
+ "panel": {
+  "positions": {
+   "old": 75963777,
+   "new": 75893996
+  },
+  "institutions": {
+   "old": 13124,
+   "new": 13124
+  },
+  "tau_rows": {
+   "old": 287197,
+   "new": 287161
+  },
+  "tau_median": {
+   "old": 646.8,
+   "new": 650.3
+  },
+  "tau_split_median": {
+   "old": 649.0,
+   "new": 652.8
+  },
+  "implied_price_check": {
+   "rows_in": 75963777,
+   "rows_dropped_placeholder_cusip": 371,
+   "rows_flagged": 103346,
+   "rows_value_repaired": 24156,
+   "rows_shares_repaired": 11486,
+   "rows_dropped_side_unknown": 67704,
+   "rows_dropped_two_holder_spread": 1706,
+   "filer_quarters_touched": 14762,
+   "rows_out": 75893996
+  },
+  "tau_split_old_vs_new": {
+   "n_joined": 287161,
+   "n_finite": 279587,
+   "corr_log_tau_split": 0.993,
+   "share_abs_dlog_gt_log1_5": 0.0066
+  }
+ },
+ "validate_vs_top150": {
+  "overlap_institution_quarters": {
+   "old": 6412,
+   "new": 6413
+  },
+  "coverage_of_old": {
+   "old": 0.998,
+   "new": 0.998
+  },
+  "spearman_all": {
+   "old": 0.926,
+   "new": 0.929
+  },
+  "pearson_within_quarter": {
+   "old": 0.917,
+   "new": 0.92
+  },
+  "median_abs_log_diff": {
+   "old": 0.036,
+   "new": 0.035
+  },
+  "share_within_factor_1_5": {
+   "old": 0.919,
+   "new": 0.923
+  },
+  "worst_quarter": {
+   "old": {
+    "period": "2022Q4",
+    "n": 132.0,
+    "spearman": 0.817,
+    "median_abs_log_diff": 0.094
+   },
+   "new": {
+    "period": "2022Q4",
+    "n": 132.0,
+    "spearman": 0.811,
+    "median_abs_log_diff": 0.095
+   }
+  }
+ },
+ "stage1a": {
+  "share_left_after_institution": {
+   "old": 0.3289,
+   "new": 0.318
+  },
+  "share_left_after_quarter": {
+   "old": 0.9762,
+   "new": 0.9757
+  },
+  "share_left_after_institution+quarter": {
+   "old": 0.3089,
+   "new": 0.2977
+  },
+  "share_left_after_institution+style_by_quarter": {
+   "old": 0.0417,
+   "new": 0.0401
+  },
+  "n_institution_quarters": {
+   "old": 214188,
+   "new": 214126
+  },
+  "n_institutions": {
+   "old": 9278,
+   "new": 9274
+  },
+  "var_log_tau": {
+   "old": 0.7803,
+   "new": 0.7703
+  },
+  "ar1_log_tau": {
+   "old": 0.75,
+   "new": 0.757
+  },
+  "gate_1a_pass": {
+   "old": true,
+   "new": true
+  }
+ },
+ "stage1b": {
+  "primary_k10:NH_k10": {
+   "b": {
+    "old": 0.031,
+    "new": 0.0333
+   },
+   "t": {
+    "old": 5.28,
+    "new": 5.45
+   },
+   "n": {
+    "old": 199310,
+    "new": 199262
+   }
+  },
+  "placebo_future:NH_future": {
+   "b": {
+    "old": -0.0087,
+    "new": -0.0088
+   },
+   "t": {
+    "old": -2.8,
+    "new": -2.87
+   },
+   "n": {
+    "old": 170851,
+    "new": 170804
+   }
+  },
+  "placebo_shuffled:NH_shuffled": {
+   "b": {
+    "old": -0.0026,
+    "new": -0.0012
+   },
+   "t": {
+    "old": -1.16,
+    "new": -0.54
+   },
+   "n": {
+    "old": 199313,
+    "new": 199259
+   }
+  },
+  "secondary_raw_neighbour_horizon:NHraw": {
+   "b": {
+    "old": 0.0421,
+    "new": 0.0447
+   },
+   "t": {
+    "old": 6.58,
+    "new": 6.68
+   },
+   "n": {
+    "old": 199237,
+    "new": 199189
+   }
+  },
+  "secondary_quarter_fe_only:NH_k10": {
+   "b": {
+    "old": 0.033,
+    "new": 0.0351
+   },
+   "t": {
+    "old": 5.05,
+    "new": 5.19
+   },
+   "n": {
+    "old": 199310,
+    "new": 199262
+   }
+  },
+  "secondary_nonlinearity:NH_k10": {
+   "b": {
+    "old": 0.0037,
+    "new": 0.0064
+   },
+   "t": {
+    "old": 0.49,
+    "new": 0.79
+   },
+   "n": {
+    "old": 199236,
+    "new": 199188
+   }
+  },
+  "secondary_nonlinearity:share_short": {
+   "b": {
+    "old": -0.0667,
+    "new": -0.0664
+   },
+   "t": {
+    "old": -4.48,
+    "new": -4.34
+   },
+   "n": {
+    "old": 199236,
+    "new": 199188
+   }
+  },
+  "secondary_nonlinearity:NHxshort": {
+   "b": {
+    "old": 0.0189,
+    "new": 0.0143
+   },
+   "t": {
+    "old": 1.6,
+    "new": 1.25
+   },
+   "n": {
+    "old": 199236,
+    "new": 199188
+   }
+  },
+  "secondary_k5:NH_k5": {
+   "b": {
+    "old": 0.0243,
+    "new": 0.0252
+   },
+   "t": {
+    "old": 6.45,
+    "new": 6.48
+   },
+   "n": {
+    "old": 199310,
+    "new": 199262
+   }
+  },
+  "secondary_k20:NH_k20": {
+   "b": {
+    "old": 0.0384,
+    "new": 0.0409
+   },
+   "t": {
+    "old": 5.31,
+    "new": 5.55
+   },
+   "n": {
+    "old": 199311,
+    "new": 199263
+   }
+  }
+ },
+ "stage1b_gate": {
+  "old": {
+   "1_b_positive_p_lt_05": true,
+   "2_future_placebo_ns_or_lt_half_b": true,
+   "3_shuffled_placebo_ns": true,
+   "pass": true
+  },
+  "new": {
+   "1_b_positive_p_lt_05": true,
+   "2_future_placebo_ns_or_lt_half_b": true,
+   "3_shuffled_placebo_ns": true,
+   "pass": true
+  }
+ }
+}

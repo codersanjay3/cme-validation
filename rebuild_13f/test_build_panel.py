@@ -24,6 +24,21 @@ Filer 6 sells exactly half: FFF 100 sh at $10 (value 1, thousands) -> 50 sh at $
 A 13F-NT notice (filer 4) must be ignored.
 Filer 5 kept reporting in thousands after the rule change: 2022Q4 filed 2023-02-15, AAA 100 sh, value 1.
   The implied-price check (AAA held by 3 filers at $10) must rescale it to $1,000.
+Row-level implied-price check (rule 6, bead cme-23d). GGG is held by filers 7, 8, 10, 11 at $10
+(Q3: 100 sh, value 1 in thousands each). In Q4 (dollars):
+  filer 7: GGG 100 sh, value 5,000,000 ($50,000/sh, 5000x: outside the 1000x unit window). Shares match
+    its Q3 report, so the value is wrong -> value = 100 x $10 = $1,000; turnover 0, AUM $1,000.
+  filer 8: GGG 20,000 sh, value 1,000 ($0.05/sh, 200x). Value / $10 = 100 sh matches Q3, so the share
+    count is wrong -> shares = 100; turnover 0 (unrepaired: 0.5*19,900*10/(0.5*(1,000+200,000)) = 0.99).
+  filer 9 (no Q3 report): KKK 50 sh, value 100,000 ($2,000/sh vs $20 for filers 10 and 11, 100x) -> no
+    adjacent report, side unknown -> dropped; placeholder CUSIP 999999999 -> dropped.
+  filers 10, 11: GGG 100 sh, value 1,000; KKK 50 sh, value 1,000 ($20). Both also hold JJJ, held by no
+    one else: filer 10 10 sh, value 100 ($10); filer 11 10 sh, value 1,000,000 ($100,000). Two holders
+    10,000x apart -> both rows dropped. Filer 10 turnover = 0.5*1,000 / (0.5*(1,000 + 2,000)) = 1/3
+    (keeping JJJ at the midpoint price $50,005 would give 0.997).
+clean_pass() (the path main() runs): writing the Q3 and Q4 positions to a positions/ folder and
+running clean_pass must give the same files as check_implied_price with as-built neighbours. With a
+quarter gap (2022Q2, 2022Q4), Q4 has no neighbour, so filers 7 and 8 cannot be repaired and are dropped.
 """
 import io, sys, tempfile, zipfile
 from pathlib import Path
@@ -49,6 +64,10 @@ subs = [("A1", "10-NOV-2022", "13F-HR", "0000000001", "30-SEP-2022"),
         ("E1", "15-FEB-2023", "13F-HR", "0000000005", "31-DEC-2022"),
         ("F1", "05-NOV-2022", "13F-HR", "0000000006", "30-SEP-2022"),
         ("F2", "05-FEB-2023", "13F-HR", "0000000006", "31-DEC-2022")]
+for c in ("7", "8", "10", "11"):
+    subs.append(("G" + c, "05-NOV-2022", "13F-HR", c.zfill(10), "30-SEP-2022"))
+for c in ("7", "8", "9", "10", "11"):
+    subs.append(("H" + c, "05-FEB-2023", "13F-HR", c.zfill(10), "31-DEC-2022"))
 covs = [("A1", "30-SEP-2022", "N", "", "", "13F HOLDINGS REPORT"),
         ("A2", "31-DEC-2022", "N", "", "", "13F HOLDINGS REPORT"),
         ("B1", "30-SEP-2022", "N", "", "", "13F HOLDINGS REPORT"),
@@ -61,6 +80,9 @@ covs = [("A1", "30-SEP-2022", "N", "", "", "13F HOLDINGS REPORT"),
         ("E1", "31-DEC-2022", "N", "", "", "13F HOLDINGS REPORT"),
         ("F1", "30-SEP-2022", "N", "", "", "13F HOLDINGS REPORT"),
         ("F2", "31-DEC-2022", "N", "", "", "13F HOLDINGS REPORT")]
+covs += [(a, d, "N", "", "", "13F HOLDINGS REPORT") for a, d in
+         [("G" + c, "30-SEP-2022") for c in ("7", "8", "10", "11")] +
+         [("H" + c, "31-DEC-2022") for c in ("7", "8", "9", "10", "11")]]
 infs = [("A1", "AAA000001", "1", "100", "SH", ""), ("A1", "BBB000001", "1", "50", "SH", ""),
         ("A2", "AAA000001", "1000", "100", "SH", ""), ("A2", "CCC000001", "1000", "25", "SH", ""),
         ("B1", "AAA000001", "1", "100", "SH", ""),
@@ -72,6 +94,14 @@ infs = [("A1", "AAA000001", "1", "100", "SH", ""), ("A1", "BBB000001", "1", "50"
         ("D1", "AAA000001", "5", "5", "SH", ""),
         ("E1", "AAA000001", "1", "100", "SH", ""),
         ("F1", "FFF000001", "1", "100", "SH", ""), ("F2", "FFF000001", "500", "50", "SH", "")]
+infs += [("G" + c, "GGG000001", "1", "100", "SH", "") for c in ("7", "8", "10", "11")]
+infs += [("H7", "GGG000001", "5000000", "100", "SH", ""),
+         ("H8", "GGG000001", "1000", "20000", "SH", ""),
+         ("H9", "KKK000001", "100000", "50", "SH", ""), ("H9", "999999999", "1000", "100", "SH", ""),
+         ("H10", "GGG000001", "1000", "100", "SH", ""), ("H10", "KKK000001", "1000", "50", "SH", ""),
+         ("H10", "JJJ000001", "100", "10", "SH", ""),
+         ("H11", "GGG000001", "1000", "100", "SH", ""), ("H11", "KKK000001", "1000", "50", "SH", ""),
+         ("H11", "JJJ000001", "1000000", "10", "SH", "")]
 
 def tsv(cols, rows):
     return "\t".join(cols) + "\n" + "\n".join("\t".join(r) for r in rows) + "\n"
@@ -94,8 +124,29 @@ with tempfile.TemporaryDirectory() as d:
     use = bp.resolve_amendments(filings)
     info = info.merge(filings[["accession", "filing_date"]], on="accession").merge(use, on="accession")
     info, unit_counts = bp.to_dollars(info)
-    pos = info.groupby(["cik", "period", "cusip"], as_index=False)[["shares", "value_usd"]].sum()
+    raw = info.groupby(["cik", "period", "cusip"], as_index=False)[["shares", "value_usd"]].sum()
+    q3, q4 = raw[raw.period == "2022Q3"], raw[raw.period == "2022Q4"]
+    c3, n3 = bp.check_implied_price(q3, None, q4)
+    c4, n4 = bp.check_implied_price(q4, q3, None)
+    pos = pd.concat([c3, c4], ignore_index=True)
     tau = bp.turnover_panel(pos).set_index("cik")
+    tau_unchecked = bp.turnover_panel(raw).set_index("cik")
+    # The production path: clean_pass() on files in a positions/ folder (what main() runs).
+    srt = lambda f: f.sort_values(["cik", "period", "cusip"]).reset_index(drop=True)
+    posdir = Path(d) / "positions"
+    posdir.mkdir()
+    q3.to_parquet(posdir / "2022Q3.parquet", index=False)
+    q4.to_parquet(posdir / "2022Q4.parquet", index=False)
+    cp_tot = bp.clean_pass(posdir, ["2022Q3", "2022Q4"])
+    cp3, cp4 = (srt(pd.read_parquet(posdir / f"{q}.parquet")) for q in ("2022Q3", "2022Q4"))
+    # Quarter gap: with 2022Q2 and 2022Q4 only, Q4 has no neighbour, so it must equal check_implied_price(q4).
+    gapdir = Path(d) / "positions_gap"
+    gapdir.mkdir()
+    q3.assign(period="2022Q2").to_parquet(gapdir / "2022Q2.parquet", index=False)
+    q4.to_parquet(gapdir / "2022Q4.parquet", index=False)
+    bp.clean_pass(gapdir, ["2022Q2", "2022Q4"])
+    gap4 = srt(pd.read_parquet(gapdir / "2022Q4.parquet"))
+    alone4 = srt(bp.check_implied_price(q4, None, None)[0])
 
 checks = {
     "notice filing ignored": "4" not in set(filings.cik),
@@ -113,6 +164,23 @@ checks = {
     "filer 3 split-rebased turnover 0": abs(tau.loc["3", "turnover_split"]) < 1e-9,
     "filer 6 half-sale at unchanged price is a trade (raw 1/3)": abs(tau.loc["6", "turnover"] - 1 / 3) < 1e-9,
     "filer 6 half-sale is not a split (split-rebased 1/3)": abs(tau.loc["6", "turnover_split"] - 1 / 3) < 1e-9,
+    "rule 6: Q3 untouched": n3["rows_in"] == n3["rows_out"] and n3["rows_flagged"] == 0,
+    "rule 6: Q4 counts (1 value, 1 shares, 1 unknown, 1 placeholder, 2 two-holder)":
+        (n4["rows_value_repaired"], n4["rows_shares_repaired"], n4["rows_dropped_side_unknown"],
+         n4["rows_dropped_placeholder_cusip"], n4["rows_dropped_two_holder_spread"]) == (1, 1, 1, 1, 2),
+    "rule 6: filer 7 value repaired to $1,000": abs(tau.loc["7", "aum_usd"] - 1000) < 1e-9 and abs(tau.loc["7", "turnover"]) < 1e-9,
+    "rule 6: filer 8 shares repaired to 100, turnover 0": abs(tau.loc["8", "turnover"]) < 1e-9
+        and pos[(pos.cik == "8") & (pos.period == "2022Q4")].shares.item() == 100
+        and abs(tau_unchecked.loc["8", "turnover"] - 0.5 * 199000 / (0.5 * 201000)) < 1e-9,
+    "rule 6: filer 9 KKK and placeholder dropped": not ((pos.cik == "9")).any(),
+    "rule 6: two-holder JJJ dropped, filer 10 turnover 1/3": not (pos.cusip == "JJJ000001").any()
+        and abs(tau.loc["10", "turnover"] - 1 / 3) < 1e-9,
+    "clean_pass: files on disk equal check_implied_price with as-built neighbours":
+        cp3.equals(srt(c3)) and cp4.equals(srt(c4)) and cp_tot["rows_out"] == n3["rows_out"] + n4["rows_out"],
+    "clean_pass: quarter gap -> no neighbour (filers 7 and 8 dropped, not repaired)":
+        gap4.equals(alone4) and not gap4.cik.isin(["7", "8"]).any() and len(gap4) < len(cp4),
+    "rule 6: other filers unchanged": all(abs(tau.loc[c, "turnover"] - tau_unchecked.loc[c, "turnover"]) < 1e-12
+                                           for c in ("1", "2", "3", "6")),
 }
 for k, v in checks.items():
     print(("PASS " if v else "FAIL ") + k)
