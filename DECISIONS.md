@@ -391,3 +391,8 @@ Where the project stands, so no agent has to rediscover it.
 - Why: audit findings tsr-data #0, #5, #7, #8, #10; the ETF flag (tsr-data #1) changes every count.
 - Open: the per-series semiannual fetch (owner, network) before section 14 item 6; sign-off of the SESOI with the benchmark in view.
 - Beads/issues: cme-lkt, issue #15.
+
+## 2026-12-10 sumedh-agent: idea 1 draft, section 10 states that a failed positive control blocks every beta label (branch `sumedh-agent/tsr-prereg`, PR #32; still DRAFT)
+- Changed: `docs/tsr/PREREGISTRATION.md` section 10 "Outcomes": a failed positive control now comes first and gives STOP CONDITION FAILED (positive control) with beta not interpreted, matching section 7. The old list let a precise-null or not-detectable label follow a failed control. The code follows on PR #34 (`tsr/estimate.py` `verdict`).
+- Why: the same defect was found in `lameduck/estimate.py` `verdict()` and fixed on `sumedh-agent/lameduck-run` (commit 8b7cb51); `tsr/estimate.py` has its own copy.
+- Numbers: none.
