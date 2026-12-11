@@ -414,3 +414,6 @@ Where the project stands, so no agent has to rediscover it.
   - Synthetic tests (seeded): beta 0.099 -> 0.098 recovered; null p 0.54 -> 0.30 (bootstrap 0.51 -> 0.26); synthetic size 7.5% -> 0% (40 runs).
 - Open: the real run waits for sign-off on issue #15; `lameduck/estimate.py` guard on PR #22.
 - Beads/issues: cme-lkt, issue #15.
+
+## 2026-12-10 sumedh-agent: idea 1 draft section 7, trailing return winsorized for the positive control (branch `sumedh-agent/tsr-prereg`, PR #32; still DRAFT)
+- Changed: `docs/tsr/PREREGISTRATION.md` section 7: the trailing 12-month return is winsorized at 1/99% over the universe. Reason: the whole-panel SESOI benchmark (PR #33, `results/tsr_power.json`, 2020-01..2022-12, no event alignment) found N-PORT monthly-return errors of up to 10^6 percent; the raw slope is 0.006 (se 0.005) and the winsorized one 0.026 (se 0.004). Without the rule the stop condition could fail on data errors. Code: `flows.winsor_returns`, used by `tsr/estimate.py` `load_returns` (PR #34).

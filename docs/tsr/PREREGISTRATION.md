@@ -115,6 +115,7 @@ flow[i,t] = alpha[i] + gamma[c(i), m(i), s(i), t] + beta * Post[i,t] * Gap[i] + 
 Flows respond to the fund's own past performance; the flow-performance relation is among the most robust facts in this literature.
 
 - **Check:** in the pre window, the slope of flows on the fund's trailing 12-month return (12 consecutive monthly returns, lagged one month) within the section 6 cells by month must be positive with p < 0.05.
+- **Return data rule (added 2026-12-10, before any event-time reading):** the trailing return is winsorized at its 1st and 99th percentiles over the universe, all months. N-PORT monthly returns contain reporting errors of up to 10^6 percent, which otherwise dominate the slope (seen in the whole-panel 2020 to 2022 check of section 10, which has no event alignment).
 - **Why:** if it is not, the flow data or the construction are wrong, and beta is not interpreted.
 - **Blindness:** this uses fund returns in the pre window only, read in the same run.
 
