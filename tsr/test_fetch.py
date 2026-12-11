@@ -5,6 +5,7 @@ test_fetch.py: checks tsr/fetch.py's Inline XBRL parser on a small synthetic rep
 - scale and sign are applied;
 - the fund's own return is never kept, whether tagged with ClassAxis or (as some filers do)
   with an index axis and a class member.
+Also: header ticker parsing, the ETF flag and the class rule of tsr/gates.py.
 Run from the repo root: python tsr/test_fetch.py   (no network)
 """
 import sys
@@ -59,6 +60,64 @@ def test_parse():
     print("        line graph keeps the index value only (fund lines dropped)")
 
 
+HDR = """<SEC-HEADER>
+<SERIES-AND-CLASSES-CONTRACTS-DATA>
+<EXISTING-SERIES-AND-CLASSES-CONTRACTS>
+<SERIES>
+<SERIES-ID>S000000001
+<CLASS-CONTRACT>
+<CLASS-CONTRACT-ID>C000000001
+<CLASS-CONTRACT-TICKER-SYMBOL>ABCDX
+</CLASS-CONTRACT>
+<CLASS-CONTRACT>
+<CLASS-CONTRACT-ID>C000000002
+<CLASS-CONTRACT-TICKER-SYMBOL>abc
+</CLASS-CONTRACT>
+</SERIES>
+<SERIES>
+<SERIES-ID>S000000002
+<CLASS-CONTRACT>
+<CLASS-CONTRACT-ID>C000000003
+</CLASS-CONTRACT>
+</SERIES>
+</EXISTING-SERIES-AND-CLASSES-CONTRACTS>
+"""
+
+
+def test_tickers_and_etf_flag():
+    import pandas as pd
+    import gates
+    assert fetch.header_tickers(HDR) == {"S000000001": ["ABC", "ABCDX"], "S000000002": []}
+    t = pd.DataFrame({"SERIES_ID": ["S1", "S2", "S3", "S4", "S5", "S6"], "cik": ["1", "1", "2", "2", "3", "3"],
+                      "series_name": ["Vanguard Index", "Fund", "Select Sector SPDR", "Trust Fund", "Mutual", "Mutual 2"]})
+    tick = {"S1": {"VFIAX", "VOO"}, "S2": {"ABCDX"}, "S3": {"XLE"}, "S5": {"MUTFX"}}
+    d = gates.etf_flags(t, tick).set_index("SERIES_ID")
+    # S1 has an ETF share class; S3 an exchange ticker; S4 has no ticker but its registrant
+    # only has exchange tickers; S2 and S5 are mutual funds; S6 has no ticker in a mutual fund trust
+    assert d.etf.to_dict() == {"S1": True, "S2": False, "S3": True, "S4": True, "S5": False, "S6": False}, d
+    assert d.loc["S4", "etf_rule"] == "ETF-only registrant" and d.loc["S3", "etf_rule"] == "exchange ticker"
+    print("ETF flag: exchange tickers, ETF share classes and ETF-only registrants flagged; mutual funds kept")
+
+
+def test_class_rule():
+    import gates
+
+    def row(c, axis, v, member="m"):
+        return {"class": c, "axis": axis, "member": member + axis, "name": "X Index", "start": "2023-12-31",
+                "end": "2024-12-31", "value": v}
+    j = {"report": "2024-12-31", "series": {"S1": ["C000000002", "C000000001"]},
+         "index_rows": [row("C000000001", "additional", 0.20, "a"), row("C000000001", "additional", 0.25, "b"),
+                        row("C000000002", "broad", 0.25), row("C000000002", "additional", 0.20)]}
+    rows = gates.pick_class_rows(j, "S1")
+    assert {r["class"] for r in rows} == {"C000000002"}, rows    # the class with a broad row wins
+    j["series"]["S1"] = ["C000000001"]
+    assert {r["axis"] for r in gates.pick_class_rows(j, "S1")} == {"additional"}   # fallback: first with rows
+    assert gates.pick_class_rows({"report": "2024-12-31", "series": {}, "index_rows": []}, "S1") is None
+    print("class rule: first class with a broad and an additional 1-year row, else fallbacks")
+
+
 if __name__ == "__main__":
     test_parse()
+    test_tickers_and_etf_flag()
+    test_class_rule()
     print("all tests passed")

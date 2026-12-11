@@ -4,20 +4,23 @@ Idea 1 of `docs/novelty-audit/ideas-round3-2026-12-08.md` asks whether the SEC's
 shareholder report rule changed fund flows and portfolios. The rule had a compliance date of
 2024-07-24, and it made every fund compare its return with a broad-based market index.
 Before any pre-registration, four count gates must pass. Gate 1 (cohort sizes) is in
-`ideas3/counts.py`; this folder runs gates 2 to 4.
+`ideas3/counts.py` (on ETF-named exclusion only); this folder runs gates 2 to 4, removes the
+ETFs whose names lack the word ETF, and rechecks gate 1 on what is left.
 
 | Script | What it does | Output |
 |---|---|---|
-| `fetch.py` | For each of the 4,617 non-ETF equity series, finds the N-CSR with its first annual report under the rule and parses the Inline XBRL index rows | `tsr_cache/` (gitignored) |
-| `gates.py` | Gates 2 to 4 from the cached index rows and filing dates | `results/tsr_gates.json` |
-| `test_fetch.py` | Synthetic Inline XBRL check of the parser (no network) | stdout |
+| `fetch.py` | For each of the 4,617 non-ETF-named equity series, finds the N-CSR with its first annual report under the rule and parses the Inline XBRL index rows | `tsr_cache/` (gitignored) |
+| `gates.py` | ETF flag from share-class tickers, gate 1 recheck, gates 2 to 4 from the cached index rows and filing dates (no network) | `results/tsr_gates.json`, `results/tsr_etf_flags.csv` |
+| `test_fetch.py` | Synthetic checks of the parser, the header tickers, the ETF flag and the class rule (no network) | stdout |
 | `fetch.py --extras` | Adds line-graph index values and prior semiannual flags to each cached report | `tsr_cache/ix/` |
 | `check_semiannual.py` | Whether semiannual reports carry the comparison (37 filings, counts only) | `results/tsr_semiannual_check.json` |
 | `flows.py` | Monthly flow panel with the pre-registered data rules, and a whole-panel check with no event alignment | `tsr_cache/flows.parquet`, `results/tsr_flow_panel_check.json` |
 | `power.py` | Minimum detectable beta for `docs/tsr/PREREGISTRATION.md` section 11 | `results/tsr_power.json` |
 | `coverage.py` | Placebo line-graph coverage and semiannual exposure counts | `results/tsr_coverage.json` |
 
-Run from the repo root (with `SEC_CONTACT_EMAIL` set, about 6 SEC requests a second, resumable):
+Run from the repo root, in this order. `fetch.py` needs `SEC_CONTACT_EMAIL` (see `APIS.md`;
+about 6 SEC requests a second, resumable) and creates `tsr_cache/` on a fresh clone. It needs
+the N-PORT data set zips in `nport_cache/` (see `DATA.md`). `gates.py` reads the cache only.
 
 ```bash
 python tsr/test_fetch.py
@@ -36,30 +39,51 @@ keeps none of them.
 - Index returns are public market data.
 
 The gate rules are in the docstring of `gates.py`, fixed before the counts were looked at.
+The ETF flag and the class rule were added on 2026-12-10, after an audit, before any
+outcome was read (`DECISIONS.md`).
 
-## Result (2026-12-09): gates 2 to 4 pass
+## Result (2026-12-09, recomputed 2026-12-10 after the ETF flag): gates 1 to 4 pass
 
 From `results/tsr_gates.json`:
-- **Coverage:** 4,214 of the 4,617 series (91%), and 3,842 of the 4,220 active ones, were
-  matched to their first annual report under the rule with index rows. That is 1,235 N-CSR
-  filings from 788 registrants.
+- **ETF flag:** 222 of the 4,617 non-ETF-named series are ETFs after all
+  (`results/tsr_etf_flags.csv`): 217 have a share class with an exchange-style ticker (1 to 4
+  letters; 53 of them are Vanguard index funds with an ETF share class), and 5 have no ticker
+  but sit in an ETF-only trust (WisdomTree, FlexShares). 132 of the 222 are active by the
+  name screen (Select Sector SPDRs, ProShares, WisdomTree, First Trust AlphaDEX and others).
+  The universe is the other 4,395 series.
+- **Gate 1 recheck:** 6 non-December FYE months still have at least 150 series (Mar, May,
+  Jun, Aug, Sep, Oct), also among active series; 6 are needed. July falls to 148 (136
+  active), so the gate now passes with no margin.
+- **Coverage:** 3,997 of the 4,395 series (91%), and 3,714 of the 4,088 active ones, were
+  matched to their first annual report under the rule with index rows. The 1,235 N-CSR
+  filings parsed come from 764 registrants (of 788 target registrants before the ETF flag;
+  771 after it); the matched series come from 721 of them.
 
 | Gate | Value | Needed |
 |---|---|---|
-| 2. Active series whose first report shows an additional (narrower) index next to the broad one | 70.8% | at least 25% |
+| 2. Active series whose first report shows at least one index tagged as additional | 70.0% | at least 25% |
 | 3. Spread of (additional minus broad index 1-year return), within style and FYE cohort | 7.6 points | at least 3 |
 | 4. First reports filed within one month of FYE plus 2 months | 99.9% | at least 80% |
 
-- **Gate 2:** the share is 61% to 84% in every FYE month.
-- **Gate 3:** 2,362 series have an additional index. The median gap is -3.0 points: the
-  narrower index trailed the broad one, as expected in 2024 and 2025.
+- **Gate 2:** the share is 60% to 83% in every FYE month. 341 of the counted series tag
+  every index, the broad one included, as additional (no broad-axis row). Without them the
+  share is 60.8%, still above 25%.
+- **Gate 3:** 2,253 series have both a 1-year broad and a 1-year additional index row. The
+  median gap is -3.1 points: the narrower index trailed the broad one, as expected in 2024
+  and 2025.
 - **Gate 4:** almost all reports were filed 2 or 3 months after the fiscal year-end.
+- **Before the ETF flag** (2026-12-09 numbers, kept for the record): 4,214 of 4,617 series
+  matched (3,842 of 4,220 active); gate 2 70.8%; gate 3 7.6 points with 2,362 gap series
+  and median -2.9 (an earlier text said -3.0, a rounding slip); gate 4 99.9%.
 
 **Limits:**
 - Gate 2 is a proxy. A fund that dropped its old narrow benchmark entirely is missed, and
   a fund that already showed both indexes is counted. The pre-rule prospectus benchmark
   (SEC Risk/Return Summary data) would settle it but was not used.
 - Style comes from fund names.
+- The ETF flag needs a ticker. Series with no ticker in any cached header and no ETF-only
+  registrant are kept as non-ETF; an authoritative flag (Form N-CEN, item C.3.a) would
+  settle it but is a new download.
 
 **Blindness note:** some filers, mostly Fidelity, tag a share class's own return with an
 index axis (members like `C000016598_NoLoadClassMember_1YRMember`).
