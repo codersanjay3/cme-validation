@@ -374,3 +374,8 @@ Where the project stands, so no agent has to rediscover it.
 - Why: audit findings tsr-design #1, #2, #3, tsr-data #1, #2, #10, hygiene #8, ideas-novelty #4.
 - Sign-off: Sanjay accepted section 14 items 1 to 5 on the earlier text; the amendments touch the sample (item 3's inputs), the cells of section 6 and the SESOI rationale, so they need his re-read on issue #15 before anything is BINDING.
 - Beads/issues: cme-lkt, issue #15.
+
+## 2026-12-10 sumedh-agent: idea 1 draft, section 10 states that a failed positive control blocks every beta label (branch `sumedh-agent/tsr-prereg`, PR #32; still DRAFT)
+- Changed: `docs/tsr/PREREGISTRATION.md` section 10 "Outcomes": a failed positive control now comes first and gives STOP CONDITION FAILED (positive control) with beta not interpreted, matching section 7. The old list let a precise-null or not-detectable label follow a failed control. The code follows on PR #34 (`tsr/estimate.py` `verdict`).
+- Why: the same defect was found in `lameduck/estimate.py` `verdict()` and fixed on `sumedh-agent/lameduck-run` (commit 8b7cb51); `tsr/estimate.py` has its own copy.
+- Numbers: none.

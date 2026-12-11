@@ -148,8 +148,9 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 4. F2 leads: joint p >= 0.05.
 5. The sign of beta is the same without the December cohort (R3).
 
-**Outcomes:**
-- **Any condition fails:** the idea is dropped as a headline. No rerun with another specification.
+**Outcomes (checked in this order):**
+- **Positive control fails (condition 2):** STOP CONDITION FAILED (positive control). Beta is not interpreted: no precise-null bound and no "not detectable" label (section 7). The idea is dropped.
+- **Any condition fails:** the idea is dropped as a headline. No rerun with another specification. With the positive control passed, a beta with p >= 0.05 gets one of the two labels below.
 - **Precise null:** beta has p >= 0.05 and its 95% interval lies inside (-SESOI, +SESOI). It is reported as a bound and can serve as a descriptive section.
 - **Not detectable:** p >= 0.05 and the interval is wider than that. Reported as "not detectable at this size".
 - **Clear effect:** the next step is a full paper plan, by team decision.
