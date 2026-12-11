@@ -12,6 +12,12 @@ Outputs (stdout + kappa_hac_results.json):
      (Newey-West 1994 plug-in rule, Andrews-style AR(1) rule, Schwert rule)
   3. Moving-block bootstrap CI for the mean
   4. Permutation test: shuffle tau across institutions within each quarter
+  5. r(kappa-hat, VIX) from the VIX column of kappa_empirical_results.csv
+
+tau is built exactly as in kappa_empirical.py: share-based, split-rebased, agreed 13F unit
+labels (key "x" of edgar_cache/tau_by_inst_quarter_agreed.json, previous calendar quarter),
+clamped to [5, 2000]; the observed permutation statistic must equal the CSV's kappa_hat.
+Seed 20261027.  Run from the repo root after kappa_empirical.py.
 """
 import json, math, sys
 from pathlib import Path
@@ -21,7 +27,7 @@ import statsmodels.api as sm
 from statsmodels.stats.diagnostic import acorr_ljungbox
 from statsmodels.tsa.stattools import acf
 
-ROOT = Path("/Users/sanjaysubramania/cme_validation")
+ROOT = Path(__file__).resolve().parent
 rng = np.random.default_rng(20261027)
 
 # ── 1. series diagnostics ───────────────────────────────────────────────────
@@ -33,6 +39,9 @@ print(f"T = {T} quarters, mean = {k.mean():.4f}, sd = {k.std(ddof=1):.4f}")
 rho = acf(k, nlags=8, fft=False)
 print("ACF lags 1..8:", np.round(rho[1:], 3))
 lb = acorr_ljungbox(k, lags=[1, 2, 4, 8], return_df=True)
+from scipy import stats as _st
+naive_t = float(k.mean() / (k.std(ddof=1) / math.sqrt(T)))
+r_vix, p_vix = _st.pearsonr(df["kappa_hat"], df["VIX"])
 print("Ljung-Box:\n", lb)
 
 # ── 2. Newey-West at explicit and data-driven lags ──────────────────────────
@@ -89,13 +98,8 @@ def weights(h):
     tot = sum(x["value_k"] for x in h)
     return {x["cusip"]: x["value_k"] / tot for x in h} if tot else {}
 
-def turnover(cik, q, qp):
-    a, b = db[cik].get(q), db[cik].get(qp)
-    if not a or not b:
-        return None
-    w2, w1 = weights(a), weights(b)
-    to = sum(abs(w1.get(c, 0) - w2.get(c, 0)) for c in set(w1) | set(w2)) / 2
-    return to if to > 0.001 else None
+store = json.load(open(ROOT / "edgar_cache" / "tau_by_inst_quarter_agreed.json"))["x"]
+TAU = {(inst.lstrip("0"), q): min(max(t, 5.0), 2000.0) for q, bi in store.items() for inst, t in bi.items()}
 
 def cos(w1, w2):
     com = set(w1) & set(w2)
@@ -110,16 +114,11 @@ perm_p, perm_obs = {}, {}
 for q in df["quarter"]:
     insts, taus, ws = [], [], []
     for cik in db:
-        if q not in db[cik]:
+        if q not in db[cik] or (cik, q) not in TAU:
             continue
-        qs = sorted(db[cik])
-        i = qs.index(q)
-        if i == 0:
-            continue
-        to = turnover(cik, q, qs[i - 1])
         w = weights(db[cik][q])
-        if to is not None and w:
-            insts.append(cik); taus.append(63.0 / to); ws.append(w)
+        if w:
+            insts.append(cik); taus.append(TAU[(cik, q)]); ws.append(w)
     n = len(insts)
     iu, ju = np.triu_indices(n, 1)
     sim = np.array([cos(ws[a], ws[b]) for a, b in zip(iu, ju)])
@@ -132,6 +131,7 @@ for q in df["quarter"]:
         ge += r >= obs
     perm_p[q] = (ge + 1) / (NPERM + 1)
     perm_obs[q] = float(obs)
+    assert abs(obs - float(df.loc[df.quarter == q, "kappa_hat"].iloc[0])) < 1e-9, q
 
 pv = np.array(list(perm_p.values()))
 print(f"Permutation p < 0.05 in {int((pv < 0.05).sum())}/{len(pv)} quarters; "
@@ -142,7 +142,16 @@ print("Fisher combined p (independence across quarters assumed):",
       combine_pvalues(pv, method="fisher")[1])
 
 json.dump({
-    "T": T, "mean": float(k.mean()), "ar1": float(r1), "n_eff": float(n_eff),
+    "tau": "share-based split-rebased, agreed unit labels, clamped [5, 2000] (edgar_cache/tau_by_inst_quarter_agreed.json x)",
+    "seed": 20261027,
+    "quarters": f"{df.quarter.iloc[0]} to {df.quarter.iloc[-1]}",
+    "T": T, "mean": float(k.mean()), "sd": float(k.std(ddof=1)), "naive_t": naive_t,
+    "ljung_box_p": {int(l): float(p) for l, p in zip(lb.index, lb["lb_pvalue"])},
+    "ar1": float(r1), "n_eff": float(n_eff),
+    "r_kappa_vix": {"r": float(r_vix), "p": float(p_vix), "n": int(len(df))},
+    "perm_p_below_0.05": int((pv < 0.05).sum()), "perm_p_below_0.01": int((pv < 0.01).sum()),
+    "perm_quarters_p_at_least_0.05": [q for q, p in perm_p.items() if p >= 0.05],
+    "perm_quarters_p_at_least_0.01": [q for q, p in perm_p.items() if p >= 0.01],
     "rules": {"schwert": rule_schwert, "nw94": rule_nw94, "andrews": int(min(rule_andrews, T // 2))},
     "nw_table": res_rows, "block_boot_ci": [float(lo), float(hi)],
     "perm_p": perm_p, "perm_nperm": NPERM,
