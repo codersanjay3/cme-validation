@@ -23,11 +23,15 @@
   "max_abs_diff_tdi_w": 0.0
  },
  "label_sources_institution_quarters": {
-  "agreed_thousands": 3606,
-  "agreed_dollars": 1183,
-  "supplement_thousands": 1417,
+  "agreed_thousands": 3962,
+  "agreed_dollars": 1227,
+  "supplement_thousands": 1435,
   "supplement_dollars": 588,
   "agreed_exclude": 12
+ },
+ "filer_quarters_parsed": {
+  "recent_submissions_only": 6806,
+  "all_submissions_pages": 7224
  },
  "as_stored": {
   "n": 45,
@@ -57,23 +61,23 @@
   "n": 45,
   "quarters": "2013Q3 to 2024Q3",
   "r_value_weight": {
-   "r": -0.584,
-   "p": 2.51e-05
+   "r": -0.586,
+   "p": 2.36e-05
   },
   "r_share": {
-   "r": 0.026,
-   "p": 0.868
+   "r": 0.059,
+   "p": 0.7
   },
   "r_share_splits_rebased": {
-   "r": -0.007,
-   "p": 0.965
+   "r": 0.027,
+   "p": 0.861
   },
   "share_r_ci95": [
-   -0.34,
-   0.32
+   -0.31,
+   0.36
   ],
   "diff_w_minus_s_ci95": [
-   -0.93,
+   -1.0,
    -0.3
   ]
  },
@@ -82,23 +86,23 @@
   "n": 45,
   "quarters": "2013Q3 to 2024Q3",
   "r_value_weight": {
-   "r": -0.584,
-   "p": 2.51e-05
+   "r": -0.586,
+   "p": 2.36e-05
   },
   "r_share": {
-   "r": 0.026,
-   "p": 0.868
+   "r": 0.059,
+   "p": 0.7
   },
   "r_share_splits_rebased": {
-   "r": -0.015,
-   "p": 0.923
+   "r": 0.023,
+   "p": 0.879
   },
   "share_r_ci95": [
-   -0.34,
-   0.32
+   -0.31,
+   0.36
   ],
   "diff_w_minus_s_ci95": [
-   -0.93,
+   -1.0,
    -0.3
   ]
  },
@@ -106,27 +110,27 @@
   "n": 45,
   "quarters": "2013Q3 to 2024Q3",
   "r_value_weight": {
-   "r": -0.584,
-   "p": 2.51e-05
+   "r": -0.586,
+   "p": 2.36e-05
   },
   "r_share": {
-   "r": 0.026,
-   "p": 0.868
+   "r": 0.059,
+   "p": 0.7
   },
   "r_share_splits_rebased": {
-   "r": -0.007,
-   "p": 0.965
+   "r": 0.027,
+   "p": 0.861
   },
   "share_r_ci95": [
-   -0.34,
-   0.32
+   -0.31,
+   0.37
   ],
   "diff_w_minus_s_ci95": [
-   -0.92,
+   -1.0,
    -0.3
   ],
   "institution_quarters_dropped": 0,
-  "min_institutions_per_quarter": 114
+  "min_institutions_per_quarter": 127
  },
  "horizon_store": "edgar_cache/tau_by_inst_quarter_agreed.json (keys w, s, x, x_oldsplit)"
 }

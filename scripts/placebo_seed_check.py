@@ -7,7 +7,8 @@ scripts/diagnose_unit_labels.py) and the holder horizons recomputed on agreed la
 x with the price-confirmed split rule), runs stock_level_test.py once on them (unchanged
 apart from ROOT, the unit normalisation, the horizon file and the output), then repeats only the
 placebo (tau shuffled across institutions within quarter, Fama-MacBeth on log
-next-quarter realized volatility) for seeds 0..N-1 (default 500), plus seed 7.
+next-quarter realized volatility) for seeds 0..N-1 (default 500), plus seed 7. The same
+shuffles are also run through the pooled quarter-FE and the stock and quarter FE estimators.
 
 Run from the repo root:  python -I scripts/placebo_seed_check.py [N]
 Output: results/placebo_seed_check.json
@@ -48,8 +49,26 @@ def placebo_t(seed):
     return ns["fama_macbeth"](ns["build"]("x", shuffle=True), "lrv_next")[1]
 
 
+def placebo_fe_t(seed):
+    """Same shuffle (same rng draws as placebo_t), then the pooled quarter-FE and the stock and
+    quarter FE estimators. Added 2026-12-11: the paper reports those slopes too."""
+    ns["rng"] = np.random.default_rng(seed)
+    df = ns["build"]("x", shuffle=True)
+    return ns["pooled_fe"](df, "lrv_next")[1], ns["twoway_fe"](df, "lrv_next")[1]
+
+
+def summary(ts, real):
+    return {"mean": float(ts.mean()), "sd": float(ts.std()),
+            "quantiles": {q: float(np.quantile(ts, q)) for q in (0.005, 0.025, 0.5, 0.975, 0.995)},
+            "share_abs_t_above_1.96": float(np.mean(np.abs(ts) > 1.96)),
+            "real_t": real, "share_t_at_or_below_real_t": float(np.mean(ts <= real))}
+
+
 t7 = placebo_t(7)
 ts = np.array([placebo_t(s) for s in range(N)])
+fe = np.array([placebo_fe_t(s) for s in range(N)])
+real_df = ns["build"]("x")
+real_pooled_t = ns["pooled_fe"](real_df, "lrv_next")[1]
 res = {"seeds": N, "seed7_fm_t": t7, "script_placebo_fm_t": out["placebo"]["fm_t"],
        "mean": float(ts.mean()), "sd": float(ts.std()), "quantiles": {q: float(np.quantile(ts, q)) for q in (0.005, 0.025, 0.5, 0.975, 0.995)},
        "share_abs_t_above_1.96": float(np.mean(np.abs(ts) > 1.96)),
@@ -57,7 +76,9 @@ res = {"seeds": N, "seed7_fm_t": t7, "script_placebo_fm_t": out["placebo"]["fm_t
        "real_fm_t": out["x:lrv_next"]["fm_t"],
        "share_t_at_or_below_real_fm_t": float(np.mean(ts <= out["x:lrv_next"]["fm_t"])),
        "horizons": "edgar_cache/tau_by_inst_quarter_agreed.json",
-       "x_twoway_beta": out["x:twoway"]["beta"], "x_twoway_t": out["x:twoway"]["t"]}
+       "x_twoway_beta": out["x:twoway"]["beta"], "x_twoway_t": out["x:twoway"]["t"],
+       "pooled_quarter_fe": summary(fe[:, 0], real_pooled_t),
+       "stock_and_quarter_fe": summary(fe[:, 1], out["x:twoway"]["t"])}
 (ROOT / "results").mkdir(exist_ok=True)
 json.dump(res, open(ROOT / "results" / "placebo_seed_check.json", "w"), indent=1)
 print(json.dumps(res, indent=1))

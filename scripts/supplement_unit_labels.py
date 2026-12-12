@@ -60,7 +60,9 @@ exec(compile(ast.Module(body=keep, type_ignores=[]), "price_adjusted_tdi_extract
 # ---------- the file paper_drift_agreed.py uses for each filer-quarter ----------
 acc_q, acc_date = {}, {}
 for f in glob.glob(str(CACHE / "submissions" / "*.json")):
-    r = json.load(open(f)).get("filings", {}).get("recent", {})
+    # the "recent" block and the older paged submissions files, as paper_drift_agreed.py (bead cme-7f4)
+    d = json.load(open(f))
+    r = d["filings"].get("recent", {}) if "filings" in d else d
     for a, rd, fd, form in zip(r.get("accessionNumber", []), r.get("reportDate", []), r.get("filingDate", []), r.get("form", [])):
         if form.startswith("13F-HR") and rd:
             k = a.replace("-", "")
