@@ -87,47 +87,47 @@ Seeds & Random-number seeds per setting & 30\\
 
 \begin{table}[htbp]
 \centering
-\caption{All stock-level results (standardised coefficients on owner-horizon spread). Newey--West errors for the quarter-by-quarter method; stock-clustered errors for the others. Share-based: 63{,}197 stock-quarters; value-weight: 63{,}214.}
+\caption{All stock-level results (standardised coefficients on owner-horizon spread). Newey--West errors for the quarter-by-quarter method; stock-clustered errors for the others. Share-based: 75{,}178 stock-quarters; value-weight: 75{,}176. Values from \texttt{results/paper\_stock\_level\_numbers.json}.}
 \small
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llrr}
 \toprule
 Outcome & Method & Share-based & Value-weight\\
 \midrule
-Next-quarter volatility (log) & Quarter-by-quarter average & $-0.0141$ ($t=-2.66$) & $-0.0095$ ($t=-1.75$)\\
- & Pooled, quarter effects & $-0.0035$ ($t=-1.13$) & $+0.0012$ ($t=+0.37$)\\
- & Stock and quarter effects & $-0.0057$ ($t=-1.71$) & $-0.0025$ ($t=-0.75$)\\
-Worst daily return next quarter & Quarter-by-quarter average & $+0.0108$ ($t=+2.81$) & $+0.0083$ ($t=+2.58$)\\
- & Pooled, quarter effects & $-0.0042$ ($t=-0.94$) & $-0.0074$ ($t=-1.62$)\\
-Skewness next quarter & Quarter-by-quarter average & $+0.0056$ ($t=+0.77$) & $+0.0074$ ($t=+1.08$)\\
- & Pooled, quarter effects & $+0.0035$ ($t=+0.63$) & $+0.0060$ ($t=+1.05$)\\
+Next-quarter volatility (log) & Quarter-by-quarter average & $+0.0037$ ($t=+0.74$) & $+0.0029$ ($t=+0.49$)\\
+ & Pooled, quarter effects & $+0.0056$ ($t=+1.60$) & $+0.0039$ ($t=+1.04$)\\
+ & Stock and quarter effects & $-0.0109$ ($t=-2.99$) & $-0.0118$ ($t=-2.98$)\\
+Worst daily return next quarter & Quarter-by-quarter average & $-0.0095$ ($t=-1.53$) & $-0.0126$ ($t=-1.88$)\\
+ & Pooled, quarter effects & $-0.0120$ ($t=-2.38$) & $-0.0157$ ($t=-3.00$)\\
+Skewness next quarter & Quarter-by-quarter average & $+0.0135$ ($t=+1.93$) & $+0.0131$ ($t=+1.97$)\\
+ & Pooled, quarter effects & $+0.0109$ ($t=+2.03$) & $+0.0096$ ($t=+1.69$)\\
 \bottomrule
 \end{tabular}}
 
 \vspace{4pt}
-Placebo (horizons shuffled within quarter, quarter-by-quarter method, share-based): $t=-1.78$ with the original seed; over 500 seeds the $t$-statistic has mean $-0.37$, standard deviation $1.08$, 2.5\% quantile $-2.53$, and 8.2\% of draws beyond $\pm1.96$. The real $t=-2.66$ lies at the 2.2nd percentile.
+Placebo (horizons shuffled within quarter, share-based, next-quarter volatility; the same 500 shuffles for all three methods, from \texttt{results/placebo\_seed\_check.json}). Quarter-by-quarter: $t=-2.85$ with the original seed (7); over 500 seeds mean $-1.26$, standard deviation $1.01$, 2.5\% quantile $-3.22$, 25.6\% of draws beyond $\pm1.96$; the real $t=+0.74$ lies at the 97.8th percentile. Pooled with quarter effects: mean $-0.16$, standard deviation $2.33$, 40.2\% beyond $\pm1.96$; the real $t=+1.60$ lies at the 79th percentile. Stock and quarter effects: mean $-0.11$, standard deviation $2.14$, 2.5\% quantile $-4.44$, 35.6\% beyond $\pm1.96$; the real $t=-2.99$ lies at the 8.6th percentile.
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Autocorrelation of the quarterly clustering score (49 quarters, share-based horizons) at lags 1 to 8 and Ljung--Box tests.}
+\caption{Autocorrelation of the quarterly clustering score (49 quarters, share-based horizons) at lags 1 to 8 and Ljung--Box tests. Autocorrelations computed from \texttt{kappa\_empirical\_results.csv} with the \texttt{acf} function of statsmodels; Ljung--Box $p$-values from \texttt{kappa\_hac\_results.json}.}
 \small
 \begin{tabular}{lrrrrrrrr}
 \toprule
 Lag & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
 \midrule
-Autocorrelation & 0.206 & $-0.044$ & 0.086 & 0.109 & 0.014 & $-0.110$ & $-0.009$ & 0.078\\
+Autocorrelation & 0.152 & $-0.067$ & 0.063 & 0.099 & $-0.011$ & $-0.113$ & 0.030 & 0.122\\
 \bottomrule
 \end{tabular}
 
 \vspace{4pt}
-Ljung--Box $p$-values: 0.138 (1 lag), 0.316 (2 lags), 0.497 (4 lags), 0.814 (8 lags).
+Ljung--Box $p$-values: 0.274 (1 lag), 0.487 (2 lags), 0.700 (4 lags), 0.866 (8 lags).
 \end{table}
 
 \section{Reproducing the Results}
 \label{app:repro}
 
-All code is in the project repository. The main files are listed below in the order they are run. The numbers in this document that depend on 13F reporting units come from the scripts in the second table, which use the identified units; the repository's \texttt{REPRODUCE.md} gives the full run order.
+All code is in the project repository. The main files are listed below in the order they are run. The numbers in this document that depend on 13F reporting units come from the scripts in the second table, which use the identified units; the repository's \texttt{REPRODUCE.md} gives the full run order. Since December 2026, \texttt{scripts/paper\_drift\_agreed.py} and \texttt{scripts/supplement\_unit\_labels.py} locate filings through every page of each filer's EDGAR submissions history, not only its recent block, which adds the 422 filer-quarters described in Section~\ref{sec:data}; the clustering score, drift check and stock-level numbers in this document are from that rerun, and \texttt{report/make\_kappa\_figure.py} has redrawn Figure~\ref{fig:kappa} from it.
 
 \begin{center}
 \small
@@ -157,8 +157,9 @@ File (identified reporting units) & Purpose\\
 \texttt{scripts/paper\_tdi\_agreed.py} & Baseline horizon diversity series and its correlation with the VIX.\\
 \texttt{scripts/rerun\_tdi\_consumers.py} & Granger, impulse-response, controlled regression and temporal liquidity on that series.\\
 \texttt{scripts/paper\_drift\_agreed.py} & Price-drift check and its block bootstrap (seed 20261210).\\
+\texttt{scripts/supplement\_unit\_labels.py} & Reporting units, by the same price checks, for filer-quarters with no agreed label.\\
 \texttt{scripts/paper\_stock\_level\_numbers.py} & Stock-level regressions (seed 7).\\
-\texttt{scripts/placebo\_seed\_check.py} & Stock-level placebo over 500 seeds.\\
+\texttt{scripts/placebo\_seed\_check.py} & Stock-level placebo over 500 seeds, for all three methods.\\
 \texttt{kappa\_hac\_tests.py} & Clustering score inference on share-based horizons (seed 20261027).\\
 \texttt{scripts/sim\_paper\_numbers.py} & Simulation numbers quoted in the text.\\
 \texttt{report/make\_kappa\_figure.py} & Figure~\ref{fig:kappa} from the stored clustering-score outputs.\\
