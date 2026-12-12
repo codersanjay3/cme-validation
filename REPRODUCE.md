@@ -102,15 +102,15 @@ Compile the paper locally with `tectonic cme_frl_submission.tex`.
 
 ## Paper numbers on the agreed 13F unit labels (Dec 2026)
 
-The paper uses the agreed unit labels (`results/unit_labels_agreed.csv`, issues #1 and #5), extended to every cached filing by `results/unit_labels_supplement.csv`. `paper_tdi_agreed.py` and `paper_drift_agreed.py` first reproduce the old stored numbers with the as-stored units, then report the corrected ones; `rerun_tdi_consumers.py as_stored` does the same for the TDI consumers. Run from the repo root with `edgar_cache/`, `stock_prices.pkl` and `cusip_ticker.json` in place.
+The paper uses the agreed unit labels (`results/unit_labels_agreed.csv`, issues #1 and #5), extended to every cached filing by `results/unit_labels_supplement.csv`. Accessions are mapped to report quarters from both the "recent" block and the older paged EDGAR submissions files (`edgar_cache/submissions/CIK..-submissions-NNN.json`); the as-stored reproduction uses the "recent" block only, as `price_adjusted_tdi.py` did. `paper_tdi_agreed.py` and `paper_drift_agreed.py` first reproduce the old stored numbers with the as-stored units, then report the corrected ones; `rerun_tdi_consumers.py as_stored` does the same for the TDI consumers. Run from the repo root with `edgar_cache/`, `stock_prices.pkl` and `cusip_ticker.json` in place.
 
 | File | Purpose | Output |
 |------|---------|--------|
 | `scripts/diagnose_unit_labels.py` | Agreed per-filer-quarter unit labels | `results/unit_labels_agreed.csv`, `results/unit_label_diagnosis.json` |
 | `scripts/supplement_unit_labels.py` | Same price checks for cached filings with no agreed label | `results/unit_labels_supplement.csv`, `.json` |
-| `scripts/placebo_seed_check.py [N]` | Placebo t over seeds 0..N-1 (default 500) plus seed 7, agreed labels and horizons | `results/placebo_seed_check.json` |
+| `scripts/placebo_seed_check.py [N]` | Placebo t over seeds 0..N-1 (default 500) plus seed 7, agreed labels and horizons; Fama-MacBeth, pooled quarter-FE and stock and quarter FE on the same shuffles (about 25 min) | `results/placebo_seed_check.json` |
 | `scripts/paper_stock_level_numbers.py` | Stock-level paragraph (seed 7); asserts the placebo file is on the same labels and horizons | `results/paper_stock_level_numbers.json` |
-| `kappa_empirical.py` | kappa-hat series on agreed-unit share-based horizons (clamped to [5, 2000], previous calendar quarter) | `kappa_empirical_results.csv` |
+| `kappa_empirical.py` | kappa-hat series on agreed-unit share-based horizons (clamped to [5, 2000], previous calendar quarter); fetches VIX from Yahoo Finance | `kappa_empirical_results.csv` |
 | `kappa_hac_tests.py` | Newey-West, bootstrap, permutation, r(kappa, VIX); seed 20261027 | `kappa_hac_results.json` |
 | `scripts/paper_tdi_agreed.py` | TDI series and TDI-VIX statistics | `results/paper_tdi_agreed.json`, `results/empirical_tdi_results_agreed.csv` |
 | `scripts/rerun_tdi_consumers.py agreed` | Granger, IV, controls, outlier sensitivity (50-filer floor) and empirical TL with its ACF decomposition on the agreed series (`as_stored` reproduces the old ones; `--decomposition-only` reruns only the TL decomposition) | `results/tdi_agreed/`, `results/tdi_as_stored/` |
