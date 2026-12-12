@@ -1,13 +1,13 @@
 {
  "counts": {
-  "holdings_db_filer_quarters": 5205,
-  "holdings_db_source_xml_found": 5205,
-  "S_reads_same_file_as_holdings_db": 5201,
-  "S_orig_matched (Sanjay's 4801)": 4801,
-  "J_vs_S_orig_disagree_on_matched (Sanjay's 309)": 309,
-  "J_vs_S_full_disagree": 317,
-  "M_available": 4725,
-  "M_mixed_filings": 10,
+  "holdings_db_filer_quarters": 5304,
+  "holdings_db_source_xml_found": 5304,
+  "S_reads_same_file_as_holdings_db": 5300,
+  "S_orig_matched (Sanjay's 4801)": 4896,
+  "J_vs_S_orig_disagree_on_matched (Sanjay's 309)": 326,
+  "J_vs_S_full_disagree": 335,
+  "M_available": 4816,
+  "M_mixed_filings": 11,
   "M_unclear_filings": [
    [
     "1352776",
@@ -58,76 +58,76 @@
     "2018Q3"
    ]
   ],
-  "C_available": 5103,
+  "C_available": 5201,
   "S_orig_vs_S_full_label_differences": 1,
   "agreed_label_source": {
-   "market": 4713,
-   "cross_filer": 379,
-   "median_price": 97,
+   "market": 4804,
+   "cross_filer": 386,
+   "median_price": 98,
    "filing_date": 4,
    "unclear_dropped": 12
   },
   "C_vs_M": {
-   "n": 4724,
+   "n": 4815,
    "disagree": 0
   }
  },
  "vs_market_check": {
   "J": {
-   "n": 4725,
-   "disagree": 319
+   "n": 4816,
+   "disagree": 338
   },
   "S_orig": {
-   "n": 4725,
-   "disagree": 13
+   "n": 4816,
+   "disagree": 14
   },
   "S_full": {
-   "n": 4725,
-   "disagree": 12
+   "n": 4816,
+   "disagree": 13
   },
   "D": {
-   "n": 4725,
-   "disagree": 300
+   "n": 4816,
+   "disagree": 308
   },
   "C": {
-   "n": 4724,
+   "n": 4815,
    "disagree": 0
   }
  },
  "agreed_vs_rules": {
   "J": {
-   "n": 5205,
-   "disagree": 334
+   "n": 5304,
+   "disagree": 353
   },
   "S_orig": {
-   "n": 5205,
-   "disagree": 27
+   "n": 5304,
+   "disagree": 28
   },
   "S_full": {
-   "n": 5201,
-   "disagree": 26
+   "n": 5300,
+   "disagree": 27
   },
   "D": {
-   "n": 5205,
-   "disagree": 317
+   "n": 5304,
+   "disagree": 325
   },
   "M": {
-   "n": 4725,
+   "n": 4816,
    "disagree": 12
   }
  },
  "agreed_by_period": {
   "before_2022Q4_in_dollars": 124,
-  "from_2022Q4_in_thousands": 161,
+  "from_2022Q4_in_thousands": 169,
   "filers_with_any_off_calendar_quarter": 35
  },
- "handcheck_sample_size": 87,
+ "handcheck_sample_size": 89,
  "rowfix": {
   "rows_flipped": {
-   "other_filings": 1979,
-   "mixed_filings": 776
+   "other_filings": 1986,
+   "mixed_filings": 1380
   },
-  "filer_quarters_touched": 867
+  "filer_quarters_touched": 874
  },
  "issue5": {
   "J_jump_rule": {

@@ -19,6 +19,6 @@ lo, hi = h["block_boot_ci"]
 ax.axhspan(lo, hi, color="#2a8f5a", alpha=0.15, label=f"95% bootstrap range for the average ({lo:.3f} to {hi:.3f})")
 ticks = [i for i, q in enumerate(k.quarter) if q.endswith("Q1") and int(q[:4]) % 2 == 0]
 ax.set_xticks(ticks); ax.set_xticklabels([k.quarter[i][:4] for i in ticks])
-ax.set_ylabel("horizon clustering score"); ax.set_xlabel("quarter (2024 Q4 and 2025 Q1 have no score)")
+ax.set_ylabel("horizon clustering score"); ax.set_xlabel("quarter")
 ax.legend(frameon=False, fontsize=8, loc="upper left"); ax.spines[["top", "right"]].set_visible(False)
 plt.tight_layout(); plt.savefig(R + "report/figures/kappa_series.png", dpi=200); plt.close()

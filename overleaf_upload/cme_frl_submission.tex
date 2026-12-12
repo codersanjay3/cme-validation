@@ -77,14 +77,14 @@ destabilising channel.
 We then confront the framework with SEC Form~13F institutional holdings
 (2013~Q3--2026~Q1; the TDI series covers 2013~Q3--2024~Q3).
 Institutions with similar horizons hold more similar portfolios
-(mean $\hat{\kappa}_h = +0.091$, Newey--West $t \approx 17$ over 49 quarters,
+(mean $\hat{\kappa}_h = +0.092$, Newey--West $t \approx 17$ over 51 quarters,
 with share-based horizons), so temporal homophily is detectable in real data.
 The quarterly TDI is negatively correlated with the VIX
 ($r = -0.608$, $n = 45$ quarters), but the correlation disappears
 ($r = +0.06$) when turnover is computed from share changes rather than dollar
 values, so we attribute it largely to price drift and not to horizon
 compression.
-At the stock level (75{,}178 stock-quarters), holder-horizon dispersion shows no
+At the stock level (78{,}542 stock-quarters), holder-horizon dispersion shows no
 reliable relationship with next-quarter volatility once each estimate is judged
 against a placebo that shuffles horizons across institutions.
 An empirical Temporal Liquidity proxy from SPY quarterly returns is
@@ -102,7 +102,7 @@ its sign.
 \begin{highlights}
 \item Agent-based model of investor horizons, homophily and market fragmentation
 \item Homophily cuts simulated volatility 1.31$\times$ and fragmentation 14.25$\times$
-\item 13F data: like-horizon institutions co-hold more ($\hat{\kappa}_h = 0.091$)
+\item 13F data: like-horizon institutions co-hold more ($\hat{\kappa}_h = 0.092$)
 \item TDI--VIX correlation is a price-drift artefact; it vanishes with share turnover
 \item No reliable stock-level link between holder horizons and volatility
 \end{highlights}
@@ -869,9 +869,8 @@ Low dispersion means the stock is held by like-horizon investors.
 Before looking at outcomes we fixed the prediction from the Fractal Market
 Hypothesis: lower dispersion should predict higher next-quarter realized
 volatility.
-The sample is 75{,}178 stock-quarters covering 1{,}703 stocks over 48 quarters
-(2013~Q3--2025~Q4; 2024~Q4 is missing from the holdings data, so 2024~Q4 and
-2025~Q1 have no horizon estimates;
+The sample is 78{,}542 stock-quarters covering 1{,}703 stocks over 50 quarters
+(2013~Q3--2025~Q4;
 prices from Yahoo Finance for tickers mapped through OpenFIGI; delisted
 stocks are missing, so the sample is survivors only).
 Controls are the ownership-weighted mean holder horizon, the number of
@@ -880,27 +879,27 @@ current-quarter volatility.
 All variables are standardised, so slopes are in standard-deviation units.
 The three estimators disagree.
 In \citet{famamacbeth1973} cross-sectional regressions the slope on dispersion is
-$+0.004$ (Newey--West $t = +0.7$), the opposite of the predicted sign; in a pooled
+$+0.004$ (Newey--West $t = +0.8$), the opposite of the predicted sign; in a pooled
 regression with quarter fixed effects and stock-clustered errors it is $+0.006$
-($t = +1.6$); with stock and quarter fixed effects, which use only within-stock
+($t = +1.7$); with stock and quarter fixed effects, which use only within-stock
 changes, it is $-0.011$ ($t = -3.0$, nominal $p = 0.003$).
 None of these $t$-statistics can be read against the normal distribution.
 A placebo that shuffles $\tau$ across institutions within each quarter and
 re-estimates all three regressions (500 seeds) gives Fama--MacBeth $t$-statistics
-centred on $-1.3$ (standard deviation $1.0$), and fixed-effects $t$-statistics
-centred near zero but with standard deviations of $2.3$ (pooled) and $2.1$
-(stock and quarter effects), so 36 to 40\% of shuffled draws exceed $\pm 1.96$:
+centred on $-1.2$ (standard deviation $1.1$), and fixed-effects $t$-statistics
+centred near zero but with standard deviations of $2.6$ (pooled) and $2.2$
+(stock and quarter effects), so 35 to 43\% of shuffled draws exceed $\pm 1.96$:
 the stock-clustered standard errors understate the sampling variation about
 twofold.
-Against these placebo distributions the Fama--MacBeth $t$ lies at the 97.8th
-percentile (wrong side), the pooled $t$ at the 79th, and the within-stock
-$t = -3.0$ at the 8.6th percentile, so none is distinguishable from what
+Against these placebo distributions the Fama--MacBeth $t$ lies at the 97th
+percentile (wrong side), the pooled $t$ at the 76th, and the within-stock
+$t = -3.0$ at the 9th percentile, so none is distinguishable from what
 randomly assigned horizons produce.
 Horizons from value-weight turnover give the same pattern (within-stock
-$-0.012$, $t = -3.0$; Fama--MacBeth $t = +0.5$).
+$-0.011$, $t = -2.9$; Fama--MacBeth $t = +0.6$).
 Secondary outcomes do not help: next-quarter minimum return has the opposite of
-the predicted sign (Fama--MacBeth $t = -1.5$, pooled $t = -2.4$), and skewness
-is weakly positive ($t = 1.9$ and $2.0$) without a placebo benchmark.
+the predicted sign (Fama--MacBeth $t = -1.5$, pooled $t = -2.3$), and skewness
+is weakly positive ($t = 1.6$ and $1.9$) without a placebo benchmark.
 This result is also fragile to the sample: an earlier version of these
 regressions, which missed 422 filer-quarters of 13F filings listed only in the
 older pages of EDGAR's filing history, gave a Fama--MacBeth $t$ of $-2.7$ in
@@ -959,33 +958,32 @@ Here $\tau_i$ comes from share-based turnover on the identified units (splits
 rebased when the filer's own price change confirms them), clamped to
 $[5,\,2000]$ trading days, with turnover measured against the previous calendar
 quarter.
-Across all 49 usable quarters (2013~Q3--2026~Q1; 2024~Q4 is missing from the
-holdings panel, so 2025~Q1 has no quarter-on-quarter turnover and is excluded;
+Across all 51 quarters (2013~Q3--2026~Q1;
 the $\hat{\kappa}_h$ series runs past the TDI--VIX window, which ends at
 2024~Q3 as fixed when that pipeline was written), $\hat{\kappa}_h$ is
 \emph{positive in every quarter and significant in most}
-(mean $\hat{\kappa}_h = +0.091$, s.d.\ $= 0.035$, about 99 institutions per
+(mean $\hat{\kappa}_h = +0.092$, s.d.\ $= 0.035$, about 99 institutions per
 quarter).
-With value-weight turnover, which also moves with prices, the mean is $+0.144$.
+With value-weight turnover, which also moves with prices, the mean is $+0.147$.
 The quarterly series is only weakly autocorrelated (lag-1 autocorrelation
-$0.15$; Ljung--Box $p = 0.27$ at one lag, $p = 0.87$ at eight lags), but we
+$0.14$; Ljung--Box $p = 0.29$ at one lag, $p = 0.82$ at eight lags), but we
 report inference that allows for it.
-The naive one-sample $t$ is $18.2$; \citet{newey1987} standard errors give
-$t = 16.6$ at the 3 lags chosen by the \citet{newey1994} and \citet{schwert1989}
-rules, $t = 16.9$ at the 2 lags chosen by an \citet{andrews1991} AR(1) plug-in,
-and $t = 15.8$ even at a deliberately long 8 lags (all $p < 10^{-55}$).
+The naive one-sample $t$ is $18.8$; \citet{newey1987} standard errors give
+$t = 17.0$ at the 3 lags chosen by the \citet{newey1994} and \citet{schwert1989}
+rules, $t = 17.4$ at the 2 lags chosen by an \citet{andrews1991} AR(1) plug-in,
+and $t = 15.7$ even at a deliberately long 8 lags (all $p < 10^{-55}$).
 A moving-block bootstrap (block length 4) gives a 95\% interval for the mean
-of $[0.084,\,0.103]$.
+of $[0.085,\,0.104]$.
 Because institution pairs within a quarter share members, the pairwise
 Pearson $p$-values overstate significance; we therefore test each quarter by
 permuting $\tau$ across institutions (500 permutations), which gives
-$p < 0.05$ in 42 of 49 quarters (the exceptions are 2013~Q3, 2013~Q4,
-2014~Q1, 2016~Q4, 2020~Q1, 2020~Q2 and 2021~Q2) and $p < 0.01$ in 30 of 49.
+$p < 0.05$ in 44 of 51 quarters (the exceptions are 2013~Q3, 2013~Q4,
+2014~Q1, 2016~Q4, 2020~Q1, 2020~Q2 and 2021~Q2) and $p < 0.01$ in 34 of 51.
 Temporal homophily is therefore empirically detectable: real institutions
 with similar investment horizons co-hold at rates above chance, consistent
 with the CME network formation assumption.
 The cross-quarter correlation with VIX is close to zero
-($r(\hat{\kappa}_h,\,\mathrm{VIX}) = -0.08$, $p = 0.57$, $n = 49$): the data
+($r(\hat{\kappa}_h,\,\mathrm{VIX}) = -0.07$, $p = 0.60$, $n = 51$): the data
 show no sign that quarters with higher measured homophily have higher
 volatility.
 
@@ -1065,7 +1063,7 @@ $\kappa_h = 6.0$ over ten cycles), collapsing the horizon diversity that
 the FMH identifies as the foundation of market stability.
 The SEC~13F evidence is partial.
 Temporal homophily is clearly present in institutional portfolios
-($\hat{\kappa}_h = +0.091$, Newey--West $t \approx 17$ over 49 quarters, with
+($\hat{\kappa}_h = +0.092$, Newey--West $t \approx 17$ over 51 quarters, with
 share-based horizons), but holder-horizon dispersion shows no reliable
 relationship with subsequent stock volatility once the estimates are judged
 against a placebo, so the stock-level data neither support the Fractal Market

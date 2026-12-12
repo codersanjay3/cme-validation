@@ -91,6 +91,9 @@ for f in glob.glob(str(CACHE / "submissions" / "*.json")):
             acc_date[k] = fd
             if recent:
                 acc_q[k] = acc_q_all[k]
+# 2024Q4 filings fetched on 2026-12-12 (bead cme-4ul, scripts/fetch_13f_2024q4.py) were not in the
+# cache when price_adjusted_tdi_results.csv was made, so the as-stored series leave them out.
+FETCHED_LATER = set(pd.read_csv(ROOT / "results" / "fetch_13f_2024q4.csv", dtype=str).accession)
 
 
 def scale(pos, unit):
@@ -117,7 +120,7 @@ for d in sorted(glob.glob(str(CACHE / "filings" / "*"))):
             pos = parse(fp)
             if pos:
                 series_all[q] = (pos, acc)      # later amendments overwrite, as in the original
-                if acc in acc_q:
+                if acc in acc_q and acc not in FETCHED_LATER:
                     series[q] = (pos, acc)
     n_fq_recent += len(series)
     n_fq_all += len(series_all)

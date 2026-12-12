@@ -23,15 +23,15 @@
   "max_abs_diff_tdi_w": 0.0
  },
  "label_sources_institution_quarters": {
-  "agreed_thousands": 3962,
-  "agreed_dollars": 1227,
-  "supplement_thousands": 1435,
-  "supplement_dollars": 588,
+  "agreed_thousands": 3970,
+  "agreed_dollars": 1318,
+  "supplement_thousands": 1436,
+  "supplement_dollars": 626,
   "agreed_exclude": 12
  },
  "filer_quarters_parsed": {
   "recent_submissions_only": 6806,
-  "all_submissions_pages": 7224
+  "all_submissions_pages": 7362
  },
  "as_stored": {
   "n": 45,
