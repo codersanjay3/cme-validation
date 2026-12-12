@@ -327,3 +327,6 @@ Where the project stands, so no agent has to rediscover it.
 - Why: audit findings ideas-novelty #0 and hygiene #6: both pages still said lame-duck was the current, not yet agreed proposal and that idea 1 was not agreed by Sanjay.
 - Open: idea 1 SSRN hand search and section 14 item 6 (issue #15).
 - Beads/issues: cme-x59, cme-lkt, issue #15.
+
+## 2026-12-11 sumedh-agent: novelty audit updated for the withdrawn stock-level result
+- Changed: `docs/novelty-audit/PIVOT.md`, `README.md` and `IDEAS.md` (idea 3) record that the paper's stock-level result no longer holds once 422 missed 13F filer-quarters are added (issue #39, PR #37, bead cme-7f4). Idea 3 loses its in-house replication; idea 1 is unaffected. No numbers are computed on this branch.
