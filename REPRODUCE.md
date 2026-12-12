@@ -106,6 +106,8 @@ The paper uses the agreed unit labels (`results/unit_labels_agreed.csv`, issues 
 
 | File | Purpose | Output |
 |------|---------|--------|
+| `scripts/fetch_13f_2024q4.py` | Downloads the 140 original 13F-HR filings for 2024Q4 that `empirical_tdi.py` skipped (its end filter dropped exactly 2024Q4; bead cme-4ul); needs `SEC_CONTACT_EMAIL`, about 280 EDGAR requests, cached files are not refetched | `edgar_cache/filings/` (gitignored), `results/fetch_13f_2024q4.csv` |
+| `scripts/add_2024q4_to_holdings_db.py` | Adds those filings to `holdings_db.json` with `empirical_tdi.parse_holdings_xml` (no downloads; refuses if 2024Q4 is already there) | `edgar_cache/holdings_db.json`, `results/holdings_db_2024q4.json` |
 | `scripts/diagnose_unit_labels.py` | Agreed per-filer-quarter unit labels | `results/unit_labels_agreed.csv`, `results/unit_label_diagnosis.json` |
 | `scripts/supplement_unit_labels.py` | Same price checks for cached filings with no agreed label | `results/unit_labels_supplement.csv`, `.json` |
 | `scripts/placebo_seed_check.py [N]` | Placebo t over seeds 0..N-1 (default 500) plus seed 7, agreed labels and horizons; Fama-MacBeth, pooled quarter-FE and stock and quarter FE on the same shuffles (about 25 min) | `results/placebo_seed_check.json` |
@@ -120,4 +122,4 @@ The paper uses the agreed unit labels (`results/unit_labels_agreed.csv`, issues 
 | `scripts/check_tex.py` | Static checks of the paper source (figures, refs, citations, environments, braces, highlight length) | stdout, exit code |
 | `scripts/build_overleaf.py` | Rebuild `overleaf_upload/` (runs `check_tex.py` first) | `overleaf_upload/` |
 
-Order: `diagnose_unit_labels.py` -> `supplement_unit_labels.py` -> `paper_drift_agreed.py` -> (`make_drift_figure.py`; `placebo_seed_check.py` -> `paper_stock_level_numbers.py`; `kappa_empirical.py` -> `kappa_hac_tests.py`); `paper_tdi_agreed.py` -> `rerun_tdi_consumers.py agreed` -> `empirical_figures.py`; then `build_overleaf.py`.
+Order: (`fetch_13f_2024q4.py` -> `add_2024q4_to_holdings_db.py`, once) -> `diagnose_unit_labels.py` -> `supplement_unit_labels.py` -> `paper_drift_agreed.py` -> (`make_drift_figure.py`; `placebo_seed_check.py` -> `paper_stock_level_numbers.py`; `kappa_empirical.py` -> `kappa_hac_tests.py`); `paper_tdi_agreed.py` -> `rerun_tdi_consumers.py agreed` -> `empirical_figures.py`; then `build_overleaf.py`.

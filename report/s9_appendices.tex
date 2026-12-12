@@ -75,7 +75,7 @@ Seeds & Random-number seeds per setting & 30\\
 \item Horizons are limited to 5 to 2{,}000 trading days.
 \item Reporting units: each 13F filing's unit (thousands of dollars or dollars) is identified from its implied prices against market prices, or against other filers' prices for the same securities, or from its median value per share; the 12 filer-quarters whose unit cannot be identified are dropped.
 \item Horizon diversity: quarters need at least 50 reporting managers (45 quarters qualify, 2013 Q3 to 2024 Q3).
-\item Clustering score: quarters need at least 8 managers with valid horizons and at least 20 pairs, and turnover is measured against the previous calendar quarter (49 quarters qualify, 2013 Q3 to 2026 Q1; 2024 Q4 is missing from the holdings data, so 2025 Q1 has no turnover).
+\item Clustering score: quarters need at least 8 managers with valid horizons and at least 20 pairs, and turnover is measured against the previous calendar quarter (51 quarters qualify, 2013 Q3 to 2026 Q1).
 \item Share-based turnover: a single price per security (the implied price from reported value and shares) for both quarters; positions whose share count changes by almost exactly a split ratio (2, 3, 4, 5, 6, 8, 10 or 20, or their inverses) are rebased before measuring trades only when the filer's own implied price moves by the matching inverse ratio. (An earlier rule rebased on the share ratio alone; most positions it rebased had no confirming price move.)
 \item Bond funds: par amount and market value used; bonds that matured between reports are not counted as trades; only consecutive reports 60 to 125 days apart are used.
 \item Stock-level test: at least 10 owners per stock, at least 50 trading days of prices in a quarter, quarters with fewer than 60 stocks skipped in the quarter-by-quarter regressions.
@@ -87,47 +87,47 @@ Seeds & Random-number seeds per setting & 30\\
 
 \begin{table}[htbp]
 \centering
-\caption{All stock-level results (standardised coefficients on owner-horizon spread). Newey--West errors for the quarter-by-quarter method; stock-clustered errors for the others. Share-based: 75{,}178 stock-quarters; value-weight: 75{,}176. Values from \texttt{results/paper\_stock\_level\_numbers.json}.}
+\caption{All stock-level results (standardised coefficients on owner-horizon spread). Newey--West errors for the quarter-by-quarter method; stock-clustered errors for the others. Share-based: 78{,}542 stock-quarters; value-weight: 78{,}540; 50 quarters. Values from \texttt{results/paper\_stock\_level\_numbers.json}.}
 \small
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llrr}
 \toprule
 Outcome & Method & Share-based & Value-weight\\
 \midrule
-Next-quarter volatility (log) & Quarter-by-quarter average & $+0.0037$ ($t=+0.74$) & $+0.0029$ ($t=+0.49$)\\
- & Pooled, quarter effects & $+0.0056$ ($t=+1.60$) & $+0.0039$ ($t=+1.04$)\\
- & Stock and quarter effects & $-0.0109$ ($t=-2.99$) & $-0.0118$ ($t=-2.98$)\\
-Worst daily return next quarter & Quarter-by-quarter average & $-0.0095$ ($t=-1.53$) & $-0.0126$ ($t=-1.88$)\\
- & Pooled, quarter effects & $-0.0120$ ($t=-2.38$) & $-0.0157$ ($t=-3.00$)\\
-Skewness next quarter & Quarter-by-quarter average & $+0.0135$ ($t=+1.93$) & $+0.0131$ ($t=+1.97$)\\
- & Pooled, quarter effects & $+0.0109$ ($t=+2.03$) & $+0.0096$ ($t=+1.69$)\\
+Next-quarter volatility (log) & Quarter-by-quarter average & $+0.0038$ ($t=+0.81$) & $+0.0030$ ($t=+0.56$)\\
+ & Pooled, quarter effects & $+0.0060$ ($t=+1.71$) & $+0.0045$ ($t=+1.22$)\\
+ & Stock and quarter effects & $-0.0111$ ($t=-3.02$) & $-0.0114$ ($t=-2.90$)\\
+Worst daily return next quarter & Quarter-by-quarter average & $-0.0091$ ($t=-1.50$) & $-0.0122$ ($t=-1.89$)\\
+ & Pooled, quarter effects & $-0.0119$ ($t=-2.34$) & $-0.0156$ ($t=-3.01$)\\
+Skewness next quarter & Quarter-by-quarter average & $+0.0118$ ($t=+1.64$) & $+0.0113$ ($t=+1.64$)\\
+ & Pooled, quarter effects & $+0.0098$ ($t=+1.87$) & $+0.0085$ ($t=+1.55$)\\
 \bottomrule
 \end{tabular}}
 
 \vspace{4pt}
-Placebo (horizons shuffled within quarter, share-based, next-quarter volatility; the same 500 shuffles for all three methods, from \texttt{results/placebo\_seed\_check.json}). Quarter-by-quarter: $t=-2.85$ with the original seed (7); over 500 seeds mean $-1.26$, standard deviation $1.01$, 2.5\% quantile $-3.22$, 25.6\% of draws beyond $\pm1.96$; the real $t=+0.74$ lies at the 97.8th percentile. Pooled with quarter effects: mean $-0.16$, standard deviation $2.33$, 40.2\% beyond $\pm1.96$; the real $t=+1.60$ lies at the 79th percentile. Stock and quarter effects: mean $-0.11$, standard deviation $2.14$, 2.5\% quantile $-4.44$, 35.6\% beyond $\pm1.96$; the real $t=-2.99$ lies at the 8.6th percentile.
+Placebo (horizons shuffled within quarter, share-based, next-quarter volatility; the same 500 shuffles for all three methods, from \texttt{results/placebo\_seed\_check.json}). Quarter-by-quarter: $t=-1.15$ with the original seed (7); over 500 seeds mean $-1.24$, standard deviation $1.14$, 2.5\% quantile $-3.67$, 26.8\% of draws beyond $\pm1.96$; the real $t=+0.81$ lies at the 97th percentile. Pooled with quarter effects: mean $-0.02$, standard deviation $2.56$, 43.2\% beyond $\pm1.96$; the real $t=+1.71$ lies at the 76th percentile. Stock and quarter effects: mean $-0.02$, standard deviation $2.19$, 2.5\% quantile $-4.50$, 35.4\% beyond $\pm1.96$; the real $t=-3.02$ lies at the 9th percentile.
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Autocorrelation of the quarterly clustering score (49 quarters, share-based horizons) at lags 1 to 8 and Ljung--Box tests. Autocorrelations computed from \texttt{kappa\_empirical\_results.csv} with the \texttt{acf} function of statsmodels; Ljung--Box $p$-values from \texttt{kappa\_hac\_results.json}.}
+\caption{Autocorrelation of the quarterly clustering score (51 quarters, share-based horizons) at lags 1 to 8 and Ljung--Box tests. Autocorrelations computed from \texttt{kappa\_empirical\_results.csv} with the \texttt{acf} function of statsmodels; Ljung--Box $p$-values from \texttt{kappa\_hac\_results.json}.}
 \small
 \begin{tabular}{lrrrrrrrr}
 \toprule
 Lag & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
 \midrule
-Autocorrelation & 0.152 & $-0.067$ & 0.063 & 0.099 & $-0.011$ & $-0.113$ & 0.030 & 0.122\\
+Autocorrelation & 0.145 & $-0.038$ & 0.079 & 0.073 & 0.041 & $-0.070$ & 0.012 & 0.184\\
 \bottomrule
 \end{tabular}
 
 \vspace{4pt}
-Ljung--Box $p$-values: 0.274 (1 lag), 0.487 (2 lags), 0.700 (4 lags), 0.866 (8 lags).
+Ljung--Box $p$-values: 0.288 (1 lag), 0.547 (2 lags), 0.760 (4 lags), 0.820 (8 lags).
 \end{table}
 
 \section{Reproducing the Results}
 \label{app:repro}
 
-All code is in the project repository. The main files are listed below in the order they are run. The numbers in this document that depend on 13F reporting units come from the scripts in the second table, which use the identified units; the repository's \texttt{REPRODUCE.md} gives the full run order. Since December 2026, \texttt{scripts/paper\_drift\_agreed.py} and \texttt{scripts/supplement\_unit\_labels.py} locate filings through every page of each filer's EDGAR submissions history, not only its recent block, which adds the 422 filer-quarters described in Section~\ref{sec:data}; the clustering score, drift check and stock-level numbers in this document are from that rerun, and \texttt{report/make\_kappa\_figure.py} has redrawn Figure~\ref{fig:kappa} from it.
+All code is in the project repository. The main files are listed below in the order they are run. The numbers in this document that depend on 13F reporting units come from the scripts in the second table, which use the identified units; the repository's \texttt{REPRODUCE.md} gives the full run order. Since December 2026, \texttt{scripts/paper\_drift\_agreed.py} and \texttt{scripts/supplement\_unit\_labels.py} locate filings through every page of each filer's EDGAR submissions history, not only its recent block, which adds the 422 filer-quarters described in Section~\ref{sec:data}; the clustering score, drift check and stock-level numbers in this document are from that rerun, and \texttt{report/make\_kappa\_figure.py} has redrawn Figure~\ref{fig:kappa} from it. The 2024 Q4 reports skipped by the original download are fetched by \texttt{scripts/fetch\_13f\_2024q4.py} and added to the holdings data by \texttt{scripts/add\_2024q4\_to\_holdings\_db.py}; all 13F numbers here include them.
 
 \begin{center}
 \small

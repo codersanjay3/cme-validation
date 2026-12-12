@@ -31,45 +31,45 @@ B and C & 195 & 0.132 & 0.363\\
 The pair with the closest horizons (B and C) also has the most similar portfolios, and the pair with the most distant horizons (A and C) has almost no overlap. Repeating this for every pair, 3{,}741 to 5{,}671 pairs per quarter among about 99 managers, gives the score.
 \end{example}
 
-\paragraph{Result.} We have 49 usable quarters, 2013 Q3 to 2026 Q1. The holdings data are missing 2024 Q4, so 2025 Q1 has no quarter-on-quarter turnover and is excluded. The score is positive in all 49 quarters. Its average is $+0.091$ (standard deviation $0.035$ across quarters), ranging from $0.007$ (2013 Q3) to $0.198$ (2023 Q3) (Figure~\ref{fig:kappa}). Real investors with similar horizons do hold more similar portfolios. The effect is modest in size but consistent. If horizons are instead measured from changes in value weights, which move with prices, the average is higher, $+0.144$.
+\paragraph{Result.} We have 51 usable quarters, 2013 Q3 to 2026 Q1, with none missing. The score is positive in all 51 quarters. Its average is $+0.092$ (standard deviation $0.035$ across quarters), ranging from $0.007$ (2013 Q3) to $0.198$ (2023 Q3) (Figure~\ref{fig:kappa}). Real investors with similar horizons do hold more similar portfolios. The effect is modest in size but consistent. If horizons are instead measured from changes in value weights, which move with prices, the average is higher, $+0.147$.
 
-An earlier version of this section reported an average of $+0.158$ over 50 quarters. That version measured horizons from changes in value weights, which move with prices. We now use share-based horizons throughout, for the reason explained in Section~\ref{sec:drift}, and every number below is on that basis. A later version on share-based horizons reported $+0.097$; it was computed before the 422 filer-quarters missed in the older EDGAR pages were added (Section~\ref{sec:data}), and every number below includes them.
+An earlier version of this section reported an average of $+0.158$ over 50 quarters. That version measured horizons from changes in value weights, which move with prices. We now use share-based horizons throughout, for the reason explained in Section~\ref{sec:drift}, and every number below is on that basis. A later version on share-based horizons reported $+0.097$; it was computed before the 422 filer-quarters missed in the older EDGAR pages were added (Section~\ref{sec:data}), and every number below includes them, as well as the 2024 Q4 reports that were missing from an earlier download.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{kappa_series}
-\caption{The horizon clustering score for each quarter, 2013 Q3 to 2026 Q1 (49 quarters; 2024 Q4 and 2025 Q1 have no score), with share-based horizons. The score is positive throughout. The dashed line is the average ($0.091$); the shaded band is a 95\% range for the average obtained by resampling blocks of four quarters ($0.084$ to $0.103$).}
+\caption{The horizon clustering score for each quarter, 2013 Q3 to 2026 Q1 (51 quarters), with share-based horizons. The score is positive throughout. The dashed line is the average ($0.092$); the shaded band is a 95\% range for the average obtained by resampling blocks of four quarters ($0.085$ to $0.104$).}
 \label{fig:kappa}
 \end{figure}
 
-\paragraph{How sure are we? Correcting for time dependence.} A simple test of whether the average differs from zero treats the 49 quarterly scores as independent, giving a $t$-statistic of $18.2$. But quarters need not be independent: portfolios change slowly, so one quarter's score may resemble the previous one. In fact the dependence is weak. The correlation between one quarter's score and the next is $0.15$, and the Ljung--Box test does not reject ``no pattern'' at any lag we tried ($p=0.27$ with one lag, $0.49$ with two, $0.70$ with four and $0.87$ with eight). We correct for dependence anyway.
+\paragraph{How sure are we? Correcting for time dependence.} A simple test of whether the average differs from zero treats the 51 quarterly scores as independent, giving a $t$-statistic of $18.8$. But quarters need not be independent: portfolios change slowly, so one quarter's score may resemble the previous one. In fact the dependence is weak. The correlation between one quarter's score and the next is $0.14$, and the Ljung--Box test does not reject ``no pattern'' at any lag we tried ($p=0.29$ with one lag, $0.55$ with two, $0.76$ with four and $0.82$ with eight). We correct for dependence anyway.
 
 The standard fix is the \emph{Newey--West correction}, which widens the uncertainty estimate to allow for each quarter resembling those nearby. It requires choosing a number of \emph{lags}, meaning how many neighbouring quarters are allowed to be related. A reviewer's natural question is how many lags are needed. Two standard rules (Schwert's and Newey and West's 1994 rule) give 3 lags; a third (Andrews's rule, based on the series' own persistence) gives 2. We also report longer lags up to 8 as a deliberately conservative check. Table~\ref{tab:lags} shows the result.
 
 \begin{table}[htbp]
 \centering
-\caption{Newey--West $t$-statistic for the average clustering score being zero (49 quarters, share-based horizons). A $t$ above about 2 is significant.}
+\caption{Newey--West $t$-statistic for the average clustering score being zero (51 quarters, share-based horizons). A $t$ above about 2 is significant.}
 \label{tab:lags}
 \begin{tabular}{rrr}
 \toprule
 Lags & Standard error & $t$-statistic\\
 \midrule
-0 (no correction) & 0.0050 & 18.2\\
-1 & 0.0054 & 16.9\\
-2 (Andrews's rule) & 0.0054 & 16.9\\
-3 (Schwert's and Newey--West's rules) & 0.0055 & 16.6\\
-4 & 0.0056 & 16.2\\
-6 & 0.0057 & 16.0\\
-8 & 0.0058 & 15.8\\
+0 (no correction) & 0.0049 & 18.8\\
+1 & 0.0053 & 17.5\\
+2 (Andrews's rule) & 0.0053 & 17.4\\
+3 (Schwert's and Newey--West's rules) & 0.0054 & 17.0\\
+4 & 0.0056 & 16.6\\
+6 & 0.0057 & 16.1\\
+8 & 0.0059 & 15.7\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-More lags make the correction more cautious and the $t$-statistic falls, but it stays far above any threshold at every lag count (all $p<10^{-55}$). An earlier draft of our paper stated that the corrected statistic was about $15$ and referred to an effective sample size of 17; that figure came from a rough approximation and had never been computed. With the current series the effective sample size is about 36 (computed as $49\times(1-0.15)/(1+0.15)$).
+More lags make the correction more cautious and the $t$-statistic falls, but it stays far above any threshold at every lag count (all $p<10^{-55}$). An earlier draft of our paper stated that the corrected statistic was about $15$ and referred to an effective sample size of 17; that figure came from a rough approximation and had never been computed. With the current series the effective sample size is about 38 (computed as $51\times(1-0.145)/(1+0.145)$).
 
-Two further checks agree. A \emph{block bootstrap}, which resamples blocks of four consecutive quarters to preserve their dependence, gives a 95\% range for the average of $0.084$ to $0.103$. A \emph{permutation test} addresses a separate problem: the roughly 5{,}000 pairs within a quarter are not independent of each other, since each manager appears in many pairs. We therefore reshuffle the horizons across managers 500 times within each quarter and ask how often a shuffled score is as large as the real one. The real score beats the shuffles at the 5\% level in 42 of 49 quarters (the exceptions are 2013 Q3, 2013 Q4, 2014 Q1, 2016 Q4, 2020 Q1, 2020 Q2 and 2021 Q2) and at the 1\% level in 30 of 49. This replaces an earlier claim that the score was highly significant in \emph{every} quarter, which did not survive the permutation test.
+Two further checks agree. A \emph{block bootstrap}, which resamples blocks of four consecutive quarters to preserve their dependence, gives a 95\% range for the average of $0.085$ to $0.104$. A \emph{permutation test} addresses a separate problem: the roughly 5{,}000 pairs within a quarter are not independent of each other, since each manager appears in many pairs. We therefore reshuffle the horizons across managers 500 times within each quarter and ask how often a shuffled score is as large as the real one. The real score beats the shuffles at the 5\% level in 44 of 51 quarters (the exceptions are 2013 Q3, 2013 Q4, 2014 Q1, 2016 Q4, 2020 Q1, 2020 Q2 and 2021 Q2) and at the 1\% level in 34 of 51. This replaces an earlier claim that the score was highly significant in \emph{every} quarter, which did not survive the permutation test.
 
-\paragraph{What the score does not show.} The score relates horizons to \emph{holdings} at one date, not to purchases or trades, so it does not show that investors \emph{buy} the same things. It also does not by itself tell us why horizon-similar managers hold similar stocks. And it is unrelated to the VIX across quarters ($r=-0.08$, $p=0.57$, 49 quarters): quarters with more measured clustering are not more volatile.
+\paragraph{What the score does not show.} The score relates horizons to \emph{holdings} at one date, not to purchases or trades, so it does not show that investors \emph{buy} the same things. It also does not by itself tell us why horizon-similar managers hold similar stocks. And it is unrelated to the VIX across quarters ($r=-0.07$, $p=0.60$, 51 quarters): quarters with more measured clustering are not more volatile.
 
 \subsection{Is horizon diversity related to market volatility?}
 \label{sec:drift}
@@ -206,37 +206,37 @@ Low $\mathrm{DISP}_s$ means the stock's owners have similar horizons.
 
 We estimate in three ways. \emph{Fama--MacBeth} runs a separate cross-sectional regression each quarter and averages the coefficients, with the Newey--West correction on the time series of coefficients. \emph{Pooled with quarter fixed effects} compares stocks within the same quarter, with standard errors clustered by stock. \emph{Stock plus quarter fixed effects} compares each stock only with itself over time, removing anything permanent about a stock such as being large or being a blue chip; it is the most demanding test. As a falsification test (a \emph{placebo}), we randomly shuffle horizons across managers within each quarter, which should destroy any real relationship.
 
-\paragraph{Data.} The sample is 75{,}178 stock-quarters covering 1{,}703 stocks over 48 quarters, 2013 Q3 to 2025 Q4. The holdings data are missing 2024 Q4, so 2024 Q4 and 2025 Q1 have no horizon estimates. Prices are from Yahoo Finance for tickers mapped through OpenFIGI.
+\paragraph{Data.} The sample is 78{,}542 stock-quarters covering 1{,}703 stocks over 50 quarters, 2013 Q3 to 2025 Q4, with no quarter missing. Prices are from Yahoo Finance for tickers mapped through OpenFIGI.
 
 \begin{table}[htbp]
 \centering
-\caption{Effect of owner-horizon spread on next-quarter log volatility (standardised coefficients; more negative means that less spread goes with more volatility). The first column is the paper's specification; the second measures horizons from value-weight turnover, which moves with prices (75{,}176 stock-quarters). The $p$-values are nominal; the placebo below shows that they cannot be taken at face value.}
+\caption{Effect of owner-horizon spread on next-quarter log volatility (standardised coefficients; more negative means that less spread goes with more volatility). The first column is the paper's specification; the second measures horizons from value-weight turnover, which moves with prices (78{,}540 stock-quarters). The $p$-values are nominal; the placebo below shows that they cannot be taken at face value.}
 \label{tab:stock}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrr}
 \toprule
 Method & Share-based horizons & Value-weight horizons\\
 \midrule
-Fama--MacBeth, average across quarters & $+0.0037$ ($t=+0.74$) & $+0.0029$ ($t=+0.49$)\\
-Pooled, quarter fixed effects & $+0.0056$ ($t=+1.60$, $p=0.11$) & $+0.0039$ ($t=+1.04$)\\
-Stock and quarter fixed effects & $-0.0109$ ($t=-2.99$, $p=0.003$) & $-0.0118$ ($t=-2.98$)\\
+Fama--MacBeth, average across quarters & $+0.0038$ ($t=+0.81$) & $+0.0030$ ($t=+0.56$)\\
+Pooled, quarter fixed effects & $+0.0060$ ($t=+1.71$, $p=0.09$) & $+0.0045$ ($t=+1.22$)\\
+Stock and quarter fixed effects & $-0.0111$ ($t=-3.02$, $p=0.003$) & $-0.0114$ ($t=-2.90$)\\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\paragraph{The three methods disagree.} Across stocks (Fama--MacBeth) and pooled with quarter fixed effects, the estimate is small and \emph{positive}, the opposite of the predicted sign, and not significant. Within a single stock over time it is negative, $-0.011$ standard deviations of next-quarter volatility per standard deviation of owner spread, with a nominal $p$-value of $0.003$. Value-weight horizons give the same pattern (Fama--MacBeth $t=+0.49$, within-stock $-0.012$ with $t=-2.98$).
+\paragraph{The three methods disagree.} Across stocks (Fama--MacBeth) and pooled with quarter fixed effects, the estimate is small and \emph{positive}, the opposite of the predicted sign, and not significant. Within a single stock over time it is negative, $-0.011$ standard deviations of next-quarter volatility per standard deviation of owner spread, with a nominal $p$-value of $0.003$. Value-weight horizons give the same pattern (Fama--MacBeth $t=+0.56$, within-stock $-0.011$ with $t=-2.90$).
 
 \paragraph{The placebo is not a clean null.} To see what these methods produce when there is no real relationship, we shuffle horizons across managers within each quarter and re-estimate all three regressions, using the same 500 shuffles (500 random seeds) for each method.
 \begin{itemize}[leftmargin=*]
-\item \emph{Fama--MacBeth.} The placebo $t$-statistics are not centred on zero: they average $-1.26$ with a standard deviation of $1.01$. The real $t$ of $+0.74$ lies at the 97.8th percentile of this distribution, on the side opposite to the prediction.
-\item \emph{Pooled with quarter fixed effects.} The placebo $t$-statistics average $-0.16$ but have a standard deviation of $2.33$, and 40\% of them lie beyond $\pm1.96$. The real $t$ of $+1.60$ lies at the 79th percentile.
-\item \emph{Stock and quarter fixed effects.} The placebo $t$-statistics average $-0.11$ with a standard deviation of $2.14$; 36\% lie beyond $\pm1.96$, and the lowest 2.5\% lie below $-4.44$. The real $t$ of $-2.99$ lies at the 8.6th percentile, so about one shuffle in twelve gives a within-stock estimate at least as negative as the real one.
+\item \emph{Fama--MacBeth.} The placebo $t$-statistics are not centred on zero: they average $-1.24$ with a standard deviation of $1.14$. The real $t$ of $+0.81$ lies at the 97th percentile of this distribution, on the side opposite to the prediction.
+\item \emph{Pooled with quarter fixed effects.} The placebo $t$-statistics average $-0.02$ but have a standard deviation of $2.56$, and 43\% of them lie beyond $\pm1.96$. The real $t$ of $+1.71$ lies at the 76th percentile.
+\item \emph{Stock and quarter fixed effects.} The placebo $t$-statistics average $-0.02$ with a standard deviation of $2.19$; 35\% lie beyond $\pm1.96$, and the lowest 2.5\% lie below $-4.50$. The real $t$ of $-3.02$ lies at the 9th percentile, so about one shuffle in eleven gives a within-stock estimate at least as negative as the real one.
 \end{itemize}
 A well-behaved test would put about 5\% of placebo draws beyond $\pm1.96$, with a standard deviation near 1. For the two fixed-effects methods, the stock-clustered standard errors therefore understate the true sampling variation about twofold, and a nominal $p=0.003$ is not evidence. We judge every estimate against its placebo distribution, not against zero.
 
-\paragraph{Result.} No estimate stands out from what randomly assigned horizons produce. The cross-sectional and pooled estimates have the wrong sign, and the within-stock estimate, the only one with the predicted sign, sits well inside its placebo distribution. The secondary outcomes do not help: the worst daily return next quarter has the opposite of the predicted sign (Fama--MacBeth $t=-1.53$, pooled $t=-2.38$), and skewness is weakly positive (Fama--MacBeth $t=+1.93$, pooled $t=+2.03$), with no placebo benchmark for either. We find no reliable stock-level relationship between owner-horizon spread and next-quarter volatility.
+\paragraph{Result.} No estimate stands out from what randomly assigned horizons produce. The cross-sectional and pooled estimates have the wrong sign, and the within-stock estimate, the only one with the predicted sign, sits well inside its placebo distribution. The secondary outcomes do not help: the worst daily return next quarter has the opposite of the predicted sign (Fama--MacBeth $t=-1.50$, pooled $t=-2.34$), and skewness is weakly positive (Fama--MacBeth $t=+1.64$, pooled $t=+1.87$), with no placebo benchmark for either. We find no reliable stock-level relationship between owner-horizon spread and next-quarter volatility.
 
-\paragraph{Earlier versions.} A first version of this section reported much stronger numbers (for example a Fama--MacBeth coefficient of $-0.046$ with $t=-6.2$, and a significant within-stock effect, $p=0.016$) and a placebo of exactly zero. Those came from horizons built before the reporting units were identified, which accounts for most of the change, and with an older rule for stock splits. A second version, with reporting units identified, reported a Fama--MacBeth coefficient of $-0.014$ ($t=-2.66$) that lay at the 2.2nd percentile of its placebo distribution, with pooled and within-stock estimates that were not significant, and read this as weak support for the hypothesis across stocks. That version still missed the 422 filer-quarters listed only in the older pages of EDGAR's filing history (Section~\ref{sec:data}); with them included, on 75{,}178 instead of 63{,}197 stock-quarters, the cross-sectional estimate changes sign. A result that moves this much when about 6\% more manager-quarters are added was not robust, and we withdraw it. The second version also ran the placebo for the Fama--MacBeth method only, which is why it did not reveal that the fixed-effects standard errors are too small.
+\paragraph{Earlier versions.} A first version of this section reported much stronger numbers (for example a Fama--MacBeth coefficient of $-0.046$ with $t=-6.2$, and a significant within-stock effect, $p=0.016$) and a placebo of exactly zero. Those came from horizons built before the reporting units were identified, which accounts for most of the change, and with an older rule for stock splits. A second version, with reporting units identified, reported a Fama--MacBeth coefficient of $-0.014$ ($t=-2.66$) that lay at the 2.2nd percentile of its placebo distribution, with pooled and within-stock estimates that were not significant, and read this as weak support for the hypothesis across stocks. That version still missed the 422 filer-quarters listed only in the older pages of EDGAR's filing history (Section~\ref{sec:data}); with them included, the cross-sectional estimate changes sign, and it stays on the wrong side with the 2024 Q4 reports added as well. A result that moves this much when about 6\% more manager-quarters are added was not robust, and we withdraw it. The second version also ran the placebo for the Fama--MacBeth method only, which is why it did not reveal that the fixed-effects standard errors are too small.
 
 \paragraph{How this relates to the model.} The model makes no prediction about owner-horizon spread itself: in the simulated compression runs the standard deviation of log horizons barely moves ($1.81$ to $1.77$ at clustering strength 0.5) and is uncorrelated with simulated volatility ($r=+0.04$, $p=0.68$ at strength 0.5; $r=+0.00$, $p=0.99$ at strength 2). So the comparison with the model rests on horizon diversity, a different statistic. We read the stock-level evidence as uninformative: it neither supports the Fractal Market Hypothesis prediction nor tests the simulated friction channel.
 
