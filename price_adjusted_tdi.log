@@ -1,4 +1,4 @@
-/Users/sanjaysubramania/.venv/lib/python3.11/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (1.26.20) or chardet (7.6.0)/charset_normalizer (3.4.3) doesn't match a supported version!
+~/.venv/lib/python3.11/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (1.26.20) or chardet (7.6.0)/charset_normalizer (3.4.3) doesn't match a supported version!
   warnings.warn(
 quarter   n  tdi_w  tdi_s  med_tau_w  med_tau_s    vix
  2013Q3 115  1.928  1.933    452.528    486.668 15.687

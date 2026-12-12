@@ -1,0 +1,32 @@
+(a) Delta TDI after 10 adaptation cycles, eta = 0.06, seeds 0-29
+  kappa_h=0.0  Delta TDI = -1.074 (sd 0.053)  negative in 30/30 seeds
+  kappa_h=0.5  Delta TDI = -0.740 (sd 0.052)  negative in 30/30 seeds
+  kappa_h=1.0  Delta TDI = -0.433 (sd 0.057)  negative in 30/30 seeds
+  kappa_h=1.5  Delta TDI = -0.326 (sd 0.057)  negative in 30/30 seeds
+  kappa_h=2.0  Delta TDI = -0.246 (sd 0.060)  negative in 30/30 seeds
+  kappa_h=3.0  Delta TDI = -0.295 (sd 0.061)  negative in 30/30 seeds
+  kappa_h=4.0  Delta TDI = -0.307 (sd 0.061)  negative in 30/30 seeds
+  kappa_h=5.0  Delta TDI = -0.314 (sd 0.066)  negative in 30/30 seeds
+  kappa_h=6.0  Delta TDI = -0.306 (sd 0.063)  negative in 30/30 seeds
+  strongest compression at kappa_h=0.0, weakest at kappa_h=2.0; monotone: False
+
+(b) Temporal Liquidity, kh_sweep on linspace(0, 6, 25) x seeds 0-29 (750 runs)
+  headline check (kappa_h 0 vs 6): vol ratio 1.3104, paired t 5.569, p 5.22e-06, TMFI ratio 14.2469
+  grid9: Kruskal-Wallis on log TL H = 8.86, p = 0.354; argmax mean 5, argmax median 5; subset argmax(mean): seeds0-9 1.5, seeds10-19 1, seeds20-29 5
+    median TL: 0:1.66e+04, 0.5:2.31e+04, 1:2.15e+04, 1.5:1.76e+04, 2:1.93e+04, 3:1.85e+04, 4:2.21e+04, 5:2.37e+04, 6:1.63e+04
+  grid25: Kruskal-Wallis on log TL H = 15.66, p = 0.900; argmax mean 4.25, argmax median 2.75; subset argmax(mean): seeds0-9 1.5, seeds10-19 4.25, seeds20-29 5
+    median TL: 0:1.66e+04, 0.25:2.11e+04, 0.5:2.31e+04, 0.75:2.16e+04, 1:2.15e+04, 1.25:1.77e+04, 1.5:1.76e+04, 1.75:2.67e+04, 2:1.93e+04, 2.25:1.98e+04, 2.5:2.74e+04, 2.75:2.89e+04, 3:1.85e+04, 3.25:2.01e+04, 3.5:2.19e+04, 3.75:1.78e+04, 4:2.21e+04, 4.25:2.58e+04, 4.5:1.81e+04, 4.75:2.23e+04, 5:2.37e+04, 5.25:1.79e+04, 5.5:2.06e+04, 5.75:2.17e+04, 6:1.63e+04
+  largest single-run TL 2.15e+07 at kappa_h=4.25, seed 13
+  log TL = b1 kh + b2 kh^2 + seed FE: b2 = +0.0047 (t 0.35, p 0.726); b1 t -0.44, p 0.662
+
+(c) robustness_n.py (n = 80, 160, 320; kh in {0, 3, 6}; seeds 0-9; Welch t)
+  n=80: lambda2(kh=0)=0.6560  vol ratio=1.315x  t=11.43  p=1.73e-09  mean TDI=2.4426
+  n=160: lambda2(kh=0)=0.6294  vol ratio=1.302x  t=5.62  p=4.05e-05  mean TDI=2.4635
+  n=320: lambda2(kh=0)=0.6167  vol ratio=1.338x  t=3.09  p=8.57e-03  mean TDI=2.4764
+
+(d) HFT tau shift per adaptation cycle, kappa_h = 0, eta = 0.06, seeds 0-29
+  first-cycle mean HFT shift = 12.24 (cross-seed sd 2.08); mean neighbour tau of HFT agents = 206.3 (all agents 201.6)
+  per-cycle mean HFT shift: 12.24, 11.67, 10.62, 10.01, 9.35, 9.14, 8.31, 7.69, 7.47, 7.30
+  initial mean HFT tau = 2.29; initial population mean tau = 202.8
+
+wrote results/sim_paper_numbers.json

@@ -3,7 +3,9 @@ Independent audit runner for CME paper claims.
 Runs all 10 claims independently and reports exact values.
 """
 import sys
-sys.path.insert(0, "/Users/sanjaysubramania/cme_validation")
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
 
 import numpy as np
 import pandas as pd
@@ -18,7 +20,7 @@ from cme_canonical import (
 )
 
 print("=" * 70)
-print("CME REPRODUCIBILITY AUDIT — Independent Ground-Up Verification")
+print("CME REPRODUCIBILITY AUDIT - Independent Ground-Up Verification")
 print("=" * 70)
 
 # ===========================================================================
@@ -124,9 +126,9 @@ for kh in [0.5, 3.0, 6.0]:
     print(f"  κh={kh:.1f}: start={series[0]:.6f}  end={series[-1]:.6f}  ΔTDι={delta:+.6f}")
 
 print("\n  Paper claims: κh=0.5→+0.061, κh=3.0→−0.114, κh=6.0→−0.102")
-print("  Code comment admits: 'single seed or multiple seeds?' — checking...")
+print("  Code comment admits: 'single seed or multiple seeds?' - checking...")
 print("  The adaptation_sweep() function uses a single seed (seed=0), not multiple seeds.")
-print("  Paper caption says 'multi-seed averages' for Fig 6a — checking multi-seed:")
+print("  Paper caption says 'multi-seed averages' for Fig 6a - checking multi-seed:")
 
 # Run with 10 seeds
 delta_tdi_multiseed = {0.5: [], 3.0: [], 6.0: []}
@@ -168,7 +170,7 @@ print(f"  p-value (30 seeds): {p_val_30:.4e}")
 # CLAIM 7: Empirical correlation r = −0.526, p = 0.0002, n = 45
 # ===========================================================================
 print("\n--- CLAIM 7: Empirical correlation ---")
-df = pd.read_csv("/Users/sanjaysubramania/cme_validation/empirical_tdi_results.csv")
+df = pd.read_csv(ROOT / "empirical_tdi_results.csv")
 print(f"  Total rows in CSV: {len(df)}")
 print(f"  Columns: {list(df.columns)}")
 
@@ -186,9 +188,9 @@ print(f"  p-value: {p_emp:.6f}  [paper: 0.0002]")
 print(f"  n quarters: {n_emp}  [paper: 45]")
 
 # ===========================================================================
-# CLAIM 8: Robustness check — excluding 2022 Q4
+# CLAIM 8: Robustness check - excluding 2022 Q4
 # ===========================================================================
-print("\n--- CLAIM 8: Robustness — excluding 2022 Q4 ---")
+print("\n--- CLAIM 8: Robustness - excluding 2022 Q4 ---")
 df_excl = df_filtered[df_filtered["label"] != "2022Q4"].copy()
 print(f"  Rows after excluding 2022Q4: {len(df_excl)}")
 tdi_excl = df_excl["TDI"].values
@@ -214,7 +216,7 @@ r_lag_vix_tdi, p_lag_vix_tdi = sp_stats.pearsonr(vix_t, tdi_t1)
 print(f"  r(VIX[t], TDI[t+1]): {r_lag_vix_tdi:.6f}  p={p_lag_vix_tdi:.6f}  [paper: −0.298, p=0.047]")
 
 # ===========================================================================
-# CLAIM 10: Parameter consistency — Table 1 vs code
+# CLAIM 10: Parameter consistency - Table 1 vs code
 # ===========================================================================
 print("\n--- CLAIM 10: Parameter consistency ---")
 # Paper Table 1
@@ -268,7 +270,7 @@ print(f"  This is internally inconsistent: 0.070 and 14.28× cannot both be righ
 print("\n--- ADDITIONAL CHECK: TL definition in code vs paper ---")
 print("  Paper Definition 3 (Temporal Liquidity): number of trades between")
 print("  agents whose τ values differ by at least one octave.")
-print("  Code: TL = 1 / (σ_r × |ACF_lag1|)  — a COMPLETELY DIFFERENT formula.")
+print("  Code: TL = 1 / (σ_r × |ACF_lag1|)  - a COMPLETELY DIFFERENT formula.")
 print("  The code uses a liquidity-from-autocorrelation formula, not a trade-count formula.")
 
 print("\n" + "=" * 70)

@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
 """
-outlier_sensitivity.py — Assess influence of 2022 Q4 on the TDI–VIX correlation.
+outlier_sensitivity.py: assess the influence of 2022 Q4 on the TDI-VIX correlation.
 
-Loads empirical_tdi_results.csv (produced by empirical_tdi.py) and computes:
-  1. Pearson r(TDI, VIX) with all quarters (should be ~-0.526)
-  2. Pearson r(TDI, VIX) with 2022 Q4 excluded
+Loads empirical_tdi_results.csv (produced by empirical_tdi.py), keeps the paper's sample
+(quarters with n_institutions >= 50, which drops the 2013Q2 stub with 9 filers), and computes:
+  1. Pearson r(TDI, VIX) over all kept quarters (n = 45)
+  2. Pearson r(TDI, VIX) with 2022 Q4 excluded (n = 44)
 """
+
+from pathlib import Path
 
 import pandas as pd
 from scipy import stats
 
-CSV_PATH = "/Users/sanjaysubramania/cme_validation/empirical_tdi_results.csv"
+CSV_PATH = Path(__file__).resolve().parent / "empirical_tdi_results.csv"
 
 df = pd.read_csv(CSV_PATH)
-print(f"Loaded {len(df)} quarters from {CSV_PATH}")
+n_raw = len(df)
+# Same sample filter as the main paper (causal_identification.py, empirical_tl.py,
+# scripts/paper_tdi_agreed.py): drop quarters with fewer than 50 institutions.
+df = df[df["n_institutions"] >= 50].dropna(subset=["TDI", "VIX_avg"]).copy()
+print(f"Loaded {n_raw} quarters from {CSV_PATH.name}; "
+      f"{len(df)} kept with n_institutions >= 50")
 
 # Full-sample correlation
 r_full, p_full = stats.pearsonr(df["TDI"], df["VIX_avg"])

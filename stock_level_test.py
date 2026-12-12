@@ -1,5 +1,5 @@
 """
-stock_level_test.py — Does clustering of holder horizons predict stock volatility?
+stock_level_test.py - Does clustering of holder horizons predict stock volatility?
 
 PRE-SPECIFIED (before looking at outcomes):
   Primary:   coefficient on DISP (ownership-weighted s.d. of holders' log tau,
@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
-ROOT = Path("/Users/sanjaysubramania/cme_validation")
+ROOT = Path(__file__).resolve().parent
 rng = np.random.default_rng(7)
 MIN_HOLDERS = 10
 

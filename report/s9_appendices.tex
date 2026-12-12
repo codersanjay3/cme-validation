@@ -16,8 +16,8 @@ Horizon diversity (TDI) & How spread out investors' horizons are, measured by th
 Belief fragmentation (TMFI) & How much average beliefs about the price differ between horizon groups.\\
 Temporal liquidity (TL) & One divided by the product of return volatility and the size of the first autocorrelation. Higher means smoother price discovery.\\
 Fractal Market Hypothesis & The idea that markets are stable when investors have many different time horizons and fragile when horizons converge.\\
-Turnover & The share of a portfolio that changed from one quarter to the next.\\
-Price drift & Change in portfolio weights caused by price movements rather than trading.\\
+Turnover & The share of a portfolio that changed from one quarter to the next. The baseline measure uses changes in reported dollar values; the share-based measure uses changes in share counts at one price per security, so price moves cannot create turnover.\\
+Price drift & Change in reported dollar values or portfolio weights caused by price movements rather than trading.\\
 Form 13F & Quarterly report of stock holdings filed with the SEC by large investment managers.\\
 Form N-PORT & The analogous holdings report for registered funds, including bond funds.\\
 CUSIP & A nine-character code that uniquely identifies a security.\\
@@ -61,7 +61,7 @@ $\gamma$ & Cross-horizon friction coefficient & 0.20\\
 $\sigma_{\mathrm{obs}}$ & Observation noise for belief fragmentation & 0.008\\
 $\eta$ & Horizon adaptation rate & 0.06\\
 $\kappa_h$ & Horizon clustering strength (swept) & 0 to 6\\
-Seeds & Random-number seeds per setting & 30 (10 for asset-class sweep)\\
+Seeds & Random-number seeds per setting & 30\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -73,9 +73,10 @@ Seeds & Random-number seeds per setting & 30 (10 for asset-class sweep)\\
 \item Holdings: only positions with strictly positive value are kept (and positive share counts when shares are used), so no logarithm of zero or division by zero arises.
 \item Managers with quarterly turnover below 0.1\% are dropped.
 \item Horizons are limited to 5 to 2{,}000 trading days.
+\item Reporting units: each 13F filing's unit (thousands of dollars or dollars) is identified from its implied prices against market prices, or against other filers' prices for the same securities, or from its median value per share; the 12 filer-quarters whose unit cannot be identified are dropped.
 \item Horizon diversity: quarters need at least 50 reporting managers (45 quarters qualify, 2013 Q3 to 2024 Q3).
-\item Clustering score: quarters need at least 8 managers with valid horizons and at least 20 pairs (50 quarters qualify).
-\item Share-based turnover: a single price per security (the implied price from reported value and shares) for both quarters; positions whose share count changes by almost exactly a split ratio (2, 3, 4, 5, 6, 8, 10 or 20, or their inverses) are rebased before measuring trades.
+\item Clustering score: quarters need at least 8 managers with valid horizons and at least 20 pairs, and turnover is measured against the previous calendar quarter (49 quarters qualify, 2013 Q3 to 2026 Q1; 2024 Q4 is missing from the holdings data, so 2025 Q1 has no turnover).
+\item Share-based turnover: a single price per security (the implied price from reported value and shares) for both quarters; positions whose share count changes by almost exactly a split ratio (2, 3, 4, 5, 6, 8, 10 or 20, or their inverses) are rebased before measuring trades only when the filer's own implied price moves by the matching inverse ratio. (An earlier rule rebased on the share ratio alone; most positions it rebased had no confirming price move.)
 \item Bond funds: par amount and market value used; bonds that matured between reports are not counted as trades; only consecutive reports 60 to 125 days apart are used.
 \item Stock-level test: at least 10 owners per stock, at least 50 trading days of prices in a quarter, quarters with fewer than 60 stocks skipped in the quarter-by-quarter regressions.
 \item Quarterly VIX and MOVE: averages of the published values within each quarter.
@@ -86,44 +87,47 @@ Seeds & Random-number seeds per setting & 30 (10 for asset-class sweep)\\
 
 \begin{table}[htbp]
 \centering
-\caption{All stock-level results (standardised coefficients on owner-horizon spread). Newey--West errors for the quarter-by-quarter method; stock-clustered errors for the others.}
+\caption{All stock-level results (standardised coefficients on owner-horizon spread). Newey--West errors for the quarter-by-quarter method; stock-clustered errors for the others. Share-based: 75{,}178 stock-quarters; value-weight: 75{,}176. Values from \texttt{results/paper\_stock\_level\_numbers.json}.}
 \small
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{llrr}
 \toprule
-Outcome & Method & Share-based & Weight-based\\
+Outcome & Method & Share-based & Value-weight\\
 \midrule
-Next-quarter volatility (log) & Quarter-by-quarter average & $-0.0459$ ($t=-6.20$) & $-0.0440$ ($t=-8.04$)\\
- & Pooled, quarter effects & $-0.0169$ ($t=-4.13$) & $-0.0089$ ($t=-2.33$)\\
- & Stock and quarter effects & $-0.0106$ ($t=-2.42$) & $-0.0047$ ($t=-1.13$)\\
-Worst daily return next quarter & Quarter-by-quarter average & $+0.0417$ ($t=4.47$) & $+0.0416$ ($t=4.73$)\\
- & Pooled, quarter effects & $-0.0038$ ($t=-0.58$) & $-0.0064$ ($t=-1.07$)\\
-Skewness next quarter & Quarter-by-quarter average & $-0.0006$ ($t=-0.09$) & $+0.0025$ ($t=+0.38$)\\
- & Pooled, quarter effects & $-0.0053$ ($t=-0.68$) & $+0.0009$ ($t=+0.13$)\\
-Placebo (volatility) & Quarter-by-quarter average & $0.0000$ ($t=0.01$) & not run\\
+Next-quarter volatility (log) & Quarter-by-quarter average & $+0.0037$ ($t=+0.74$) & $+0.0029$ ($t=+0.49$)\\
+ & Pooled, quarter effects & $+0.0056$ ($t=+1.60$) & $+0.0039$ ($t=+1.04$)\\
+ & Stock and quarter effects & $-0.0109$ ($t=-2.99$) & $-0.0118$ ($t=-2.98$)\\
+Worst daily return next quarter & Quarter-by-quarter average & $-0.0095$ ($t=-1.53$) & $-0.0126$ ($t=-1.88$)\\
+ & Pooled, quarter effects & $-0.0120$ ($t=-2.38$) & $-0.0157$ ($t=-3.00$)\\
+Skewness next quarter & Quarter-by-quarter average & $+0.0135$ ($t=+1.93$) & $+0.0131$ ($t=+1.97$)\\
+ & Pooled, quarter effects & $+0.0109$ ($t=+2.03$) & $+0.0096$ ($t=+1.69$)\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
+
+\vspace{4pt}
+Placebo (horizons shuffled within quarter, share-based, next-quarter volatility; the same 500 shuffles for all three methods, from \texttt{results/placebo\_seed\_check.json}). Quarter-by-quarter: $t=-2.85$ with the original seed (7); over 500 seeds mean $-1.26$, standard deviation $1.01$, 2.5\% quantile $-3.22$, 25.6\% of draws beyond $\pm1.96$; the real $t=+0.74$ lies at the 97.8th percentile. Pooled with quarter effects: mean $-0.16$, standard deviation $2.33$, 40.2\% beyond $\pm1.96$; the real $t=+1.60$ lies at the 79th percentile. Stock and quarter effects: mean $-0.11$, standard deviation $2.14$, 2.5\% quantile $-4.44$, 35.6\% beyond $\pm1.96$; the real $t=-2.99$ lies at the 8.6th percentile.
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Autocorrelation of the quarterly clustering score at lags 1 to 8 and Ljung--Box tests.}
+\caption{Autocorrelation of the quarterly clustering score (49 quarters, share-based horizons) at lags 1 to 8 and Ljung--Box tests. Autocorrelations computed from \texttt{kappa\_empirical\_results.csv} with the \texttt{acf} function of statsmodels; Ljung--Box $p$-values from \texttt{kappa\_hac\_results.json}.}
 \small
 \begin{tabular}{lrrrrrrrr}
 \toprule
 Lag & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
 \midrule
-Autocorrelation & 0.346 & 0.247 & 0.146 & 0.093 & 0.051 & 0.164 & 0.058 & 0.028\\
+Autocorrelation & 0.152 & $-0.067$ & 0.063 & 0.099 & $-0.011$ & $-0.113$ & 0.030 & 0.122\\
 \bottomrule
 \end{tabular}
 
 \vspace{4pt}
-Ljung--Box $p$-values: 0.012 (1 lag), 0.008 (2 lags), 0.023 (4 lags), 0.102 (8 lags).
+Ljung--Box $p$-values: 0.274 (1 lag), 0.487 (2 lags), 0.700 (4 lags), 0.866 (8 lags).
 \end{table}
 
 \section{Reproducing the Results}
 \label{app:repro}
 
-All code is in the project folder \texttt{cme\_validation}. The main files are listed below in the order they are run.
+All code is in the project repository. The main files are listed below in the order they are run. The numbers in this document that depend on 13F reporting units come from the scripts in the second table, which use the identified units; the repository's \texttt{REPRODUCE.md} gives the full run order. Since December 2026, \texttt{scripts/paper\_drift\_agreed.py} and \texttt{scripts/supplement\_unit\_labels.py} locate filings through every page of each filer's EDGAR submissions history, not only its recent block, which adds the 422 filer-quarters described in Section~\ref{sec:data}; the clustering score, drift check and stock-level numbers in this document are from that rerun, and \texttt{report/make\_kappa\_figure.py} has redrawn Figure~\ref{fig:kappa} from it.
 
 \begin{center}
 \small
@@ -142,6 +146,23 @@ File & Purpose\\
 \texttt{stock\_level\_test.py} & The stock-level test.\\
 \texttt{sim\_concentration\_check.py} & Horizon-compression experiment in the simulation.\\
 \texttt{worked\_example.py} & Prints the three-manager worked example.\\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\begin{tabular}{p{0.46\linewidth}p{0.44\linewidth}}
+\toprule
+File (identified reporting units) & Purpose\\
+\midrule
+\texttt{scripts/paper\_tdi\_agreed.py} & Baseline horizon diversity series and its correlation with the VIX.\\
+\texttt{scripts/rerun\_tdi\_consumers.py} & Granger, impulse-response, controlled regression and temporal liquidity on that series.\\
+\texttt{scripts/paper\_drift\_agreed.py} & Price-drift check and its block bootstrap (seed 20261210).\\
+\texttt{scripts/supplement\_unit\_labels.py} & Reporting units, by the same price checks, for filer-quarters with no agreed label.\\
+\texttt{scripts/paper\_stock\_level\_numbers.py} & Stock-level regressions (seed 7).\\
+\texttt{scripts/placebo\_seed\_check.py} & Stock-level placebo over 500 seeds, for all three methods.\\
+\texttt{kappa\_hac\_tests.py} & Clustering score inference on share-based horizons (seed 20261027).\\
+\texttt{scripts/sim\_paper\_numbers.py} & Simulation numbers quoted in the text.\\
+\texttt{report/make\_kappa\_figure.py} & Figure~\ref{fig:kappa} from the stored clustering-score outputs.\\
 \bottomrule
 \end{tabular}
 \end{center}

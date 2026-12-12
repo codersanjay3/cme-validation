@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-empirical_figures.py — Publication-quality empirical validation figure for CME paper.
+empirical_figures.py: Publication-quality empirical validation figure for CME paper.
 
 Reads empirical_tdi_results.csv (already computed) and generates a detailed
 4-panel figure saved to figures/empirical_tdi_validation.png.
@@ -34,7 +34,7 @@ CSV   = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "empirica
 OUT   = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "figures" / "empirical_tdi_validation.png"
 
 df = pd.read_csv(CSV)
-# Drop outlier 2013Q2 (only 9 institutions — too sparse) and any with n < 50
+# Drop outlier 2013Q2 (only 9 institutions: too sparse) and any with n < 50
 df = df[df["n_institutions"] >= 50].copy()
 df = df[df["label"] <= "2024Q4"].copy()  # exclude future quarters if any
 df = df.reset_index(drop=True)
@@ -98,7 +98,7 @@ gs  = gridspec.GridSpec(
 )
 
 # ══════════════════════════════════════════════════════════════════════════════
-# Panel A — TDI time series + VIX
+# Panel A: TDI time series + VIX
 # ══════════════════════════════════════════════════════════════════════════════
 
 axA  = fig.add_subplot(gs[0, :])   # full top row
@@ -153,7 +153,7 @@ axAv.tick_params(axis="y", colors=RED)
 axA.set_ylim(0.8, 2.3)
 axAv.set_ylim(0, 55)
 
-# X ticks — every 4 quarters (1 year)
+# X ticks: every 4 quarters (1 year)
 tick_step = 4
 axA.set_xticks(x[::tick_step])
 axA.set_xticklabels(labels[::tick_step], rotation=45, ha="right", fontsize=7.5)
@@ -173,11 +173,11 @@ for label_start, label_end, color, text in [
 # Horizontal reference line at mean TDI
 mean_tdi = np.mean(tdi)
 axA.axhline(mean_tdi, color=GREY, lw=0.8, ls=":", zorder=2)
-axA.text(len(labels) - 0.5, mean_tdi + 0.02, f"mean={mean_tdi:.2f}", fontsize=7,
-         color=GREY, ha="right", va="bottom")
+axA.text(12, mean_tdi + 0.02, f"mean={mean_tdi:.2f}", fontsize=7,   # mid-sample, clear of the annotations
+         color=GREY, ha="center", va="bottom")
 
 axA.set_title(
-    "A   Empirical TDI vs. Market Volatility — SEC 13-F Institutional Holdings (2013–2024)",
+    "A   Empirical TDI vs. Market Volatility: SEC Form 13F Institutional Holdings (2013–2024)",
     fontsize=10, fontweight="bold", loc="left", pad=6,
 )
 legend_handles = [lTDI, lVIX,
@@ -187,7 +187,7 @@ legend_handles = [lTDI, lVIX,
 axA.legend(handles=legend_handles, loc="upper left", fontsize=8, framealpha=0.9)
 
 # ══════════════════════════════════════════════════════════════════════════════
-# Panel B — TDI vs VIX scatter
+# Panel B: TDI vs VIX scatter
 # ══════════════════════════════════════════════════════════════════════════════
 
 axB = fig.add_subplot(gs[1, 0])
@@ -205,7 +205,7 @@ sc = axB.scatter(vix, tdi, c=years, cmap="viridis", s=n_inst * 0.35 + 8,
 m, b, r_, p_, se = stats.linregress(vix, tdi)
 vx_fit = np.linspace(vix.min() - 1, vix.max() + 1, 200)
 tdi_fit = m * vx_fit + b
-axB.plot(vx_fit, tdi_fit, color=GREY, lw=1.4, ls="--", zorder=2, label=f"OLS  r={r_main:.3f}, p={p_main:.3f}")
+axB.plot(vx_fit, tdi_fit, color=GREY, lw=1.4, ls="--", zorder=2, label=f"OLS  r={r_main:.3f}, " + (f"p={p_main:.3f}" if p_main >= 0.001 else "p<0.001"))
 
 # 95% CI band
 n_ = len(vix)
@@ -218,8 +218,9 @@ axB.fill_between(vx_fit, tdi_fit - ci, tdi_fit + ci, alpha=0.12, color=GREY)
 label_these = {"2020Q1", "2022Q4", "2017Q4", "2024Q1", "2020Q2", "2022Q2"}
 for i, ql in enumerate(labels):
     if ql in label_these:
-        axB.annotate(ql, (vix[i], tdi[i]), fontsize=6.5, ha="left",
-                     xytext=(3, 2), textcoords="offset points", color=BLUE,
+        right = vix[i] > np.percentile(vix, 85)          # label to the left near the right edge, so it is not clipped
+        axB.annotate(ql, (vix[i], tdi[i]), fontsize=6.5, ha="right" if right else "left",
+                     xytext=(-3 if right else 3, 2), textcoords="offset points", color=BLUE,
                      bbox=dict(boxstyle="round,pad=0.15", fc="white", alpha=0.7, lw=0))
 
 cbar = plt.colorbar(sc, ax=axB, pad=0.01)
@@ -239,7 +240,7 @@ axB.legend(fontsize=6.5, loc="upper right", ncol=1,
            title="Point size = institutions", title_fontsize=6.5)
 
 # ══════════════════════════════════════════════════════════════════════════════
-# Panel C — Cross-correlation
+# Panel C: Cross-correlation
 # ══════════════════════════════════════════════════════════════════════════════
 
 axC = fig.add_subplot(gs[1, 1])
@@ -250,7 +251,8 @@ bars = axC.bar(lags, xcorrs, color=bar_colors, alpha=0.75, width=0.65, zorder=3,
 # p < 0.05 significance threshold (two-tailed, n≈44)
 sig_thresh = stats.t.ppf(0.975, df=n_q - 2)
 sig_r = sig_thresh / np.sqrt(sig_thresh**2 + n_q - 2)
-axC.axhline( sig_r, color=GREY, lw=1.0, ls="--", label=f"p<0.05 (|r|={sig_r:.2f})")
+axC.axhline( sig_r, color=GREY, lw=1.0, ls="--")
+axC.text(4.4, sig_r + 0.015, f"p<0.05 (|r|={sig_r:.2f})", fontsize=7, color=GREY, ha="right", va="bottom")
 axC.axhline(-sig_r, color=GREY, lw=1.0, ls="--")
 axC.axhline(0, color="black", lw=0.6)
 axC.axvline(0, color=GREY, lw=0.6, ls=":")
@@ -266,16 +268,15 @@ axC.set_xlabel("Lag k (quarters): r(TDI[t], VIX[t+k]); positive = TDI leads VIX"
 axC.set_ylabel("Pearson r", fontsize=9)
 axC.set_xticks(lags)
 axC.set_xticklabels([f"{l:+d}Q" for l in lags], fontsize=7.5)
-axC.set_ylim(-0.65, 0.45)
-axC.legend(fontsize=7.5, loc="lower right")
+axC.set_ylim(-0.75, 0.45)
 axC.set_title("C   Cross-Correlation: TDI ~ VIX", fontsize=10, fontweight="bold", loc="left")
 
 # Annotation
-axC.text(-3.8, -0.58, "← VIX leads", fontsize=7, color=GREY, style="italic")
-axC.text( 0.2, -0.58,  "TDI leads →", fontsize=7, color=GREY, style="italic")
+axC.text(-3.8, 0.36, "← VIX leads", fontsize=7, color=GREY, style="italic")
+axC.text( 0.2, 0.36,  "TDI leads →", fontsize=7, color=GREY, style="italic")
 
 # ══════════════════════════════════════════════════════════════════════════════
-# Panel D — TDI distribution over time (violin / box by VIX regime)
+# Panel D: TDI distribution over time (violin / box by VIX regime)
 # ══════════════════════════════════════════════════════════════════════════════
 
 axD = fig.add_subplot(gs[1, 2])
@@ -335,7 +336,7 @@ axD.text(2, 2.12, f"One-way ANOVA: F={f_stat:.1f}, p={p_anova:.4f}",
 
 fig.suptitle(
     "Empirical Validation of Chronotypic Market Ecology\n"
-    rf"SEC 13-F Institutional Holdings  $\cdot$  Top 150 Filers  $\cdot$  {labels[0][:4]} Q{labels[0][5]} – {labels[-1][:4]} Q{labels[-1][5]}  $\cdot$  "
+    rf"SEC Form 13F Institutional Holdings  $\cdot$  Top 150 Filers  $\cdot$  {labels[0][:4]} Q{labels[0][5]} – {labels[-1][:4]} Q{labels[-1][5]}  $\cdot$  "
     f"$r_{{\\mathrm{{TDI,VIX}}}}={r_main:.3f}$, $p{('<0.0001' if p_main < 1e-4 else '=' + format(p_main, '.4f'))}$, $n={n_q}$ quarters",
     fontsize=10, fontweight="bold", y=0.97,
 )

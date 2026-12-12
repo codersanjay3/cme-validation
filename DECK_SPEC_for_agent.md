@@ -580,7 +580,7 @@ Note: horizon diversity here uses the paper's fixed-range bins from 1 to 2,000 d
 
 ## 9. Source data and files (so every number can be traced)
 
-All paths are under `/Users/sanjaysubramania/cme_validation/` unless noted.
+All paths are under `~/cme_validation/` unless noted.
 
 | What | File |
 |---|---|

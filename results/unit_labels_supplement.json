@@ -1,0 +1,27 @@
+{
+ "script": "scripts/supplement_unit_labels.py",
+ "drift_check_filer_quarters": 7224,
+ "with_agreed_label": 5201,
+ "without_agreed_label": 2023,
+ "without_agreed_label_breakdown": {
+  "filers_not_in_agreed_labels": 592,
+  "n_such_filers": 12,
+  "labelled_filers_quarter_not_in_holdings_db": 1431,
+  "of_which_2013Q2_to_2024Q3": 1284,
+  "labelled_filers_quarter_in_holdings_db": 0
+ },
+ "supplement_label_source": {
+  "market": 1776,
+  "median_price": 15,
+  "cross_filer": 232
+ },
+ "supplement_labels": {
+  "thousands": 1435,
+  "dollars": 588
+ },
+ "supplement_vs_filing_date_rule_disagree": 25,
+ "agreed_labels_rechecked_on_drift_file": {
+  "market_checked": 4713,
+  "disagree": 0
+ }
+}

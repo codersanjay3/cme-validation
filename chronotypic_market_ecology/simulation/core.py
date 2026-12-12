@@ -1,5 +1,5 @@
 """
-CME Simulation Core — Briefing-Spec Parameters + CME v4 Validated Mechanics
+CME Simulation Core - Briefing-Spec Parameters + CME v4 Validated Mechanics
 =============================================================================
 Parameters match the briefing Section 2 specification:
   N=120, T=700, kh: 30 levels × 20 seeds, d_max=14
@@ -151,7 +151,7 @@ def tdi(taus, n_bins=15):
 def spectral_gap(adj):
     """
     Fiedler value λ₂ of the normalised Laplacian.
-    Returns ev[1] — the true second-smallest eigenvalue.
+    Returns ev[1] - the true second-smallest eigenvalue.
     (Bug 7 fix: ev[1] not min(ev[ev>1e-10]))
     """
     n = adj.shape[0]
@@ -226,7 +226,7 @@ def run_market(taus, adj, T=700, lam=0.008, gamma=0.20,
       m_i = mean log-return of p_obs over tau_i window (Bug 4 fix)
       epsilon_i ~ N(0, noise_vol^2)
 
-    FRICTION (CME v4 Bug 5 fix — gamma as noise amplifier):
+    FRICTION (CME v4 Bug 5 fix - gamma as noise amplifier):
       eff_noise_i = noise_vol * (1 + gamma * mean_tau_dist_to_neighbours)
       High gamma + cross-tau neighbours → amplified noise → more vol at kh=0
 
@@ -303,7 +303,7 @@ def run_market(taus, adj, T=700, lam=0.008, gamma=0.20,
         # Step 1: Fundamental update
         fn[t] = fn[t - 1] * np.exp(fund_shocks[t])
 
-        # Step 2: p_obs — neighbourhood blend with global (Bug 2)
+        # Step 2: p_obs - neighbourhood blend with global (Bug 2)
         nbr_avg = adj_n @ lp[t - 1]
         p_obs   = conn_w * nbr_avg + (1.0 - conn_w) * gp[t - 1]
         p_obs[nb_count == 0] = gp[t - 1]

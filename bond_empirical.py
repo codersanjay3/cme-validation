@@ -6,6 +6,12 @@ maturity (WAM) of each fund as a proxy for tau (holding horizon). TDI is
 the Shannon entropy of the log(tau) distribution across fund series within
 a quarter, analogous to the equity TDI from 13F filings in the main paper.
 We then correlate quarterly TDI with ^MOVE bond volatility.
+
+NOTE: this script backs no claim in the paper. It writes no output, fetches every
+filing live from EDGAR, and picks "the last 12 quarters as of today", so its earlier
+result (r(TDI_bond, MOVE) = -0.213, p = 0.51, n = 12) cannot be reproduced; that
+result is being removed from the paper. Its log-tau bins span [0.1, 30] years, not
+the main TDI range. Kept for reference only; see bond_by_type.py for the stored bond result.
 """
 
 import os

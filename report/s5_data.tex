@@ -7,7 +7,11 @@ The model is only useful if its ideas can be connected to the real world. The ha
 
 In the United States, every institutional investment manager that controls more than \$100 million in qualifying assets must file a quarterly report with the SEC, called Form 13F, listing the stocks it holds at quarter end. Each row of the report gives a security, identified by a nine-character code called a \emph{CUSIP}, and the dollar value of the position. These reports are public and free from the SEC's EDGAR system.
 
-We use the 150 managers that file most consistently, over 52 quarters from 2013 Q1 to 2026 Q1. For our clustering analysis we use 50 usable quarters with 85 to 107 managers each. For each manager and quarter we have a list of positions. We also keep the raw reports, which additionally give the \emph{number of shares} held, because share counts (not dollar values) turn out to matter in Section~\ref{sec:drift}.
+We use the 150 managers that file most consistently, over 52 quarters from 2013 Q1 to 2026 Q1. For our clustering analysis we use 49 usable quarters with 87 to 107 managers each (about 99 on average). For each manager and quarter we have a list of positions. We also keep the raw reports, which additionally give the \emph{number of shares} held, because share counts (not dollar values) turn out to matter in Section~\ref{sec:drift}.
+
+\paragraph{Finding every filing.} EDGAR lists each filer's past filings in a submissions file: a ``recent'' block holding the latest filings, plus older pages for filers with a long history. An earlier version of our code read only the recent block, so for long-standing filers it missed original 13F reports that are listed only in the older pages. Reading all pages adds 422 filer-quarters (7{,}224 parsed filer-quarters instead of 6{,}806), and every filer-quarter in our holdings panel now has a horizon. The baseline horizon diversity series below does not depend on this step and is unchanged; the clustering score, the price-drift check and the stock-level test all changed, and Section~\ref{sec:corrections} records how.
+
+\paragraph{A change in reporting units.} Dollar values in Form 13F were reported in thousands of dollars before January 2023 and in dollars afterwards, and some filers switched early or late. A filing read in the wrong unit looks 1{,}000 times too large or too small, which creates enormous fake trades between two quarters. We therefore identify each filing's unit from its implied prices (value divided by shares) compared with market prices; for filings with too few priced securities we compare with the prices other filers report for the same securities, or failing that use the filing's median value per share. The 12 filer-quarters whose unit cannot be identified are dropped. An earlier version of our horizon diversity series did not do this, and its lowest value (2022 Q4, the quarter of the change) was an artifact of the unit switch (Section~\ref{sec:drift}).
 
 \begin{caution}[Limits of this data]
 The reports show only long stock positions at quarter end. They omit short positions, many derivatives, and anything done between quarter ends. A manager that buys and sells the same stock within a quarter leaves no trace. So the horizons we infer are \emph{lower bounds on activity}, and the sample leans toward slower-moving institutions (mutual funds, pensions, insurers, endowments). Very fast traders are largely absent.
@@ -15,12 +19,12 @@ The reports show only long stock positions at quarter end. They omit short posit
 
 \subsection{From holdings to a trading horizon}
 
-For each manager, we compare their holdings in two consecutive quarters. Let $w_{i,s}$ denote the weight (fraction of portfolio value) manager $i$ puts on security $s$. \emph{Turnover} is the share of the portfolio that changed:
+For each manager, we compare their holdings in two consecutive quarters. Let $V_{i,s}$ denote the reported dollar value of manager $i$'s position in security $s$ (zero if the security is not held). In our baseline measure, \emph{turnover} is the dollar value bought plus the dollar value sold, divided by twice the average portfolio value:
 \begin{equation}
-\theta_i \;=\; \tfrac12\sum_{s}\big|w_{i,s}^{\text{now}}-w_{i,s}^{\text{before}}\big| .
+\theta_i \;=\; \frac{\sum_{s}\big|V_{i,s}^{\text{now}}-V_{i,s}^{\text{before}}\big|}{\sum_s V_{i,s}^{\text{now}}+\sum_s V_{i,s}^{\text{before}}} .
 \label{eq:turnover}
 \end{equation}
-If nothing changed, $\theta_i=0$. If the manager sold everything and bought an entirely different set of stocks, $\theta_i=1$. We then convert turnover to a trading horizon in trading days:
+If nothing changed, $\theta_i=0$. If the manager sold everything and bought an entirely different set of stocks of the same total value, $\theta_i=1$. Because reported dollar values move with prices as well as with trading, this baseline measure can register activity that never happened; Section~\ref{sec:drift} shows that this matters and introduces a \emph{share-based} turnover, built from changes in the number of shares held, which price moves cannot affect. The clustering score (Section~\ref{sec:kappa}) and the stock-level test (Section~\ref{sec:stock}) use the share-based horizons. We then convert turnover to a trading horizon in trading days:
 \begin{equation}
 \tau_i \;=\; \frac{63}{\theta_i}, \qquad\text{limited to the range } 5\le \tau_i\le 2000 .
 \label{eq:tau}
@@ -33,8 +37,9 @@ Table~\ref{tab:example} shows three managers from the 2019 Q2 data, chosen to be
 
 \begin{table}[htbp]
 \centering
-\caption{Three real managers in 2019 Q2. Turnover is from changes in portfolio weights.}
+\caption{Three real managers in 2019 Q2, for illustration. Turnover here is from changes in portfolio weights (each holding's share of portfolio value), so like the baseline measure it moves with prices.}
 \label{tab:example}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrr}
 \toprule
 Manager & Positions held & Turnover vs.\ last quarter & Trading horizon (days) & Largest single holding\\
@@ -43,12 +48,12 @@ A (fast) & 580 & 52.1\% & 121 & 18.1\%\\
 B (typical) & 2{,}651 & 11.5\% & 548 & 2.6\%\\
 C (slow) & 223 & 4.2\% & 1{,}511 & 7.1\%\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \subsection{From many horizons to one diversity number}
 
-To summarise a quarter we gather the horizons of all managers with valid data, sort them into the same 16 log-scale bins used in the model, and compute the entropy of Eq.~\eqref{eq:tdi}. The result is a single number per quarter, \emph{horizon diversity}. We require at least 50 reporting managers in a quarter. This yields 45 quarters, 2013 Q3 to 2024 Q3. Horizon diversity in this sample (our original series) averages $1.86$ and ranges from $1.02$ (2022 Q4) to $1.99$ (2019 Q2).
+To summarise a quarter we gather the horizons of all managers with valid data, sort them into the same 16 log-scale bins used in the model, and compute the entropy of Eq.~\eqref{eq:tdi}. The result is a single number per quarter, \emph{horizon diversity}. We require at least 50 reporting managers in a quarter. This yields 45 quarters, 2013 Q3 to 2024 Q3, with 93 to 108 managers each. Horizon diversity in this sample (our baseline series, built from Eq.~\eqref{eq:turnover} with the reporting units identified as above) averages $1.86$ and ranges from $1.55$ (2020 Q1) to $1.97$ (2013 Q3).
 
 \subsection{Market volatility indexes}
 

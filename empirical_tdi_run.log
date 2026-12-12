@@ -1,6 +1,6 @@
-/Users/sanjaysubramania/cme_validation/empirical_tdi.py:337: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+~/cme_validation/empirical_tdi.py:337: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   row.find("cusip") or row.find("CUSIP") or
-/Users/sanjaysubramania/cme_validation/empirical_tdi.py:342: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+~/cme_validation/empirical_tdi.py:342: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   row.find("value") or row.find("VALUE") or
 Scanning EDGAR full-index for 13F-HR filers ...
 
@@ -8005,6 +8005,6 @@ Downloading VIX data ...
 Pearson r(TDI, VIX) = -0.416  (p=0.0041, n=46 quarters)
 Pearson r(VIX[t], TDI[t+1]) = -0.298  (p=0.0467)
 
-Results saved to /Users/sanjaysubramania/cme_validation/empirical_tdi_results.csv
+Results saved to ~/cme_validation/empirical_tdi_results.csv
 Generating figures ...
-Figure saved to /Users/sanjaysubramania/cme_validation/figures/empirical_tdi_validation.png
+Figure saved to ~/cme_validation/figures/empirical_tdi_validation.png

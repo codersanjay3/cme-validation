@@ -1,5 +1,5 @@
 """
-tmfi_window_fix.py — Investigate TMFI 15× discrepancy via windowed smoothing.
+tmfi_window_fix.py - Investigate TMFI 15× discrepancy via windowed smoothing.
 
 Paper claims TMFI ratio (κh=0 / κh=6) = 1.30×, but current simulation gives ~15×.
 This script tests whether a rolling-window or MA-based TMFI computation closes the gap.
@@ -13,6 +13,9 @@ Approaches tested:
 
 import numpy as np
 import warnings
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
 warnings.filterwarnings("ignore")
 
 # ── Import canonical constants and helpers ────────────────────────────────────
@@ -269,7 +272,7 @@ if __name__ == "__main__":
         fix_method = best_method
         fix_ratio  = best_ratio
         fix_t0, fix_t6 = best_t0, best_t6
-        print(f"\n  No approach within 50% of 1.30× — reporting best approach: '{fix_method}' ratio={fix_ratio:.3f}×")
+        print(f"\n  No approach within 50% of 1.30× - reporting best approach: '{fix_method}' ratio={fix_ratio:.3f}×")
         print("  → cme_canonical.py NOT patched (no qualifying fix found)")
 
     # ── Asymmetry note ────────────────────────────────────────────────────────
@@ -307,7 +310,7 @@ if __name__ == "__main__":
 
         import re
 
-        with open("/Users/sanjaysubramania/cme_validation/cme_canonical.py", "r") as f:
+        with open(ROOT / "cme_canonical.py", "r") as f:
             canonical_src = f.read()
 
         if _patch_type == 'window':
@@ -410,15 +413,15 @@ if __name__ == "__main__":
         if OLD_TMFI_BLOCK in canonical_src and OLD_LOOP_INIT in canonical_src:
             patched_src = canonical_src.replace(OLD_LOOP_INIT, NEW_LOOP_INIT)
             patched_src = patched_src.replace(OLD_TMFI_BLOCK, NEW_TMFI_BLOCK)
-            with open("/Users/sanjaysubramania/cme_validation/cme_canonical.py", "w") as f:
+            with open(ROOT / "cme_canonical.py", "w") as f:
                 f.write(patched_src)
             print(f"  ✓ cme_canonical.py patched with '{fix_method}' TMFI fix")
         else:
-            print("  ✗ Could not find exact TMFI block to replace — manual patch required")
+            print("  ✗ Could not find exact TMFI block to replace - manual patch required")
             print("    (Run: grep -n 'TMFI: separate observation' cme_canonical.py)")
 
         # ── Update ERRORS.md ──────────────────────────────────────────────────
-        ERRORS_PATH = "/Users/sanjaysubramania/cme_validation/ERRORS.md"
+        ERRORS_PATH = ROOT / "ERRORS.md"
         try:
             with open(ERRORS_PATH, "r") as f:
                 errors_src = f.read()
@@ -427,7 +430,7 @@ if __name__ == "__main__":
 
         FIX_ENTRY = f"""
 
-## E3 — TMFI 15× Discrepancy Fix (TMFI windowed computation)
+## E3 - TMFI 15× Discrepancy Fix (TMFI windowed computation)
 
 **Status:** FIXED
 
@@ -446,12 +449,12 @@ p_obs are highly noisy at κh=0 (c_lam≈0.92 amplifies neighbour noise), giving
 
 **Residual gap:** ratio={fix_ratio:.3f}× vs paper 1.30× (delta={fix_ratio - PAPER_TARGET:+.3f})
 """
-        if "E3 — TMFI 15× Discrepancy Fix" not in errors_src:
+        if "E3 - TMFI 15× Discrepancy Fix" not in errors_src:
             with open(ERRORS_PATH, "a") as f:
                 f.write(FIX_ENTRY)
             print(f"  ✓ ERRORS.md updated with E3 fix entry")
         else:
-            print("  (ERRORS.md already contains E3 fix entry — not duplicated)")
+            print("  (ERRORS.md already contains E3 fix entry - not duplicated)")
 
     print("\n" + "=" * 70)
     print("DONE")

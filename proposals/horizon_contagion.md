@@ -124,6 +124,6 @@ Every number goes through the project rules: script plus stored output, fixed se
 4. Professor Chalmers's view on Option B is still pending; RQ3 gives an empirical answer either way.
 
 ## 6. Repository issues noticed while onboarding
-- 21 of 31 scripts (including `cme_canonical.py` and `verify_numbers.py`) hard-code `/Users/sanjaysubramania/cme_validation`, so they only run on one machine. Should become a path relative to the script or an environment variable.
+- 21 of 31 scripts (including `cme_canonical.py` and `verify_numbers.py`) hard-code `~/cme_validation`, so they only run on one machine. Should become a path relative to the script or an environment variable.
 - `requirements.txt` needs numpy 2.1 or later, which needs Python 3.10 or later. macOS system Python is 3.9. Worth stating in `ONBOARDING.md`.
 - `statsmodels` and `yfinance` are used but not listed in `requirements.txt`.

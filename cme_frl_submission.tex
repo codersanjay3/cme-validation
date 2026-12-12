@@ -14,6 +14,7 @@
 \usepackage{booktabs}
 \usepackage{lineno}
 \usepackage{url}
+\usepackage{xurl}   % lets long URLs (the Zenodo DOI) break at any character
 \usepackage[expansion=false]{microtype}
 
 \graphicspath{{figures/}}
@@ -55,7 +56,7 @@ $\tau$---the lookback horizon over which they evaluate price signals.
 Agents with similar $\tau$ preferentially form trade relationships
 (\emph{temporal homophily}, strength $\kappa_h$), creating an endogenous
 $\tau$-proximity network whose topology shapes price dynamics.
-Using a calibrated simulation (four investor types from 2023 Assets Under Management (AUM) data,
+Using a simulation with four stylised investor types (HFT, hedge, mutual and pension funds),
 $n = 80$, $T = 500$, 30 seeds) we establish three results that together
 constitute a network-based microfoundation for the Fractal Market
 Hypothesis \citep{peters1994}: homophily is a \emph{dual-channel} force
@@ -74,36 +75,36 @@ producing temporal echo chambers that erode the diversity the FMH
 identifies as the foundation of market stability---the long-run
 destabilising channel.
 We then confront the framework with SEC Form~13F institutional holdings
-(2013~Q3--2024~Q3).
+(2013~Q3--2026~Q1; the TDI series covers 2013~Q3--2024~Q3).
 Institutions with similar horizons hold more similar portfolios
-(mean $\hat{\kappa}_h = +0.158$, Newey--West $t \approx 19$ over 50 quarters),
-so temporal homophily is detectable in real data.
+(mean $\hat{\kappa}_h = +0.091$, Newey--West $t \approx 17$ over 49 quarters,
+with share-based horizons), so temporal homophily is detectable in real data.
 The quarterly TDI is negatively correlated with the VIX
 ($r = -0.608$, $n = 45$ quarters), but the correlation disappears
-($r = +0.11$) when turnover is computed from share changes rather than value
-weights, so we attribute it largely to price drift and not to horizon
+($r = +0.06$) when turnover is computed from share changes rather than dollar
+values, so we attribute it largely to price drift and not to horizon
 compression.
-At the stock level, lower dispersion of holders' horizons is associated with higher
-next-quarter volatility across stocks (63{,}236 stock-quarters), as the Fractal Market
-Hypothesis suggests, although the within-stock effect is small, not significant at the
-5\% level, and its sign is opposite to the model's own simulated friction channel.
+At the stock level (75{,}178 stock-quarters), holder-horizon dispersion shows no
+reliable relationship with next-quarter volatility once each estimate is judged
+against a placebo that shuffles horizons across institutions.
 An empirical Temporal Liquidity proxy from SPY quarterly returns is
 negatively correlated with VIX ($r = -0.392$, $n = 45$), but this is largely
 mechanical because the proxy contains return volatility.
-A simulated cross-asset-class sweep finds the CME mechanism strongest in
-long-horizon-dominated bond markets (TL, $p = 0.039$) and nearly
-inert in short-horizon-dominated FX markets (all $p > 0.90$), implying
-that chronotype composition governs the magnitude
-of the stability--fragmentation effect in the model.
+A simulated sweep over three investor mixes finds that homophily lowers
+volatility and fragmentation in every mix, most in a short-horizon-dominated
+FX-like mix (volatility $1.43\times$, TMFI $61\times$) and least, for
+volatility, in a long-horizon-dominated bond-like mix ($1.20\times$), so
+chronotype composition changes the size of the effect in the model but not
+its sign.
 \end{abstract}
 
 %% -------------------------------------------------------
 \begin{highlights}
 \item Agent-based model of investor horizons, homophily and market fragmentation
 \item Homophily cuts simulated volatility 1.31$\times$ and fragmentation 14.25$\times$
-\item 13F data: like-horizon institutions co-hold more ($\hat{\kappa}_h = 0.158$)
+\item 13F data: like-horizon institutions co-hold more ($\hat{\kappa}_h = 0.091$)
 \item TDI--VIX correlation is a price-drift artefact; it vanishes with share turnover
-\item Clustered holder horizons go with higher volatility, not significant within stocks
+\item No reliable stock-level link between holder horizons and volatility
 \end{highlights}
 
 %% -------------------------------------------------------
@@ -158,13 +159,13 @@ price beliefs), and Temporal Liquidity (TL, a composite measure of return smooth
 cross-horizon price discovery, inversely proportional to the product of
 return volatility and lag-1 autocorrelation).
 Third, we confront the framework with SEC Form~13F institutional holdings
-data (2013~Q3--2024~Q3).
+data (2013~Q3--2026~Q1; the TDI--VIX series ends in 2024~Q3).
 We find that temporal homophily is detectable in real portfolios, that the
 aggregate TDI--VIX correlation ($r = -0.608$) is largely an artefact of price
-drift in value-weight turnover, and that holder-horizon clustering is associated with
-stock volatility with the sign the Fractal Market Hypothesis suggests but a
-small magnitude, and with a sign opposite to the model's simulated friction
-channel, which we report as an open tension.
+drift in dollar-value turnover, and that holder-horizon clustering shows no
+reliable association with stock volatility once judged against a placebo, so
+the data neither support the Fractal Market Hypothesis prediction at the stock
+level nor speak to the model's simulated friction channel.
 
 CME connects several strands of prior work.
 The Fractal Market Hypothesis (FMH; \citealt{peters1994}) argues that markets are
@@ -185,15 +186,15 @@ Rational inattention \citep{sims2003, caplin2015} provides a
 microfoundation for the $\tau$ distribution: capacity-constrained agents
 optimally allocate attention to specific return frequencies, producing
 heterogeneous lookback horizons as an endogenous outcome.
-CME treats $\tau$ as exogenous for tractability, with the 13F calibration
-providing empirical grounding; endogenising $\tau$ via rational inattention
-is a natural extension.
-\citet{golub2012} show that homophily slows information aggregation by
-reducing cross-type contact; CME's $\tau$-adaptation mechanism exhibits an
-analogous but distinct dynamic---agents adapt their \emph{observation
-frequency} rather than their beliefs, so the convergence mechanism is
-preference-based rather than Bayesian, as we show in
-Section~\ref{sec:results}.
+CME treats $\tau$ as exogenous for tractability, with stylised type shares
+and horizon ranges (Table~\ref{tab:types}); endogenising $\tau$ via rational
+inattention is a natural extension.
+\citet{golub2012} show that homophily slows convergence of naive
+(DeGroot) average-based learning by reducing cross-type contact.
+CME's $\tau$-adaptation rule is itself a DeGroot-type average, but it is
+applied to agents' \emph{observation frequency} (lookback horizon) rather than
+to their beliefs, so homophily governs how fast horizons, not opinions,
+converge (Section~\ref{sec:results}).
 
 Two further literatures are closer to our contribution.
 On the empirical side, institutional investment horizons are already known to
@@ -236,14 +237,16 @@ price signals.
 where $f_k$ is the fraction of agents whose $\log\tau$ falls in
 equal-width bin~$k$ over $[\ln 1,\,\ln 2000]$, using the natural
 logarithm throughout.
-With $\tau \in [5, 2000]$, the three lowest bins ($\tau < 4.2$ days) are
-structurally empty, so the effective maximum TDI is $\ln(13) \approx 2.565$
-rather than the theoretical ceiling $\ln(16) \approx 2.773$.
+In the simulation $\tau \in [1, 2000]$ (Table~\ref{tab:types}), so all
+16 bins are reachable and the ceiling is $\ln(16) \approx 2.773$.
+Empirical horizons (Section~\ref{sec:empirical}) are clamped to
+$[5, 2000]$, so there the three lowest bins ($\tau < 4.2$ days) are
+structurally empty and the effective maximum is $\ln(13) \approx 2.565$.
 Note: the $\tau$-proximity network kernel
-(Definition~\ref{def:tau-network}) uses $\log(\tau+1)$ for the distance metric, while TDI
-bins are indexed by $\log\tau$; the two transformations are nearly
-identical for $\tau \geq 5$ (the minimum agent horizon) and differ by at
-most 0.18 nats at $\tau = 5$.
+(Definition~\ref{def:tau-network}) uses $\log(\tau+1)$ for the distance
+metric, while TDI bins are indexed by $\log\tau$; the two differ by
+$\ln(1 + 1/\tau)$, which is at most $\ln 2 \approx 0.69$ nats at $\tau = 1$
+and below 0.18 nats for $\tau \geq 5$.
 High TDI indicates diverse timescales; low TDI indicates chronotypic
 clustering.
 \end{definition}
@@ -300,6 +303,8 @@ The directed tie probability from agent $i$ to agent $j$ is
   P(i \to j) \propto
   \exp\!\bigl(-\kappa_h\,|\log(\tau_i+1)-\log(\tau_j+1)|\bigr).
 \]
+Each agent draws $D = 12$ out-neighbours without replacement from this
+distribution (no self-loops).
 \end{definition}
 
 Let $\lambda_2$ denote the Fiedler eigenvalue of the graph Laplacian.
@@ -365,7 +370,7 @@ TL is undefined when $|\mathrm{ACF}_1| \to 0$; in the empirical
 implementation we exclude quarters where $|\widehat{\mathrm{ACF}}_1| < 0.05$.
 SPY history from 2011 supplies the rolling windows, so TL is available for
 all 45 quarters of the 13F sample; no quarter falls below the floor (the
-smallest $|\widehat{\mathrm{ACF}}_1|$ is 0.075).
+smallest $|\widehat{\mathrm{ACF}}_1|$ is 0.075, in 2015~Q2).
 \end{definition}
 
 \subsection{Stability and $\tau$-Adaptation}
@@ -404,19 +409,21 @@ High $\kappa_h$ reduces variance (Section~\ref{sec:results}) not by
 improving linear stability but by narrowing the cross-$\tau$ friction term
 $\sigma_i^{\text{eff}}$ (Eq.~\eqref{eq:sigeff}), which reduces demand noise
 directly.
-The $k = 1$ (uniform price-shift) mode is separately bounded.
+The uniform price-shift mode (all prices moving together) is not damped by
+the price update itself.
 A fractional shift $\delta$ in the current price, with past prices held fixed,
 changes every agent's momentum signal $m_i = \ln(p(t)/p(t-\tau_i))$ by exactly
 $\delta$ and, at the fundamental-value equilibrium, leaves the fundamentalist
 term unchanged to first order.
 With the price update $p(t{+}1) = p(t) + \lambda\sum_i d_i(t)$ over $n$ agents,
-the one-step gain on the uniform mode is therefore
-$g = \lambda\,n\,\bar{\beta}/\bar{p}$, which equals
-$0.008 \times 80 \times 0.20 / 100 \approx 1.3\times 10^{-3} \ll 1$ under the
-calibrated parameters.
-Because $g < 1$ the uniform mode is a contraction, and its response to any
-shock is damped by a factor of roughly one thousand per period, making this mode
-dynamically negligible.
+the shift passes into $p(t{+}1)$ one-for-one and momentum adds
+$g\,\delta$ on top, with $g = \lambda\,n\,\bar{\beta}/\bar{p}
+= 0.008 \times 80 \times 0.20 / 100 \approx 1.3\times 10^{-3}$, so the
+one-step multiplier is $1 + g$.
+This near-unit-root mode is held in check only by the fundamentalist term,
+which pulls each agent's $\tau_i$-day moving average back toward $F_t$;
+it is another reason the linearised condition above is not the operative
+stability criterion.
 \end{remark}
 
 Agents update chronotypes via
@@ -430,20 +437,22 @@ Under high homophily, where neighbours already share similar $\tau$,
 convergence is gradual; under low homophily, cross-chronotype ties can
 produce rapid horizon drift.
 In the extreme case of a single pension-fund neighbour ($\tau_{\text{nbr}}=1000$),
-an HFT agent shifts by $\Delta\tau = 0.06 \times (1000 - 5) \approx 60$
-(a $13\times$ increase: $\tau_{\text{new}} = 65$).
-In the full network at $\kappa_h = 0$, where the average neighbour $\tau$
-across all four agent types is approximately 200--350 days, the mean HFT
-shift is more modest ($\Delta\tau \approx 15$ per cycle).
+an HFT agent near the HFT mean horizon ($\tau \approx 2$) shifts by
+$\Delta\tau = 0.06 \times (1000 - 2) \approx 60$ in one cycle ($\tau_{\text{new}} \approx 62$).
+In the full network at $\kappa_h = 0$, where the mean neighbour $\tau$ of HFT agents
+is about 206 days (30 seeds), the mean HFT shift is more modest
+($\Delta\tau \approx 12$ in the first cycle, falling to about 7 by the tenth).
 
 %% ============================================================
 \section{Simulation Design}
 \label{sec:sim}
 
-Table~\ref{tab:types} gives the four agent types calibrated to the 2023
-AUM composition.
-Pension funds are characterised as the longest-horizon agents ($\tau \in
-[400,\,2000]$~days), reflecting their buy-and-hold mandates and legal
+Table~\ref{tab:types} gives the four stylised agent types.
+The type shares (15, 25, 40 and 20\% of agents) are illustrative, chosen to give a
+mutual-fund-dominated mix with a minority of very short-horizon traders; they
+are not estimated from data, and Section~\ref{sec:asset} varies the mix.
+Pension funds are characterised as the longest-horizon agents
+($\tau$ from 400 to 2000~days), reflecting their buy-and-hold mandates and legal
 requirements that distinguish them from mutual funds in both incentive
 structure and portfolio behaviour \citep{delguercio2002}.
 
@@ -457,7 +466,7 @@ stated $\tau$ range.}
 \resizebox{0.9\columnwidth}{!}{%
 \begin{tabular}{lrrrc}
 \toprule
-Type        & $\tau$ range & $\mathrm{LN}(\mu,\sigma)$ & AUM & $n_i$ \\
+Type        & $\tau$ range & $\mathrm{LN}(\mu,\sigma)$ & Share & $n_i$ \\
 \midrule
 HFT         & 1--20\,d     & (0.5, 0.6)                & 15\%& 12    \\
 Hedge Fund  & 15--120\,d   & (2.8, 0.7)                & 25\%& 20    \\
@@ -467,9 +476,15 @@ Pension     & 400--2000\,d & (6.0, 0.8)                & 20\%& 16    \\
 \end{tabular}}
 \end{table}
 
-We run $T = 500$ trading periods, $n = 80$ agents, 30~seeds for primary
-statistics, sweeping $\kappa_h$ from 0 to 6 in steps of 0.25 (25 values);
-key results are reported at $\kappa_h \in \{0,\,0.5,\,1,\,2,\,3,\,6\}$.
+We run $T = 500$ trading periods after a 500-period burn-in from which no
+statistics are collected, with $n = 80$ agents.
+Because burn-in plus sample give 1000 periods of price history, lookbacks longer
+than the available history (Pension $\tau > 1000$) are truncated to it.
+The main sweep runs $\kappa_h$ from 0 to 6 in steps of 0.25 (25 values) with
+seeds 0--29; headline statistics compare $\kappa_h = 0$ and $\kappa_h = 6$,
+paired by seed.
+Figures~\ref{fig:vol_tmfi}--\ref{fig:TLsweep} use the subset
+$\kappa_h \in \{0,\,0.5,\,1,\,1.5,\,2,\,3,\,4,\,5,\,6\}$ with the same seeds.
 Global parameters: $\lambda = 0.008$, $\bar{\alpha} = 0.30$,
 $\bar{\beta} = 0.20$, $\sigma_0 = 1.0$, $\sigma_{\mathrm{obs}} = 0.008$,
 $\gamma = 0.20$, $\eta = 0.06$ (adaptation rate).
@@ -521,11 +536,11 @@ Homophily therefore \emph{nearly eliminates} temporal fragmentation while
 only modestly suppressing aggregate volatility: the ecosystem becomes
 temporally homogenised at high $\kappa_h$.
 
-Robustness checks at $n \in \{160,\,320\}$ confirm the direction of
+Robustness checks at $n \in \{160,\,320\}$ (10 seeds each, Welch $t$-test) confirm the direction of
 volatility suppression ($1.30\times$ and $1.34\times$, both $p < 0.01$),
 with Fiedler values $\lambda_2 = 0.629$ and $0.617$ at $\kappa_h = 0$
 respectively, slightly relaxing the stability constraint at scale.
-Mean TDI rises modestly with $n$ ($2.43,\,2.44,\,2.46$ for
+Mean TDI rises modestly with $n$ ($2.44,\,2.46,\,2.48$ for
 $n = 80,\,160,\,320$), consistent with greater log-$\tau$ diversity in
 larger draws from the calibrated distributions; qualitative conclusions
 are robust.
@@ -546,37 +561,37 @@ concentration, which remains a verbal hypothesis.
 
 \subsection{$\tau$-Adaptation produces echo chambers}
 
-$\tau$-adaptation compresses horizon diversity under all homophily levels
-tested: $\Delta\mathrm{TDI} = -0.740$ ($\pm\,0.052$, 30 seeds) at
-$\kappa_h = 0.5$, $-0.295$ ($\pm\,0.061$) at $\kappa_h = 3.0$, and
-$-0.306$ ($\pm\,0.063$) at $\kappa_h = 6.0$ over ten adaptation cycles
-(Fig.~\ref{fig:deltaTDI}).
-Compression is strongest at the lowest homophily tested ($\kappa_h = 0.5$),
-where the near-random network maintains abundant cross-$\tau$ connections,
-maximising the adaptation pull $\bar{\tau}_{\mathcal{N}(i)} - \tau_i$.
-Under higher homophily ($\kappa_h \in \{3,\,6\}$), agents reside in tight
-$\tau$-cliques whose members share nearly identical chronotypes, so
-the adaptation pull attenuates and the TDI decline is more modest.
+$\tau$-adaptation compresses horizon diversity at every homophily level tested
+($\kappa_h \in \{0,\,0.5,\,1,\,1.5,\,2,\,3,\,4,\,5,\,6\}$, 30 seeds, negative in every seed):
+$\Delta\mathrm{TDI} = -0.740$ ($\pm\,0.052$) at $\kappa_h = 0.5$, $-0.295$ ($\pm\,0.061$)
+at $\kappa_h = 3.0$, and $-0.306$ ($\pm\,0.063$) at $\kappa_h = 6.0$ over ten adaptation
+cycles (Fig.~\ref{fig:deltaTDI}; $\pm$ is the cross-seed standard deviation).
+Compression is strongest without homophily ($\kappa_h = 0$: $-1.074 \pm 0.053$), where the
+random network maintains abundant cross-$\tau$ connections, maximising the adaptation pull
+$\bar{\tau}_{\mathcal{N}(i)} - \tau_i$; it weakens steeply up to $\kappa_h \approx 2$
+($-0.246 \pm 0.060$) and is roughly flat beyond ($-0.295$ to $-0.314$ for $\kappa_h \in [3, 6]$),
+once agents reside in tight $\tau$-cliques whose members share nearly identical chronotypes.
 
-This monotone attenuation is consistent with \citet{golub2012}'s finding
+This attenuation at low-to-moderate homophily is consistent with \citet{golub2012}'s finding
 that greater homophily reduces cross-type contact and thereby slows
 convergence dynamics; in CME the same mechanism means that strong
 $\tau$-cliques \emph{slow} echo-chamber formation relative to weaker
 homophily, where cross-$\tau$ connections still drive rapid adaptation.
-Unlike Golub and Jackson's Bayesian mechanism, CME adaptation is
-preference-based: agents adopt their counterparties' observation frequency,
-not their beliefs.
+Unlike in Golub and Jackson's setting, what converges in CME is
+agents' observation frequency, not their beliefs.
 The key implication is that the long-run destabilising channel is not
 confined to high homophily: even weak temporal clustering is sufficient
 to drive substantial horizon compression.
 
-Temporal Liquidity peaks at moderate $\kappa_h$ (measured from simulation;
-Fig.~\ref{fig:TLsweep}), marking a connectivity optimum where cross-$\tau$
-price discovery is maximised before $\tau$-cliques fragment the network.
-This moderate-$\kappa_h$ zone also sustains meaningful adaptation pressure
-($\Delta\mathrm{TDI} = -0.295$ at $\kappa_h = 3.0$), illustrating the
-stability--fragmentation trade-off: the zone of highest short-run liquidity
-is also one in which horizon diversity erodes substantially over time.
+In Fig.~\ref{fig:TLsweep}, Temporal Liquidity shows no statistically reliable
+dependence on $\kappa_h$: a Kruskal--Wallis test on $\log\mathrm{TL}$ across the nine plotted
+values of $\kappa_h$ (30 seeds each) gives $H = 8.86$, $p = 0.35$ ($p = 0.90$ across all 25
+values), and a quadratic in $\kappa_h$ with seed effects finds no inverted U ($p = 0.73$).
+Median TL stays between $1.6\times10^4$ and $2.4\times10^4$; the mean is dominated by
+single-seed outliers and its argmax moves with the seed set.
+The simulation therefore identifies no liquidity-maximising level of homophily, while
+adaptation pressure remains substantial at every level
+(at $\kappa_h = 3.0$, $\Delta\mathrm{TDI} = -0.295$).
 
 \begin{figure}[htbp]
   \centering
@@ -592,21 +607,21 @@ is also one in which horizon diversity erodes substantially over time.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\linewidth]{fig6a}
-  \caption{$\Delta$TDI over ten adaptation cycles at
-  $\kappa_h \in \{0.5,\,3,\,6\}$:
-  $-0.740$, $-0.295$, $-0.306$ respectively (30-seed mean $\pm$ std).
-  All homophily levels produce horizon compression; compression is
-  strongest at $\kappa_h = 0.5$ where cross-$\tau$ contact is most abundant.}
+  \caption{$\Delta$TDI over ten adaptation cycles for
+  $\kappa_h \in \{0,\,0.5,\,1,\,1.5,\,2,\,3,\,4,\,5,\,6\}$ (30-seed mean $\pm$ std; bar
+  labels give the means), e.g.\ $-0.740$, $-0.295$, $-0.306$ at $\kappa_h = 0.5$, 3, 6.
+  All homophily levels produce horizon compression; it is strongest at $\kappa_h = 0$
+  ($-1.074$), weakens up to $\kappa_h \approx 2$ and is roughly flat beyond.}
   \label{fig:deltaTDI}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\linewidth]{fig6b}
-  \caption{Temporal Liquidity (TL) sweep (30-seed mean $\pm$ std).
-  TL peaks at moderate $\kappa_h$ (measured from simulation), marking a
-  connectivity optimum where cross-$\tau$ price discovery is maximised
-  before $\tau$-cliques fragment the network.}
+  \caption{Temporal Liquidity (TL) vs.\ $\kappa_h$: median and interquartile range
+  across 30 seeds (log scale). TL shows no significant dependence on $\kappa_h$
+  (Kruskal--Wallis on $\log\mathrm{TL}$, $H = 8.86$, $p = 0.35$); no
+  liquidity-maximising $\kappa_h$ is identified.}
   \label{fig:TLsweep}
 \end{figure}
 
@@ -614,45 +629,50 @@ is also one in which horizon diversity erodes substantially over time.
 \subsection{Asset-class chronotype composition modulates the CME mechanism}
 \label{sec:asset}
 
-To test whether the stability--fragmentation dynamics vary systematically
-with chronotype composition---as motivated in Section~\ref{sec:model}---we
-replicate the $\kappa_h$ sweep under three alternative agent mixes calibrated
+To test whether the stability--fragmentation dynamics vary with chronotype
+composition, we rerun the $\kappa_h$ sweep under three agent mixes calibrated
 to distinct asset classes: a \emph{bond market} dominated by long-horizon
 institutions (45\% mutual-fund, 40\% pension-fund chronotypes),
 an \emph{equity market} using the baseline calibration,
 and an \emph{FX/derivatives market} dominated by short-horizon agents
 (40\% HFT, 35\% hedge-fund chronotypes).
-Each configuration runs $n = 10$ seeds at each of 25 equally spaced
-$\kappa_h \in [0,6]$ values; all other parameters are held at their
-baseline values.
+Only the type counts change ($n = 80$ in every mix); the type-level $\tau$
+distributions and all other parameters are held at their baseline values.
+Each configuration runs the same 30 seeds as the baseline sweep at each of 25
+equally spaced $\kappa_h \in [0,6]$ values, so the equity mix reproduces the
+baseline results exactly.
 
-The results (Fig.~\ref{fig:assetclass}) sharply differentiate the three
-markets.
-In the bond market, increasing homophily significantly raises Temporal
-Liquidity ($\mathrm{TL}_{\kappa_h=6}/\mathrm{TL}_{\kappa_h=0} = 1.24$;
-paired $t = -2.16$, $p = 0.039$), consistent with the CME prediction
-that clustering like-horizon agents reduces cross-$\tau$ friction
-when the $\tau$ distribution is already skewed toward long horizons.
-Volatility also falls $1.17\times$ (marginal, $p = 0.082$).
-In the FX/derivatives market, by contrast, all three metrics are
-essentially flat across the full $\kappa_h$ range (all $p > 0.90$):
-when the market is already dominated by short-horizon agents, further
-clustering within an already-homogeneous group alters little.
-The equity baseline lies between the two extremes, with no metric
-reaching significance ($p > 0.37$), consistent with stabilising and
-destabilising forces partially cancelling under mixed composition.
+Homophily lowers volatility and fragmentation in all three mixes
+(Fig.~\ref{fig:assetclass}), and the volatility effect is largest in the
+short-horizon FX/derivatives mix, not the bond mix.
+From $\kappa_h = 0$ to $\kappa_h = 6$, volatility falls $1.43\times$ in the FX
+mix (paired $t = 7.95$, $p < 10^{-8}$), $1.31\times$ in the equity mix
+($t = 5.57$) and $1.20\times$ in the bond mix ($t = 2.43$, $p = 0.022$);
+TMFI falls $61\times$, $14.2\times$ and $17.6\times$ respectively
+(all $p < 10^{-34}$).
+Only the bond--FX volatility contrast is significant (Welch $t = -2.36$,
+$p = 0.022$ on per-seed log ratios); neither mix differs significantly from
+equity ($p = 0.18$ and $p = 0.26$).
+Part of the FX TMFI collapse is mechanical: in 9 of 30 FX runs the
+$\kappa_h = 6$ network is disconnected ($\lambda_2 = 0$, so $c(\lambda_2) = 0$
+and TMFI is zero by construction); excluding them, the FX TMFI ratio is $42\times$.
+Temporal Liquidity shows no significant $\kappa_h$ effect in any mix
+(paired $p = 0.32$, $1.00$ and $0.45$ for bond, equity and FX).
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{asset_class_comparison}
-  \caption{Asset-class heterogeneity sweep.
-  Each panel shows return volatility (left), TMFI (centre), and Temporal
-  Liquidity (right) as a function of $\kappa_h$ for three chronotype
-  compositions: bond market (blue, long-horizon dominated), equity baseline
-  (gold), and FX/derivatives (orange, short-horizon dominated).
-  Bands show $\pm 1$ standard deviation across seeds.
-  The CME mechanism is strongest in the bond market (TL, $p = 0.039$) and
-  nearly inert in the FX market (all $p > 0.90$).}
+  \caption{Asset-class heterogeneity sweep (30 seeds per $\kappa_h$).
+  Return volatility (left; mean $\pm 1$ standard deviation), TMFI (centre;
+  median and interquartile range, log scale) and Temporal Liquidity (right;
+  median and interquartile range, log scale) against $\kappa_h$ for three
+  chronotype compositions: bond market (blue, long-horizon dominated), equity
+  baseline (gold) and FX/derivatives (red, short-horizon dominated).
+  Homophily lowers volatility and TMFI in every mix, most strongly in the FX
+  mix (volatility $1.43\times$, TMFI $61\times$ from $\kappa_h = 0$ to $6$);
+  TL shows no significant effect in any mix (all $p > 0.3$). FX runs whose
+  network is disconnected at high $\kappa_h$ have TMFI $\approx 0$ and fall
+  below the centre panel's axis.}
   \label{fig:assetclass}
 \end{figure}
 
@@ -660,9 +680,13 @@ destabilising forces partially cancelling under mixed composition.
 \section{Empirical Validation}
 \label{sec:empirical}
 
-We test the CME prediction that high homophily compresses the $\tau$
-distribution (low TDI) and is associated with high volatility, using
-SEC Form~13F-HR quarterly institutional holdings data.
+We ask two questions of SEC Form~13F-HR quarterly institutional holdings
+data: whether temporal homophily is detectable in real portfolios, and whether
+compressed horizon diversity (low TDI) goes with high volatility, as the
+Fractal Market Hypothesis conjectures.
+The CME simulation motivates the second question but does not itself
+generate that sign: its friction channel makes compressed horizons
+\emph{lower} volatility (Section~\ref{sec:results}).
 Every institutional manager with over \$100~million in qualifying assets
 discloses long equity positions quarterly; these filings provide the
 most comprehensive available panel of institutional portfolio behaviour
@@ -681,10 +705,12 @@ simulation formula exactly.
 The quarterly VIX (CBOE) is the volatility proxy.
 13F market values are reported in thousands of dollars before January 2023 and in
 dollars afterwards, and some filers switched early or late; we identify each
-filing's unit from its implied prices against market prices and drop the 12
+filing's unit from its implied prices against market prices (for filings with
+too few priced securities, against the prices other filers report for the same
+securities, or failing that its median value per share) and drop the 12
 filer-quarters whose unit cannot be identified.
 
-The baseline association, using value-weight turnover (Fig.~\ref{fig:empirical}),
+The baseline association, using dollar-value turnover (Fig.~\ref{fig:empirical}),
 is reported first and then examined for price-drift contamination below:
 \[
   r(\mathrm{TDI},\,\mathrm{VIX}) = -0.608,
@@ -715,7 +741,7 @@ Both lag correlations are exploratory given the limited sample
   \includegraphics[width=\linewidth]{empirical_tdi_validation}
   \caption{Top: Empirical TDI (blue) vs.\ quarterly VIX (red dashed),
   2013~Q3--2024~Q3.  Shaded: COVID-19 crash (2020~Q1--Q2) and Fed rate-hike
-  cycle (2022~Q1--Q4).
+  cycle (2022~Q1--Q3).
   Bottom left: TDI--VIX scatter; Pearson $r = -0.608$, $p < 0.0001$.
   Bottom centre: cross-correlation $r(\mathrm{TDI}[t],\mathrm{VIX}[t+k])$
   for $k \in \{-4,\ldots,+4\}$ quarters (positive $k$: TDI leads).
@@ -723,12 +749,13 @@ Both lag correlations are exploratory given the limited sample
   \label{fig:empirical}
 \end{figure}
 
-\paragraph{Interpretation and structural analysis.}
-The empirical pattern maps directly onto the CME mechanism.
-The simulation predicts that high homophily pressure compresses the $\tau$
-distribution and reduces TDI; one possible reading of the baseline 13F
-association is that high-volatility environments generate an analogous
-exogenous compression, although the price-drift check below shows that much
+\paragraph{Interpretation and structural analysis}
+The empirical pattern is in the direction of the verbal Fractal Market
+Hypothesis, not of the model's simulated friction channel, in which compressed
+horizons lower volatility.
+In the simulation, homophily pressure compresses the $\tau$ distribution and
+reduces TDI; one possible reading of the baseline 13F association is that
+high-volatility environments generate an analogous exogenous compression, although the price-drift check below shows that much
 of the baseline association is measurement-driven.
 During crises, institutions that outperform tend to be those with
 short-horizon positions, and others rebalance toward similar horizons,
@@ -757,11 +784,12 @@ To address the causal direction more directly, we estimate a bivariate
 VAR(1) selected by AIC over the TDI--VIX system ($n = 44$ quarters).
 Neither direction is significant at the 5\% level.
 Lagged TDI adds marginal forecasting power for VIX ($F = 3.74$, $p = 0.060$
-at lag~1), in the direction of the CME model's prediction (TDI $\to$
-volatility), while lagged VIX adds none for TDI ($F = 0.00$, $p = 1.00$).
-With 44 quarters this is at most suggestive: the CME mechanism's direct
-prediction, that TDI independently forecasts future volatility, is not
-confirmed at conventional levels, and the data do not show volatility
+at lag~1), in the direction the Fractal Market Hypothesis suggests (low TDI
+before high volatility), while lagged VIX adds none for TDI ($F = 0.00$,
+$p = 1.00$).
+With 44 quarters this is at most suggestive: the conjecture that TDI
+independently forecasts future volatility is not confirmed at conventional
+levels, and the data do not show volatility
 driving horizon compression either.
 The contemporaneous correlation of VAR residuals ($r = -0.67$) confirms
 that TDI and VIX share substantial common-factor variation orthogonal to
@@ -776,10 +804,12 @@ return finds an imprecisely estimated TDI coefficient
 about half the bivariate estimate ($-18.07$, $p = 0.060$), which does not
 reach conventional significance, suggesting macro volatility drivers
 partially absorb TDI variation in this small sample ($n = 44$).
-A Wu--Hausman test finds no evidence that TDI is endogenous
-($p = 0.17$), so the OLS estimates are consistent.
+An instrumental-variable check using lagged EPU is uninformative: the
+instrument is weak (first-stage $F \approx 0.8$), so endogeneity can be neither
+confirmed nor ruled out, and the estimates above should be read as predictive
+associations, not causal effects.
 
-\paragraph{Is the TDI--VIX association about trading horizons? A price-drift check.}
+\paragraph{Is the TDI--VIX association about trading horizons? A price-drift check}
 The negative TDI--VIX association has two candidate explanations.
 The first is behavioural: when volatility is high, investors disagree more
 and trade more, and a model of heterogeneous beliefs implies that higher
@@ -787,22 +817,29 @@ trading volume accompanies larger differences of opinion
 \citep{harrisraviv1993}; faster trading mechanically shortens $\tau = 63/\theta_i$
 for many institutions at once.
 The second is an accounting artefact.
-Our baseline turnover $\theta_i$ is computed from changes in portfolio
-\emph{value weights}, and value weights move whenever prices move, even if an
+Our baseline turnover $\theta_i$ is computed from changes in the reported dollar
+values of positions, and these move whenever prices move, even if an
 institution trades nothing.
 Large price moves in volatile quarters therefore raise measured turnover and
 shorten $\tau$ without any trading.
 To separate the two, we recompute turnover from changes in \emph{share counts}
 only, valuing every position at one common price per security, so that price
-changes cannot create turnover (stock splits are rebased).
-Using the same filers and the same TDI formula, the quarterly correlation with VIX
-(2013~Q3--2024~Q3, $n = 45$) is $r = -0.58$ for value-weight turnover but
-$r = +0.11$ (moving-block bootstrap with block length 4, 95\% interval $[-0.20,\,+0.38]$)
-for share-based turnover, and $r = +0.07$ after rebasing splits; the difference between the
-two correlations is significant (bootstrap 95\% interval $[-1.00,\,-0.34]$).
+changes cannot create turnover.
+For comparison we compute, on the same filers, a turnover from changes in
+portfolio value weights, which like the baseline moves with prices.
+This check uses every filer-quarter for which both measures are available
+from the parsed filings, so its filer set and TDI series differ from the
+baseline's.
+With the same TDI formula, the quarterly correlation with VIX
+(2013~Q3--2024~Q3, $n = 45$) is $r = -0.59$ for value-weight turnover, close
+to the baseline's $-0.61$, but $r = +0.06$ (moving-block bootstrap with block
+length 4, 95\% interval $[-0.31,\,+0.36]$) for share-based turnover, and
+$r = +0.03$ when stock splits confirmed by the filer's own price change are
+also rebased; the difference between the two correlations is significant
+(bootstrap 95\% interval $[-1.00,\,-0.30]$).
 The contemporaneous TDI--VIX association reported above is therefore
-largely attributable to price drift in value-weight turnover rather than to
-changes in how often institutions trade. Figure~\ref{fig:drift} shows the two series and their relationship with VIX.
+largely attributable to price drift in turnover measures built from position
+values rather than to changes in how often institutions trade. Figure~\ref{fig:drift} shows the two series and their relationship with VIX.
 We regard this as an important limitation of the baseline TDI; a TDI built
 from share-based turnover is the appropriate measure for future work, and the
 Granger results above should be treated as suggestive until they are
@@ -815,13 +852,13 @@ re-estimated on that series.
   \caption{Price-drift check, 2013~Q3--2024~Q3 ($n = 45$ quarters).
   (a)~Standardised TDI built from value-weight turnover (blue) and from
   share-based turnover (green), with the quarterly mean VIX (red dashed).
-  (b)~The value-weight TDI is negatively related to VIX ($r = -0.58$).
+  (b)~The value-weight TDI is negatively related to VIX ($r = -0.59$).
   (c)~The share-based TDI, in which price changes cannot create turnover,
-  is not ($r = +0.11$).}
+  is not ($r = +0.06$; splits not rebased).}
   \label{fig:drift}
 \end{figure}
 
-\paragraph{A stock-level test of horizon clustering.}
+\paragraph{A stock-level test of horizon clustering}
 The aggregate time series has only 45 observations, so we test the mechanism
 where it operates, at the level of individual stocks.
 For each stock and quarter, we take the 13F institutions holding it
@@ -832,43 +869,53 @@ Low dispersion means the stock is held by like-horizon investors.
 Before looking at outcomes we fixed the prediction from the Fractal Market
 Hypothesis: lower dispersion should predict higher next-quarter realized
 volatility.
-The sample is 63{,}236 stock-quarters covering 1{,}699 stocks over 48 quarters
-(prices from Yahoo Finance for tickers mapped through OpenFIGI; delisted
+The sample is 75{,}178 stock-quarters covering 1{,}703 stocks over 48 quarters
+(2013~Q3--2025~Q4; 2024~Q4 is missing from the holdings data, so 2024~Q4 and
+2025~Q1 have no horizon estimates;
+prices from Yahoo Finance for tickers mapped through OpenFIGI; delisted
 stocks are missing, so the sample is survivors only).
 Controls are the ownership-weighted mean holder horizon, the number of
 holders, holder concentration, the value held by the panel, and the stock's
 current-quarter volatility.
 All variables are standardised, so slopes are in standard-deviation units.
-The slope on dispersion is negative, as the hypothesis predicts, but small: $-0.017$
-(Fama--MacBeth Newey--West $t = -3.3$) and $-0.006$ in a pooled regression with
-quarter fixed effects and stock-clustered errors ($t = -2.1$).
-A placebo that shuffles $\tau$ across institutions is not a clean null here: with
-the seed of the original run it gives a Fama--MacBeth $t = -3.2$, and over 500
-seeds the placebo $t$ has mean $-0.5$ and standard deviation $1.1$, with 10.8\% of
-draws beyond $\pm 1.96$.
-We therefore judge the Fama--MacBeth estimate against this placebo distribution,
-not against zero; its $t = -3.3$ lies in the lowest 2.5\% of the placebo draws.
-The cross-sectional estimate mixes differences between stocks with changes
-within stocks, and stocks held by diverse institutions may simply be large
-and liquid.
-With stock and quarter fixed effects, which use only within-stock changes, the
-slope falls to $-0.006$ ($t = -1.9$, $p = 0.053$).
-It is not significant at the 5\% level and economically small: a one-standard-deviation
-fall in dispersion raises next-quarter volatility by about 0.6 percent of a
-standard deviation.
-With the value-weight horizons of the baseline TDI the within-stock slope is
-not significant either ($-0.003$, $p = 0.45$).
-Secondary outcomes are not robust: next-quarter minimum return has the
-predicted sign in Fama--MacBeth regressions but not with fixed effects, and
-skewness shows no relationship.
-The sign agrees with the verbal Fractal Market Hypothesis (concentrated
-horizons are fragile), but it is opposite to the sign of the model's own
-simulated friction channel, in which compressing horizons lowers volatility
-(Section~\ref{sec:results}).
-We therefore read the evidence as informative about the hypothesis rather than
-as confirming the simulated mechanism, and as small and not conclusive.
+The three estimators disagree.
+In \citet{famamacbeth1973} cross-sectional regressions the slope on dispersion is
+$+0.004$ (Newey--West $t = +0.7$), the opposite of the predicted sign; in a pooled
+regression with quarter fixed effects and stock-clustered errors it is $+0.006$
+($t = +1.6$); with stock and quarter fixed effects, which use only within-stock
+changes, it is $-0.011$ ($t = -3.0$, nominal $p = 0.003$).
+None of these $t$-statistics can be read against the normal distribution.
+A placebo that shuffles $\tau$ across institutions within each quarter and
+re-estimates all three regressions (500 seeds) gives Fama--MacBeth $t$-statistics
+centred on $-1.3$ (standard deviation $1.0$), and fixed-effects $t$-statistics
+centred near zero but with standard deviations of $2.3$ (pooled) and $2.1$
+(stock and quarter effects), so 36 to 40\% of shuffled draws exceed $\pm 1.96$:
+the stock-clustered standard errors understate the sampling variation about
+twofold.
+Against these placebo distributions the Fama--MacBeth $t$ lies at the 97.8th
+percentile (wrong side), the pooled $t$ at the 79th, and the within-stock
+$t = -3.0$ at the 8.6th percentile, so none is distinguishable from what
+randomly assigned horizons produce.
+Horizons from value-weight turnover give the same pattern (within-stock
+$-0.012$, $t = -3.0$; Fama--MacBeth $t = +0.5$).
+Secondary outcomes do not help: next-quarter minimum return has the opposite of
+the predicted sign (Fama--MacBeth $t = -1.5$, pooled $t = -2.4$), and skewness
+is weakly positive ($t = 1.9$ and $2.0$) without a placebo benchmark.
+This result is also fragile to the sample: an earlier version of these
+regressions, which missed 422 filer-quarters of 13F filings listed only in the
+older pages of EDGAR's filing history, gave a Fama--MacBeth $t$ of $-2.7$ in
+the lowest 2.5\% of its placebo.
+The model makes no prediction for holder-horizon dispersion itself: in the
+concentration runs the standard deviation of $\log\tau$ barely moves
+($1.81$ to $1.77$ at $\kappa_h = 0.5$) and is uncorrelated with simulated
+volatility ($r = +0.04$, $p = 0.68$ at $\kappa_h = 0.5$; $r = +0.00$,
+$p = 0.99$ at $\kappa_h = 2$), so the comparison with the model rests on TDI,
+a different statistic.
+We therefore read the stock-level evidence as uninformative: it neither
+supports the Fractal Market Hypothesis prediction nor tests the simulated
+mechanism.
 
-\paragraph{Limitations of the empirical analysis.}
+\paragraph{Limitations of the empirical analysis}
 Turnover is a noisy proxy for $\tau$: derivatives positions are not
 captured, quarterly reporting misses intra-quarter adjustments, and the
 inverse-proportionality mapping $\tau_i = 63/\theta_i$ imposes a
@@ -887,12 +934,11 @@ Our empirical validation should accordingly be read as a test of whether
 \emph{long-horizon} diversity matters for volatility, not as a test of
 the full chronotype spectrum.
 Taken together, the 13F evidence supports one ingredient of the framework
-(temporal homophily exists) and has the sign the Fractal Market Hypothesis
-suggests at the stock level, though small and opposite to the model's simulated
-friction channel; it does not provide out-of-sample support for the aggregate
-horizon-compression channel.
+(temporal homophily exists); it shows no reliable stock-level relationship
+between holder-horizon dispersion and volatility, and it does not provide
+out-of-sample support for the aggregate horizon-compression channel.
 
-\paragraph{Empirical kappa proxy: co-holding patterns confirm temporal homophily.}
+\paragraph{Empirical kappa proxy: co-holding patterns confirm temporal homophily}
 A central question raised by the model is whether temporal homophily
 ($\kappa_h$) is empirically identifiable, rather than remaining an abstract
 free parameter.
@@ -909,37 +955,41 @@ A positive $\hat{\kappa}_h$ means like-tau institutions systematically
 hold more similar portfolios than mixed-tau pairs---the empirical
 signature of temporal echo-chamber formation.
 
-Across all 50 usable quarters (2013~Q3--2026~Q1; the $\hat{\kappa}_h$
-series extends to 2026 because it requires only contemporaneous
-holdings, while the TDI--VIX regression ends at 2024~Q3, the last
-quarter with both stable filer coverage and VIX data at the time of
-the 13F pipeline run), $\hat{\kappa}_h$ is
-\emph{positive and significant in almost every quarter}
-(mean $\hat{\kappa}_h = +0.158$, s.d.\ $= 0.043$ across 50 quarters).
-The quarterly series is mildly autocorrelated (lag-1 autocorrelation
-$0.35$; Ljung--Box $p = 0.012$ at one lag, $p = 0.10$ at eight lags), so we
+Here $\tau_i$ comes from share-based turnover on the identified units (splits
+rebased when the filer's own price change confirms them), clamped to
+$[5,\,2000]$ trading days, with turnover measured against the previous calendar
+quarter.
+Across all 49 usable quarters (2013~Q3--2026~Q1; 2024~Q4 is missing from the
+holdings panel, so 2025~Q1 has no quarter-on-quarter turnover and is excluded;
+the $\hat{\kappa}_h$ series runs past the TDI--VIX window, which ends at
+2024~Q3 as fixed when that pipeline was written), $\hat{\kappa}_h$ is
+\emph{positive in every quarter and significant in most}
+(mean $\hat{\kappa}_h = +0.091$, s.d.\ $= 0.035$, about 99 institutions per
+quarter).
+With value-weight turnover, which also moves with prices, the mean is $+0.144$.
+The quarterly series is only weakly autocorrelated (lag-1 autocorrelation
+$0.15$; Ljung--Box $p = 0.27$ at one lag, $p = 0.87$ at eight lags), but we
 report inference that allows for it.
-The naive one-sample $t$ is $25.7$; Newey--West standard errors give
-$t = 19.0$ at the 3 lags chosen by the Newey--West (1994) and Schwert rules,
-$t = 18.2$ at the 4 lags chosen by an Andrews AR(1) plug-in, and $t = 16.3$
-even at a deliberately long 8 lags (all $p < 10^{-59}$).
+The naive one-sample $t$ is $18.2$; \citet{newey1987} standard errors give
+$t = 16.6$ at the 3 lags chosen by the \citet{newey1994} and \citet{schwert1989}
+rules, $t = 16.9$ at the 2 lags chosen by an \citet{andrews1991} AR(1) plug-in,
+and $t = 15.8$ even at a deliberately long 8 lags (all $p < 10^{-55}$).
 A moving-block bootstrap (block length 4) gives a 95\% interval for the mean
-of $[0.145,\,0.175]$.
+of $[0.084,\,0.103]$.
 Because institution pairs within a quarter share members, the pairwise
 Pearson $p$-values overstate significance; we therefore test each quarter by
 permuting $\tau$ across institutions (500 permutations), which gives
-$p < 0.05$ in 48 of 50 quarters (the exceptions are 2013~Q3 and 2013~Q4)
-and $p < 0.01$ in 47 of 50 (the third exception is 2016~Q4).
+$p < 0.05$ in 42 of 49 quarters (the exceptions are 2013~Q3, 2013~Q4,
+2014~Q1, 2016~Q4, 2020~Q1, 2020~Q2 and 2021~Q2) and $p < 0.01$ in 30 of 49.
 Temporal homophily is therefore empirically detectable: real institutions
-with similar investment horizons co-hold at rates substantially above
-chance, consistent with the CME network formation assumption.
-The cross-quarter correlation with VIX is in the predicted direction
-($r(\hat{\kappa}_h,\,\mathrm{VIX}) = +0.141$, $p = 0.33$, $n = 50$)---quarters
-with higher measured homophily have higher volatility---but does not reach
-conventional significance with the available sample, motivating the
-structural identification approach discussed in Section~\ref{sec:empirical}.
+with similar investment horizons co-hold at rates above chance, consistent
+with the CME network formation assumption.
+The cross-quarter correlation with VIX is close to zero
+($r(\hat{\kappa}_h,\,\mathrm{VIX}) = -0.08$, $p = 0.57$, $n = 49$): the data
+show no sign that quarters with higher measured homophily have higher
+volatility.
 
-\paragraph{Empirical Temporal Liquidity.}
+\paragraph{Empirical Temporal Liquidity}
 We construct a quarterly Temporal Liquidity proxy using SPY returns:
 $\widehat{\mathrm{TL}}_t = 1/(\hat{\sigma}_{r,t}\,|\widehat{\mathrm{ACF}}_{1,t}|)$,
 where $\hat{\sigma}_{r,t}$ is a 4-quarter rolling return standard deviation
@@ -955,49 +1005,18 @@ Return volatility sits in the denominator of TL: $\log\widehat{\mathrm{TL}}$ and
 $-\log\hat{\sigma}_r$ correlate at $0.90$, and $\hat{\sigma}_r$ itself
 correlates with VIX at $0.76$ because VIX tracks realised volatility.
 The autocorrelation term, which carries the cross-$\tau$ synchronisation
-mechanism, is unrelated to VIX ($r = +0.04$, $p = 0.81$).
+mechanism, is unrelated to VIX ($r = +0.14$, $p = 0.37$ for
+$|\widehat{\mathrm{ACF}}_1|$ as it enters TL; $r = +0.04$, $p = 0.81$ for the
+signed autocorrelation).
 The negative TL--VIX correlation is therefore not independent support for that
 mechanism.
 The correlation with the institutional TDI series is
 $r(\widehat{\mathrm{TL}},\,\mathrm{TDI}) = 0.081$ ($p = 0.60$), not
 significant, suggesting that TL and TDI capture partially distinct aspects
-of the CME mechanism---TL reflects intraday-to-quarterly serial dependence
-while TDI captures cross-institutional horizon dispersion.
+of the CME mechanism: TL reflects serial dependence in quarterly index
+returns, while TDI captures cross-institutional horizon dispersion.
 
-\paragraph{Bond market TDI via SEC N-PORT filings.}
-To extend the empirical test to bond markets, we construct a quarterly
-bond-market TDI proxy using SEC Form N-PORT filings for three major
-fixed-income fund families (PIMCO, Vanguard Fixed Income, BlackRock Bond;
-CIKs 810893, 106444, 276463).
-For each quarterly filing date we fetch the N-PORT XML for all available
-series within each family (8--18 fund series per quarter across 12 quarters,
-2024--2026) and compute each fund's weighted average maturity
-$\overline{M} = \sum_i w_i\,M_i$, where $w_i = \text{pctVal}_i$ and $M_i$
-is the time to maturity in years for holding $i$.
-We set $\tau^{\text{bond}} = \overline{M} \times 252$ trading days and compute
-the Shannon entropy of the $\log\tau$ distribution across 16 bins,
-matching the main-paper TDI formula.
-The resulting series does not significantly predict the ICE BofA MOVE index
-(\textasciicircum{}MOVE), the bond-market analogue of the VIX, a published
-measure of expected Treasury volatility computed from one-month Treasury
-option prices, which we average by quarter:
-\[
-  r(\mathrm{TDI}_{\text{bond}},\;\widehat{\text{MOVE}}) = -0.213,
-  \quad p = 0.51, \quad n = 12.
-\]
-This null finding is consistent with the structural nature of the N-PORT
-WAM proxy: fund maturity profiles reflect portfolio mandate constraints
-(short/intermediate/long) that change slowly, whereas the CME mechanism
-requires variation in \emph{active trading horizons}.
-The \textasciicircum{}MOVE index also reflects Federal Reserve policy
-expectations that are largely orthogonal to institutional composition
-during the 2024--2026 rate-normalisation period.
-Access to administrative trade-frequency data---such as NAIC Schedule~D
-insurance bond filings, which capture actual portfolio turnover---would
-enable a sharper test of whether bond-market tau diversity predicts
-\textasciicircum{}MOVE net of monetary policy confounds.
-
-\paragraph{Bond funds by credit quality.}
+\paragraph{Bond funds by credit quality}
 Information environments differ across bond markets: Treasury funds trade
 against a common public information set, whereas credit-sensitive funds face
 more dispersed information.
@@ -1005,14 +1024,17 @@ We therefore compare seven Vanguard funds from N-PORT filings (28 quarterly
 reports each, 27 usable quarter-to-quarter changes, 2019--2026): short,
 intermediate and long Treasury; short, intermediate and long
 investment-grade corporate; and high-yield corporate.
-For each fund we add a behavioural horizon to the maturity proxy: turnover from
+For each fund we compute a maturity proxy, $\tau^{\text{mat}} = 252\,\overline{M}$
+trading days from the fund's value-weighted average time to maturity
+$\overline{M}$ in years, and a behavioural horizon: turnover from
 changes in \emph{par holdings} valued at one common price per bond (so price
 moves cannot create turnover; bonds that matured are not counted as trades),
 $\tau^{\text{beh}} = 63/\theta$.
 Median $\tau^{\text{beh}}$ rises with credit risk: 218 days for Treasury funds,
 454 for investment-grade corporate, and 667 for high-yield, so the funds with
 the most dispersed information trade least often.
-Against the MOVE index, behavioural horizons \emph{lengthen} when bond
+Against the ICE BofA MOVE index of expected Treasury volatility (quarterly
+average), behavioural horizons \emph{lengthen} when bond
 volatility is high, with similar strength across the three types (within-fund
 correlation of $\log\tau^{\text{beh}}$ with MOVE: $+0.38$ Treasury, $+0.33$
 investment grade, $+0.36$ high yield), the opposite sign to the equity
@@ -1043,13 +1065,13 @@ $\kappa_h = 6.0$ over ten cycles), collapsing the horizon diversity that
 the FMH identifies as the foundation of market stability.
 The SEC~13F evidence is partial.
 Temporal homophily is clearly present in institutional portfolios
-($\hat{\kappa}_h = +0.158$, Newey--West $t \approx 19$ over 50 quarters), and
-stocks held by more clustered horizons show slightly higher subsequent
-volatility, as the Fractal Market Hypothesis suggests, although the
-within-stock effect is small, not significant at the 5\% level, and opposite in sign
-to the model's simulated friction channel.
+($\hat{\kappa}_h = +0.091$, Newey--West $t \approx 17$ over 49 quarters, with
+share-based horizons), but holder-horizon dispersion shows no reliable
+relationship with subsequent stock volatility once the estimates are judged
+against a placebo, so the stock-level data neither support the Fractal Market
+Hypothesis prediction nor test the model's simulated friction channel.
 The aggregate association between TDI and VIX ($r = -0.608$), by contrast, is
-largely an artefact of price drift in value-weight turnover and should not be
+largely an artefact of price drift in dollar-value turnover and should not be
 read as confirming the long-run channel, and the Granger tests do not identify
 a causal direction (lagged TDI predicts VIX only at $p = 0.06$).
 
@@ -1071,30 +1093,26 @@ The most productive extensions are:
 in return frequencies so the $\tau$ distribution emerges as equilibrium;
 (b) developing observable proxies for TMFI and TL that can be computed from
 transaction-level data;
-(c) testing whether the monotone attenuation of echo-chamber formation with
-increasing homophily holds in richer models with strategic agents, including
+(c) testing whether the attenuation of echo-chamber formation with increasing
+homophily, and its plateau beyond $\kappa_h \approx 2$, holds in richer models with strategic agents, including
 the \citet{kyle1985} and \citet{akerlof1970} information-asymmetry channel
 in which agents shade prices based on beliefs about counterparty information
 quality;
-(d) sharpening the bond-market empirical test initiated in
-Section~\ref{sec:empirical} using NAIC Schedule~D insurance bond holdings,
-which capture actual portfolio turnover---a behavioural tau proxy---rather
-than the structural weighted-average maturity available in SEC N-PORT filings;
-the N-PORT analysis (r = -0.213, p = 0.51, n = 12) motivates this extension;
+(d) sharpening the bond-market evidence of Section~\ref{sec:empirical}
+with NAIC Schedule~D insurance bond holdings, which record actual portfolio
+turnover for many more institutions than the seven N-PORT funds used here;
 (e) repeating the stock-level test with CRSP returns and market capitalisation,
 which would remove the survivorship limitation of our free-data sample, and
 rebuilding the aggregate TDI from share-based turnover throughout.
-On the policy side, the Goldilocks finding---Temporal Liquidity peaks at
-moderate homophily while echo-chamber formation remains substantial
-($\Delta\mathrm{TDI} = -0.295$ at $\kappa_h = 3.0$)---implies
-that the optimal connectivity zone for short-run liquidity is simultaneously
-a zone of meaningful long-run fragility.
-Market designs that preserve diverse-horizon participation therefore face a
-genuine trade-off: preserving low-$\kappa_h$ diversity maximises long-run
-stability (FMH channel) at the cost of higher short-run volatility.
-Whether regulatory instruments such as cross-horizon market-maker
-obligations or $\tau$-diversity disclosure requirements can shift
-$\kappa_h$ toward this optimal zone is a question for future empirical work.
+On the policy side, the model identifies no liquidity-maximising level of
+homophily: Temporal Liquidity does not vary significantly with $\kappa_h$.
+What it does show is a tension between the two channels: higher $\kappa_h$
+lowers short-run volatility and fragmentation, while horizon compression under
+adaptation occurs at every $\kappa_h$ and is fastest when cross-horizon contact
+is most abundant ($\kappa_h = 0$).
+Whether regulatory instruments such as cross-horizon market-maker obligations or
+$\tau$-diversity disclosure requirements can preserve horizon diversity without
+giving up the short-run stabilisation is a question for future empirical work.
 
 %% ============================================================
 \section*{Acknowledgements}
@@ -1126,12 +1144,15 @@ reported in this paper.
 %% ============================================================
 \section*{Data availability}
 
-Simulation code (Python 3.11+), parameter files, and generated figures
-are available at \url{https://doi.org/10.5281/zenodo.21408851}.
-SEC Form~13F data were retrieved from EDGAR (Electronic Data Gathering, Analysis, and Retrieval), the SEC's full-text search system;
-the processed quarterly TDI series and the code for the share-based turnover,
-Newey--West and permutation tests, bond-fund and stock-level analyses are
-included in the replication package.
+The simulation code is archived at \url{https://doi.org/10.5281/zenodo.21408851}.
+The full replication code (simulation, figures, the 13F horizon and TDI
+pipeline, the share-based turnover check, the Newey--West and permutation
+tests, and the bond-fund and stock-level analyses), the 13F unit labels and
+the processed quarterly series are in the public repository
+\url{https://github.com/codersanjay3/cme-validation}; \texttt{REPRODUCE.md}
+lists the script behind each reported number.
+SEC Form~13F and N-PORT filings were retrieved from EDGAR (Electronic Data
+Gathering, Analysis, and Retrieval), the SEC's public filing database.
 Stock prices were retrieved from Yahoo Finance, with CUSIP-to-ticker mapping
 from OpenFIGI.
 
@@ -1147,17 +1168,27 @@ take full responsibility for the content of this publication.
 %% ============================================================
 \bibliographystyle{elsarticle-harv}
 
-\begin{thebibliography}{25}
+\begin{thebibliography}{30}
+
+\bibitem[Acemoglu et al.(2015)]{acemoglu2015}
+Acemoglu, D., Ozdaglar, A., Tahbaz-Salehi, A., 2015.
+Systemic risk and stability in financial networks.
+\textit{American Economic Review} 105 (2), 564--608.
+
+\bibitem[Akerlof(1970)]{akerlof1970}
+Akerlof, G.A., 1970.
+The market for ``lemons'': Quality uncertainty and the market mechanism.
+\textit{Quarterly Journal of Economics} 84 (3), 488--500.
 
 \bibitem[Amihud and Mendelson(1986)]{amihud1986}
 Amihud, Y., Mendelson, H., 1986.
 Asset pricing and the bid-ask spread.
 \textit{Journal of Financial Economics} 17 (2), 223--249.
 
-\bibitem[Acemoglu et al.(2015)]{acemoglu2015}
-Acemoglu, D., Ozdaglar, A., Tahbaz-Salehi, A., 2015.
-Systemic risk and stability in financial networks.
-\textit{American Economic Review} 105 (2), 564--608.
+\bibitem[Andrews(1991)]{andrews1991}
+Andrews, D.W.K., 1991.
+Heteroskedasticity and autocorrelation consistent covariance matrix estimation.
+\textit{Econometrica} 59 (3), 817--858.
 
 \bibitem[Arthur et al.(1997)]{arthur1997}
 Arthur, W.B., Holland, J.H., LeBaron, B., Palmer, R., Tayler, P., 1997.
@@ -1166,22 +1197,31 @@ In: Arthur, W.B., Durlauf, S.N., Lane, D.A. (Eds.),
 \textit{The Economy as an Evolving Complex System~II}.
 Addison-Wesley, pp.\ 15--44.
 
+\bibitem[Baker et al.(2016)]{baker2016}
+Baker, S.R., Bloom, N., Davis, S.J., 2016.
+Measuring economic policy uncertainty.
+\textit{Quarterly Journal of Economics} 131 (4), 1593--1636.
+
 \bibitem[Bikhchandani et al.(1992)]{bikhchandani1992}
 Bikhchandani, S., Hirshleifer, D., Welch, I., 1992.
 A theory of fads, fashion, custom, and cultural change as informational
 cascades.
 \textit{Journal of Political Economy} 100 (5), 992--1026.
 
-\bibitem[Del~Guercio and Tkac(2002)]{delguercio2002}
-Del~Guercio, D., Tkac, P.A., 2002.
-The determinants of the flow of funds of managed portfolios:
-Mutual funds versus pension funds.
-\textit{Journal of Financial and Quantitative Analysis} 37 (4), 523--557.
+\bibitem[Bushee(1998)]{bushee1998}
+Bushee, B.J., 1998.
+The influence of institutional investors on myopic R\&D investment behavior.
+\textit{The Accounting Review} 73 (3), 305--333.
 
 \bibitem[Caplin and Dean(2015)]{caplin2015}
 Caplin, A., Dean, M., 2015.
 Revealed preference, rational inattention, and costly information acquisition.
 \textit{American Economic Review} 105 (7), 2183--2203.
+
+\bibitem[Cella et al.(2013)]{cella2013}
+Cella, C., Ellul, A., Giannetti, M., 2013.
+Investors' horizons and the amplification of market shocks.
+\textit{Review of Financial Studies} 26 (7), 1607--1648.
 
 \bibitem[Cont(2001)]{cont2001}
 Cont, R., 2001.
@@ -1193,10 +1233,26 @@ Corsi, F., 2009.
 A simple approximate long-memory model of realized volatility.
 \textit{Journal of Financial Econometrics} 7 (2), 174--196.
 
+\bibitem[Del~Guercio and Tkac(2002)]{delguercio2002}
+Del~Guercio, D., Tkac, P.A., 2002.
+The determinants of the flow of funds of managed portfolios:
+Mutual funds versus pension funds.
+\textit{Journal of Financial and Quantitative Analysis} 37 (4), 523--557.
+
 \bibitem[Devenow and Welch(1996)]{devenow1996}
 Devenow, A., Welch, I., 1996.
 Rational herding in financial economics.
 \textit{European Economic Review} 40 (3--5), 603--615.
+
+\bibitem[Fama and MacBeth(1973)]{famamacbeth1973}
+Fama, E.F., MacBeth, J.D., 1973.
+Risk, return, and equilibrium: Empirical tests.
+\textit{Journal of Political Economy} 81 (3), 607--636.
+
+\bibitem[Farmer and Foley(2009)]{farmerfoley2009}
+Farmer, J.D., Foley, D., 2009.
+The economy needs agent-based modelling.
+\textit{Nature} 460 (7256), 685--686.
 
 \bibitem[French and Roll(1986)]{frenchroll1986}
 French, K.R., Roll, R., 1986.
@@ -1204,68 +1260,20 @@ Stock return variances: The arrival of information and the reaction
 of traders.
 \textit{Journal of Financial Economics} 17 (1), 5--26.
 
-\bibitem[Farmer and Foley(2009)]{farmerfoley2009}
-Farmer, J.D., Foley, D., 2009.
-The economy needs agent-based modelling.
-\textit{Nature} 460 (7256), 685--686.
+\bibitem[Gaspar et al.(2005)]{gaspar2005}
+Gaspar, J.-M., Massa, M., Matos, P., 2005.
+Shareholder investment horizons and the market for corporate control.
+\textit{Journal of Financial Economics} 76 (1), 135--165.
 
 \bibitem[Golub and Jackson(2012)]{golub2012}
 Golub, B., Jackson, M.O., 2012.
 How homophily affects the speed of learning and best-response dynamics.
 \textit{Quarterly Journal of Economics} 127 (3), 1287--1338.
 
-\bibitem[LeBaron(2001)]{lebaron2001}
-LeBaron, B., 2001.
-A builder's guide to agent-based financial markets.
-\textit{Quantitative Finance} 1 (2), 254--261.
-
-\bibitem[M{\"u}ller et al.(1993)]{muller1993}
-M{\"u}ller, U.A., Dacorogna, M.M., Dav{\'e}, R.D., Olsen, R.B.,
-Pictet, O.V., von Weizs{\"a}cker, J.E., 1993.
-Fractals and intrinsic time---a challenge to investment managers.
-Working Paper, Olsen \& Associates, Zurich.
-Available at: \url{https://ssrn.com/abstract=5302}.
-
-\bibitem[Peters(1994)]{peters1994}
-Peters, E.E., 1994.
-\textit{Fractal Market Analysis: Applying Chaos Theory to Investment and
-Economics}.
-Wiley Finance Editions, New York.
-
-\bibitem[Sims(2003)]{sims2003}
-Sims, C.A., 2003.
-Implications of rational inattention.
-\textit{Journal of Monetary Economics} 50 (3), 665--690.
-
-\bibitem[Akerlof(1970)]{akerlof1970}
-Akerlof, G.A., 1970.
-The market for ``lemons'': Quality uncertainty and the market mechanism.
-\textit{Quarterly Journal of Economics} 84 (3), 488--500.
-
-\bibitem[Kyle(1985)]{kyle1985}
-Kyle, A.S., 1985.
-Continuous auctions and insider trading.
-\textit{Econometrica} 53 (6), 1315--1335.
-
-\bibitem[Baker et al.(2016)]{baker2016}
-Baker, S.R., Bloom, N., Davis, S.J., 2016.
-Measuring economic policy uncertainty.
-\textit{Quarterly Journal of Economics} 131 (4), 1593--1636.
-
-\bibitem[Bushee(1998)]{bushee1998}
-Bushee, B.J., 1998.
-The influence of institutional investors on myopic R\&D investment behavior.
-\textit{The Accounting Review} 73 (3), 305--333.
-
-\bibitem[Cella et al.(2013)]{cella2013}
-Cella, C., Ellul, A., Giannetti, M., 2013.
-Investors' horizons and the amplification of market shocks.
-\textit{Review of Financial Studies} 26 (7), 1607--1648.
-
-\bibitem[Gaspar et al.(2005)]{gaspar2005}
-Gaspar, J.-M., Massa, M., Matos, P., 2005.
-Shareholder investment horizons and the market for corporate control.
-\textit{Journal of Financial Economics} 76 (1), 135--165.
+\bibitem[Harris and Raviv(1993)]{harrisraviv1993}
+Harris, M., Raviv, A., 1993.
+Differences of opinion make a horse race.
+\textit{Review of Financial Studies} 6 (3), 473--506.
 
 \bibitem[Kristoufek(2012)]{kristoufek2012}
 Kristoufek, L., 2012.
@@ -1273,15 +1281,53 @@ Fractal markets hypothesis and the global financial crisis: scaling,
 investment horizons and liquidity.
 \textit{Advances in Complex Systems} 15 (6), 1250065.
 
+\bibitem[Kyle(1985)]{kyle1985}
+Kyle, A.S., 1985.
+Continuous auctions and insider trading.
+\textit{Econometrica} 53 (6), 1315--1335.
+
+\bibitem[LeBaron(2001)]{lebaron2001}
+LeBaron, B., 2001.
+A builder's guide to agent-based financial markets.
+\textit{Quantitative Finance} 1 (2), 254--261.
+
 \bibitem[Li et al.(2014)]{li2014}
 Li, D.-Y., Nishimura, Y., Men, M., 2014.
 Fractal markets: liquidity and investors on different time horizons.
 \textit{Physica A} 407, 144--151.
 
-\bibitem[Harris and Raviv(1993)]{harrisraviv1993}
-Harris, M., Raviv, A., 1993.
-Differences of opinion make a horse race.
-\textit{Review of Financial Studies} 6 (3), 473--506.
+\bibitem[M{\"u}ller et al.(1993)]{muller1993}
+M{\"u}ller, U.A., Dacorogna, M.M., Dav{\'e}, R.D., Pictet, O.V., Olsen, R.B.,
+Ward, J.R., 1993.
+Fractals and intrinsic time: A challenge to econometricians.
+Working Paper, Olsen \& Associates, Zurich.
+
+\bibitem[Newey and West(1987)]{newey1987}
+Newey, W.K., West, K.D., 1987.
+A simple, positive semi-definite, heteroskedasticity and autocorrelation
+consistent covariance matrix.
+\textit{Econometrica} 55 (3), 703--708.
+
+\bibitem[Newey and West(1994)]{newey1994}
+Newey, W.K., West, K.D., 1994.
+Automatic lag selection in covariance matrix estimation.
+\textit{Review of Economic Studies} 61 (4), 631--653.
+
+\bibitem[Peters(1994)]{peters1994}
+Peters, E.E., 1994.
+\textit{Fractal Market Analysis: Applying Chaos Theory to Investment and
+Economics}.
+Wiley Finance Editions, New York.
+
+\bibitem[Schwert(1989)]{schwert1989}
+Schwert, G.W., 1989.
+Tests for unit roots: A Monte Carlo investigation.
+\textit{Journal of Business and Economic Statistics} 7 (2), 147--159.
+
+\bibitem[Sims(2003)]{sims2003}
+Sims, C.A., 2003.
+Implications of rational inattention.
+\textit{Journal of Monetary Economics} 50 (3), 665--690.
 
 \end{thebibliography}
 

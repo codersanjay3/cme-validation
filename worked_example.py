@@ -1,12 +1,12 @@
 """
-worked_example.py — Show, for two real institutions in one quarter, exactly what
+worked_example.py - Show, for two real institutions in one quarter, exactly what
 the data look like and how tau, horizon proximity, cosine similarity are built.
 Used for the "what does the data look like" slide.
 """
 import json, math, sys
 from pathlib import Path
 
-ROOT = Path("/Users/sanjaysubramania/cme_validation")
+ROOT = Path(__file__).resolve().parent
 Q = sys.argv[1] if len(sys.argv) > 1 else "2019Q2"
 
 db = json.load(open(ROOT / "edgar_cache" / "holdings_db.json"))

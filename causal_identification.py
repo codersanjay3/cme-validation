@@ -1,5 +1,5 @@
 """
-causal_identification.py — Structural identification for the TDI→VIX causal claim.
+causal_identification.py: structural identification for the TDI→VIX causal claim.
 
 Approach (standard macro-finance):
   1. VAR Granger causality: does TDI(t-1) predict VIX(t) after controlling for VIX(t-1)?
@@ -29,9 +29,19 @@ import yfinance as yf
 
 ctx = ssl._create_unverified_context()
 
+
+def granger_label(p_val, cause, effect):
+    """Verdict at the 5% level (the paper's convention); 10%-only results are flagged as such."""
+    if p_val < 0.05:
+        return f"=> reject H0 at 5% ({cause} Granger-causes {effect})"
+    if p_val < 0.10:
+        return "(significant at 10% only; not at 5%)"
+    return ""
+
 # ─── 1. Load TDI / VIX series ────────────────────────────────────────────────
 rows = []
-with open('/Users/sanjaysubramania/cme_validation/empirical_tdi_results.csv') as f:
+TDI_CSV = Path(__file__).resolve().parent / 'empirical_tdi_results.csv'
+with open(TDI_CSV) as f:
     for row in csv.DictReader(f):
         rows.append({
             'label':   row['label'],
@@ -70,14 +80,14 @@ gc_tdi_vix = grangercausalitytests(df_gc[['VIX', 'TDI']], maxlag=2)
 for lag in [1, 2]:
     f_stat = gc_tdi_vix[lag][0]['ssr_ftest'][0]
     p_val  = gc_tdi_vix[lag][0]['ssr_ftest'][1]
-    print(f'  lag={lag}: F={f_stat:.3f}, p={p_val:.4f}  {"=> REJECT H0 (TDI Granger-causes VIX)" if p_val<0.1 else ""}')
+    print(f'  lag={lag}: F={f_stat:.3f}, p={p_val:.4f}  {granger_label(p_val, "TDI", "VIX")}')
 
 print('H0: VIX does NOT Granger-cause TDI:')
 gc_vix_tdi = grangercausalitytests(df_gc[['TDI', 'VIX']], maxlag=2)
 for lag in [1, 2]:
     f_stat = gc_vix_tdi[lag][0]['ssr_ftest'][0]
     p_val  = gc_vix_tdi[lag][0]['ssr_ftest'][1]
-    print(f'  lag={lag}: F={f_stat:.3f}, p={p_val:.4f}  {"=> REJECT H0 (VIX Granger-causes TDI)" if p_val<0.1 else ""}')
+    print(f'  lag={lag}: F={f_stat:.3f}, p={p_val:.4f}  {granger_label(p_val, "VIX", "TDI")}')
 
 
 # ─── 4. VAR(p) with AIC selection ───────────────────────────────────────────
@@ -120,7 +130,8 @@ for idx, val in spy_ret.items():
 print('Fetching EPU from FRED...')
 try:
     url = 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=USEPUINDXM'
-    req = urllib.request.Request(url, headers={'User-Agent': 'research ' + os.environ.get('SEC_CONTACT_EMAIL', 'set-SEC_CONTACT_EMAIL')})
+    # FRED needs no contact address; never send SEC_CONTACT_EMAIL to a non-SEC host
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (research script)'})
     with urllib.request.urlopen(req, timeout=20, context=ctx) as r:
         epu_text = r.read().decode()
     epu_rows = [line.split(',') for line in epu_text.strip().split('\n')[1:]]
@@ -284,10 +295,16 @@ if len(iv_rows) >= 15:
     t_wh = b_wh[3] / np.sqrt(cov_wh[3, 3])
     p_wh = 2 * (1 - stats.t.cdf(abs(t_wh), df=n_iv - X_wh.shape[1]))
     print(f'Wu-Hausman endogeneity test: t={t_wh:.3f}  p={p_wh:.4f}')
-    if p_wh > 0.1:
-        print('  => TDI not significantly endogenous; OLS is consistent')
+    # The test regresses on contemporaneous TDI(t), not the TDI(t-1) of Models 1-2,
+    # and it has no power when the instrument is weak, so say so instead of
+    # drawing a conclusion about the OLS estimates.
+    if F_first < 10:
+        print(f'  => weak instrument (first-stage F = {F_first:.2f} < 10): test uninformative; '
+              'endogeneity can be neither confirmed nor ruled out')
+    elif p_wh > 0.1:
+        print('  => no evidence that TDI(t) is endogenous at 10%')
     else:
-        print('  => TDI is endogenous; 2SLS preferred')
+        print('  => TDI(t) is endogenous; 2SLS preferred')
 
 print('\n--- Summary ---')
 print('Granger causality: does lagged TDI predict VIX after controlling for lagged VIX?')

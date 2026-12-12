@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import defaultdict
 import yfinance as yf
 
-ROOT = Path("/Users/sanjaysubramania/cme_validation")
+ROOT = Path(__file__).resolve().parent
 db = json.load(open(ROOT / "edgar_cache" / "holdings_db.json"))
 
 holders = defaultdict(lambda: defaultdict(int))   # cusip -> quarter -> n holders

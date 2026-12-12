@@ -1,11 +1,12 @@
 """
-verify_numbers.py — Run canonical CME simulation (30 seeds, kh=0 vs kh=6)
+verify_numbers.py - Run canonical CME simulation (30 seeds, kh=0 vs kh=6)
 and output the exact TMFI ratio and paired t-stat for paper.
 
 This resolves issues 3.1 and 7.1 identified in the fundamental audit.
 """
 import sys
-sys.path.insert(0, "/Users/sanjaysubramania/cme_validation")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # repo root; works under python -I
 
 # Import only what we need from cme_canonical
 from cme_canonical import simulate_one_run

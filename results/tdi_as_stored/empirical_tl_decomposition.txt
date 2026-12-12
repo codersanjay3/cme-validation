@@ -1,0 +1,11 @@
+Read 45 quarters from results/tdi_as_stored/empirical_tl_results.csv (no download)
+
+=== Decomposition of r(TL, VIX) ===
+  n = 45 quarters
+  r(TL, VIX_avg)                     r = -0.392  p = 0.0077
+  r(log TL, -log sigma_r)            r = +0.897  p = 0.0000
+  r(log TL, -log |ACF_1|)            r = +0.680  p = 0.0000
+  r(sigma_r, VIX_avg)                r = +0.761  p = 0.0000
+  r(|ACF_1|, VIX_avg)  [as in TL]    r = +0.138  p = 0.3654
+  r(ACF_1, VIX_avg)    [signed]      r = +0.036  p = 0.8119
+  min |ACF_1| = 0.0746 (2015Q2); quarters below the 0.05 floor: 0

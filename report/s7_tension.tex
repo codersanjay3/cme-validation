@@ -1,9 +1,9 @@
-\section{Where the Model and the Data Disagree}
+\section{The Model, the Data and the Missing Fragility Channel}
 \label{sec:tension}
 
 \subsection{What the data say}
 
-The stock-level test of Section~\ref{sec:stock} found that stocks whose owners have \emph{similar} horizons are slightly \emph{more} volatile the next quarter. That is the pattern the Fractal Market Hypothesis predicts: concentrated horizons are fragile.
+An earlier version of the stock-level test of Section~\ref{sec:stock} found that, compared across stocks, those whose owners have \emph{similar} horizons are slightly \emph{more} volatile the next quarter. That is the pattern the Fractal Market Hypothesis predicts (concentrated horizons are fragile), and it is the opposite of what our model simulates. With the 422 missed filer-quarters added, that pattern is gone: the cross-sectional and pooled estimates now have the wrong sign, the within-stock estimate has the predicted sign but lies at the 8.6th percentile of its placebo distribution, and none of the three can be told apart from what shuffled horizons produce. The stock data therefore show no reliable relationship in either direction. This section explains what the model says, why, and what that means now that the data no longer point either way.
 
 \subsection{What the model says}
 
@@ -40,19 +40,19 @@ At clustering strength 0.5, volatility at the strongest compression is lower tha
 The explanation is the friction channel of Eq.~\eqref{eq:sigeff}. When investors' horizons are close together, the average distance between an investor and their counterparties is small, so noise is low and volatility is lower. More diverse horizons mean more cross-horizon friction and more noise. The model contains \emph{no} mechanism by which concentrated horizons make the market \emph{fragile}: nothing weakens when diversity is lost, so nothing amplifies a shock. The fragility channel that the Fractal Market Hypothesis describes remains a verbal idea in our model, not something the simulation generates.
 
 \begin{keyidea}[The tension in one sentence]
-In the model, less diverse horizons \emph{reduce} volatility through lower friction; in the stock data, owners with similar horizons go with \emph{higher} volatility, a small effect in the direction the Fractal Market Hypothesis predicts but the opposite direction to the model's own simulated channel.
+In the model, less diverse horizons \emph{reduce} volatility through lower friction, while the Fractal Market Hypothesis says they should make markets \emph{fragile}; our stock data, once complete, support neither direction.
 \end{keyidea}
 
-We have corrected the paper to say this. We also note that the data effect is small and comes from a survivors-only sample, so it may not be reliable. The disagreement is real, but it does not by itself tell us which side is wrong.
+We have corrected the paper to say this. The sign disagreement between model and data that we reported earlier rested on a stock-level estimate that did not survive the complete data, so it is no longer a finding. What remains is a gap between the model and the hypothesis it was built to make concrete: the model does not generate fragility from lost diversity, and our data cannot yet say whether real markets do. A larger, survivorship-free sample (Section~\ref{sec:future}) is needed before the data can settle which way, if any, the relationship runs.
 
 \subsection{Options for the model}
 
-If the aim is a model whose simulated behaviour agrees with the data, the model needs a channel through which the loss of horizon diversity makes the market fragile. We see three options.
+If the aim is a model that captures the fragility the Fractal Market Hypothesis describes, it needs a channel through which the loss of horizon diversity makes the market fragile. The current data neither require nor rule out such a channel, which argues for caution before changing the model. We see three options.
 
 \begin{description}[leftmargin=1.2em,style=nextline]
-\item[Option A: a horizon-dependent stabiliser.] Make the value-investing force (the term with weight $\bar\alpha$ in Eq.~\eqref{eq:demand}) weaker when horizons are concentrated, representing the fact that long-horizon value investors are the ones who step in during a sell-off. \emph{For:} it directly produces the fragility the hypothesis describes, so model and data could agree. \emph{Against:} it requires re-verifying every simulation result, and because it is introduced after seeing the data it risks looking like building the answer we wanted. It must be reported openly as a post-hoc change.
+\item[Option A: a horizon-dependent stabiliser.] Make the value-investing force (the term with weight $\bar\alpha$ in Eq.~\eqref{eq:demand}) weaker when horizons are concentrated, representing the fact that long-horizon value investors are the ones who step in during a sell-off. \emph{For:} it directly produces the fragility the hypothesis describes. \emph{Against:} it requires re-verifying every simulation result, and because it was first proposed after seeing an earlier stock-level result that has since disappeared, it risks looking like building the answer we wanted. It must be reported openly as a post-hoc change.
 \item[Option B: horizon-dependent liquidity.] Add a liquidity-provider role whose willingness to absorb trades depends on how many counterparties with different horizons are available, so that concentrated horizons reduce market depth and raise the price impact $\lambda$. \emph{For:} closer to the disagreement-and-volume mechanism of \citet{harrisraviv1993} and to the real way horizons are supposed to matter. \emph{Against:} a larger redesign with new parameters.
-\item[Option C: keep the model and report the tension.] Describe the model as capturing only the friction channel, say plainly that the data point to a channel it does not contain, and treat that as an open question. \emph{For:} simple and honest. \emph{Against:} a weaker contribution, since the model then does not explain the stock-level evidence.
+\item[Option C: keep the model and report the tension.] Describe the model as capturing only the friction channel, say plainly that it contains no fragility channel, and treat whether real markets have one as an open question. \emph{For:} simple and honest, and consistent with stock-level data that currently show no relationship. \emph{Against:} a weaker contribution, since the model then does not formalise the part of the hypothesis about fragility.
 \end{description}
 
 We have not chosen among these. We think the choice depends partly on how a referee would view post-hoc model changes, which is a question for experienced researchers in the field, and we are seeking advice on it.
