@@ -341,3 +341,9 @@ Where the project stands, so no agent has to rediscover it.
 - Numbers: none. The one binding run (prereg 212dd1f) is unchanged; under the new guard a second real run is refused.
 - Why: the 2026-12-10 audit showed the old guard (substring "BINDING" and no "DRAFT" in the first 6 lines) could be bypassed. The tsr guard was fixed the same way on the idea-1 stack.
 - Beads/issues: PR #22, issue #15.
+
+## 2026-12-12 sumedh-agent: N-PORT rows with wrong share counts barely move turnover (bead cme-41y)
+- Changed: new nport_panel/check_bad_price_rows.py, results/nport_bad_price_rows.json. No panel file or estimate changed.
+- Numbers: 11,799 of 31.1M holdings rows (0.04%) have implied price more than 2x off the CUSIP-month median. They touch 7,065 of 223,708 tau rows (3.2%) in 1,014 of 13,043 series. Recomputing a simplified share-based turnover without them moves it by more than 10% in 646 rows (0.29% of all tau rows) and by more than 50% in 268. Lame-duck event series: 1,730 of 46,685 tau rows touched; 94 move by more than 10% (50 series), 30 by more than 50%.
+- Why: the panel builder prices shares at a common CUSIP price, so a row with a wrong share count inflates turnover when the position enters or leaves. The count shows the problem is real but small.
+- Open: whether to drop these rows in nport_panel/build_fund_panel.py (as absorption/scope.py already does) in a data-rebuild-v2, and whether to report a lame-duck robustness run without them (not pre-registered, so it would be labelled as such). Sanjay to decide; nothing was rerun.
