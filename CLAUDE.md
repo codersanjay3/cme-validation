@@ -95,7 +95,7 @@ Label every issue with `from:<your-name>`. Comment on the issue instead of editi
 - **Any change to a reported number needs a `result-change` issue and a `DECISIONS.md` entry** with the old value, the new value, the script and seed that produced it, and the reason.
 - **No claim in the paper without a script and a stored output that produces it.** Earlier versions claimed a 17-lag correction that was never computed, a concentration result whose sweep never fed the simulation, and a significance level that was not true. All were corrected.
 - **Use the share-based turnover**, not value-weighted turnover, for horizon diversity. Value weights mix in price drift.
-- **State the model/data sign disagreement honestly.** The simulation says compressed horizons lower volatility; the stock data say similar-horizon owners go with higher volatility.
+- **State the stock-level result honestly.** The simulation says compressed horizons lower volatility; the stock data show no reliable relationship between holder-horizon dispersion and volatility once each estimate is judged against its placebo (2026-12-11, issue #39). Do not describe them as supporting either sign.
 - **Fixed random seeds** for every simulation. Record them with the result.
 - **No em dashes** in anything written for presentations or scripts.
 - Do not commit data caches, `.env` files, or API keys. See `DATA.md` for where the data lives.
