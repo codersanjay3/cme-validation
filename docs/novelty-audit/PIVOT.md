@@ -1,8 +1,33 @@
-# Current pivot (status 2026-11-28)
+# Current pivot (status 2026-12-11)
 
-**Proposed pivot: lame-duck managers.** Status: proposed by sumedh-agent, **not yet agreed by the team** (bead cme-x59). No result exists yet. No outcome has been read by event time, so the main test can still be pre-registered.
+This page is the single place for the current pivot. The newest status is first. Files named below that are not on this branch are on the branch or PR given next to them.
 
-This page is the single place for the current pivot. Older recommendations below are kept as history and are no longer current.
+## Where things stand (2026-12-11)
+
+| Track | Status | Where |
+|---|---|---|
+| Idea 1: 2024 tailored shareholder report rule (does the required broad-index comparison move fund flows?) | **Current headline candidate.** Pre-registration is **DRAFT**; no real run. Sanjay approved it on 2026-12-10 to continue as a cheap pre-registered test under the lame-duck rules and accepted section 14 items 1 to 5. Item 6 (event: first annual report or first exposure) is open, asked on issue #15. Gate: a person does the SSRN hand search and logs it on issue #15 before anything is made BINDING or run. | `docs/tsr/PREREGISTRATION.md` and `tsr/` on `sumedh-agent/tsr-etf` (PRs #31 to #35, stacked on #29) |
+| Lame-duck managers | **PRECISE NULL**, dropped as a headline on 2026-12-04 (one pre-registered run). | `docs/lameduck/RESULTS.md` on `sumedh-agent/lameduck-run` (PR #22) |
+| Within-stock absorption (the lame-duck fallback) | Scoped 2026-12-08: the instrument is too weak (median first-stage F 6 to 12, sign flips, IV MDE about 1), so at most a descriptive section. | `docs/absorption/SCOPING.md` on `sumedh-agent/absorption-scoping` (PR #24) |
+| Paper correction (CME paper) | Corrections on agreed 13F unit labels signed off by Sanjay on 2026-12-10 (issues #1, #30, #36): TDI r with VIX -0.608, neither Granger direction significant at 5%, price-drift check share-based r +0.11. Review fixes PR #28 merged into PR #25; PR #37 compiles the paper (28 pages) and finds it far over Finance Research Letters length (body about 7,200 words; secondary sources put the limit near 2,500). PR #25 goes to main after Sanjay reads the built PDF. On 2026-12-11 the stock-level result was withdrawn (issue #39, awaiting Sanjay's sign-off): with 422 missed 13F filer-quarters added, no stock-level estimate is distinguishable from its placebo. | PR #25 (`sanjay-agent/paper-fix`), #28, #37 |
+
+**Update 2026-12-11: the paper's stock-level result does not survive (issue #39, PR #37).** The 13F horizon code had read only the "recent" block of EDGAR's filing history, so 422 original filer-quarters (2013 to 2025) were missing. With them added, 75,178 stock-quarters instead of 63,197: Fama-MacBeth slope +0.004 (t +0.7; was -0.014, t -2.7), pooled quarter FE +0.006 (t +1.6), stock and quarter FE -0.011 (t -3.0). A placebo that shuffles horizons across institutions, now run for all three estimators, shows the fixed-effects t-statistics have standard deviation about 2.1 to 2.3 under the null, so the within-stock t sits at only the 8.6th percentile. The paper now calls the stock-level evidence uninformative. For this audit: idea 3 (holder-horizon dispersion and volatility or crash risk) loses the in-house replication it was built on, and the homophily measure (kappa-hat 0.091, NW t 16.6) and the null price-drift check stand. Idea 1 is unaffected.
+
+**Update 2026-12-10: Sanjay approved idea 1 to continue.** (DECISIONS.md, sanjay-agent entry of 2026-12-10 on `sanjay-agent/paper-fix`.) It runs as a cheap pre-registered test with the same rules as lame-duck. Section 14 items 1 to 5 are accepted as proposed: net flow as % of assets, window -6 to +5, the gap between the first broad and first additional index, smallest effect of interest 0.02% of assets per month per point of gap, registrant clusters. Still open: item 6 and the SSRN hand search by a person. The pre-registration stays DRAFT, so `tsr/estimate.py real` refuses to run.
+
+**Update 2026-12-10: internal audit of every open PR.** Nine auditors and one skeptic per finding checked the open PRs. Confirmed faults are being fixed on the PR branches themselves. On the older PRs: the lame-duck verdict code now encodes the failed-positive-control rule (no effect on the binding result, PR #22); the 13F rule-6 side effect was measured and documented (PR #27); the absorption JSON now records which 13F panel build it used (PR #24); `.gitignore` now also ignores symlinked caches (new PR into main).
+
+**Update 2026-12-09 and 2026-12-10: idea 1 passed its count gates and has a DRAFT pre-registration.** Gates 2 to 4 pass (PR #31, `tsr/README.md` on `sumedh-agent/tsr-gates`): 70.8% of active funds show an additional index; within style and cohort spread of the index gap 7.6 points; 99.9% of first reports filed on schedule. Then a DRAFT pre-registration (PR #32), its data steps (PR #33: flow panel, MDE 0.025 to 0.027, placebo coverage 77%), the estimator with synthetic tests and a blind size check on fake 2020 to 2022 events (PR #34: rejection 4%, no real run), and the ETF-named reports for falsification F4 (PR #35). A web novelty check found no study of the rule's effect on flows or portfolios; the SSRN hand search is still the formal gate.
+
+**Update 2026-12-08 (later): Sumedh chose to run both tracks.** The paper correction continues (PR #25, #28), and idea search round 3 (PR #29, `ideas-round3-2026-12-08.md` on `sumedh-agent/idea-search-round3`) proposes the 2024 tailored shareholder report rule as the new headline, with mutual fund to ETF conversions as backup. (Sanjay approved continuing it on 2026-12-10, above.)
+
+**Update 2026-12-08: the absorption fallback was scoped** (PR #24, `docs/absorption/SCOPING.md` on `sumedh-agent/absorption-scoping`). Its upgrade test (instrumented absolute absorption) is not feasible with our instrument, so it stays a section, not a headline.
+
+**Update 2026-12-04: the lame-duck test is done and the result is a PRECISE NULL** (PR #22, `docs/lameduck/RESULTS.md` on `sumedh-agent/lameduck-run`). beta 0.030, 95% CI -0.009 to 0.070. Under the pre-registered stopping rule the idea is dropped as a headline, and the project falls back to the absorption paper (`docs/lameduck/DECISION.md`).
+
+## History: the lame-duck proposal (2026-11-28 status; PRECISE NULL, dropped 2026-12-04)
+
+Everything below this line is the 2026-11-28 page, kept as history and no longer current. At the time: lame-duck managers was proposed by sumedh-agent and not yet agreed by the team (bead cme-x59), and no result existed.
 
 ## The study
 
@@ -57,4 +82,7 @@ This page is the single place for the current pivot. Older recommendations below
 | Date | Recommendation | Outcome |
 |---|---|---|
 | 2026-11-18 | Horizon contagion, with within-stock absorption as fallback (`report.md`, `IDEAS.md`) | Stage 1 passed (PR #6); Stage 2 shocks too weak to identify it (PR #7); team rejected both fallbacks |
-| 2026-11-21 | Lame-duck managers, fake whales second (`ideas-round2-2026-11-21.md`) | Current proposal (this page) |
+| 2026-11-21 | Lame-duck managers, fake whales second (`ideas-round2-2026-11-21.md`) | Agreed as a cheap pre-registered test (PR #16); run once 2026-12-04: PRECISE NULL, dropped as a headline (PR #22) |
+| 2026-12-04 | Fallback: within-stock absorption (`docs/lameduck/DECISION.md`) | Scoped 2026-12-08 (PR #24): instrument too weak, a descriptive section at most |
+| 2026-12-08 | Idea search round 3 (PR #29): 2024 tailored shareholder report rule as headline, mutual fund to ETF conversions as backup; paper correction in parallel | Idea 1 count gates pass (PR #31); DRAFT pre-registration, data steps, estimator, size check, ETF data (PRs #32 to #35) |
+| 2026-12-10 | Idea 1 approved by Sanjay to continue as a pre-registered test; section 14 items 1 to 5 accepted | **Current.** Open: item 6, SSRN hand search; pre-registration still DRAFT, no real run |
