@@ -77,18 +77,16 @@ destabilising channel.
 We then confront the framework with SEC Form~13F institutional holdings
 (2013~Q3--2026~Q1; the TDI series covers 2013~Q3--2024~Q3).
 Institutions with similar horizons hold more similar portfolios
-(mean $\hat{\kappa}_h = +0.097$, Newey--West $t \approx 15$ over 49 quarters,
+(mean $\hat{\kappa}_h = +0.091$, Newey--West $t \approx 17$ over 49 quarters,
 with share-based horizons), so temporal homophily is detectable in real data.
 The quarterly TDI is negatively correlated with the VIX
 ($r = -0.608$, $n = 45$ quarters), but the correlation disappears
-($r = +0.03$) when turnover is computed from share changes rather than dollar
+($r = +0.06$) when turnover is computed from share changes rather than dollar
 values, so we attribute it largely to price drift and not to horizon
 compression.
-At the stock level, lower dispersion of holders' horizons is associated with higher
-next-quarter volatility in cross-sectional (Fama--MacBeth) regressions
-(63{,}197 stock-quarters), as the Fractal Market Hypothesis suggests, although the
-pooled and within-stock effects are small and not significant at the 5\% level,
-and the sign is opposite to the model's own simulated friction channel.
+At the stock level (75{,}178 stock-quarters), holder-horizon dispersion shows no
+reliable relationship with next-quarter volatility once each estimate is judged
+against a placebo that shuffles horizons across institutions.
 An empirical Temporal Liquidity proxy from SPY quarterly returns is
 negatively correlated with VIX ($r = -0.392$, $n = 45$), but this is largely
 mechanical because the proxy contains return volatility.
@@ -104,9 +102,9 @@ its sign.
 \begin{highlights}
 \item Agent-based model of investor horizons, homophily and market fragmentation
 \item Homophily cuts simulated volatility 1.31$\times$ and fragmentation 14.25$\times$
-\item 13F data: like-horizon institutions co-hold more ($\hat{\kappa}_h = 0.097$)
+\item 13F data: like-horizon institutions co-hold more ($\hat{\kappa}_h = 0.091$)
 \item TDI--VIX correlation is a price-drift artefact; it vanishes with share turnover
-\item Clustered holder horizons: higher volatility only across stocks
+\item No reliable stock-level link between holder horizons and volatility
 \end{highlights}
 
 %% -------------------------------------------------------
@@ -164,10 +162,10 @@ Third, we confront the framework with SEC Form~13F institutional holdings
 data (2013~Q3--2026~Q1; the TDI--VIX series ends in 2024~Q3).
 We find that temporal homophily is detectable in real portfolios, that the
 aggregate TDI--VIX correlation ($r = -0.608$) is largely an artefact of price
-drift in dollar-value turnover, and that holder-horizon clustering is associated with
-stock volatility with the sign the Fractal Market Hypothesis suggests but a
-small magnitude, and with a sign opposite to the model's simulated friction
-channel, which we report as an open tension.
+drift in dollar-value turnover, and that holder-horizon clustering shows no
+reliable association with stock volatility once judged against a placebo, so
+the data neither support the Fractal Market Hypothesis prediction at the stock
+level nor speak to the model's simulated friction channel.
 
 CME connects several strands of prior work.
 The Fractal Market Hypothesis (FMH; \citealt{peters1994}) argues that markets are
@@ -834,11 +832,11 @@ from the parsed filings, so its filer set and TDI series differ from the
 baseline's.
 With the same TDI formula, the quarterly correlation with VIX
 (2013~Q3--2024~Q3, $n = 45$) is $r = -0.58$ for value-weight turnover, close
-to the baseline's $-0.61$, but $r = +0.03$ (moving-block bootstrap with block
-length 4, 95\% interval $[-0.34,\,+0.32]$) for share-based turnover, and
-$r = -0.01$ when stock splits confirmed by the filer's own price change are
+to the baseline's $-0.61$, but $r = +0.06$ (moving-block bootstrap with block
+length 4, 95\% interval $[-0.31,\,+0.36]$) for share-based turnover, and
+$r = +0.03$ when stock splits confirmed by the filer's own price change are
 also rebased; the difference between the two correlations is significant
-(bootstrap 95\% interval $[-0.93,\,-0.30]$).
+(bootstrap 95\% interval $[-1.00,\,-0.30]$).
 The contemporaneous TDI--VIX association reported above is therefore
 largely attributable to price drift in turnover measures built from position
 values rather than to changes in how often institutions trade. Figure~\ref{fig:drift} shows the two series and their relationship with VIX.
@@ -856,7 +854,7 @@ re-estimated on that series.
   share-based turnover (green), with the quarterly mean VIX (red dashed).
   (b)~The value-weight TDI is negatively related to VIX ($r = -0.58$).
   (c)~The share-based TDI, in which price changes cannot create turnover,
-  is not ($r = +0.03$; splits not rebased).}
+  is not ($r = +0.06$; splits not rebased).}
   \label{fig:drift}
 \end{figure}
 
@@ -871,7 +869,7 @@ Low dispersion means the stock is held by like-horizon investors.
 Before looking at outcomes we fixed the prediction from the Fractal Market
 Hypothesis: lower dispersion should predict higher next-quarter realized
 volatility.
-The sample is 63{,}197 stock-quarters covering 1{,}699 stocks over 48 quarters
+The sample is 75{,}178 stock-quarters covering 1{,}703 stocks over 48 quarters
 (2013~Q3--2025~Q4; 2024~Q4 is missing from the holdings data, so 2024~Q4 and
 2025~Q1 have no horizon estimates;
 prices from Yahoo Finance for tickers mapped through OpenFIGI; delisted
@@ -880,42 +878,42 @@ Controls are the ownership-weighted mean holder horizon, the number of
 holders, holder concentration, the value held by the panel, and the stock's
 current-quarter volatility.
 All variables are standardised, so slopes are in standard-deviation units.
+The three estimators disagree.
 In \citet{famamacbeth1973} cross-sectional regressions the slope on dispersion is
-negative, as the hypothesis predicts, but small: $-0.014$ (Newey--West
-$t = -2.7$), and $-0.004$ in a pooled regression with quarter fixed effects and
-stock-clustered errors ($t = -1.1$, not significant).
-A placebo that shuffles $\tau$ across institutions is not a clean null here: with
-the seed of the original run it gives a Fama--MacBeth $t = -1.8$, and over 500
-seeds the placebo $t$ has mean $-0.4$ and standard deviation $1.1$, with 8.2\% of
-draws beyond $\pm 1.96$.
-We therefore judge the Fama--MacBeth estimate against this placebo distribution,
-not against zero; its $t = -2.7$ lies just inside the lowest 2.5\% of the
-placebo draws (2.2nd percentile).
-The cross-sectional estimate mixes differences between stocks with changes
-within stocks, and stocks held by diverse institutions may simply be large
-and liquid.
-With stock and quarter fixed effects, which use only within-stock changes, the
-slope is $-0.006$ ($t = -1.7$, $p = 0.087$).
-It is not significant at the 5\% level and economically small: a one-standard-deviation
-fall in dispersion raises next-quarter volatility by about 0.6 percent of a
-standard deviation.
-With horizons from value-weight turnover the within-stock slope is
-not significant either ($-0.003$, $p = 0.45$).
-Secondary outcomes are not robust: next-quarter minimum return has the
-predicted sign in Fama--MacBeth regressions but not with fixed effects, and
-skewness shows no relationship.
-The sign agrees with the verbal Fractal Market Hypothesis (concentrated
-horizons are fragile), but it is opposite to the sign of the model's own
-simulated friction channel, in which compressing horizons (lower TDI) lowers
-volatility (Section~\ref{sec:results}).
+$+0.004$ (Newey--West $t = +0.7$), the opposite of the predicted sign; in a pooled
+regression with quarter fixed effects and stock-clustered errors it is $+0.006$
+($t = +1.6$); with stock and quarter fixed effects, which use only within-stock
+changes, it is $-0.011$ ($t = -3.0$, nominal $p = 0.003$).
+None of these $t$-statistics can be read against the normal distribution.
+A placebo that shuffles $\tau$ across institutions within each quarter and
+re-estimates all three regressions (500 seeds) gives Fama--MacBeth $t$-statistics
+centred on $-1.3$ (standard deviation $1.0$), and fixed-effects $t$-statistics
+centred near zero but with standard deviations of $2.3$ (pooled) and $2.1$
+(stock and quarter effects), so 36 to 40\% of shuffled draws exceed $\pm 1.96$:
+the stock-clustered standard errors understate the sampling variation about
+twofold.
+Against these placebo distributions the Fama--MacBeth $t$ lies at the 97.8th
+percentile (wrong side), the pooled $t$ at the 79th, and the within-stock
+$t = -3.0$ at the 8.6th percentile, so none is distinguishable from what
+randomly assigned horizons produce.
+Horizons from value-weight turnover give the same pattern (within-stock
+$-0.012$, $t = -3.0$; Fama--MacBeth $t = +0.5$).
+Secondary outcomes do not help: next-quarter minimum return has the opposite of
+the predicted sign (Fama--MacBeth $t = -1.5$, pooled $t = -2.4$), and skewness
+is weakly positive ($t = 1.9$ and $2.0$) without a placebo benchmark.
+This result is also fragile to the sample: an earlier version of these
+regressions, which missed 422 filer-quarters of 13F filings listed only in the
+older pages of EDGAR's filing history, gave a Fama--MacBeth $t$ of $-2.7$ in
+the lowest 2.5\% of its placebo.
 The model makes no prediction for holder-horizon dispersion itself: in the
 concentration runs the standard deviation of $\log\tau$ barely moves
 ($1.81$ to $1.77$ at $\kappa_h = 0.5$) and is uncorrelated with simulated
 volatility ($r = +0.04$, $p = 0.68$ at $\kappa_h = 0.5$; $r = +0.00$,
 $p = 0.99$ at $\kappa_h = 2$), so the comparison with the model rests on TDI,
 a different statistic.
-We therefore read the evidence as informative about the hypothesis rather than
-as confirming the simulated mechanism, and as small and not conclusive.
+We therefore read the stock-level evidence as uninformative: it neither
+supports the Fractal Market Hypothesis prediction nor tests the simulated
+mechanism.
 
 \paragraph{Limitations of the empirical analysis}
 Turnover is a noisy proxy for $\tau$: derivatives positions are not
@@ -936,10 +934,9 @@ Our empirical validation should accordingly be read as a test of whether
 \emph{long-horizon} diversity matters for volatility, not as a test of
 the full chronotype spectrum.
 Taken together, the 13F evidence supports one ingredient of the framework
-(temporal homophily exists) and has the sign the Fractal Market Hypothesis
-suggests at the stock level, though small and opposite to the model's simulated
-friction channel; it does not provide out-of-sample support for the aggregate
-horizon-compression channel.
+(temporal homophily exists); it shows no reliable stock-level relationship
+between holder-horizon dispersion and volatility, and it does not provide
+out-of-sample support for the aggregate horizon-compression channel.
 
 \paragraph{Empirical kappa proxy: co-holding patterns confirm temporal homophily}
 A central question raised by the model is whether temporal homophily
@@ -967,28 +964,28 @@ holdings panel, so 2025~Q1 has no quarter-on-quarter turnover and is excluded;
 the $\hat{\kappa}_h$ series runs past the TDI--VIX window, which ends at
 2024~Q3 as fixed when that pipeline was written), $\hat{\kappa}_h$ is
 \emph{positive in every quarter and significant in most}
-(mean $\hat{\kappa}_h = +0.097$, s.d.\ $= 0.039$, about 91 institutions per
+(mean $\hat{\kappa}_h = +0.091$, s.d.\ $= 0.035$, about 99 institutions per
 quarter).
 With value-weight turnover, which also moves with prices, the mean is $+0.144$.
 The quarterly series is only weakly autocorrelated (lag-1 autocorrelation
-$0.21$; Ljung--Box $p = 0.14$ at one lag, $p = 0.81$ at eight lags), but we
+$0.15$; Ljung--Box $p = 0.27$ at one lag, $p = 0.87$ at eight lags), but we
 report inference that allows for it.
-The naive one-sample $t$ is $17.4$; \citet{newey1987} standard errors give
-$t = 15.2$ at the 3 lags chosen by the \citet{newey1994}, \citet{schwert1989}
-and \citet{andrews1991} AR(1) plug-in rules, $t = 14.7$ at 4 lags, and
-$t = 14.3$ even at a deliberately long 8 lags (all $p < 10^{-45}$).
+The naive one-sample $t$ is $18.2$; \citet{newey1987} standard errors give
+$t = 16.6$ at the 3 lags chosen by the \citet{newey1994} and \citet{schwert1989}
+rules, $t = 16.9$ at the 2 lags chosen by an \citet{andrews1991} AR(1) plug-in,
+and $t = 15.9$ even at a deliberately long 8 lags (all $p < 10^{-55}$).
 A moving-block bootstrap (block length 4) gives a 95\% interval for the mean
-of $[0.089,\,0.111]$.
+of $[0.084,\,0.103]$.
 Because institution pairs within a quarter share members, the pairwise
 Pearson $p$-values overstate significance; we therefore test each quarter by
 permuting $\tau$ across institutions (500 permutations), which gives
-$p < 0.05$ in 43 of 49 quarters (the exceptions are 2013~Q3, 2013~Q4,
-2014~Q1, 2016~Q4, 2020~Q1 and 2021~Q2) and $p < 0.01$ in 30 of 49.
+$p < 0.05$ in 42 of 49 quarters (the exceptions are 2013~Q3, 2013~Q4,
+2014~Q1, 2016~Q4, 2020~Q1, 2020~Q2 and 2021~Q2) and $p < 0.01$ in 30 of 49.
 Temporal homophily is therefore empirically detectable: real institutions
 with similar investment horizons co-hold at rates above chance, consistent
 with the CME network formation assumption.
-The cross-quarter correlation with VIX is zero
-($r(\hat{\kappa}_h,\,\mathrm{VIX}) = +0.00$, $p = 0.997$, $n = 49$): the data
+The cross-quarter correlation with VIX is close to zero
+($r(\hat{\kappa}_h,\,\mathrm{VIX}) = -0.08$, $p = 0.57$, $n = 49$): the data
 show no sign that quarters with higher measured homophily have higher
 volatility.
 
@@ -1068,12 +1065,11 @@ $\kappa_h = 6.0$ over ten cycles), collapsing the horizon diversity that
 the FMH identifies as the foundation of market stability.
 The SEC~13F evidence is partial.
 Temporal homophily is clearly present in institutional portfolios
-($\hat{\kappa}_h = +0.097$, Newey--West $t \approx 15$ over 49 quarters, with
-share-based horizons), and stocks held by more clustered horizons show
-slightly higher subsequent volatility in cross-sectional regressions, as the
-Fractal Market Hypothesis suggests, although the pooled and within-stock
-effects are small and not significant at the 5\% level, and opposite in sign
-to the model's simulated friction channel.
+($\hat{\kappa}_h = +0.091$, Newey--West $t \approx 17$ over 49 quarters, with
+share-based horizons), but holder-horizon dispersion shows no reliable
+relationship with subsequent stock volatility once the estimates are judged
+against a placebo, so the stock-level data neither support the Fractal Market
+Hypothesis prediction nor test the model's simulated friction channel.
 The aggregate association between TDI and VIX ($r = -0.608$), by contrast, is
 largely an artefact of price drift in dollar-value turnover and should not be
 read as confirming the long-run channel, and the Granger tests do not identify
