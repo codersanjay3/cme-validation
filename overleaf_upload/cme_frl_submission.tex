@@ -831,7 +831,7 @@ This check uses every filer-quarter for which both measures are available
 from the parsed filings, so its filer set and TDI series differ from the
 baseline's.
 With the same TDI formula, the quarterly correlation with VIX
-(2013~Q3--2024~Q3, $n = 45$) is $r = -0.58$ for value-weight turnover, close
+(2013~Q3--2024~Q3, $n = 45$) is $r = -0.59$ for value-weight turnover, close
 to the baseline's $-0.61$, but $r = +0.06$ (moving-block bootstrap with block
 length 4, 95\% interval $[-0.31,\,+0.36]$) for share-based turnover, and
 $r = +0.03$ when stock splits confirmed by the filer's own price change are
@@ -852,7 +852,7 @@ re-estimated on that series.
   \caption{Price-drift check, 2013~Q3--2024~Q3 ($n = 45$ quarters).
   (a)~Standardised TDI built from value-weight turnover (blue) and from
   share-based turnover (green), with the quarterly mean VIX (red dashed).
-  (b)~The value-weight TDI is negatively related to VIX ($r = -0.58$).
+  (b)~The value-weight TDI is negatively related to VIX ($r = -0.59$).
   (c)~The share-based TDI, in which price changes cannot create turnover,
   is not ($r = +0.06$; splits not rebased).}
   \label{fig:drift}
@@ -973,7 +973,7 @@ report inference that allows for it.
 The naive one-sample $t$ is $18.2$; \citet{newey1987} standard errors give
 $t = 16.6$ at the 3 lags chosen by the \citet{newey1994} and \citet{schwert1989}
 rules, $t = 16.9$ at the 2 lags chosen by an \citet{andrews1991} AR(1) plug-in,
-and $t = 15.9$ even at a deliberately long 8 lags (all $p < 10^{-55}$).
+and $t = 15.8$ even at a deliberately long 8 lags (all $p < 10^{-55}$).
 A moving-block bootstrap (block length 4) gives a 95\% interval for the mean
 of $[0.084,\,0.103]$.
 Because institution pairs within a quarter share members, the pairwise
