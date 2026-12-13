@@ -80,7 +80,7 @@ and -0.617 (n = 44) with the 50-filer floor.
 | `robustness_n.py` | n = 160/320 robustness checks |
 | `sim_concentration_check.py` | Concentration sweep: TDI and horizon dispersion vs volatility |
 | `asset_class_sweep.py` | Bond-, equity- and FX-like investor mixes on the canonical model (Fig. 4) |
-| `empirical_tdi.py` | EDGAR 13F holdings cache and baseline TDI |
+| `empirical_tdi.py` | EDGAR 13F holdings cache (every quarter from 2013 on) and baseline TDI (2013Q1 to 2024Q3 only; the window was enforced on 2026-12-13, bead cme-4ul, and gives the same 46 quarters as `empirical_tdi_results.csv`) |
 | `tl_sweep_v2.py` | Older extended TL sweep (50 seeds), not used by the paper |
 | `fix_e5.py` | Older concentration sensitivity, not used by the paper |
 | `figures/` | All generated PNG figures |
@@ -90,7 +90,7 @@ and -0.617 (n = 44) with the 50-filer floor.
 | File | Purpose | Output |
 |------|---------|--------|
 | `kappa_hac_tests.py` | Newey-West at several lags, lag-selection rules, block bootstrap, within-quarter permutation test for kappa-hat (revised Dec 2026, see below) | `kappa_hac_results.json` |
-| `price_adjusted_tdi.py` | TDI from value-weight vs share-based turnover on the as-stored units (old split rule); VIX correlation and Granger tests. The paper uses `scripts/paper_drift_agreed.py` instead | `price_adjusted_tdi_results.csv`, `tau_by_inst_quarter.json` |
+| `price_adjusted_tdi.py` | TDI from value-weight vs share-based turnover on the as-stored units (old split rule); VIX correlation and Granger tests. The paper uses `scripts/paper_drift_agreed.py` instead. The stored CSV predates the 2024Q4 fetch; a rerun now also writes 2024Q4 and 2025Q1 rows (quarters up to 2024Q3 are unchanged), and `paper_drift_agreed.py` still reproduces the stored series exactly | `price_adjusted_tdi_results.csv`, `tau_by_inst_quarter.json` |
 | `make_drift_figure.py` | Price-drift figure | `figures/drift_check.png` |
 | `bond_discover.py`, `bond_by_type.py` | Vanguard bond funds by credit type, par-based behavioural tau vs MOVE | `bond_by_type_results.json` |
 | `map_cusips.py`, `stock_prices.py` | CUSIP to ticker (OpenFIGI), daily prices (Yahoo Finance), quarterly outcomes | `cusip_ticker.json`, `stock_quarter_outcomes.csv` |

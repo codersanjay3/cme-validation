@@ -517,7 +517,12 @@ def main():
             y, q = period_to_quarter(filing["period"])
             if y is None:
                 continue
-            if y < START_YEAR or (y == END_YEAR and q > END_QUARTER):
+            # Fetch every quarter from START_YEAR on: the clustering score uses
+            # quarters after END_QUARTER. The old test here also had
+            # "(y == END_YEAR and q > END_QUARTER)", which skipped only 2024Q4
+            # and kept 2025 onward (bead cme-4ul). The TDI window is applied
+            # in step 3 instead.
+            if y < START_YEAR:
                 continue
             qlabel = quarter_label(y, q)
             if qlabel in holdings_db[cik]:
@@ -539,6 +544,7 @@ def main():
     # ── 3. Compute turnover and τ per institution per quarter ───────────────
     print("\nComputing turnover and τ ...")
     quarters = list(quarter_range())
+    in_window = set(quarters)  # TDI covers START_YEAR Q1 to END_YEAR/END_QUARTER only
     tau_by_quarter = defaultdict(list)  # {(y,q): [tau values]}
 
     for cik, qdata in holdings_db.items():
@@ -553,6 +559,8 @@ def main():
             expected_next = (py, pq + 1) if pq < 4 else (py + 1, 1)
             if (cy, cq) != expected_next:
                 continue  # gap in filings; skip
+            if (cy, cq) not in in_window:
+                continue  # outside the TDI window (holdings_db also holds later quarters)
 
             turnover = compute_turnover(qdata[prev_ql], qdata[curr_ql])
             if turnover is None or turnover <= 0:
