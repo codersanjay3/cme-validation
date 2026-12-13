@@ -45,6 +45,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 9015,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 9015,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 9015,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+9015,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 9015,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 9015,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 9015,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -91,6 +92,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 11544,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 11544,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 11544,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+11544,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 11544,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 11544,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 11544,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -111,6 +113,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 49205,2024Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 49205,2024Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 49205,2024Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
+49205,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 49205,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 49205,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 49205,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -162,6 +165,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 53417,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 53417,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 53417,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+53417,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 53417,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 53417,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 53417,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -213,6 +217,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 70858,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 70858,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 70858,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+70858,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 70858,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 70858,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 70858,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -264,6 +269,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 93751,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 93751,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 93751,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+93751,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 93751,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 93751,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 93751,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -373,6 +379,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 315066,2024Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 315066,2024Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 315066,2024Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
+315066,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 315066,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 315066,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 315066,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -424,6 +431,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 728618,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 728618,2024Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 728618,2024Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
+728618,2024Q4,dollars,cross_filer,dollars,dollars,dollars,,dollars
 728618,2025Q1,dollars,cross_filer,dollars,dollars,dollars,,dollars
 728618,2025Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 728618,2025Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
@@ -477,6 +485,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 814375,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 814375,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 814375,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+814375,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 814375,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 814375,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 814375,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -528,6 +537,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 850529,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 850529,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 850529,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+850529,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 850529,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 850529,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 850529,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -589,6 +599,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 857508,2024Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 857508,2024Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 857508,2024Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
+857508,2024Q4,thousands,market,thousands,thousands,dollars,thousands,thousands
 857508,2025Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 857508,2025Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 857508,2025Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
@@ -640,6 +651,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 860662,2024Q1,dollars,cross_filer,dollars,dollars,dollars,,dollars
 860662,2024Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 860662,2024Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
+860662,2024Q4,dollars,cross_filer,dollars,dollars,dollars,,dollars
 860662,2025Q1,dollars,cross_filer,dollars,dollars,dollars,,dollars
 860662,2025Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 860662,2025Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
@@ -690,6 +702,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 873630,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 873630,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 873630,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+873630,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 873630,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 873630,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 873630,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -724,6 +737,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 885118,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 885118,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 885118,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+885118,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 885118,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 885118,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 885118,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -771,6 +785,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 886982,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 886982,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 886982,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+886982,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 886982,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 886982,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 886982,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -822,6 +837,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 895421,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 895421,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 895421,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+895421,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 895421,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 895421,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 895421,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -857,6 +873,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 898427,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 898427,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 898427,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+898427,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 898427,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 898427,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 898427,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -928,6 +945,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 903949,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 903949,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 903949,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+903949,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 903949,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 903949,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 903949,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -967,6 +985,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 909661,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 909661,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 909661,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+909661,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 909661,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 909661,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 909661,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1084,6 +1103,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 919192,2024Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 919192,2024Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 919192,2024Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
+919192,2024Q4,thousands,market,thousands,thousands,dollars,thousands,thousands
 919192,2025Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 919192,2025Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 919192,2025Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
@@ -1135,6 +1155,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 922439,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 922439,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 922439,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+922439,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 922439,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 922439,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 922439,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1186,6 +1207,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 924181,2024Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 924181,2024Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 924181,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+924181,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 924181,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 924181,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 924181,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1220,6 +1242,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 938552,2024Q1,dollars,cross_filer,dollars,dollars,dollars,,dollars
 938552,2024Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 938552,2024Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
+938552,2024Q4,dollars,cross_filer,dollars,dollars,dollars,,dollars
 938552,2025Q1,dollars,cross_filer,dollars,dollars,dollars,,dollars
 938552,2025Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 938552,2025Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
@@ -1231,6 +1254,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 944388,2024Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 944388,2024Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 944388,2024Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
+944388,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 944388,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 944388,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 944388,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -1284,6 +1308,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 949509,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 949509,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 949509,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+949509,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 949509,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 949509,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 949509,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1335,6 +1360,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1001085,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1001085,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1001085,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1001085,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1001085,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1001085,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1001085,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1386,6 +1412,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1011443,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1011443,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1011443,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1011443,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1011443,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1011443,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1011443,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1429,6 +1456,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1020317,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1020317,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1020317,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1020317,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1020317,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1020317,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1020317,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1480,6 +1508,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1032814,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1032814,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1032814,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1032814,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1032814,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1032814,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1032814,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1564,6 +1593,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1046192,2024Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1046192,2024Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1046192,2024Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
+1046192,2024Q4,thousands,market,thousands,thousands,dollars,thousands,thousands
 1046192,2025Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1046192,2025Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1046192,2025Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
@@ -1615,6 +1645,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1054587,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1054587,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1054587,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1054587,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1054587,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1054587,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1054587,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1637,6 +1668,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1055964,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1055964,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1055964,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1055964,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1055964,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1055964,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1055964,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1673,6 +1705,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1058470,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1058470,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1058470,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1058470,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1058470,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1058470,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1058470,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1697,6 +1730,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1074034,2024Q1,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1074034,2024Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1074034,2024Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
+1074034,2024Q4,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1074034,2025Q1,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1074034,2025Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1074034,2025Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
@@ -1748,6 +1782,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1080117,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1080117,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1080117,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1080117,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1080117,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1080117,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1080117,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1799,6 +1834,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1080374,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1080374,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1080374,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1080374,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1080374,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1080374,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1080374,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1850,6 +1886,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1086619,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1086619,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1086619,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1086619,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1086619,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1086619,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1086619,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1901,6 +1938,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1089877,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1089877,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1089877,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1089877,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1089877,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1089877,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1089877,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -1936,6 +1974,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1093276,2020Q4,thousands,market,thousands,thousands,thousands,thousands,thousands
 1093276,2024Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1093276,2024Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
+1093276,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1093276,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1093276,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1093276,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -1987,6 +2026,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1121477,2024Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1121477,2024Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1121477,2024Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
+1121477,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1121477,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1121477,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1121477,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -2038,6 +2078,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1123778,2024Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1123778,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1123778,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1123778,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1123778,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1123778,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1123778,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -2087,6 +2128,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1126328,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1126328,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1126328,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1126328,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1126328,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1126328,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1126328,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -2138,6 +2180,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1132716,2024Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1132716,2024Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1132716,2024Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
+1132716,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1132716,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1132716,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1132716,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -2165,6 +2208,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1137429,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1137429,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1137429,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1137429,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1137429,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1137429,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1137429,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -2216,6 +2260,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1137774,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1137774,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1137774,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1137774,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1137774,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1137774,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1137774,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -2267,6 +2312,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1142031,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1142031,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1142031,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1142031,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1142031,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1142031,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1142031,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -2384,6 +2430,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1163653,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1163653,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1163653,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1163653,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1163653,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1163653,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1163653,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -2433,6 +2480,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1166588,2024Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1166588,2024Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1166588,2024Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
+1166588,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1166588,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1166588,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1166588,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -2484,11 +2532,13 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1167711,2024Q1,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1167711,2024Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1167711,2024Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
+1167711,2024Q4,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1167711,2025Q1,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1167711,2025Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1167711,2025Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1167711,2025Q4,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1167711,2026Q1,dollars,cross_filer,dollars,dollars,dollars,,dollars
+1179392,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1179392,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1179392,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1179392,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -2540,6 +2590,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1197921,2024Q1,dollars,median_price,dollars,dollars,dollars,,
 1197921,2024Q2,dollars,median_price,dollars,dollars,dollars,,
 1197921,2024Q3,dollars,median_price,dollars,dollars,dollars,,
+1197921,2024Q4,dollars,median_price,dollars,dollars,dollars,,
 1197921,2025Q1,dollars,median_price,dollars,dollars,dollars,,
 1197921,2025Q2,dollars,median_price,dollars,dollars,dollars,,
 1197921,2025Q3,dollars,median_price,dollars,dollars,dollars,,
@@ -2589,6 +2640,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1207017,2024Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1207017,2024Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1207017,2024Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
+1207017,2024Q4,thousands,market,thousands,thousands,dollars,thousands,thousands
 1207017,2025Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1207017,2025Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1207017,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -2624,6 +2676,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1224962,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1224962,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1224962,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1224962,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1224962,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1224962,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1224962,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -2675,6 +2728,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1228242,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1228242,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1228242,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1228242,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1228242,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1228242,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1228242,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -2828,6 +2882,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1315059,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1315059,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1315059,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1315059,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1315059,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1315059,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1315059,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -2954,6 +3009,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1356783,2024Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1356783,2024Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1356783,2024Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
+1356783,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1356783,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1356783,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1356783,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -3005,6 +3061,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1357550,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1357550,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1357550,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1357550,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1357550,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1357550,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1357550,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -3056,6 +3113,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1361974,2024Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1361974,2024Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1361974,2024Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
+1361974,2024Q4,thousands,market,thousands,thousands,dollars,thousands,thousands
 1361974,2025Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1361974,2025Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1361974,2025Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
@@ -3096,6 +3154,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1374170,2022Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1374170,2023Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1374170,2024Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
+1374170,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1374170,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1374170,2025Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1388167,2013Q2,thousands,market,thousands,thousands,thousands,thousands,thousands
@@ -3191,6 +3250,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1388325,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1388325,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1388325,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1388325,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1388325,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1388325,2025Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1388325,2025Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
@@ -3236,6 +3296,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1390113,2024Q1,dollars,cross_filer,thousands,thousands,dollars,,dollars
 1390113,2024Q2,dollars,cross_filer,thousands,thousands,dollars,,dollars
 1390113,2024Q3,dollars,market,thousands,thousands,dollars,dollars,dollars
+1390113,2024Q4,dollars,market,thousands,thousands,dollars,dollars,dollars
 1390113,2025Q1,dollars,market,thousands,thousands,dollars,dollars,dollars
 1390113,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1390113,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -3287,6 +3348,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1390777,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1390777,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1390777,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1390777,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1390777,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1390777,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1390777,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -3390,6 +3452,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1411133,2024Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1411133,2024Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1411133,2024Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
+1411133,2024Q4,thousands,market,thousands,thousands,dollars,thousands,thousands
 1411133,2025Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1411133,2025Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1411133,2025Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
@@ -3441,6 +3504,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1418333,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1418333,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1418333,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1418333,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1418333,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1418333,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1418333,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -3480,6 +3544,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1418773,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1418773,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1418773,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1418773,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1418773,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1418773,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1418773,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -3531,6 +3596,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1423053,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1423053,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1423053,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1423053,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1423053,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1423296,2013Q2,thousands,market,thousands,thousands,thousands,thousands,thousands
 1423296,2013Q3,thousands,market,thousands,thousands,thousands,thousands,thousands
@@ -3578,6 +3644,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1423296,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1423296,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1423296,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1423296,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1423296,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1423296,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1423296,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -3593,6 +3660,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1426196,2024Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1426196,2024Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1426196,2024Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
+1426196,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1426196,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1426196,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1426196,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -3624,6 +3692,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1438284,2023Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1438284,2024Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1438284,2024Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
+1438284,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1438284,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1438284,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1438284,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -3713,6 +3782,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1453381,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1453381,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1453381,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1453381,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1453381,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1453381,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1453381,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -3764,11 +3834,13 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1469751,2024Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1469751,2024Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1469751,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1469751,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1469751,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1469751,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1469751,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
 1469751,2025Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1469751,2026Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
+1478735,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1478735,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1478735,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1478735,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -3793,6 +3865,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1481957,2024Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1481957,2024Q2,dollars,cross_filer,thousands,dollars,dollars,,dollars
 1481957,2024Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
+1481957,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1481957,2025Q1,dollars,cross_filer,thousands,dollars,dollars,,dollars
 1481957,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1481957,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -3844,6 +3917,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1482611,2024Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1482611,2024Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1482611,2024Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
+1482611,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1482611,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1482611,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1482611,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -3895,6 +3969,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1483503,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1483503,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1483503,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1483503,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1483503,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1483503,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1483503,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -3947,6 +4022,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1487438,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1487438,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1487438,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1487438,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1487438,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1487438,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1487438,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -4034,6 +4110,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1505817,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1505817,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1505817,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1505817,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1505817,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1505817,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1505817,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -4121,6 +4198,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1511098,2024Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1511098,2024Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1511098,2024Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
+1511098,2024Q4,thousands,market,thousands,thousands,dollars,thousands,thousands
 1511098,2025Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1511098,2025Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1511098,2025Q3,thousands,market,thousands,thousands,dollars,thousands,thousands
@@ -4172,6 +4250,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1512944,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1512944,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1512944,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1512944,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1512944,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1512944,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1512944,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -4382,6 +4461,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1527166,2024Q1,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1527166,2024Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1527166,2024Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
+1527166,2024Q4,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1527166,2025Q1,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1527166,2025Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1527166,2025Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
@@ -4414,6 +4494,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1529735,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1529735,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1529735,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1529735,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1529735,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1529735,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1529735,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -4465,6 +4546,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1535323,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1535323,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1535323,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1535323,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1535323,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1535323,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1535323,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -4517,6 +4599,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1535387,2024Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1535387,2024Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1535387,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1535387,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1535387,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1535387,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
 1535387,2025Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -4567,6 +4650,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1535588,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1535588,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1535588,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1535588,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1535588,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1535588,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1535588,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -4677,6 +4761,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1564702,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1564702,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1564702,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1564702,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1564702,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1564702,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1564702,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -4728,6 +4813,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1568303,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1568303,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1568303,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1568303,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1568303,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1568303,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1568303,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -4779,6 +4865,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1569395,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1569395,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1569395,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1569395,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1569395,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1569395,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1569395,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -4796,6 +4883,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1569833,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1569833,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1569833,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1569833,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1569833,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1569833,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1569833,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -4841,6 +4929,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1569855,2024Q1,thousands,market,dollars,thousands,dollars,thousands,thousands
 1569855,2024Q2,thousands,market,dollars,thousands,dollars,thousands,thousands
 1569855,2024Q3,thousands,market,dollars,thousands,dollars,thousands,thousands
+1569855,2024Q4,thousands,market,dollars,thousands,dollars,thousands,thousands
 1569855,2025Q1,thousands,market,dollars,thousands,dollars,thousands,thousands
 1569855,2025Q2,thousands,market,dollars,thousands,dollars,thousands,thousands
 1569855,2025Q3,thousands,market,dollars,thousands,dollars,thousands,thousands
@@ -4877,6 +4966,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1581811,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1581811,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1581811,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1581811,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1581811,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1581811,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1581811,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -4896,6 +4986,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1590144,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1590144,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1590144,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1590144,2024Q4,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1590144,2025Q1,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1590144,2025Q2,dollars,cross_filer,dollars,dollars,dollars,,dollars
 1590144,2025Q3,dollars,cross_filer,dollars,dollars,dollars,,dollars
@@ -4943,6 +5034,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1595082,2024Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1595082,2024Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1595082,2024Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
+1595082,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1595082,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1595082,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1595082,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
@@ -4987,6 +5079,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1599923,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1599923,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1599923,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1599923,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1599923,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1599923,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1599923,2025Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -5031,6 +5124,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1601407,2024Q1,thousands,market,thousands,thousands,dollars,thousands,thousands
 1601407,2024Q2,thousands,market,thousands,thousands,dollars,thousands,thousands
 1601407,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1601407,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1601407,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1601407,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1601407,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -5088,6 +5182,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1633037,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1633037,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1633037,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1633037,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1633037,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1633037,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1633037,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -5111,6 +5206,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1637541,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1637541,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1637541,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1637541,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1637541,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1637541,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1637541,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -5132,6 +5228,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1651424,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1651424,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1651424,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1651424,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1651424,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1651424,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1651424,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -5163,6 +5260,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1697013,2024Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1697013,2024Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1697013,2024Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
+1697013,2024Q4,dollars,market,dollars,dollars,dollars,dollars,dollars
 1697013,2025Q1,dollars,market,dollars,dollars,dollars,dollars,dollars
 1697013,2025Q2,dollars,market,dollars,dollars,dollars,dollars,dollars
 1697013,2025Q3,dollars,market,dollars,dollars,dollars,dollars,dollars
@@ -5199,6 +5297,7 @@ cik,quarter,agreed,source,J,S_full,D,M,C
 1993485,2024Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1993485,2024Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1993485,2024Q3,dollars,market,thousands,dollars,dollars,dollars,dollars
+1993485,2024Q4,dollars,market,thousands,dollars,dollars,dollars,dollars
 1993485,2025Q1,dollars,market,thousands,dollars,dollars,dollars,dollars
 1993485,2025Q2,dollars,market,thousands,dollars,dollars,dollars,dollars
 1993485,2025Q3,dollars,market,thousands,dollars,dollars,dollars,dollars

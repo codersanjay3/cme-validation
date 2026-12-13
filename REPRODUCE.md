@@ -80,7 +80,7 @@ and -0.617 (n = 44) with the 50-filer floor.
 | `robustness_n.py` | n = 160/320 robustness checks |
 | `sim_concentration_check.py` | Concentration sweep: TDI and horizon dispersion vs volatility |
 | `asset_class_sweep.py` | Bond-, equity- and FX-like investor mixes on the canonical model (Fig. 4) |
-| `empirical_tdi.py` | EDGAR 13F holdings cache and baseline TDI |
+| `empirical_tdi.py` | EDGAR 13F holdings cache (every quarter from 2013 on) and baseline TDI (2013Q1 to 2024Q3 only; the window was enforced on 2026-12-13, bead cme-4ul, and gives the same 46 quarters as `empirical_tdi_results.csv`) |
 | `tl_sweep_v2.py` | Older extended TL sweep (50 seeds), not used by the paper |
 | `fix_e5.py` | Older concentration sensitivity, not used by the paper |
 | `figures/` | All generated PNG figures |
@@ -90,7 +90,7 @@ and -0.617 (n = 44) with the 50-filer floor.
 | File | Purpose | Output |
 |------|---------|--------|
 | `kappa_hac_tests.py` | Newey-West at several lags, lag-selection rules, block bootstrap, within-quarter permutation test for kappa-hat (revised Dec 2026, see below) | `kappa_hac_results.json` |
-| `price_adjusted_tdi.py` | TDI from value-weight vs share-based turnover on the as-stored units (old split rule); VIX correlation and Granger tests. The paper uses `scripts/paper_drift_agreed.py` instead | `price_adjusted_tdi_results.csv`, `tau_by_inst_quarter.json` |
+| `price_adjusted_tdi.py` | TDI from value-weight vs share-based turnover on the as-stored units (old split rule); VIX correlation and Granger tests. The paper uses `scripts/paper_drift_agreed.py` instead. The stored CSV predates the 2024Q4 fetch; a rerun now also writes 2024Q4 and 2025Q1 rows (quarters up to 2024Q3 are unchanged), and `paper_drift_agreed.py` still reproduces the stored series exactly | `price_adjusted_tdi_results.csv`, `tau_by_inst_quarter.json` |
 | `make_drift_figure.py` | Price-drift figure | `figures/drift_check.png` |
 | `bond_discover.py`, `bond_by_type.py` | Vanguard bond funds by credit type, par-based behavioural tau vs MOVE | `bond_by_type_results.json` |
 | `map_cusips.py`, `stock_prices.py` | CUSIP to ticker (OpenFIGI), daily prices (Yahoo Finance), quarterly outcomes | `cusip_ticker.json`, `stock_quarter_outcomes.csv` |
@@ -106,6 +106,8 @@ The paper uses the agreed unit labels (`results/unit_labels_agreed.csv`, issues 
 
 | File | Purpose | Output |
 |------|---------|--------|
+| `scripts/fetch_13f_2024q4.py` | Downloads the 140 original 13F-HR filings for 2024Q4 that `empirical_tdi.py` skipped (its end filter dropped exactly 2024Q4; bead cme-4ul); needs `SEC_CONTACT_EMAIL`, about 280 EDGAR requests, cached files are not refetched | `edgar_cache/filings/` (gitignored), `results/fetch_13f_2024q4.csv` |
+| `scripts/add_2024q4_to_holdings_db.py` | Adds those filings to `holdings_db.json` with `empirical_tdi.parse_holdings_xml` (no downloads; refuses if 2024Q4 is already there) | `edgar_cache/holdings_db.json`, `results/holdings_db_2024q4.json` |
 | `scripts/diagnose_unit_labels.py` | Agreed per-filer-quarter unit labels | `results/unit_labels_agreed.csv`, `results/unit_label_diagnosis.json` |
 | `scripts/supplement_unit_labels.py` | Same price checks for cached filings with no agreed label | `results/unit_labels_supplement.csv`, `.json` |
 | `scripts/placebo_seed_check.py [N]` | Placebo t over seeds 0..N-1 (default 500) plus seed 7, agreed labels and horizons; Fama-MacBeth, pooled quarter-FE and stock and quarter FE on the same shuffles (about 25 min) | `results/placebo_seed_check.json` |
@@ -120,4 +122,4 @@ The paper uses the agreed unit labels (`results/unit_labels_agreed.csv`, issues 
 | `scripts/check_tex.py` | Static checks of the paper source (figures, refs, citations, environments, braces, highlight length) | stdout, exit code |
 | `scripts/build_overleaf.py` | Rebuild `overleaf_upload/` (runs `check_tex.py` first) | `overleaf_upload/` |
 
-Order: `diagnose_unit_labels.py` -> `supplement_unit_labels.py` -> `paper_drift_agreed.py` -> (`make_drift_figure.py`; `placebo_seed_check.py` -> `paper_stock_level_numbers.py`; `kappa_empirical.py` -> `kappa_hac_tests.py`); `paper_tdi_agreed.py` -> `rerun_tdi_consumers.py agreed` -> `empirical_figures.py`; then `build_overleaf.py`.
+Order: (`fetch_13f_2024q4.py` -> `add_2024q4_to_holdings_db.py`, once) -> `diagnose_unit_labels.py` -> `supplement_unit_labels.py` -> `paper_drift_agreed.py` -> (`make_drift_figure.py`; `placebo_seed_check.py` -> `paper_stock_level_numbers.py`; `kappa_empirical.py` -> `kappa_hac_tests.py`); `paper_tdi_agreed.py` -> `rerun_tdi_consumers.py agreed` -> `empirical_figures.py`; then `build_overleaf.py`.

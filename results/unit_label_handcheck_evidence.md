@@ -291,16 +291,16 @@ accession 000116658826000006 (13F-HR, filed 2026-05-12); 17681 rows, 12576 optio
 | Apple Inc | Equity | 11,663,650 | 2,960,117,734 | 253.8 | 253.3 (AAPL) | 1 |
 | State Street SPDR S&amp;P Bi | Fund | 21,155,872 | 2,702,239,531 | 127.7 | - | - |
 
-## TWO SIGMA INVESTMENTS, LP (CIK 1179392) 2025Q1: J=thousands, S=dollars, M=dollars, agreed=dollars
-accession 000089914025000680 (13F-HR, filed 2025-05-15); 3162 rows, 62 option rows, 67 PRN rows; S median price 25.39; market median log10 ratio 0.009 over 1292 rows, share near dollars 1.0; cross-filer median log10 ratio 0.0
+## TWO SIGMA INVESTMENTS, LP (CIK 1179392) 2024Q4: J=thousands, S=dollars, M=dollars, agreed=dollars
+accession 000089914025000265 (13F-HR, filed 2025-02-14); 3161 rows, 66 option rows, 69 PRN rows; S median price 26.36; market median log10 ratio 0.01 over 1263 rows, share near dollars 1.0; cross-filer median log10 ratio -0.0
 
 | issuer | class | shares | value | value/shares | close | ratio |
 |---|---|---:|---:|---:|---:|---:|
-| SPDR S&amp;P 500 ETF TR | TR UNIT | 1,494,733 | 836,138,693 | 559.4 | - | - |
-| SELECT SECTOR SPDR TR | TECHNOLOGY | 2,088,701 | 431,274,982 | 206.5 | - | - |
-| INVESCO QQQ TR | UNIT SER 1 | 907,645 | 425,612,893 | 468.9 | - | - |
-| VANGUARD INDEX FDS | GROWTH ETF | 1,020,900 | 378,570,138 | 370.8 | - | - |
-| ISHARES TR | RUS 1000 G | 1,040,600 | 375,750,254 | 361.1 | - | - |
+| ISHARES TR | RUS 1000 G | 958,000 | 384,713,640 | 401.6 | - | - |
+| INVESCO QQQ TR | UNIT SER 1 | 743,078 | 379,883,766 | 511.2 | - | - |
+| SPDR S&amp;P 500 ETF TR | TR UNIT | 627,271 | 367,630,988 | 586.1 | - | - |
+| VANGUARD INDEX FDS | GROWTH ETF | 864,300 | 354,743,292 | 410.4 | - | - |
+| ISHARES TR | CORE S&amp | 560,100 | 329,719,668 | 588.7 | - | - |
 
 ## TWO SIGMA INVESTMENTS, LP (CIK 1179392) 2026Q1: J=thousands, S=dollars, M=dollars, agreed=dollars
 accession 000089914026000547 (13F-HR, filed 2026-05-15); 4546 rows, 867 option rows, 86 PRN rows; S median price 27.04; market median log10 ratio 0.003 over 1472 rows, share near dollars 1.0; cross-filer median log10 ratio -0.0
@@ -577,6 +577,17 @@ accession 000108514624005736 (13F-HR, filed 2024-11-14); 77 rows, 3 option rows,
 | ENERFLEX LTD | COM | 1,771,800 | 10,559,139 | 5.96 | - | - |
 | ALEXANDERS INC | COM | 34,500 | 8,361,420 | 242.4 | 207.1 (ALX) | 1.17 |
 
+## Taconic Capital Advisors LP (CIK 1390113) 2024Q4: J=thousands, S=thousands, M=dollars, agreed=dollars
+accession 000108514625001563 (13F-HR, filed 2025-02-14); 53 rows, 3 option rows, 0 PRN rows; S median price 0.1894; market median log10 ratio 0.011 over 8 rows, share near dollars 1.0; cross-filer median log10 ratio 0.0
+
+| issuer | class | shares | value | value/shares | close | ratio |
+|---|---|---:|---:|---:|---:|---:|
+| CORE SCIENTIFIC INC NEW | COM | 2,930,617 | 41,175,169 | 14.05 | - | - |
+| BRISTOW GROUP INC | COM | 1,097,927 | 37,658,896 | 34.3 | - | - |
+| ENERFLEX LTD | COM | 1,711,800 | 17,031,711 | 9.95 | - | - |
+| CBL &amp; ASSOC PPTYS INC | COMMON STO | 399,352 | 11,744,942 | 29.41 | - | - |
+| GLOBAL NET LEASE INC | COM NEW | 1,000,000 | 7,300,000 | 7.3 | 5.954 (GNL) | 1.23 |
+
 ## Taconic Capital Advisors LP (CIK 1390113) 2025Q1: J=thousands, S=thousands, M=dollars, agreed=dollars
 accession 000108514625003214 (13F-HR, filed 2025-05-15); 55 rows, 5 option rows, 0 PRN rows; S median price 0.295; market median log10 ratio 0.002 over 10 rows, share near dollars 1.0; cross-filer median log10 ratio 0.0
 
@@ -609,6 +620,17 @@ accession 000139011326000007 (13F-HR, filed 2026-05-15); 15 rows, 4 option rows,
 | HOLOGIC INC | COM | 268,535 | 20,298,561 | 75.59 | - | - |
 | ECHOSTAR CORP | CL A | 136,415 | 15,970,104 | 117.1 | 117.1 (ECHO) | 1 |
 | GLOBAL NET LEASE INC | COM NEW | 1,240,986 | 11,615,629 | 9.36 | 8.769 (GNL) | 1.07 |
+
+## MACQUARIE GROUP LTD (CIK 1418333) 2024Q4: J=dollars, S=dollars, M=dollars, agreed=dollars
+accession 000095012325002200 (13F-HR, filed 2025-02-14); 3160 rows, 0 option rows, 67 PRN rows; S median price 55.3487; market median log10 ratio 0.008 over 2196 rows, share near dollars 0.793; cross-filer median log10 ratio -0.0
+
+| issuer | class | shares | value | value/shares | close | ratio |
+|---|---|---:|---:|---:|---:|---:|
+| MICROSOFT CORP | COM | 6,215,528 | 2,619,845,000 | 421.5 | 415.8 (MSFT) | 1.01 |
+| NVIDIA CORPORATION | COM | 16,570,753 | 2,225,286,000 | 134.3 | 133.9 (NVDA) | 1 |
+| APPLE INC | COM | 6,833,722 | 1,711,301,000 | 250.4 | 248.6 (AAPL) | 1.01 |
+| AMAZON COM INC | COM | 7,770,160 | 1,704,695,000 | 219.4 | 219.4 (AMZN) | 1 |
+| ALPHABET INC | CAP STK CL | 6,386,268 | 1,208,921,000 | 189.3 | 188.2 (GOOGL) | 1.01 |
 
 ## MACQUARIE GROUP LTD (CIK 1418333) 2025Q1: J=dollars, S=dollars, M=dollars, agreed=dollars
 accession 000095012325005501 (13F-HR, filed 2025-05-15); 3241 rows, 0 option rows, 70 PRN rows; S median price 50.8486; market median log10 ratio 0.006 over 2236 rows, share near dollars 0.775; cross-filer median log10 ratio -0.0
@@ -698,16 +720,16 @@ accession 000146975123000004 (13F-HR, filed 2023-05-15); 103 rows, 0 option rows
 | ISHARES TR CORE MSCI EAFE | COM | 2,849,478 | 190,487,603 | 66.85 | - | - |
 | VANGUARD BD INDEX FD INC TOT | COM | 2,337,688 | 172,591,570 | 73.83 | - | - |
 
-## TWO SIGMA ADVISERS, LP (CIK 1478735) 2025Q1: J=thousands, S=dollars, M=dollars, agreed=dollars
-accession 000089914025000679 (13F-HR, filed 2025-05-15); 2360 rows, 0 option rows, 0 PRN rows; S median price 25.335; market median log10 ratio 0.009 over 1188 rows, share near dollars 1.0; cross-filer median log10 ratio 0.0
+## TWO SIGMA ADVISERS, LP (CIK 1478735) 2024Q4: J=thousands, S=dollars, M=dollars, agreed=dollars
+accession 000089914025000264 (13F-HR, filed 2025-02-14); 2329 rows, 0 option rows, 0 PRN rows; S median price 27.51; market median log10 ratio 0.011 over 1164 rows, share near dollars 1.0; cross-filer median log10 ratio 0.0
 
 | issuer | class | shares | value | value/shares | close | ratio |
 |---|---|---:|---:|---:|---:|---:|
-| APPLE INC | COM | 5,910,700 | 1,312,943,791 | 222.1 | 220.8 (AAPL) | 1.01 |
-| NVIDIA CORPORATION | COM | 10,752,000 | 1,165,301,760 | 108.4 | 108.1 (NVDA) | 1 |
-| MICROSOFT CORP | COM | 2,533,800 | 951,163,182 | 375.4 | 371 (MSFT) | 1.01 |
-| AMAZON COM INC | COM | 4,484,820 | 853,281,853 | 190.3 | 190.3 (AMZN) | 1 |
-| ALPHABET INC | CAP STK CL | 4,552,000 | 703,921,280 | 154.6 | 153.9 (GOOGL) | 1 |
+| APPLE INC | COM | 5,552,300 | 1,390,406,966 | 250.4 | 248.6 (AAPL) | 1.01 |
+| NVIDIA CORPORATION | COM | 9,165,700 | 1,230,861,853 | 134.3 | 133.9 (NVDA) | 1 |
+| MICROSOFT CORP | COM | 2,901,600 | 1,223,024,400 | 421.5 | 415.8 (MSFT) | 1.01 |
+| AMAZON COM INC | COM | 4,442,420 | 974,622,524 | 219.4 | 219.4 (AMZN) | 1 |
+| ALPHABET INC | CAP STK CL | 3,946,200 | 747,015,660 | 189.3 | 188.2 (GOOGL) | 1.01 |
 
 ## TWO SIGMA ADVISERS, LP (CIK 1478735) 2025Q4: J=thousands, S=dollars, M=dollars, agreed=dollars
 accession 000089914026000225 (13F-HR, filed 2026-02-17); 2329 rows, 0 option rows, 0 PRN rows; S median price 26.05; market median log10 ratio 0.004 over 1169 rows, share near dollars 1.0; cross-filer median log10 ratio -0.0
