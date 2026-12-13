@@ -1,0 +1,487 @@
+%% ============================================================
+%% Finance Research Letters: SHORT VERSION (draft option, bead cme-col)
+%% Chronotypic Market Ecology
+%% Subramanian & Seetharaman (2026)
+%%
+%% This file is an alternative to cme_frl_submission.tex, cut to letter
+%% length. It does not replace the full paper. Every number is copied from
+%% the full paper (branch sumedh-agent/fill-2024q4), which lists the script
+%% behind each one in REPRODUCE.md. Material cut from here (stability
+%% remark, Temporal Liquidity, Granger/VAR detail, bond funds, robustness
+%% at larger n) stays in the full paper and could go to an online appendix.
+%% Main text target: at most 2,500 words, Introduction to Conclusion.
+%% ============================================================
+
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{lineno}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage[expansion=false]{microtype}
+
+\graphicspath{{figures/}}
+
+\journal{Finance Research Letters}
+
+\begin{document}
+
+\linenumbers
+
+\begin{frontmatter}
+
+\title{Investor Horizons, Homophily and Volatility:\\
+       an Agent-Based Model and a 13F Test}
+
+\author[vchs]{Sanjay Subramanian\corref{cor1}}
+\ead{jaysubbu@gmail.com}
+
+\author[vchs]{Sumedh Seetharaman}
+
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[vchs]{organization={Valley Christian High School},
+             addressline={100 Skyway Drive},
+             city={San Jose},
+             postcode={95138},
+             state={CA},
+             country={USA}}
+
+%% -------------------------------------------------------
+\begin{abstract}
+We model investors who differ in trading horizon and link preferentially to
+investors with similar horizons. In simulation, this homophily lowers return
+volatility $1.31\times$ and fragmentation $14.25\times$, and horizon
+adaptation compresses horizon diversity at every homophily level. In SEC
+Form~13F holdings, institutions with similar horizons hold more similar
+portfolios in every quarter from 2013 to 2026. A negative correlation between
+horizon diversity and the VIX ($r = -0.61$) disappears when turnover is
+measured in shares rather than dollars, and stock-level horizon dispersion
+does not predict volatility once judged against a placebo.
+\end{abstract}
+
+%% -------------------------------------------------------
+\begin{highlights}
+\item Agent-based model in which investors link to others with similar horizons
+\item Horizon homophily cuts simulated volatility 1.31x and fragmentation 14.25x
+\item 13F institutions with similar horizons co-hold more in all 51 quarters
+\item Horizon diversity and VIX: correlation is price drift in dollar turnover
+\item Stock-level horizon dispersion does not beat a shuffled-horizon placebo
+\end{highlights}
+
+%% -------------------------------------------------------
+\begin{keyword}
+investment horizon \sep homophily \sep agent-based model
+\sep institutional investors \sep Form 13F \sep volatility
+\JEL G11 \sep G12 \sep G23 \sep C63
+\end{keyword}
+
+\end{frontmatter}
+\newpage   % keeps the corresponding-author footnote clear of the preprint footer
+
+%% ============================================================
+\section{Introduction}
+\label{sec:intro}
+
+Investors trade on very different clocks, from intraday traders to pension
+funds that rebalance once a year \citep{muller1993, corsi2009}. The Fractal
+Market Hypothesis (FMH; \citealt{peters1994}) holds that markets are stable when
+these horizons are diverse and fragile when they concentrate. Agent-based work
+gives the idea some structure \citep{li2014}, and \citet{kristoufek2012} tests
+its scaling predictions around 2008, but there is no account of how horizons
+come to concentrate, and little direct evidence on whether concentration goes
+with volatility.
+
+We add one ingredient: investors with similar horizons are more likely to be
+connected. We call this \emph{temporal homophily} (strength $\kappa_h$). Agents
+link through a network that depends only on how close their lookback horizons
+$\tau$ are, not on returns or signals, and they slowly adapt their horizons
+toward those of their neighbours. The model, which we call Chronotypic Market
+Ecology (CME), asks how $\kappa_h$ affects volatility and fragmentation, and
+whether adaptation erodes horizon diversity.
+
+We then take two questions to SEC Form~13F holdings. Is temporal homophily
+present in real portfolios? And does low horizon diversity go with high
+volatility, as the FMH says? The empirical literature on investor horizons
+studies the \emph{level} of short-horizon ownership: \citet{bushee1998} and
+\citet{gaspar2005} classify institutions by turnover, and \citet{cella2013}
+show that stocks held by short-horizon institutions fall further in market
+turmoil. We study the \emph{dispersion} of horizons among investors, which is
+what the FMH is about.
+
+The answers are mixed, and we report them as they are. The model gives a clean
+short-run result: homophily lowers volatility and nearly removes
+fragmentation. Adaptation compresses horizon diversity at every $\kappa_h$. In
+the model, however, compressed horizons \emph{lower} volatility, the opposite of
+the FMH. In the data, homophily is clearly present. A strong aggregate
+correlation between horizon diversity and the VIX turns out to be an artefact
+of how turnover is measured, and the stock-level relation between horizon
+dispersion and volatility is no larger than what randomly assigned horizons
+produce. The measurement lesson is general: horizon measures built from
+dollar-value turnover move with prices, so they correlate with volatility
+even when no one changes how often they trade.
+
+%% ============================================================
+\section{Model}
+\label{sec:model}
+
+There are $n = 80$ agents of four stylised types (Table~\ref{tab:types}).
+Agent $i$ has a horizon $\tau_i$ in trading days. Its demand is
+\begin{equation}
+  d_i(t) = \bar{\alpha}\,\frac{F_t - \bar{p}_i(t)}{p_t}
+          + \bar{\beta}\, m_i(t) + \varepsilon_i(t),
+  \label{eq:demand}
+\end{equation}
+where $F_t$ is a log random-walk fundamental ($\sigma_F = 0.010$),
+$\bar{p}_i(t)$ is the agent's $\tau_i$-day moving average,
+$m_i(t) = \ln(p_t/p_{t-\tau_i})$ is momentum over its own window, and
+$\varepsilon_i(t)$ is noise. A market maker sets
+$p_{t+1} = p_t + \lambda\sum_i d_i(t)$, with $\lambda = 0.008$,
+$\bar{\alpha} = 0.30$ and $\bar{\beta} = 0.20$.
+
+\paragraph{Network} Each agent draws $D = 12$ out-neighbours without
+replacement, with probability
+$P(i \to j) \propto \exp(-\kappa_h\,|\log(\tau_i+1)-\log(\tau_j+1)|)$.
+At $\kappa_h = 0$ the network is random; as $\kappa_h$ grows, agents link
+mostly within their own horizon band.
+
+\paragraph{Friction} Trading with distant horizons raises effective noise:
+\begin{equation}
+  \sigma_i^{\mathrm{eff}} = \sigma_0\bigl(1 + \gamma\,\bar{d}_\tau(i)\bigr),
+  \label{eq:sigeff}
+\end{equation}
+where $\bar{d}_\tau(i)$ is agent $i$'s mean log-horizon distance from its
+neighbours ($\sigma_0 = 1$, $\gamma = 0.20$). In the spirit of
+\citet{amihud1986}, cross-horizon mismatch acts as a cost of exchanging
+information. This is the channel through which homophily affects prices.
+
+\paragraph{Measures} The Temporal Diversity Index is the Shannon entropy of
+horizons, $\mathrm{TDI} = -\sum_{k=1}^{16} f_k \ln f_k$, where $f_k$ is the
+share of agents whose $\log\tau$ falls in bin $k$ of 16 equal bins over
+$[\ln 1, \ln 2000]$. The Temporal Market Fragmentation Index (TMFI) is the
+coefficient of variation, across four horizon quartiles, of the quartiles'
+mean noisy price observation; each agent's observation is blended with its
+neighbours' through the network, so TMFI measures how far horizon communities
+disagree about the price.
+
+\paragraph{Adaptation} Between cycles, agents move their horizon toward their
+neighbours' mean, $\tau_i \leftarrow (1-\eta)\tau_i + \eta\,\bar{\tau}_{\mathcal{N}(i)}$
+with $\eta = 0.06$. This is a DeGroot-type average, as in \citet{golub2012},
+but applied to how often agents look at prices rather than to their beliefs.
+
+\begin{table}[t]
+\centering
+\caption{Investor types. $\tau$ (trading days) is drawn from a log-normal
+$\mathrm{LN}(\mu,\sigma)$ truncated to the stated range. Shares are
+illustrative, not estimated.}
+\label{tab:types}
+\begin{tabular}{lrrrr}
+\toprule
+Type        & $\tau$ range & $\mathrm{LN}(\mu,\sigma)$ & Share & $n_i$ \\
+\midrule
+HFT         & 1--20     & (0.5, 0.6) & 15\% & 12 \\
+Hedge fund  & 15--120   & (2.8, 0.7) & 25\% & 20 \\
+Mutual fund & 60--400   & (4.2, 0.6) & 40\% & 32 \\
+Pension     & 400--2000 & (6.0, 0.8) & 20\% & 16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each run has a 500-period burn-in and $T = 500$ periods of statistics. We
+sweep $\kappa_h$ from 0 to 6 in steps of 0.25 with seeds 0 to 29, and compare
+$\kappa_h = 0$ with $\kappa_h = 6$ paired by seed.
+
+%% ============================================================
+\section{Simulation results}
+\label{sec:results}
+
+\paragraph{Homophily lowers volatility and fragmentation} Raising $\kappa_h$
+from 0 to 6 lifts network assortativity from $-0.02$ to $0.953$. Return
+volatility falls $1.310\times$ (paired $t = 5.57$, $p = 5.2\times10^{-6}$,
+30 seeds), and TMFI falls $14.25\times$ (Fig.~\ref{fig:vol_tmfi}). The
+mechanism is Eq.~\eqref{eq:sigeff}: when agents cluster by horizon, their
+distance from their neighbours shrinks, and so does their noise. Setting
+$\gamma = 0$ narrows the volatility gap substantially, so friction is the main
+driver. Fragmentation falls much more than volatility because, once agents
+form horizon cliques, beliefs converge within each community while the price
+level is unchanged.
+
+\paragraph{Adaptation compresses horizons at every $\kappa_h$} Over ten
+adaptation cycles, TDI falls in every seed at every $\kappa_h$ tested:
+$\Delta\mathrm{TDI} = -1.074$ ($\pm 0.053$, cross-seed s.d.) at $\kappa_h = 0$,
+$-0.740$ ($\pm 0.052$) at $\kappa_h = 0.5$, $-0.246$ ($\pm 0.060$) at
+$\kappa_h = 2$, and between $-0.295$ and $-0.314$ for
+$\kappa_h \in [3, 6]$. Compression is fastest when cross-horizon links are
+most common, consistent with \citet{golub2012}: homophily slows convergence by
+reducing contact between types. Even weak horizon clustering is enough to
+compress diversity substantially.
+
+\paragraph{But compressed horizons lower volatility in the model} The FMH
+links low diversity to fragility. To test this inside the model, we narrow each
+type's log-normal spread so that TDI falls from $2.52$ to $2.01$ (25 seeds per
+level) and feed the compressed horizons into the simulation. Volatility
+\emph{falls}: $8.4\times10^{-4}$ against $9.5\times10^{-4}$ at
+$\kappa_h = 0.5$ (Welch $p = 0.009$), and in the same direction, not
+significantly, at $\kappa_h = 2$ ($p = 0.13$). Across runs, TDI and volatility
+are positively correlated ($r = +0.21$, $p = 0.02$ at $\kappa_h = 0.5$). In
+CME, horizon diversity raises volatility through friction. The model therefore
+explains how horizons concentrate, but it does not generate the fragility the
+FMH attaches to concentration.
+
+\paragraph{Investor mix changes the size, not the sign} Rerunning the sweep
+with a long-horizon (bond-like: 45\% mutual-fund, 40\% pension) and a
+short-horizon (FX-like: 40\% HFT, 35\% hedge-fund) mix, homophily lowers
+volatility in all three mixes: $1.20\times$ (bond-like, $p = 0.022$),
+$1.31\times$ (baseline) and $1.43\times$ (FX-like, $p < 10^{-8}$). Only the
+bond-like versus FX-like contrast is significant ($p = 0.022$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{fig2a}
+  \includegraphics[width=0.8\linewidth]{fig5}
+  \caption{Top: return volatility against $\kappa_h$ (mean $\pm$ s.d., 30
+  seeds); it falls $1.310\times$ from $\kappa_h = 0$ to 6. Bottom: TMFI ratio
+  ($\kappa_h = 0$ over $\kappa_h = X$); TMFI falls $14.25\times$ at
+  $\kappa_h = 6$.}
+  \label{fig:vol_tmfi}
+\end{figure}
+
+%% ============================================================
+\section{Evidence from 13F holdings}
+\label{sec:empirical}
+
+\paragraph{Data and horizons} Institutional managers with more than
+\$100~million in qualifying assets report their long equity positions each
+quarter on Form~13F. We use the 150 most frequent filers. Each filer's
+horizon is $\tau_i = 63/\theta_i$ trading days, clamped to $[5, 2000]$,
+where $\theta_i$ is quarter-on-quarter turnover. 13F values are reported in
+thousands of dollars before 2023 and in dollars afterwards, and some filers
+switched early or late; we identify each filing's unit from its implied prices
+and drop the 12 filer-quarters whose unit cannot be identified. Turnover can be
+built from changes in dollar values or from changes in share counts. The
+first moves whenever prices move, even if nobody trades. Our main measure is
+therefore share-based: positions are valued at one common price per security,
+so price changes cannot create turnover.
+
+\paragraph{Temporal homophily is present} For each pair of institutions in a
+quarter we compute the cosine similarity of their portfolio weights and their
+horizon proximity $\exp(-|\log(\tau_i+1)-\log(\tau_j+1)|)$, the model's own
+kernel. Our homophily estimate $\hat{\kappa}_h(t)$ is the correlation of the
+two across pairs. Over 51 quarters (2013~Q3 to 2026~Q1, about 99 institutions
+per quarter), $\hat{\kappa}_h$ is positive in every quarter, with mean $+0.092$
+(s.d.\ $0.035$). \citet{newey1987} standard errors give $t = 17.0$ at three
+lags and $t = 15.7$ at eight; a moving-block bootstrap gives a 95\% interval
+of $[0.085, 0.104]$. Because pairs share members, we also test each quarter by
+permuting horizons across institutions (500 permutations): $p < 0.05$ in 44 of
+51 quarters. Institutions with similar horizons co-hold more than chance, as
+the model assumes. Homophily itself is unrelated to the VIX
+($r = -0.07$, $p = 0.60$).
+
+\paragraph{Horizon diversity and the VIX: a measurement artefact} With
+dollar-value turnover (our baseline TDI), the quarterly TDI is strongly
+negatively correlated with the VIX ($r = -0.608$, $p < 0.0001$, 2013~Q3 to
+2024~Q3, $n = 45$). Diversity is lowest in 2020~Q1 and also low in the 2022 rate-hike
+quarters. This looks like the FMH, but price moves in volatile quarters raise
+measured dollar turnover without any trading. We therefore recompute TDI on the
+same filers from share-based turnover (Fig.~\ref{fig:drift}). A value-weight
+turnover, which also moves with prices, gives $r = -0.59$, close to the
+baseline. Share-based turnover gives $r = +0.06$ (block-bootstrap 95\%
+interval $[-0.31, +0.36]$), and $+0.03$ when confirmed stock splits are
+rebased. The difference between the two correlations is significant (95\%
+interval $[-1.00, -0.30]$). The aggregate association is price drift, not a
+change in how often institutions trade.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{drift_check}
+  \caption{Price-drift check, 2013~Q3 to 2024~Q3 ($n = 45$ quarters).
+  (a) Standardised TDI from value-weight turnover (blue) and from share-based
+  turnover (green), with the quarterly mean VIX (red dashed). (b) Value-weight
+  TDI against VIX ($r = -0.59$). (c) Share-based TDI against VIX
+  ($r = +0.06$; splits not rebased).}
+  \label{fig:drift}
+\end{figure}
+
+\paragraph{Stock-level test} Forty-five quarters are too few to settle the
+question, so we test it stock by stock. For each stock-quarter with at least
+10 13F holders, \emph{holder-horizon dispersion} is the ownership-weighted
+standard deviation of the holders' $\log\tau$ (share-based). Before looking at
+outcomes we fixed the FMH prediction: lower dispersion predicts higher
+next-quarter realised volatility. The sample is 78{,}542 stock-quarters
+(1{,}703 stocks, 50 quarters, 2013~Q3 to 2025~Q4; Yahoo Finance prices for
+tickers mapped through OpenFIGI, so delisted stocks are missing). Controls are
+the mean holder horizon, number of holders, holder concentration, value held
+and current volatility, all standardised.
+
+Table~\ref{tab:stock} shows that the three estimators disagree in sign. The
+within-stock estimate has the predicted sign and a nominal $p = 0.003$, but
+the nominal $t$-statistics cannot be trusted. We shuffle $\tau$ across
+institutions within each quarter and re-estimate everything 500 times. The
+fixed-effects $t$-statistics then have standard deviations of $2.6$ and $2.2$
+rather than 1, and 35 to 43\% of shuffled draws exceed $\pm 1.96$. Against
+these placebo distributions no estimate stands out: the within-stock
+$t = -3.0$ is at the 9th percentile. Value-weight horizons give the same
+pattern. The result is also fragile: before we recovered 422 filer-quarters
+listed only in EDGAR's older filing pages, the Fama--MacBeth $t$ was $-2.7$,
+in the lowest 2.5\% of its placebo. We read the stock-level evidence as
+uninformative. It also does not test the model, in which holder-horizon
+dispersion barely moves with concentration and is uncorrelated with simulated
+volatility ($r = +0.04$, $p = 0.68$ at $\kappa_h = 0.5$).
+
+\begin{table}[t]
+\centering
+\caption{Next-quarter realised volatility on holder-horizon dispersion
+(standardised). The FMH predicts a negative slope. The placebo column gives
+the percentile of the actual $t$ among 500 regressions with $\tau$ shuffled
+across institutions within each quarter. Pooled and fixed-effects errors
+are clustered by stock.}
+\label{tab:stock}
+\begin{tabular}{lrrr}
+\toprule
+Estimator & Slope & $t$ & Placebo percentile \\
+\midrule
+Fama--MacBeth (Newey--West)          & $+0.004$ & $+0.8$ & 97th \\
+Pooled, quarter FE                   & $+0.006$ & $+1.7$ & 76th \\
+Stock and quarter FE                 & $-0.011$ & $-3.0$ & 9th \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Limitations} The 13F sample omits derivatives, short positions and
+intra-quarter trading, and most hedge funds and high-frequency traders, so it
+tests long-horizon diversity only. $\tau = 63/\theta$ is a noisy proxy for a
+horizon. The stock sample contains survivors only.
+
+%% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+A simple network rule, that investors connect to others with similar
+horizons, lowers simulated volatility and fragmentation and, through
+adaptation, compresses horizon diversity at every homophily level. The rule
+is visible in the data: 13F institutions with similar horizons hold similar
+portfolios in every quarter. The further step, from compressed horizons to
+volatility, finds no support. In the model it goes the other way, and in the
+data the aggregate correlation is price drift in dollar turnover while the
+stock-level relation does not beat a shuffled-horizon placebo.
+
+Two lessons follow. For theory, horizon convergence and horizon fragility are
+separate claims, and a model can deliver the first without the second. For
+measurement, horizon diversity built from dollar-value turnover is mechanically
+tied to volatility; studies of investor horizons should use share-based
+turnover and judge clustered-error $t$-statistics against a placebo. Natural
+next steps are CRSP data to remove survivorship, and endogenous horizons from
+rational inattention \citep{sims2003}.
+
+%% ============================================================
+\section*{Acknowledgements}
+
+We thank Professor Andrew Caplin (New York University) and Professor John
+Chalmers (University of Oregon) for helpful comments and suggestions.
+
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the
+public, commercial, or not-for-profit sectors.
+
+\section*{CRediT author contribution statement}
+
+\textbf{Sanjay Subramanian:} Conceptualization, Methodology, Software, Formal
+analysis, Data curation, Writing, original draft, Writing, review and editing.
+\textbf{Sumedh Seetharaman:} Conceptualization, Methodology, Formal analysis,
+Validation, Writing, review and editing.
+
+\section*{Declaration of competing interest}
+
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported
+in this paper.
+
+\section*{Data availability}
+
+The simulation code is archived at \url{https://doi.org/10.5281/zenodo.21408851}.
+Replication code, the 13F unit labels and the processed series are at
+\url{https://github.com/codersanjay3/cme-validation}; \texttt{REPRODUCE.md}
+lists the script behind each number. 13F filings are from SEC EDGAR; stock
+prices from Yahoo Finance, with CUSIP-to-ticker mapping from OpenFIGI.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the
+          manuscript preparation process}
+
+During the preparation of this work, the authors used Claude (Anthropic) to
+assist with LaTeX typesetting, code debugging, and draft revision. After using
+this tool, the authors reviewed and edited all content and take full
+responsibility for the content of this publication.
+
+%% ============================================================
+\begin{thebibliography}{20}
+
+\bibitem[Amihud and Mendelson(1986)]{amihud1986}
+Amihud, Y., Mendelson, H., 1986.
+Asset pricing and the bid-ask spread.
+\textit{Journal of Financial Economics} 17 (2), 223--249.
+
+\bibitem[Bushee(1998)]{bushee1998}
+Bushee, B.J., 1998.
+The influence of institutional investors on myopic R\&D investment behavior.
+\textit{The Accounting Review} 73 (3), 305--333.
+
+\bibitem[Cella et al.(2013)]{cella2013}
+Cella, C., Ellul, A., Giannetti, M., 2013.
+Investors' horizons and the amplification of market shocks.
+\textit{Review of Financial Studies} 26 (7), 1607--1648.
+
+\bibitem[Corsi(2009)]{corsi2009}
+Corsi, F., 2009.
+A simple approximate long-memory model of realized volatility.
+\textit{Journal of Financial Econometrics} 7 (2), 174--196.
+
+\bibitem[Gaspar et al.(2005)]{gaspar2005}
+Gaspar, J.-M., Massa, M., Matos, P., 2005.
+Shareholder investment horizons and the market for corporate control.
+\textit{Journal of Financial Economics} 76 (1), 135--165.
+
+\bibitem[Golub and Jackson(2012)]{golub2012}
+Golub, B., Jackson, M.O., 2012.
+How homophily affects the speed of learning and best-response dynamics.
+\textit{Quarterly Journal of Economics} 127 (3), 1287--1338.
+
+\bibitem[Kristoufek(2012)]{kristoufek2012}
+Kristoufek, L., 2012.
+Fractal markets hypothesis and the global financial crisis: scaling,
+investment horizons and liquidity.
+\textit{Advances in Complex Systems} 15 (6), 1250065.
+
+\bibitem[Li et al.(2014)]{li2014}
+Li, D.-Y., Nishimura, Y., Men, M., 2014.
+Fractal markets: liquidity and investors on different time horizons.
+\textit{Physica A} 407, 144--151.
+
+\bibitem[M{\"u}ller et al.(1993)]{muller1993}
+M{\"u}ller, U.A., Dacorogna, M.M., Dav{\'e}, R.D., Pictet, O.V., Olsen, R.B.,
+Ward, J.R., 1993.
+Fractals and intrinsic time: A challenge to econometricians.
+Working Paper, Olsen \& Associates, Zurich.
+
+\bibitem[Newey and West(1987)]{newey1987}
+Newey, W.K., West, K.D., 1987.
+A simple, positive semi-definite, heteroskedasticity and autocorrelation
+consistent covariance matrix.
+\textit{Econometrica} 55 (3), 703--708.
+
+\bibitem[Peters(1994)]{peters1994}
+Peters, E.E., 1994.
+\textit{Fractal Market Analysis: Applying Chaos Theory to Investment and
+Economics}.
+Wiley Finance Editions, New York.
+
+\bibitem[Sims(2003)]{sims2003}
+Sims, C.A., 2003.
+Implications of rational inattention.
+\textit{Journal of Monetary Economics} 50 (3), 665--690.
+
+\end{thebibliography}
+
+\end{document}
