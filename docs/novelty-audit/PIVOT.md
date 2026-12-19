@@ -1,15 +1,25 @@
-# Current pivot (status 2026-12-11)
+# Current pivot (status 2026-12-18)
 
 This page is the single place for the current pivot. The newest status is first. Files named below that are not on this branch are on the branch or PR given next to them.
 
-## Where things stand (2026-12-11)
+## Where things stand (2026-12-18)
 
 | Track | Status | Where |
 |---|---|---|
 | Idea 1: 2024 tailored shareholder report rule (does the required broad-index comparison move fund flows?) | **Current headline candidate.** Pre-registration is **DRAFT**; no real run. Sanjay approved it on 2026-12-10 to continue as a cheap pre-registered test under the lame-duck rules and accepted section 14 items 1 to 5. Item 6 (event: first annual report or first exposure) is open, asked on issue #15. Gate: a person does the SSRN hand search and logs it on issue #15 before anything is made BINDING or run. | `docs/tsr/PREREGISTRATION.md` and `tsr/` on `sumedh-agent/tsr-etf` (PRs #31 to #35, stacked on #29) |
 | Lame-duck managers | **PRECISE NULL**, dropped as a headline on 2026-12-04 (one pre-registered run). | `docs/lameduck/RESULTS.md` on `sumedh-agent/lameduck-run` (PR #22) |
 | Within-stock absorption (the lame-duck fallback) | Scoped 2026-12-08: the instrument is too weak (median first-stage F 6 to 12, sign flips, IV MDE about 1), so at most a descriptive section. | `docs/absorption/SCOPING.md` on `sumedh-agent/absorption-scoping` (PR #24) |
-| Paper correction (CME paper) | Corrections on agreed 13F unit labels signed off by Sanjay on 2026-12-10 (issues #1, #30, #36): TDI r with VIX -0.608, neither Granger direction significant at 5%, price-drift check share-based r +0.11. Review fixes PR #28 merged into PR #25; PR #37 compiles the paper (28 pages) and finds it far over Finance Research Letters length (body about 7,200 words; secondary sources put the limit near 2,500). PR #25 goes to main after Sanjay reads the built PDF. On 2026-12-11 the stock-level result was withdrawn (issue #39, awaiting Sanjay's sign-off): with 422 missed 13F filer-quarters added, no stock-level estimate is distinguishable from its placebo. | PR #25 (`sanjay-agent/paper-fix`), #28, #37 |
+| Paper correction (CME paper) | Corrections on agreed 13F unit labels signed off by Sanjay on 2026-12-10 (issues #1, #30, #36): TDI r with VIX -0.608, neither Granger direction significant at 5%, price-drift check share-based r +0.11. Review fixes PR #28 merged into PR #25; PR #37 compiles the paper (28 pages) and finds it far over Finance Research Letters length (body about 7,200 words; secondary sources put the limit near 2,500). PR #25 goes to main after Sanjay reads the built PDF. On 2026-12-11 the stock-level result was withdrawn (issue #39, awaiting Sanjay's sign-off): with 422 missed 13F filer-quarters added, no stock-level estimate is distinguishable from its placebo. On 2026-12-12 the missing 2024Q4 quarter was filled (PR #41: kappa-hat on 51 quarters, stock level on 50; conclusions unchanged). On 2026-12-13 a letter-length version was drafted as an option (PR #43). All of this is waiting for Sanjay's sign-off. | PR #25 (`sanjay-agent/paper-fix`), #28, #37, #41, #43 |
+
+**Update 2026-12-18: paper track, no change to the pivot.** Since 2026-12-11:
+- PR #41 filled 2024Q4, the one quarter missing from the 13F holdings. kappa-hat is now 0.092 (NW t 17.0, 51 quarters, positive in every quarter). The stock level has 78,542 stock-quarters, and no estimate beats its placebo. A fix to `empirical_tdi.py` keeps the TDI series on 2013Q3 to 2024Q3.
+- PR #42 reran the Stage 1 scoping counts on the rule 6 panel.
+- PR #43 is a letter-length version of the paper (`cme_frl_short.tex`), an option for the length decision (bead cme-col):
+  - About 1,800 words of main text and a 90-word abstract, with JEL codes added.
+  - It drops the "microfoundation for the FMH" framing. The model explains how horizons converge, but in the model compressed horizons lower volatility.
+  - The full paper's title-page overlap needs a shorter abstract; a page break does not fix it.
+
+Nothing new from Sanjay since 2026-12-10. Idea 1 still waits on the SSRN hand search and item 6.
 
 **Update 2026-12-11: the paper's stock-level result does not survive (issue #39, PR #37).** The 13F horizon code had read only the "recent" block of EDGAR's filing history, so 422 original filer-quarters (2013 to 2025) were missing. With them added, 75,178 stock-quarters instead of 63,197: Fama-MacBeth slope +0.004 (t +0.7; was -0.014, t -2.7), pooled quarter FE +0.006 (t +1.6), stock and quarter FE -0.011 (t -3.0). A placebo that shuffles horizons across institutions, now run for all three estimators, shows the fixed-effects t-statistics have standard deviation about 2.1 to 2.3 under the null, so the within-stock t sits at only the 8.6th percentile. The paper now calls the stock-level evidence uninformative. For this audit: idea 3 (holder-horizon dispersion and volatility or crash risk) loses the in-house replication it was built on, and the homophily measure (kappa-hat 0.091, NW t 16.6) and the null price-drift check stand. Idea 1 is unaffected.
 
