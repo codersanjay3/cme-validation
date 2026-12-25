@@ -102,7 +102,8 @@ def get(s, url, path=None, binary=False, tries=4):
     return None
 
 
-def targets(nport_cache):
+def targets(nport_cache, etf=False):
+    """etf=False: the non-ETF universe (idea 1 gates). etf=True: ETF-named series (falsification F4)."""
     r, _ = load_nport(nport_cache)
     eq = set(pd.read_csv(nport_cache / "equity_series_2023q1.csv", dtype=str, keep_default_na=False).SERIES_ID)
     x = r[(r.filing_date.dt.year == 2024) & r.SERIES_ID.isin(eq)].dropna(subset=["fye"])
@@ -115,7 +116,8 @@ def targets(nport_cache):
         return s.iloc[-1] if len(top) > 1 and s.iloc[-1] in top else top.min()
 
     t = pd.DataFrame({"fye_month": g.m.agg(mode_last), "series_name": g.SERIES_NAME.last(), "cik": g.CIK.last()})
-    t = t[~t.series_name.str.contains(ETF_RE, case=False, regex=True, na=False)]
+    is_etf = t.series_name.str.contains(ETF_RE, case=False, regex=True, na=False)
+    t = t[is_etf] if etf else t[~is_etf]
     end = [pd.Timestamp(2024, m, 1) + pd.offsets.MonthEnd(0) for m in t.fye_month]
     end = [e if e >= RULE_DATE else e + pd.DateOffset(years=1) + pd.offsets.MonthEnd(0) for e in end]
     t["target_end"] = [e.strftime("%Y-%m-%d") for e in end]
@@ -326,6 +328,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="only the first N registrants (testing)")
     ap.add_argument("--purge", action="store_true", help="drop fund rows from cached files (no network)")
     ap.add_argument("--extras", action="store_true", help="add line-graph index rows and prior semiannual flags")
+    ap.add_argument("--etf", action="store_true", help="ETF-named series instead (F4): targets_etf.csv, ix_etf/")
     a = ap.parse_args()
     if a.extras:
         extras(session())
@@ -342,9 +345,10 @@ def main():
         print(f"purged {n} fund rows from the cache")
         return
     s = session()
-    t = targets(Path(a.nport_cache))
+    t = targets(Path(a.nport_cache), etf=a.etf)
     CACHE.mkdir(parents=True, exist_ok=True)   # a fresh clone has no tsr_cache/ yet
-    t.to_csv(CACHE / "targets.csv", index=False)
+    t.to_csv(CACHE / ("targets_etf.csv" if a.etf else "targets.csv"), index=False)
+    ixdir = CACHE / ("ix_etf" if a.etf else "ix")
     want = t.groupby("cik").apply(lambda g: dict(zip(g.SERIES_ID, g.target_end))).to_dict()
     ciks = sorted(want)[: a.limit or None]
     print(f"{len(t)} target series, {len(want)} registrants", flush=True)
@@ -355,7 +359,7 @@ def main():
             if f["report"] not in ends:
                 continue
             n_fil += 1
-            out = CACHE / "ix" / f"{f['acc']}.json"
+            out = ixdir / f"{f['acc']}.json"
             if out.exists():
                 n_kept += 1
                 continue

@@ -12,6 +12,7 @@ ETFs whose names lack the word ETF, and rechecks gate 1 on what is left.
 | `fetch.py` | For each of the 4,617 non-ETF-named equity series, finds the N-CSR with its first annual report under the rule and parses the Inline XBRL index rows | `tsr_cache/` (gitignored) |
 | `gates.py` | ETF flag from share-class tickers, gate 1 recheck, gates 2 to 4 from the cached index rows and filing dates (no network) | `results/tsr_gates.json`, `results/tsr_etf_flags.csv` |
 | `test_fetch.py` | Synthetic checks of the parser, the header tickers, the ETF flag and the class rule (no network) | stdout |
+| `fetch.py --etf` | Same for the 1,367 ETF-named equity series (falsification F4) | `tsr_cache/targets_etf.csv`, `tsr_cache/ix_etf/` |
 | `fetch.py --extras` | Adds line-graph index values and prior semiannual flags to each cached report (the per-series semiannual field, added 2026-12-10, has not been fetched yet) | `tsr_cache/ix/` |
 | `check_semiannual.py` | Whether semiannual reports carry the comparison (37 filings, counts only) | `results/tsr_semiannual_check.json` |
 | `flows.py` | Monthly flow panel with the pre-registered data rules, and a whole-panel check with no event alignment | `tsr_cache/flows.parquet`, `results/tsr_flow_panel_check.json` |
@@ -127,3 +128,6 @@ index axis (members like `C000016598_NoLoadClassMember_1YRMember`).
   clusters): flow on the lagged trailing 12-month return, 0.026% of assets per point
   (se 0.004) with the return winsorized at 1% and 99%; 0.006 (se 0.005) raw, where a few
   N-PORT return errors dominate.
+- **ETF series for F4** (`results/tsr_sample.json`): ETF-named, 237 filings from 120 of the 131
+  target registrants, 1,135 of 1,367 series with a 1-year broad row, 1,094 without INDEX in the
+  name (817 with a non-zero gap); ticker-flagged, 123 kept without INDEX (116 non-zero gap).
