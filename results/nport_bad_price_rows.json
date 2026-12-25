@@ -1,0 +1,28 @@
+{
+ "holdings_rows": 31103153,
+ "bad_rows": 11799,
+ "bad_share": 0.0003793506079592638,
+ "reports_touched": 6277,
+ "tau_rows_with_tau": 223708,
+ "tau_rows_touched": 7065,
+ "tau_rows_touched_share": 0.03158134711320114,
+ "series_touched": 1014,
+ "series_total": 13043,
+ "lameduck_event_series": 2716,
+ "lameduck_event_series_in_tau": 2212,
+ "lameduck_event_series_touched": 205,
+ "lameduck_event_tau_rows_touched": 1730,
+ "lameduck_event_tau_rows": 46685,
+ "turnover_ratio_keep_over_drop": {
+  "0.5": 0.9999995907309103,
+  "0.75": 0.9999999999565086,
+  "0.9": 1.000173302489273,
+  "0.99": 1.8894333843148525
+ },
+ "touched_pairs_turnover_moves_gt_10pct": 646,
+ "touched_pairs_turnover_moves_gt_50pct": 268,
+ "touched_pairs_recomputed": 7030,
+ "lameduck_event_pairs_moves_gt_10pct": 94,
+ "lameduck_event_pairs_moves_gt_50pct": 30,
+ "lameduck_event_series_moves_gt_10pct": 50
+}
