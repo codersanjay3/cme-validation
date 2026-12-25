@@ -40,3 +40,4 @@ nport_cache/
 
 # N-PORT fund panel (see nport_panel/)
 nport_panel_data/
+tsr_cache/
