@@ -1,0 +1,4031 @@
+{
+ "definition": "ratio = sum(value) / sum(shares x CUSIP-quarter median of value/shares across filers); flagged if ratio > 10 or < 0.1. Side = rule-6 row class with the largest dollar gap.",
+ "before_fix": {
+  "filer_quarters": 302093,
+  "flagged_over_10x": 397,
+  "value_too_large": 124,
+  "value_too_small": 273,
+  "quarters_top_common_value_share_over_0.12": {
+   "2013Q1": 0.1911,
+   "2013Q3": 0.1234,
+   "2014Q3": 0.1343,
+   "2017Q3": 0.9984,
+   "2023Q1": 0.158
+  },
+  "quarters_top_reported_value_share_over_0.12": {
+   "2013Q1": 0.1913,
+   "2014Q2": 0.721,
+   "2018Q2": 0.84,
+   "2018Q3": 0.8969,
+   "2021Q2": 0.1324
+  },
+  "side_counts": {
+   "drop": 178,
+   "value": 108,
+   "shares": 66,
+   "two_holder": 37,
+   "placeholder": 7,
+   "none_flagged": 1
+  }
+ },
+ "row_actions_before_fix": {
+  "ok": 75858354,
+  "drop": 67704,
+  "value": 24156,
+  "shares": 11486,
+  "placeholder": 371,
+  "two_holder": 1706
+ },
+ "flagged_filer_quarters": [
+  {
+   "cik": "1058231",
+   "period": "2013Q2",
+   "ratio": 55.45009,
+   "side": "value",
+   "rows": 81,
+   "rows_flagged": 1,
+   "share_of_common_value": 4.6e-05,
+   "share_of_reported_value": 0.002405
+  },
+  {
+   "cik": "1128213",
+   "period": "2013Q2",
+   "ratio": 0.053868,
+   "side": "drop",
+   "rows": 97,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000173,
+   "share_of_reported_value": 9e-06
+  },
+  {
+   "cik": "1367663",
+   "period": "2013Q2",
+   "ratio": 0.074293,
+   "side": "two_holder",
+   "rows": 57,
+   "rows_flagged": 3,
+   "share_of_common_value": 0.000347,
+   "share_of_reported_value": 2.4e-05
+  },
+  {
+   "cik": "1427430",
+   "period": "2013Q2",
+   "ratio": 0.039458,
+   "side": "drop",
+   "rows": 125,
+   "rows_flagged": 4,
+   "share_of_common_value": 0.003427,
+   "share_of_reported_value": 0.000128
+  },
+  {
+   "cik": "1476223",
+   "period": "2013Q2",
+   "ratio": 15203.724596,
+   "side": "drop",
+   "rows": 6,
+   "rows_flagged": 1,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.051006
+  },
+  {
+   "cik": "1506073",
+   "period": "2013Q2",
+   "ratio": 24.789853,
+   "side": "value",
+   "rows": 120,
+   "rows_flagged": 1,
+   "share_of_common_value": 8e-06,
+   "share_of_reported_value": 0.000183
+  },
+  {
+   "cik": "1566493",
+   "period": "2013Q2",
+   "ratio": 11.103728,
+   "side": "value",
+   "rows": 132,
+   "rows_flagged": 4,
+   "share_of_common_value": 7e-06,
+   "share_of_reported_value": 7.2e-05
+  },
+  {
+   "cik": "1576497",
+   "period": "2013Q2",
+   "ratio": 0.019451,
+   "side": "drop",
+   "rows": 3,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.000139,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1044321",
+   "period": "2013Q3",
+   "ratio": 0.00032,
+   "side": "placeholder",
+   "rows": 137,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.123387,
+   "share_of_reported_value": 4.5e-05
+  },
+  {
+   "cik": "1128213",
+   "period": "2013Q3",
+   "ratio": 0.053686,
+   "side": "drop",
+   "rows": 96,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000144,
+   "share_of_reported_value": 9e-06
+  },
+  {
+   "cik": "1427202",
+   "period": "2013Q3",
+   "ratio": 0.064942,
+   "side": "drop",
+   "rows": 166,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000453,
+   "share_of_reported_value": 3.3e-05
+  },
+  {
+   "cik": "1128213",
+   "period": "2013Q4",
+   "ratio": 0.055673,
+   "side": "drop",
+   "rows": 100,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000154,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1566493",
+   "period": "2013Q4",
+   "ratio": 14.319876,
+   "side": "value",
+   "rows": 149,
+   "rows_flagged": 1,
+   "share_of_common_value": 7e-06,
+   "share_of_reported_value": 0.000101
+  },
+  {
+   "cik": "1600246",
+   "period": "2013Q4",
+   "ratio": 0.080828,
+   "side": "drop",
+   "rows": 2,
+   "rows_flagged": 1,
+   "share_of_common_value": 9.7e-05,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1652253",
+   "period": "2013Q4",
+   "ratio": 100.008548,
+   "side": "drop",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 9.4e-05,
+   "share_of_reported_value": 0.009314
+  },
+  {
+   "cik": "1169347",
+   "period": "2014Q1",
+   "ratio": 92.639657,
+   "side": "drop",
+   "rows": 84,
+   "rows_flagged": 16,
+   "share_of_common_value": 7e-06,
+   "share_of_reported_value": 0.000612
+  },
+  {
+   "cik": "1278960",
+   "period": "2014Q1",
+   "ratio": 15.091026,
+   "side": "drop",
+   "rows": 14,
+   "rows_flagged": 3,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 1.4e-05
+  },
+  {
+   "cik": "1307203",
+   "period": "2014Q1",
+   "ratio": 0.019168,
+   "side": "shares",
+   "rows": 172,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000767,
+   "share_of_reported_value": 1.5e-05
+  },
+  {
+   "cik": "1600246",
+   "period": "2014Q1",
+   "ratio": 0.082742,
+   "side": "shares",
+   "rows": 2,
+   "rows_flagged": 1,
+   "share_of_common_value": 9.2e-05,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1616664",
+   "period": "2014Q1",
+   "ratio": 0.009288,
+   "side": "shares",
+   "rows": 136,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000978,
+   "share_of_reported_value": 9e-06
+  },
+  {
+   "cik": "1652253",
+   "period": "2014Q1",
+   "ratio": 99.99948,
+   "side": "drop",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 5.8e-05,
+   "share_of_reported_value": 0.005735
+  },
+  {
+   "cik": "1044321",
+   "period": "2014Q2",
+   "ratio": 0.000356,
+   "side": "placeholder",
+   "rows": 140,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.093815,
+   "share_of_reported_value": 1e-05
+  },
+  {
+   "cik": "1427373",
+   "period": "2014Q2",
+   "ratio": 1000004.623065,
+   "side": "value",
+   "rows": 80,
+   "rows_flagged": 80,
+   "share_of_common_value": 2e-06,
+   "share_of_reported_value": 0.721016
+  },
+  {
+   "cik": "1468685",
+   "period": "2014Q2",
+   "ratio": 0.069543,
+   "side": "shares",
+   "rows": 106,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000145,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1536355",
+   "period": "2014Q2",
+   "ratio": 10.05365,
+   "side": "value",
+   "rows": 93,
+   "rows_flagged": 49,
+   "share_of_common_value": 0.000126,
+   "share_of_reported_value": 0.000384
+  },
+  {
+   "cik": "1652253",
+   "period": "2014Q2",
+   "ratio": 100.0,
+   "side": "drop",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 5.3e-05,
+   "share_of_reported_value": 0.00161
+  },
+  {
+   "cik": "1496201",
+   "period": "2014Q3",
+   "ratio": 0.049148,
+   "side": "drop",
+   "rows": 117,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.000554,
+   "share_of_reported_value": 3.1e-05
+  },
+  {
+   "cik": "1506208",
+   "period": "2014Q3",
+   "ratio": 0.090048,
+   "side": "value",
+   "rows": 41,
+   "rows_flagged": 2,
+   "share_of_common_value": 3.7e-05,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "1542165",
+   "period": "2014Q3",
+   "ratio": 10.000255,
+   "side": "value",
+   "rows": 95,
+   "rows_flagged": 80,
+   "share_of_common_value": 8e-06,
+   "share_of_reported_value": 9.4e-05
+  },
+  {
+   "cik": "1602198",
+   "period": "2014Q3",
+   "ratio": 375.714129,
+   "side": "value",
+   "rows": 220,
+   "rows_flagged": 44,
+   "share_of_common_value": 8e-06,
+   "share_of_reported_value": 0.003596
+  },
+  {
+   "cik": "1652253",
+   "period": "2014Q3",
+   "ratio": 100.005338,
+   "side": "drop",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 5e-05,
+   "share_of_reported_value": 0.005734
+  },
+  {
+   "cik": "901849",
+   "period": "2014Q3",
+   "ratio": 0.000117,
+   "side": "shares",
+   "rows": 526,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.134318,
+   "share_of_reported_value": 1.8e-05
+  },
+  {
+   "cik": "1496201",
+   "period": "2014Q4",
+   "ratio": 0.059183,
+   "side": "drop",
+   "rows": 117,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.000397,
+   "share_of_reported_value": 2.6e-05
+  },
+  {
+   "cik": "1515072",
+   "period": "2014Q4",
+   "ratio": 395.089226,
+   "side": "drop",
+   "rows": 101,
+   "rows_flagged": 100,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 0.000386
+  },
+  {
+   "cik": "1652253",
+   "period": "2014Q4",
+   "ratio": 99.999994,
+   "side": "drop",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 5.2e-05,
+   "share_of_reported_value": 0.005751
+  },
+  {
+   "cik": "863748",
+   "period": "2014Q4",
+   "ratio": 10.098411,
+   "side": "value",
+   "rows": 520,
+   "rows_flagged": 461,
+   "share_of_common_value": 0.000218,
+   "share_of_reported_value": 0.002419
+  },
+  {
+   "cik": "901849",
+   "period": "2014Q4",
+   "ratio": 0.000139,
+   "side": "shares",
+   "rows": 527,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.099833,
+   "share_of_reported_value": 1.5e-05
+  },
+  {
+   "cik": "1429895",
+   "period": "2015Q1",
+   "ratio": 0.014038,
+   "side": "drop",
+   "rows": 57,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.00099,
+   "share_of_reported_value": 1.4e-05
+  },
+  {
+   "cik": "1516622",
+   "period": "2015Q1",
+   "ratio": 0.007819,
+   "side": "value",
+   "rows": 13,
+   "rows_flagged": 3,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1633695",
+   "period": "2015Q1",
+   "ratio": 0.031729,
+   "side": "shares",
+   "rows": 121,
+   "rows_flagged": 4,
+   "share_of_common_value": 0.000248,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1634553",
+   "period": "2015Q1",
+   "ratio": 326.706016,
+   "side": "drop",
+   "rows": 95,
+   "rows_flagged": 94,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 0.000301
+  },
+  {
+   "cik": "1652253",
+   "period": "2015Q1",
+   "ratio": 99.999998,
+   "side": "drop",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 7.1e-05,
+   "share_of_reported_value": 0.007019
+  },
+  {
+   "cik": "1438258",
+   "period": "2015Q2",
+   "ratio": 0.041412,
+   "side": "two_holder",
+   "rows": 21,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000335,
+   "share_of_reported_value": 1.3e-05
+  },
+  {
+   "cik": "1548179",
+   "period": "2015Q2",
+   "ratio": 0.052391,
+   "side": "drop",
+   "rows": 345,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000568,
+   "share_of_reported_value": 2.7e-05
+  },
+  {
+   "cik": "1569855",
+   "period": "2015Q2",
+   "ratio": 290.505844,
+   "side": "drop",
+   "rows": 176,
+   "rows_flagged": 45,
+   "share_of_common_value": 0.000277,
+   "share_of_reported_value": 0.073934
+  },
+  {
+   "cik": "1652253",
+   "period": "2015Q2",
+   "ratio": 99.992334,
+   "side": "drop",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 7.6e-05,
+   "share_of_reported_value": 0.007
+  },
+  {
+   "cik": "1278960",
+   "period": "2015Q3",
+   "ratio": 23.597922,
+   "side": "drop",
+   "rows": 16,
+   "rows_flagged": 2,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 3.2e-05
+  },
+  {
+   "cik": "1426196",
+   "period": "2015Q3",
+   "ratio": 0.082074,
+   "side": "value",
+   "rows": 265,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.001085,
+   "share_of_reported_value": 8.9e-05
+  },
+  {
+   "cik": "1450008",
+   "period": "2015Q3",
+   "ratio": 318.65131,
+   "side": "value",
+   "rows": 22,
+   "rows_flagged": 7,
+   "share_of_common_value": 8e-06,
+   "share_of_reported_value": 0.002387
+  },
+  {
+   "cik": "1478861",
+   "period": "2015Q3",
+   "ratio": 0.064571,
+   "side": "two_holder",
+   "rows": 44,
+   "rows_flagged": 1,
+   "share_of_common_value": 8.2e-05,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "1548179",
+   "period": "2015Q3",
+   "ratio": 0.048984,
+   "side": "drop",
+   "rows": 345,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000643,
+   "share_of_reported_value": 3.1e-05
+  },
+  {
+   "cik": "1589278",
+   "period": "2015Q3",
+   "ratio": 0.062515,
+   "side": "shares",
+   "rows": 11,
+   "rows_flagged": 5,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1652253",
+   "period": "2015Q3",
+   "ratio": 0.099999,
+   "side": "value",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000103,
+   "share_of_reported_value": 1e-05
+  },
+  {
+   "cik": "1126735",
+   "period": "2015Q4",
+   "ratio": 10.008471,
+   "side": "shares",
+   "rows": 127,
+   "rows_flagged": 91,
+   "share_of_common_value": 3e-06,
+   "share_of_reported_value": 2.5e-05
+  },
+  {
+   "cik": "1181544",
+   "period": "2015Q4",
+   "ratio": 10.079649,
+   "side": "value",
+   "rows": 32,
+   "rows_flagged": 3,
+   "share_of_common_value": 6e-06,
+   "share_of_reported_value": 6e-05
+  },
+  {
+   "cik": "1426196",
+   "period": "2015Q4",
+   "ratio": 0.068876,
+   "side": "two_holder",
+   "rows": 349,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.001267,
+   "share_of_reported_value": 8.7e-05
+  },
+  {
+   "cik": "1427514",
+   "period": "2015Q4",
+   "ratio": 11.230698,
+   "side": "shares",
+   "rows": 275,
+   "rows_flagged": 226,
+   "share_of_common_value": 9e-06,
+   "share_of_reported_value": 9.8e-05
+  },
+  {
+   "cik": "1548179",
+   "period": "2015Q4",
+   "ratio": 0.049255,
+   "side": "drop",
+   "rows": 350,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000602,
+   "share_of_reported_value": 3e-05
+  },
+  {
+   "cik": "1097362",
+   "period": "2016Q1",
+   "ratio": 10.726482,
+   "side": "drop",
+   "rows": 157,
+   "rows_flagged": 46,
+   "share_of_common_value": 0.000227,
+   "share_of_reported_value": 0.002482
+  },
+  {
+   "cik": "1344114",
+   "period": "2016Q1",
+   "ratio": 0.01597,
+   "side": "drop",
+   "rows": 106,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.00388,
+   "share_of_reported_value": 6.3e-05
+  },
+  {
+   "cik": "1511137",
+   "period": "2016Q1",
+   "ratio": 0.039719,
+   "side": "drop",
+   "rows": 168,
+   "rows_flagged": 2,
+   "share_of_common_value": 5.8e-05,
+   "share_of_reported_value": 2e-06
+  },
+  {
+   "cik": "863748",
+   "period": "2016Q1",
+   "ratio": 0.000179,
+   "side": "drop",
+   "rows": 521,
+   "rows_flagged": 520,
+   "share_of_common_value": 0.018516,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1654599",
+   "period": "2016Q2",
+   "ratio": 0.061445,
+   "side": "shares",
+   "rows": 67,
+   "rows_flagged": 6,
+   "share_of_common_value": 0.000177,
+   "share_of_reported_value": 1.1e-05
+  },
+  {
+   "cik": "1291424",
+   "period": "2016Q3",
+   "ratio": 0.026168,
+   "side": "shares",
+   "rows": 69,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000173,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "1367663",
+   "period": "2016Q3",
+   "ratio": 0.041771,
+   "side": "two_holder",
+   "rows": 30,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0001,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "1512601",
+   "period": "2016Q3",
+   "ratio": 144.210831,
+   "side": "drop",
+   "rows": 69,
+   "rows_flagged": 67,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 0.000132
+  },
+  {
+   "cik": "1569258",
+   "period": "2016Q3",
+   "ratio": 0.056555,
+   "side": "drop",
+   "rows": 103,
+   "rows_flagged": 2,
+   "share_of_common_value": 2.1e-05,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "1585047",
+   "period": "2016Q3",
+   "ratio": 0.041636,
+   "side": "drop",
+   "rows": 173,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000313,
+   "share_of_reported_value": 1.3e-05
+  },
+  {
+   "cik": "1633910",
+   "period": "2016Q3",
+   "ratio": 59.571103,
+   "side": "drop",
+   "rows": 169,
+   "rows_flagged": 139,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 8.8e-05
+  },
+  {
+   "cik": "1689872",
+   "period": "2016Q3",
+   "ratio": 0.068916,
+   "side": "drop",
+   "rows": 113,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000107,
+   "share_of_reported_value": 7e-06
+  },
+  {
+   "cik": "884423",
+   "period": "2016Q3",
+   "ratio": 10.102954,
+   "side": "value",
+   "rows": 528,
+   "rows_flagged": 289,
+   "share_of_common_value": 3.5e-05,
+   "share_of_reported_value": 0.00035
+  },
+  {
+   "cik": "1097362",
+   "period": "2016Q4",
+   "ratio": 93.053492,
+   "side": "drop",
+   "rows": 501,
+   "rows_flagged": 488,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.000391
+  },
+  {
+   "cik": "1133653",
+   "period": "2016Q4",
+   "ratio": 0.080089,
+   "side": "drop",
+   "rows": 185,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.00019,
+   "share_of_reported_value": 1.5e-05
+  },
+  {
+   "cik": "1360710",
+   "period": "2016Q4",
+   "ratio": 0.07636,
+   "side": "shares",
+   "rows": 147,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000327,
+   "share_of_reported_value": 2.5e-05
+  },
+  {
+   "cik": "1367663",
+   "period": "2016Q4",
+   "ratio": 0.035627,
+   "side": "two_holder",
+   "rows": 32,
+   "rows_flagged": 1,
+   "share_of_common_value": 9.8e-05,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "1447884",
+   "period": "2016Q4",
+   "ratio": 0.052365,
+   "side": "two_holder",
+   "rows": 26,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000623,
+   "share_of_reported_value": 3.3e-05
+  },
+  {
+   "cik": "1652253",
+   "period": "2016Q4",
+   "ratio": 0.099994,
+   "side": "value",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 9.2e-05,
+   "share_of_reported_value": 9e-06
+  },
+  {
+   "cik": "1295044",
+   "period": "2017Q1",
+   "ratio": 54.995831,
+   "side": "value",
+   "rows": 16,
+   "rows_flagged": 1,
+   "share_of_common_value": 1e-05,
+   "share_of_reported_value": 0.000539
+  },
+  {
+   "cik": "1367663",
+   "period": "2017Q1",
+   "ratio": 0.034899,
+   "side": "two_holder",
+   "rows": 29,
+   "rows_flagged": 1,
+   "share_of_common_value": 7.4e-05,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1418539",
+   "period": "2017Q1",
+   "ratio": 0.01528,
+   "side": "two_holder",
+   "rows": 937,
+   "rows_flagged": 3,
+   "share_of_common_value": 0.001336,
+   "share_of_reported_value": 2.1e-05
+  },
+  {
+   "cik": "1556970",
+   "period": "2017Q1",
+   "ratio": 60.920577,
+   "side": "value",
+   "rows": 52,
+   "rows_flagged": 25,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 7.4e-05
+  },
+  {
+   "cik": "1585047",
+   "period": "2017Q1",
+   "ratio": 0.037915,
+   "side": "drop",
+   "rows": 168,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000312,
+   "share_of_reported_value": 1.2e-05
+  },
+  {
+   "cik": "1602476",
+   "period": "2017Q1",
+   "ratio": 0.000196,
+   "side": "two_holder",
+   "rows": 87,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.034183,
+   "share_of_reported_value": 7e-06
+  },
+  {
+   "cik": "1652253",
+   "period": "2017Q1",
+   "ratio": 0.099996,
+   "side": "value",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 7.7e-05,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1682021",
+   "period": "2017Q1",
+   "ratio": 119.983614,
+   "side": "drop",
+   "rows": 156,
+   "rows_flagged": 64,
+   "share_of_common_value": 0.000109,
+   "share_of_reported_value": 0.01332
+  },
+  {
+   "cik": "51812",
+   "period": "2017Q1",
+   "ratio": 0.099615,
+   "side": "drop",
+   "rows": 131,
+   "rows_flagged": 1,
+   "share_of_common_value": 9.9e-05,
+   "share_of_reported_value": 1e-05
+  },
+  {
+   "cik": "752832",
+   "period": "2017Q1",
+   "ratio": 73.657379,
+   "side": "drop",
+   "rows": 30,
+   "rows_flagged": 26,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 8.1e-05
+  },
+  {
+   "cik": "754811",
+   "period": "2017Q1",
+   "ratio": 209.640798,
+   "side": "drop",
+   "rows": 148,
+   "rows_flagged": 2,
+   "share_of_common_value": 8e-06,
+   "share_of_reported_value": 0.001744
+  },
+  {
+   "cik": "1092290",
+   "period": "2017Q2",
+   "ratio": 0.009456,
+   "side": "shares",
+   "rows": 151,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.002563,
+   "share_of_reported_value": 2.4e-05
+  },
+  {
+   "cik": "1367663",
+   "period": "2017Q2",
+   "ratio": 0.071636,
+   "side": "two_holder",
+   "rows": 30,
+   "rows_flagged": 1,
+   "share_of_common_value": 3.3e-05,
+   "share_of_reported_value": 2e-06
+  },
+  {
+   "cik": "1390043",
+   "period": "2017Q2",
+   "ratio": 10.000103,
+   "side": "value",
+   "rows": 74,
+   "rows_flagged": 42,
+   "share_of_common_value": 8e-06,
+   "share_of_reported_value": 8.1e-05
+  },
+  {
+   "cik": "1585047",
+   "period": "2017Q2",
+   "ratio": 0.038022,
+   "side": "drop",
+   "rows": 174,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000331,
+   "share_of_reported_value": 1.3e-05
+  },
+  {
+   "cik": "1682021",
+   "period": "2017Q2",
+   "ratio": 524.985911,
+   "side": "drop",
+   "rows": 100,
+   "rows_flagged": 23,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.002176
+  },
+  {
+   "cik": "752832",
+   "period": "2017Q2",
+   "ratio": 69.349585,
+   "side": "drop",
+   "rows": 29,
+   "rows_flagged": 23,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 8e-05
+  },
+  {
+   "cik": "846633",
+   "period": "2017Q2",
+   "ratio": 0.029226,
+   "side": "shares",
+   "rows": 9,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.001334,
+   "share_of_reported_value": 3.9e-05
+  },
+  {
+   "cik": "1103653",
+   "period": "2017Q3",
+   "ratio": 0.0,
+   "side": "shares",
+   "rows": 1071,
+   "rows_flagged": 128,
+   "share_of_common_value": 0.998377,
+   "share_of_reported_value": 4.7e-05
+  },
+  {
+   "cik": "1137429",
+   "period": "2017Q3",
+   "ratio": 152.087244,
+   "side": "value",
+   "rows": 219,
+   "rows_flagged": 19,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.001538
+  },
+  {
+   "cik": "1512026",
+   "period": "2017Q3",
+   "ratio": 0.057974,
+   "side": "shares",
+   "rows": 127,
+   "rows_flagged": 1,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 2e-05
+  },
+  {
+   "cik": "1695582",
+   "period": "2017Q3",
+   "ratio": 59.332101,
+   "side": "value",
+   "rows": 131,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.000295
+  },
+  {
+   "cik": "752832",
+   "period": "2017Q3",
+   "ratio": 64.753255,
+   "side": "drop",
+   "rows": 30,
+   "rows_flagged": 24,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 7.8e-05
+  },
+  {
+   "cik": "1452857",
+   "period": "2017Q4",
+   "ratio": 0.076355,
+   "side": "drop",
+   "rows": 8,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000108,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1536340",
+   "period": "2017Q4",
+   "ratio": 12.821536,
+   "side": "drop",
+   "rows": 16,
+   "rows_flagged": 4,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 6e-06
+  },
+  {
+   "cik": "1594197",
+   "period": "2017Q4",
+   "ratio": 10.000038,
+   "side": "value",
+   "rows": 119,
+   "rows_flagged": 66,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 4.4e-05
+  },
+  {
+   "cik": "1097362",
+   "period": "2018Q1",
+   "ratio": 84.654738,
+   "side": "drop",
+   "rows": 487,
+   "rows_flagged": 476,
+   "share_of_common_value": 5e-06,
+   "share_of_reported_value": 0.000416
+  },
+  {
+   "cik": "1427748",
+   "period": "2018Q1",
+   "ratio": 14.002053,
+   "side": "drop",
+   "rows": 101,
+   "rows_flagged": 98,
+   "share_of_common_value": 3.2e-05,
+   "share_of_reported_value": 0.000478
+  },
+  {
+   "cik": "1512814",
+   "period": "2018Q1",
+   "ratio": 0.094579,
+   "side": "shares",
+   "rows": 137,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000266,
+   "share_of_reported_value": 2.7e-05
+  },
+  {
+   "cik": "1615486",
+   "period": "2018Q1",
+   "ratio": 477.249651,
+   "side": "value",
+   "rows": 54,
+   "rows_flagged": 13,
+   "share_of_common_value": 3e-06,
+   "share_of_reported_value": 0.001611
+  },
+  {
+   "cik": "1632549",
+   "period": "2018Q1",
+   "ratio": 0.002224,
+   "side": "shares",
+   "rows": 290,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.002943,
+   "share_of_reported_value": 7e-06
+  },
+  {
+   "cik": "1652253",
+   "period": "2018Q1",
+   "ratio": 0.1,
+   "side": "value",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 4e-05,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "1680091",
+   "period": "2018Q1",
+   "ratio": 115.113554,
+   "side": "shares",
+   "rows": 170,
+   "rows_flagged": 168,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 7e-06
+  },
+  {
+   "cik": "898419",
+   "period": "2018Q1",
+   "ratio": 0.021951,
+   "side": "two_holder",
+   "rows": 719,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.051523,
+   "share_of_reported_value": 0.001192
+  },
+  {
+   "cik": "1483617",
+   "period": "2018Q2",
+   "ratio": 10.000006,
+   "side": "value",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 2e-06,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1535764",
+   "period": "2018Q2",
+   "ratio": 0.014122,
+   "side": "drop",
+   "rows": 360,
+   "rows_flagged": 5,
+   "share_of_common_value": 0.000159,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1536340",
+   "period": "2018Q2",
+   "ratio": 935.746991,
+   "side": "drop",
+   "rows": 15,
+   "rows_flagged": 4,
+   "share_of_common_value": 5e-06,
+   "share_of_reported_value": 0.000734
+  },
+  {
+   "cik": "1589176",
+   "period": "2018Q2",
+   "ratio": 115.347227,
+   "side": "drop",
+   "rows": 46,
+   "rows_flagged": 28,
+   "share_of_common_value": 0.043272,
+   "share_of_reported_value": 0.839952
+  },
+  {
+   "cik": "1665925",
+   "period": "2018Q2",
+   "ratio": 0.01256,
+   "side": "value",
+   "rows": 7,
+   "rows_flagged": 3,
+   "share_of_common_value": 3e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1674117",
+   "period": "2018Q2",
+   "ratio": 0.028543,
+   "side": "drop",
+   "rows": 1437,
+   "rows_flagged": 403,
+   "share_of_common_value": 0.010575,
+   "share_of_reported_value": 5.1e-05
+  },
+  {
+   "cik": "1680091",
+   "period": "2018Q2",
+   "ratio": 109.273284,
+   "side": "shares",
+   "rows": 174,
+   "rows_flagged": 172,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "1682677",
+   "period": "2018Q2",
+   "ratio": 21.267288,
+   "side": "value",
+   "rows": 51,
+   "rows_flagged": 32,
+   "share_of_common_value": 8e-06,
+   "share_of_reported_value": 2.9e-05
+  },
+  {
+   "cik": "1715635",
+   "period": "2018Q2",
+   "ratio": 0.057716,
+   "side": "value",
+   "rows": 77,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000583,
+   "share_of_reported_value": 6e-06
+  },
+  {
+   "cik": "51812",
+   "period": "2018Q2",
+   "ratio": 0.089022,
+   "side": "drop",
+   "rows": 134,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000107,
+   "share_of_reported_value": 2e-06
+  },
+  {
+   "cik": "1295044",
+   "period": "2018Q3",
+   "ratio": 15.840558,
+   "side": "value",
+   "rows": 18,
+   "rows_flagged": 1,
+   "share_of_common_value": 8e-06,
+   "share_of_reported_value": 1.4e-05
+  },
+  {
+   "cik": "1399794",
+   "period": "2018Q3",
+   "ratio": 0.094514,
+   "side": "shares",
+   "rows": 196,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000579,
+   "share_of_reported_value": 6e-06
+  },
+  {
+   "cik": "1518934",
+   "period": "2018Q3",
+   "ratio": 61.021329,
+   "side": "value",
+   "rows": 32,
+   "rows_flagged": 2,
+   "share_of_common_value": 6e-06,
+   "share_of_reported_value": 4.5e-05
+  },
+  {
+   "cik": "1536105",
+   "period": "2018Q3",
+   "ratio": 0.023287,
+   "side": "drop",
+   "rows": 73,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.039676,
+   "share_of_reported_value": 0.000106
+  },
+  {
+   "cik": "1550304",
+   "period": "2018Q3",
+   "ratio": 0.086882,
+   "side": "drop",
+   "rows": 3,
+   "rows_flagged": 1,
+   "share_of_common_value": 8.5e-05,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "1589176",
+   "period": "2018Q3",
+   "ratio": 125.328287,
+   "side": "drop",
+   "rows": 49,
+   "rows_flagged": 37,
+   "share_of_common_value": 0.062345,
+   "share_of_reported_value": 0.896859
+  },
+  {
+   "cik": "1616034",
+   "period": "2018Q3",
+   "ratio": 0.044649,
+   "side": "drop",
+   "rows": 352,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.000247,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "1633693",
+   "period": "2018Q3",
+   "ratio": 232.67937,
+   "side": "value",
+   "rows": 529,
+   "rows_flagged": 460,
+   "share_of_common_value": 3e-05,
+   "share_of_reported_value": 0.000792
+  },
+  {
+   "cik": "1652253",
+   "period": "2018Q3",
+   "ratio": 0.099999,
+   "side": "value",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 3.1e-05,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1674117",
+   "period": "2018Q3",
+   "ratio": 0.033038,
+   "side": "drop",
+   "rows": 1281,
+   "rows_flagged": 359,
+   "share_of_common_value": 0.007266,
+   "share_of_reported_value": 2.8e-05
+  },
+  {
+   "cik": "1682677",
+   "period": "2018Q3",
+   "ratio": 17.853864,
+   "side": "value",
+   "rows": 29,
+   "rows_flagged": 10,
+   "share_of_common_value": 8e-06,
+   "share_of_reported_value": 1.6e-05
+  },
+  {
+   "cik": "1694895",
+   "period": "2018Q3",
+   "ratio": 17.715673,
+   "side": "value",
+   "rows": 81,
+   "rows_flagged": 6,
+   "share_of_common_value": 6e-06,
+   "share_of_reported_value": 1.2e-05
+  },
+  {
+   "cik": "1714093",
+   "period": "2018Q3",
+   "ratio": 0.00812,
+   "side": "drop",
+   "rows": 160,
+   "rows_flagged": 8,
+   "share_of_common_value": 0.000489,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "19481",
+   "period": "2018Q3",
+   "ratio": 0.017833,
+   "side": "shares",
+   "rows": 4,
+   "rows_flagged": 3,
+   "share_of_common_value": 3e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1367663",
+   "period": "2018Q4",
+   "ratio": 0.087422,
+   "side": "value",
+   "rows": 30,
+   "rows_flagged": 2,
+   "share_of_common_value": 1.1e-05,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "1536333",
+   "period": "2018Q4",
+   "ratio": 10.000617,
+   "side": "value",
+   "rows": 21,
+   "rows_flagged": 13,
+   "share_of_common_value": 7e-06,
+   "share_of_reported_value": 7.2e-05
+  },
+  {
+   "cik": "1550304",
+   "period": "2018Q4",
+   "ratio": 0.09409,
+   "side": "drop",
+   "rows": 3,
+   "rows_flagged": 1,
+   "share_of_common_value": 5.4e-05,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "1616034",
+   "period": "2018Q4",
+   "ratio": 0.041929,
+   "side": "drop",
+   "rows": 321,
+   "rows_flagged": 3,
+   "share_of_common_value": 0.000357,
+   "share_of_reported_value": 1.5e-05
+  },
+  {
+   "cik": "1652253",
+   "period": "2018Q4",
+   "ratio": 0.099999,
+   "side": "value",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 3e-05,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1716164",
+   "period": "2018Q4",
+   "ratio": 0.01601,
+   "side": "drop",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.001166,
+   "share_of_reported_value": 1.9e-05
+  },
+  {
+   "cik": "1002784",
+   "period": "2019Q1",
+   "ratio": 69.751652,
+   "side": "drop",
+   "rows": 827,
+   "rows_flagged": 803,
+   "share_of_common_value": 1.3e-05,
+   "share_of_reported_value": 0.000902
+  },
+  {
+   "cik": "1535764",
+   "period": "2019Q1",
+   "ratio": 0.010196,
+   "side": "shares",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 9e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1560808",
+   "period": "2019Q1",
+   "ratio": 0.065918,
+   "side": "shares",
+   "rows": 319,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.001237,
+   "share_of_reported_value": 8.3e-05
+  },
+  {
+   "cik": "1616034",
+   "period": "2019Q1",
+   "ratio": 0.047207,
+   "side": "drop",
+   "rows": 339,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.000301,
+   "share_of_reported_value": 1.5e-05
+  },
+  {
+   "cik": "1641391",
+   "period": "2019Q1",
+   "ratio": 10.722315,
+   "side": "placeholder",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1694895",
+   "period": "2019Q1",
+   "ratio": 37.676166,
+   "side": "value",
+   "rows": 77,
+   "rows_flagged": 6,
+   "share_of_common_value": 7e-06,
+   "share_of_reported_value": 0.000273
+  },
+  {
+   "cik": "1699506",
+   "period": "2019Q1",
+   "ratio": 64.929263,
+   "side": "drop",
+   "rows": 160,
+   "rows_flagged": 41,
+   "share_of_common_value": 1e-05,
+   "share_of_reported_value": 0.000667
+  },
+  {
+   "cik": "1727605",
+   "period": "2019Q1",
+   "ratio": 75.20984,
+   "side": "value",
+   "rows": 34,
+   "rows_flagged": 12,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 8.3e-05
+  },
+  {
+   "cik": "1732543",
+   "period": "2019Q1",
+   "ratio": 0.035245,
+   "side": "drop",
+   "rows": 25,
+   "rows_flagged": 17,
+   "share_of_common_value": 3.7e-05,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "1946136",
+   "period": "2019Q1",
+   "ratio": 0.000132,
+   "side": "shares",
+   "rows": 17,
+   "rows_flagged": 5,
+   "share_of_common_value": 0.020996,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "51812",
+   "period": "2019Q1",
+   "ratio": 0.0809,
+   "side": "drop",
+   "rows": 146,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000118,
+   "share_of_reported_value": 1e-05
+  },
+  {
+   "cik": "855702",
+   "period": "2019Q1",
+   "ratio": 0.090891,
+   "side": "value",
+   "rows": 21,
+   "rows_flagged": 15,
+   "share_of_common_value": 3e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1356783",
+   "period": "2019Q2",
+   "ratio": 0.001456,
+   "side": "shares",
+   "rows": 259,
+   "rows_flagged": 4,
+   "share_of_common_value": 0.020587,
+   "share_of_reported_value": 3e-05
+  },
+  {
+   "cik": "1447884",
+   "period": "2019Q2",
+   "ratio": 0.047027,
+   "side": "two_holder",
+   "rows": 299,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.001071,
+   "share_of_reported_value": 5.1e-05
+  },
+  {
+   "cik": "1535764",
+   "period": "2019Q2",
+   "ratio": 0.051837,
+   "side": "drop",
+   "rows": 14,
+   "rows_flagged": 5,
+   "share_of_common_value": 3e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1538383",
+   "period": "2019Q2",
+   "ratio": 38.175777,
+   "side": "drop",
+   "rows": 648,
+   "rows_flagged": 80,
+   "share_of_common_value": 3.9e-05,
+   "share_of_reported_value": 0.001524
+  },
+  {
+   "cik": "1566493",
+   "period": "2019Q2",
+   "ratio": 17.092427,
+   "side": "value",
+   "rows": 165,
+   "rows_flagged": 1,
+   "share_of_common_value": 7e-06,
+   "share_of_reported_value": 0.000127
+  },
+  {
+   "cik": "1616034",
+   "period": "2019Q2",
+   "ratio": 0.054982,
+   "side": "drop",
+   "rows": 487,
+   "rows_flagged": 4,
+   "share_of_common_value": 0.000258,
+   "share_of_reported_value": 1.4e-05
+  },
+  {
+   "cik": "1694895",
+   "period": "2019Q2",
+   "ratio": 37.370314,
+   "side": "value",
+   "rows": 81,
+   "rows_flagged": 7,
+   "share_of_common_value": 8e-06,
+   "share_of_reported_value": 0.000287
+  },
+  {
+   "cik": "1697300",
+   "period": "2019Q2",
+   "ratio": 10.000104,
+   "side": "value",
+   "rows": 537,
+   "rows_flagged": 284,
+   "share_of_common_value": 8e-06,
+   "share_of_reported_value": 8.3e-05
+  },
+  {
+   "cik": "1699506",
+   "period": "2019Q2",
+   "ratio": 69.899623,
+   "side": "value",
+   "rows": 158,
+   "rows_flagged": 44,
+   "share_of_common_value": 1e-05,
+   "share_of_reported_value": 0.00069
+  },
+  {
+   "cik": "51812",
+   "period": "2019Q2",
+   "ratio": 0.071608,
+   "side": "drop",
+   "rows": 140,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000118,
+   "share_of_reported_value": 9e-06
+  },
+  {
+   "cik": "1410588",
+   "period": "2019Q3",
+   "ratio": 91.880647,
+   "side": "value",
+   "rows": 43,
+   "rows_flagged": 20,
+   "share_of_common_value": 3e-06,
+   "share_of_reported_value": 0.000289
+  },
+  {
+   "cik": "1612865",
+   "period": "2019Q3",
+   "ratio": 145.822157,
+   "side": "shares",
+   "rows": 955,
+   "rows_flagged": 953,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 9.4e-05
+  },
+  {
+   "cik": "1616034",
+   "period": "2019Q3",
+   "ratio": 0.056841,
+   "side": "drop",
+   "rows": 491,
+   "rows_flagged": 6,
+   "share_of_common_value": 0.000274,
+   "share_of_reported_value": 1.6e-05
+  },
+  {
+   "cik": "1720777",
+   "period": "2019Q3",
+   "ratio": 0.090904,
+   "side": "value",
+   "rows": 547,
+   "rows_flagged": 403,
+   "share_of_common_value": 7e-06,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "1418539",
+   "period": "2019Q4",
+   "ratio": 0.027993,
+   "side": "two_holder",
+   "rows": 1660,
+   "rows_flagged": 28,
+   "share_of_common_value": 0.001173,
+   "share_of_reported_value": 3.3e-05
+  },
+  {
+   "cik": "1511137",
+   "period": "2019Q4",
+   "ratio": 10.000028,
+   "side": "value",
+   "rows": 414,
+   "rows_flagged": 225,
+   "share_of_common_value": 2.9e-05,
+   "share_of_reported_value": 0.000288
+  },
+  {
+   "cik": "1512920",
+   "period": "2019Q4",
+   "ratio": 13.719716,
+   "side": "value",
+   "rows": 103,
+   "rows_flagged": 3,
+   "share_of_common_value": 1.4e-05,
+   "share_of_reported_value": 0.000189
+  },
+  {
+   "cik": "1578621",
+   "period": "2019Q4",
+   "ratio": 11.322714,
+   "side": "value",
+   "rows": 391,
+   "rows_flagged": 31,
+   "share_of_common_value": 0.000167,
+   "share_of_reported_value": 0.001906
+  },
+  {
+   "cik": "1616034",
+   "period": "2019Q4",
+   "ratio": 0.055715,
+   "side": "drop",
+   "rows": 372,
+   "rows_flagged": 6,
+   "share_of_common_value": 0.00027,
+   "share_of_reported_value": 1.5e-05
+  },
+  {
+   "cik": "1665589",
+   "period": "2019Q4",
+   "ratio": 0.051567,
+   "side": "drop",
+   "rows": 269,
+   "rows_flagged": 137,
+   "share_of_common_value": 0.001267,
+   "share_of_reported_value": 6.6e-05
+  },
+  {
+   "cik": "1793432",
+   "period": "2019Q4",
+   "ratio": 0.096122,
+   "side": "shares",
+   "rows": 1251,
+   "rows_flagged": 45,
+   "share_of_common_value": 0.000254,
+   "share_of_reported_value": 2.5e-05
+  },
+  {
+   "cik": "1799054",
+   "period": "2019Q4",
+   "ratio": 172.632212,
+   "side": "shares",
+   "rows": 300,
+   "rows_flagged": 289,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "1803386",
+   "period": "2019Q4",
+   "ratio": 0.081282,
+   "side": "shares",
+   "rows": 1049,
+   "rows_flagged": 233,
+   "share_of_common_value": 4.4e-05,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "1418539",
+   "period": "2020Q1",
+   "ratio": 0.025113,
+   "side": "two_holder",
+   "rows": 1663,
+   "rows_flagged": 25,
+   "share_of_common_value": 0.001342,
+   "share_of_reported_value": 3.4e-05
+  },
+  {
+   "cik": "1535293",
+   "period": "2020Q1",
+   "ratio": 0.037957,
+   "side": "drop",
+   "rows": 16,
+   "rows_flagged": 11,
+   "share_of_common_value": 0.00076,
+   "share_of_reported_value": 2.9e-05
+  },
+  {
+   "cik": "1535859",
+   "period": "2020Q1",
+   "ratio": 875.791818,
+   "side": "drop",
+   "rows": 10,
+   "rows_flagged": 3,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.003347
+  },
+  {
+   "cik": "1538383",
+   "period": "2020Q1",
+   "ratio": 88.049731,
+   "side": "drop",
+   "rows": 683,
+   "rows_flagged": 162,
+   "share_of_common_value": 6.6e-05,
+   "share_of_reported_value": 0.005825
+  },
+  {
+   "cik": "1595951",
+   "period": "2020Q1",
+   "ratio": 33.43469,
+   "side": "placeholder",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1616034",
+   "period": "2020Q1",
+   "ratio": 0.060144,
+   "side": "drop",
+   "rows": 349,
+   "rows_flagged": 7,
+   "share_of_common_value": 0.000279,
+   "share_of_reported_value": 1.7e-05
+  },
+  {
+   "cik": "1738071",
+   "period": "2020Q1",
+   "ratio": 0.095215,
+   "side": "drop",
+   "rows": 10,
+   "rows_flagged": 1,
+   "share_of_common_value": 2.5e-05,
+   "share_of_reported_value": 2e-06
+  },
+  {
+   "cik": "1741024",
+   "period": "2020Q1",
+   "ratio": 33.43469,
+   "side": "placeholder",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1218961",
+   "period": "2020Q2",
+   "ratio": 0.055252,
+   "side": "drop",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1352776",
+   "period": "2020Q2",
+   "ratio": 10.000005,
+   "side": "value",
+   "rows": 54,
+   "rows_flagged": 25,
+   "share_of_common_value": 1.5e-05,
+   "share_of_reported_value": 0.00015
+  },
+  {
+   "cik": "1418539",
+   "period": "2020Q2",
+   "ratio": 0.039439,
+   "side": "two_holder",
+   "rows": 1758,
+   "rows_flagged": 27,
+   "share_of_common_value": 0.000825,
+   "share_of_reported_value": 3.2e-05
+  },
+  {
+   "cik": "1512590",
+   "period": "2020Q2",
+   "ratio": 0.004877,
+   "side": "drop",
+   "rows": 12,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1538383",
+   "period": "2020Q2",
+   "ratio": 89.005854,
+   "side": "drop",
+   "rows": 668,
+   "rows_flagged": 157,
+   "share_of_common_value": 6.4e-05,
+   "share_of_reported_value": 0.005626
+  },
+  {
+   "cik": "1616034",
+   "period": "2020Q2",
+   "ratio": 0.066783,
+   "side": "drop",
+   "rows": 359,
+   "rows_flagged": 7,
+   "share_of_common_value": 0.000233,
+   "share_of_reported_value": 1.6e-05
+  },
+  {
+   "cik": "1767945",
+   "period": "2020Q2",
+   "ratio": 0.001161,
+   "side": "value",
+   "rows": 67,
+   "rows_flagged": 31,
+   "share_of_common_value": 5e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "2104293",
+   "period": "2020Q2",
+   "ratio": 0.070429,
+   "side": "shares",
+   "rows": 56,
+   "rows_flagged": 24,
+   "share_of_common_value": 6.5e-05,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "1218961",
+   "period": "2020Q3",
+   "ratio": 0.036647,
+   "side": "drop",
+   "rows": 2,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1389709",
+   "period": "2020Q3",
+   "ratio": 145.430217,
+   "side": "drop",
+   "rows": 123,
+   "rows_flagged": 118,
+   "share_of_common_value": 3.8e-05,
+   "share_of_reported_value": 0.005522
+  },
+  {
+   "cik": "1538383",
+   "period": "2020Q3",
+   "ratio": 56.6079,
+   "side": "drop",
+   "rows": 676,
+   "rows_flagged": 168,
+   "share_of_common_value": 0.00012,
+   "share_of_reported_value": 0.006693
+  },
+  {
+   "cik": "1616034",
+   "period": "2020Q3",
+   "ratio": 0.069611,
+   "side": "shares",
+   "rows": 389,
+   "rows_flagged": 7,
+   "share_of_common_value": 0.000245,
+   "share_of_reported_value": 1.7e-05
+  },
+  {
+   "cik": "1652253",
+   "period": "2020Q3",
+   "ratio": 0.099999,
+   "side": "value",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 3.1e-05,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1657703",
+   "period": "2020Q3",
+   "ratio": 0.065409,
+   "side": "shares",
+   "rows": 11,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000121,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1697729",
+   "period": "2020Q3",
+   "ratio": 18.910431,
+   "side": "value",
+   "rows": 447,
+   "rows_flagged": 245,
+   "share_of_common_value": 1e-05,
+   "share_of_reported_value": 0.000186
+  },
+  {
+   "cik": "1733777",
+   "period": "2020Q3",
+   "ratio": 0.006455,
+   "side": "value",
+   "rows": 445,
+   "rows_flagged": 195,
+   "share_of_common_value": 1.9e-05,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1767945",
+   "period": "2020Q3",
+   "ratio": 0.001149,
+   "side": "drop",
+   "rows": 56,
+   "rows_flagged": 24,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1365474",
+   "period": "2020Q4",
+   "ratio": 0.030334,
+   "side": "drop",
+   "rows": 56,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000115,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1562744",
+   "period": "2020Q4",
+   "ratio": 10.029194,
+   "side": "value",
+   "rows": 39,
+   "rows_flagged": 25,
+   "share_of_common_value": 0.000131,
+   "share_of_reported_value": 0.001301
+  },
+  {
+   "cik": "1666606",
+   "period": "2020Q4",
+   "ratio": 0.035787,
+   "side": "value",
+   "rows": 195,
+   "rows_flagged": 183,
+   "share_of_common_value": 5e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1785445",
+   "period": "2020Q4",
+   "ratio": 16.593412,
+   "side": "drop",
+   "rows": 764,
+   "rows_flagged": 189,
+   "share_of_common_value": 8.8e-05,
+   "share_of_reported_value": 0.001448
+  },
+  {
+   "cik": "1800586",
+   "period": "2020Q4",
+   "ratio": 11.717358,
+   "side": "shares",
+   "rows": 21,
+   "rows_flagged": 8,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "1811522",
+   "period": "2020Q4",
+   "ratio": 0.010366,
+   "side": "drop",
+   "rows": 16,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000358,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "820123",
+   "period": "2020Q4",
+   "ratio": 15.584743,
+   "side": "drop",
+   "rows": 65,
+   "rows_flagged": 55,
+   "share_of_common_value": 2e-06,
+   "share_of_reported_value": 2.7e-05
+  },
+  {
+   "cik": "1376772",
+   "period": "2021Q1",
+   "ratio": 0.019854,
+   "side": "value",
+   "rows": 271,
+   "rows_flagged": 116,
+   "share_of_common_value": 1.1e-05,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1741736",
+   "period": "2021Q1",
+   "ratio": 0.031428,
+   "side": "value",
+   "rows": 647,
+   "rows_flagged": 143,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "2003287",
+   "period": "2021Q1",
+   "ratio": 4.4e-05,
+   "side": "drop",
+   "rows": 625,
+   "rows_flagged": 619,
+   "share_of_common_value": 0.001137,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1162777",
+   "period": "2021Q2",
+   "ratio": 977.268321,
+   "side": "value",
+   "rows": 6,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000156,
+   "share_of_reported_value": 0.132426
+  },
+  {
+   "cik": "1512135",
+   "period": "2021Q2",
+   "ratio": 17.211408,
+   "side": "drop",
+   "rows": 31,
+   "rows_flagged": 5,
+   "share_of_common_value": 1.3e-05,
+   "share_of_reported_value": 0.000187
+  },
+  {
+   "cik": "1697478",
+   "period": "2021Q2",
+   "ratio": 0.092523,
+   "side": "drop",
+   "rows": 244,
+   "rows_flagged": 5,
+   "share_of_common_value": 4.3e-05,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1697752",
+   "period": "2021Q2",
+   "ratio": 12.92828,
+   "side": "drop",
+   "rows": 19,
+   "rows_flagged": 1,
+   "share_of_common_value": 2e-06,
+   "share_of_reported_value": 2e-05
+  },
+  {
+   "cik": "1734341",
+   "period": "2021Q2",
+   "ratio": 0.014262,
+   "side": "two_holder",
+   "rows": 38,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.002348,
+   "share_of_reported_value": 2.9e-05
+  },
+  {
+   "cik": "1845501",
+   "period": "2021Q2",
+   "ratio": 0.083765,
+   "side": "value",
+   "rows": 12,
+   "rows_flagged": 1,
+   "share_of_common_value": 2.8e-05,
+   "share_of_reported_value": 2e-06
+  },
+  {
+   "cik": "2023336",
+   "period": "2021Q2",
+   "ratio": 9.2e-05,
+   "side": "drop",
+   "rows": 639,
+   "rows_flagged": 632,
+   "share_of_common_value": 0.000645,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1404763",
+   "period": "2021Q3",
+   "ratio": 0.086732,
+   "side": "drop",
+   "rows": 475,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000373,
+   "share_of_reported_value": 3.2e-05
+  },
+  {
+   "cik": "1475770",
+   "period": "2021Q3",
+   "ratio": 143.711375,
+   "side": "value",
+   "rows": 220,
+   "rows_flagged": 1,
+   "share_of_common_value": 1e-05,
+   "share_of_reported_value": 0.001408
+  },
+  {
+   "cik": "1512135",
+   "period": "2021Q3",
+   "ratio": 26.066945,
+   "side": "drop",
+   "rows": 27,
+   "rows_flagged": 5,
+   "share_of_common_value": 1.4e-05,
+   "share_of_reported_value": 0.000378
+  },
+  {
+   "cik": "1536799",
+   "period": "2021Q3",
+   "ratio": 0.012526,
+   "side": "value",
+   "rows": 85,
+   "rows_flagged": 85,
+   "share_of_common_value": 1.5e-05,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1555486",
+   "period": "2021Q3",
+   "ratio": 0.02983,
+   "side": "shares",
+   "rows": 127,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000883,
+   "share_of_reported_value": 2.6e-05
+  },
+  {
+   "cik": "1730068",
+   "period": "2021Q3",
+   "ratio": 20.546748,
+   "side": "value",
+   "rows": 17,
+   "rows_flagged": 9,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 1e-05
+  },
+  {
+   "cik": "1734341",
+   "period": "2021Q3",
+   "ratio": 0.016421,
+   "side": "two_holder",
+   "rows": 38,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.002287,
+   "share_of_reported_value": 3.8e-05
+  },
+  {
+   "cik": "1802257",
+   "period": "2021Q3",
+   "ratio": 54.090696,
+   "side": "value",
+   "rows": 10,
+   "rows_flagged": 2,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.000222
+  },
+  {
+   "cik": "1811308",
+   "period": "2021Q3",
+   "ratio": 0.086911,
+   "side": "shares",
+   "rows": 104,
+   "rows_flagged": 9,
+   "share_of_common_value": 8.9e-05,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "816788",
+   "period": "2021Q3",
+   "ratio": 0.082865,
+   "side": "two_holder",
+   "rows": 54,
+   "rows_flagged": 1,
+   "share_of_common_value": 2e-05,
+   "share_of_reported_value": 2e-06
+  },
+  {
+   "cik": "1316187",
+   "period": "2021Q4",
+   "ratio": 0.020943,
+   "side": "value",
+   "rows": 66,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.000283,
+   "share_of_reported_value": 6e-06
+  },
+  {
+   "cik": "1454027",
+   "period": "2021Q4",
+   "ratio": 0.040321,
+   "side": "drop",
+   "rows": 1681,
+   "rows_flagged": 10,
+   "share_of_common_value": 0.003278,
+   "share_of_reported_value": 0.000143
+  },
+  {
+   "cik": "1455530",
+   "period": "2021Q4",
+   "ratio": 532.11489,
+   "side": "value",
+   "rows": 136,
+   "rows_flagged": 14,
+   "share_of_common_value": 3.9e-05,
+   "share_of_reported_value": 0.022149
+  },
+  {
+   "cik": "1509550",
+   "period": "2021Q4",
+   "ratio": 0.052004,
+   "side": "two_holder",
+   "rows": 70,
+   "rows_flagged": 1,
+   "share_of_common_value": 6.8e-05,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "1535293",
+   "period": "2021Q4",
+   "ratio": 0.019216,
+   "side": "value",
+   "rows": 24,
+   "rows_flagged": 12,
+   "share_of_common_value": 5e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1707921",
+   "period": "2021Q4",
+   "ratio": 10.341973,
+   "side": "value",
+   "rows": 6,
+   "rows_flagged": 1,
+   "share_of_common_value": 1.2e-05,
+   "share_of_reported_value": 0.00013
+  },
+  {
+   "cik": "1730565",
+   "period": "2021Q4",
+   "ratio": 80.035094,
+   "side": "value",
+   "rows": 60,
+   "rows_flagged": 27,
+   "share_of_common_value": 5e-06,
+   "share_of_reported_value": 0.000426
+  },
+  {
+   "cik": "1734341",
+   "period": "2021Q4",
+   "ratio": 0.01418,
+   "side": "two_holder",
+   "rows": 35,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.002044,
+   "share_of_reported_value": 3.1e-05
+  },
+  {
+   "cik": "1737088",
+   "period": "2021Q4",
+   "ratio": 0.002739,
+   "side": "drop",
+   "rows": 961,
+   "rows_flagged": 382,
+   "share_of_common_value": 0.087657,
+   "share_of_reported_value": 0.000259
+  },
+  {
+   "cik": "1768375",
+   "period": "2021Q4",
+   "ratio": 0.078527,
+   "side": "two_holder",
+   "rows": 26,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000803,
+   "share_of_reported_value": 6.8e-05
+  },
+  {
+   "cik": "1769302",
+   "period": "2021Q4",
+   "ratio": 28.229951,
+   "side": "value",
+   "rows": 100,
+   "rows_flagged": 26,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 4.4e-05
+  },
+  {
+   "cik": "1811308",
+   "period": "2021Q4",
+   "ratio": 0.081661,
+   "side": "drop",
+   "rows": 108,
+   "rows_flagged": 12,
+   "share_of_common_value": 8.5e-05,
+   "share_of_reported_value": 7e-06
+  },
+  {
+   "cik": "1844719",
+   "period": "2021Q4",
+   "ratio": 35.422473,
+   "side": "value",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "1866872",
+   "period": "2021Q4",
+   "ratio": 0.0119,
+   "side": "two_holder",
+   "rows": 13,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000198,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1907541",
+   "period": "2021Q4",
+   "ratio": 23.456586,
+   "side": "shares",
+   "rows": 12,
+   "rows_flagged": 9,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1279329",
+   "period": "2022Q1",
+   "ratio": 11.766191,
+   "side": "value",
+   "rows": 5,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1316187",
+   "period": "2022Q1",
+   "ratio": 0.045548,
+   "side": "two_holder",
+   "rows": 89,
+   "rows_flagged": 3,
+   "share_of_common_value": 0.000223,
+   "share_of_reported_value": 1e-05
+  },
+  {
+   "cik": "1535293",
+   "period": "2022Q1",
+   "ratio": 0.028662,
+   "side": "drop",
+   "rows": 47,
+   "rows_flagged": 23,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1680613",
+   "period": "2022Q1",
+   "ratio": 0.017743,
+   "side": "two_holder",
+   "rows": 502,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.001478,
+   "share_of_reported_value": 2.6e-05
+  },
+  {
+   "cik": "1738887",
+   "period": "2022Q1",
+   "ratio": 0.018602,
+   "side": "value",
+   "rows": 21,
+   "rows_flagged": 21,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1811308",
+   "period": "2022Q1",
+   "ratio": 0.082709,
+   "side": "drop",
+   "rows": 132,
+   "rows_flagged": 12,
+   "share_of_common_value": 9.3e-05,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1812198",
+   "period": "2022Q1",
+   "ratio": 0.076235,
+   "side": "shares",
+   "rows": 926,
+   "rows_flagged": 430,
+   "share_of_common_value": 0.002157,
+   "share_of_reported_value": 0.000165
+  },
+  {
+   "cik": "1845688",
+   "period": "2022Q1",
+   "ratio": 0.000265,
+   "side": "drop",
+   "rows": 410,
+   "rows_flagged": 408,
+   "share_of_common_value": 0.001973,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "1908612",
+   "period": "2022Q1",
+   "ratio": 0.028142,
+   "side": "drop",
+   "rows": 59,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000106,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1535293",
+   "period": "2022Q2",
+   "ratio": 0.066805,
+   "side": "drop",
+   "rows": 34,
+   "rows_flagged": 15,
+   "share_of_common_value": 2e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1599892",
+   "period": "2022Q2",
+   "ratio": 58.877252,
+   "side": "drop",
+   "rows": 755,
+   "rows_flagged": 120,
+   "share_of_common_value": 4e-05,
+   "share_of_reported_value": 0.002336
+  },
+  {
+   "cik": "1811308",
+   "period": "2022Q2",
+   "ratio": 0.084572,
+   "side": "drop",
+   "rows": 101,
+   "rows_flagged": 11,
+   "share_of_common_value": 9.3e-05,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1392364",
+   "period": "2022Q3",
+   "ratio": 0.01862,
+   "side": "two_holder",
+   "rows": 158,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.000745,
+   "share_of_reported_value": 1.4e-05
+  },
+  {
+   "cik": "1535293",
+   "period": "2022Q3",
+   "ratio": 0.054182,
+   "side": "value",
+   "rows": 36,
+   "rows_flagged": 16,
+   "share_of_common_value": 3e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1704212",
+   "period": "2022Q3",
+   "ratio": 0.04297,
+   "side": "drop",
+   "rows": 62,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.000135,
+   "share_of_reported_value": 6e-06
+  },
+  {
+   "cik": "1747744",
+   "period": "2022Q3",
+   "ratio": 0.049549,
+   "side": "value",
+   "rows": 14,
+   "rows_flagged": 1,
+   "share_of_common_value": 6.2e-05,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1754001",
+   "period": "2022Q3",
+   "ratio": 12.660672,
+   "side": "drop",
+   "rows": 7,
+   "rows_flagged": 1,
+   "share_of_common_value": 2e-06,
+   "share_of_reported_value": 2.6e-05
+  },
+  {
+   "cik": "1764581",
+   "period": "2022Q3",
+   "ratio": 0.031099,
+   "side": "shares",
+   "rows": 67,
+   "rows_flagged": 5,
+   "share_of_common_value": 0.000165,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "1811308",
+   "period": "2022Q3",
+   "ratio": 0.084413,
+   "side": "drop",
+   "rows": 101,
+   "rows_flagged": 11,
+   "share_of_common_value": 9.1e-05,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1852894",
+   "period": "2022Q3",
+   "ratio": 17.462194,
+   "side": "value",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "1696899",
+   "period": "2022Q4",
+   "ratio": 160.142934,
+   "side": "value",
+   "rows": 421,
+   "rows_flagged": 151,
+   "share_of_common_value": 4.9e-05,
+   "share_of_reported_value": 0.007771
+  },
+  {
+   "cik": "1754001",
+   "period": "2022Q4",
+   "ratio": 14.764992,
+   "side": "drop",
+   "rows": 9,
+   "rows_flagged": 1,
+   "share_of_common_value": 2e-06,
+   "share_of_reported_value": 2.4e-05
+  },
+  {
+   "cik": "1800245",
+   "period": "2022Q4",
+   "ratio": 0.020325,
+   "side": "drop",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1801241",
+   "period": "2022Q4",
+   "ratio": 0.06193,
+   "side": "two_holder",
+   "rows": 381,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000105,
+   "share_of_reported_value": 6e-06
+  },
+  {
+   "cik": "1811308",
+   "period": "2022Q4",
+   "ratio": 0.087722,
+   "side": "drop",
+   "rows": 130,
+   "rows_flagged": 12,
+   "share_of_common_value": 9.2e-05,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1821462",
+   "period": "2022Q4",
+   "ratio": 0.051005,
+   "side": "drop",
+   "rows": 6,
+   "rows_flagged": 1,
+   "share_of_common_value": 9e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1824794",
+   "period": "2022Q4",
+   "ratio": 0.0,
+   "side": "drop",
+   "rows": 2,
+   "rows_flagged": 2,
+   "share_of_common_value": 7e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1885902",
+   "period": "2022Q4",
+   "ratio": 0.077783,
+   "side": "drop",
+   "rows": 48,
+   "rows_flagged": 1,
+   "share_of_common_value": 5.9e-05,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "1925385",
+   "period": "2022Q4",
+   "ratio": 22.410023,
+   "side": "value",
+   "rows": 47,
+   "rows_flagged": 6,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 9.8e-05
+  },
+  {
+   "cik": "1306333",
+   "period": "2023Q1",
+   "ratio": 0.018941,
+   "side": "two_holder",
+   "rows": 590,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.001513,
+   "share_of_reported_value": 3.6e-05
+  },
+  {
+   "cik": "1594591",
+   "period": "2023Q1",
+   "ratio": 0.009949,
+   "side": "value",
+   "rows": 2,
+   "rows_flagged": 2,
+   "share_of_common_value": 2e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1681662",
+   "period": "2023Q1",
+   "ratio": 0.001408,
+   "side": "value",
+   "rows": 82,
+   "rows_flagged": 66,
+   "share_of_common_value": 2e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1730814",
+   "period": "2023Q1",
+   "ratio": 0.007064,
+   "side": "shares",
+   "rows": 308,
+   "rows_flagged": 287,
+   "share_of_common_value": 0.001057,
+   "share_of_reported_value": 1e-05
+  },
+  {
+   "cik": "1741129",
+   "period": "2023Q1",
+   "ratio": 0.008771,
+   "side": "value",
+   "rows": 37,
+   "rows_flagged": 33,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1755911",
+   "period": "2023Q1",
+   "ratio": 0.00785,
+   "side": "value",
+   "rows": 63,
+   "rows_flagged": 63,
+   "share_of_common_value": 1.1e-05,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1801241",
+   "period": "2023Q1",
+   "ratio": 0.000136,
+   "side": "two_holder",
+   "rows": 398,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.042439,
+   "share_of_reported_value": 7e-06
+  },
+  {
+   "cik": "1802865",
+   "period": "2023Q1",
+   "ratio": 0.0,
+   "side": "drop",
+   "rows": 151,
+   "rows_flagged": 151,
+   "share_of_common_value": 0.000598,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1811308",
+   "period": "2023Q1",
+   "ratio": 0.09023,
+   "side": "drop",
+   "rows": 125,
+   "rows_flagged": 12,
+   "share_of_common_value": 7.3e-05,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1844480",
+   "period": "2023Q1",
+   "ratio": 0.056334,
+   "side": "shares",
+   "rows": 121,
+   "rows_flagged": 31,
+   "share_of_common_value": 4.2e-05,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1885902",
+   "period": "2023Q1",
+   "ratio": 0.079325,
+   "side": "drop",
+   "rows": 48,
+   "rows_flagged": 1,
+   "share_of_common_value": 4.3e-05,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "1921196",
+   "period": "2023Q1",
+   "ratio": 26.862572,
+   "side": "value",
+   "rows": 365,
+   "rows_flagged": 122,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.000122
+  },
+  {
+   "cik": "1945037",
+   "period": "2023Q1",
+   "ratio": 0.016222,
+   "side": "two_holder",
+   "rows": 790,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000322,
+   "share_of_reported_value": 7e-06
+  },
+  {
+   "cik": "1977602",
+   "period": "2023Q1",
+   "ratio": 3.6e-05,
+   "side": "drop",
+   "rows": 133,
+   "rows_flagged": 133,
+   "share_of_common_value": 0.010376,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "878770",
+   "period": "2023Q1",
+   "ratio": 0.077849,
+   "side": "drop",
+   "rows": 509,
+   "rows_flagged": 101,
+   "share_of_common_value": 0.000167,
+   "share_of_reported_value": 1.7e-05
+  },
+  {
+   "cik": "937615",
+   "period": "2023Q1",
+   "ratio": 0.001572,
+   "side": "two_holder",
+   "rows": 2508,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.157952,
+   "share_of_reported_value": 0.000316
+  },
+  {
+   "cik": "1536799",
+   "period": "2023Q2",
+   "ratio": 0.046042,
+   "side": "two_holder",
+   "rows": 119,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000352,
+   "share_of_reported_value": 1.6e-05
+  },
+  {
+   "cik": "1595951",
+   "period": "2023Q2",
+   "ratio": 0.033475,
+   "side": "placeholder",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1599562",
+   "period": "2023Q2",
+   "ratio": 0.006707,
+   "side": "drop",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1603276",
+   "period": "2023Q2",
+   "ratio": 6.9e-05,
+   "side": "drop",
+   "rows": 24,
+   "rows_flagged": 24,
+   "share_of_common_value": 0.000769,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1649186",
+   "period": "2023Q2",
+   "ratio": 0.028761,
+   "side": "shares",
+   "rows": 250,
+   "rows_flagged": 201,
+   "share_of_common_value": 0.000178,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "1670627",
+   "period": "2023Q2",
+   "ratio": 0.010022,
+   "side": "value",
+   "rows": 22,
+   "rows_flagged": 22,
+   "share_of_common_value": 7e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1681662",
+   "period": "2023Q2",
+   "ratio": 0.001783,
+   "side": "drop",
+   "rows": 59,
+   "rows_flagged": 42,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1741129",
+   "period": "2023Q2",
+   "ratio": 0.009474,
+   "side": "drop",
+   "rows": 34,
+   "rows_flagged": 31,
+   "share_of_common_value": 5e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1755911",
+   "period": "2023Q2",
+   "ratio": 0.007837,
+   "side": "drop",
+   "rows": 66,
+   "rows_flagged": 66,
+   "share_of_common_value": 1e-05,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1803237",
+   "period": "2023Q2",
+   "ratio": 46.833703,
+   "side": "value",
+   "rows": 50,
+   "rows_flagged": 23,
+   "share_of_common_value": 9.1e-05,
+   "share_of_reported_value": 0.004247
+  },
+  {
+   "cik": "1811308",
+   "period": "2023Q2",
+   "ratio": 0.087683,
+   "side": "drop",
+   "rows": 116,
+   "rows_flagged": 12,
+   "share_of_common_value": 9.6e-05,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "901541",
+   "period": "2023Q2",
+   "ratio": 6.7e-05,
+   "side": "value",
+   "rows": 720,
+   "rows_flagged": 698,
+   "share_of_common_value": 0.000337,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1595951",
+   "period": "2023Q3",
+   "ratio": 0.05015,
+   "side": "placeholder",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1670627",
+   "period": "2023Q3",
+   "ratio": 0.01,
+   "side": "drop",
+   "rows": 27,
+   "rows_flagged": 27,
+   "share_of_common_value": 8e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1681662",
+   "period": "2023Q3",
+   "ratio": 0.001159,
+   "side": "drop",
+   "rows": 50,
+   "rows_flagged": 39,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1741129",
+   "period": "2023Q3",
+   "ratio": 0.009529,
+   "side": "value",
+   "rows": 27,
+   "rows_flagged": 25,
+   "share_of_common_value": 1e-05,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1755911",
+   "period": "2023Q3",
+   "ratio": 0.007832,
+   "side": "value",
+   "rows": 67,
+   "rows_flagged": 67,
+   "share_of_common_value": 1.1e-05,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1765387",
+   "period": "2023Q3",
+   "ratio": 0.073021,
+   "side": "shares",
+   "rows": 60,
+   "rows_flagged": 2,
+   "share_of_common_value": 5.6e-05,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "1779040",
+   "period": "2023Q3",
+   "ratio": 0.075283,
+   "side": "two_holder",
+   "rows": 859,
+   "rows_flagged": 1,
+   "share_of_common_value": 7.6e-05,
+   "share_of_reported_value": 6e-06
+  },
+  {
+   "cik": "1811308",
+   "period": "2023Q3",
+   "ratio": 0.087898,
+   "side": "drop",
+   "rows": 122,
+   "rows_flagged": 11,
+   "share_of_common_value": 9.7e-05,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1857187",
+   "period": "2023Q3",
+   "ratio": 0.035877,
+   "side": "drop",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1963860",
+   "period": "2023Q3",
+   "ratio": 20.122319,
+   "side": "drop",
+   "rows": 66,
+   "rows_flagged": 2,
+   "share_of_common_value": 7e-06,
+   "share_of_reported_value": 0.000135
+  },
+  {
+   "cik": "1259313",
+   "period": "2023Q4",
+   "ratio": 0.04589,
+   "side": "drop",
+   "rows": 38,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.001857,
+   "share_of_reported_value": 8.5e-05
+  },
+  {
+   "cik": "1316187",
+   "period": "2023Q4",
+   "ratio": 0.085079,
+   "side": "value",
+   "rows": 86,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.00017,
+   "share_of_reported_value": 1.4e-05
+  },
+  {
+   "cik": "1621646",
+   "period": "2023Q4",
+   "ratio": 11.503295,
+   "side": "shares",
+   "rows": 134,
+   "rows_flagged": 8,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 2e-06
+  },
+  {
+   "cik": "1670627",
+   "period": "2023Q4",
+   "ratio": 0.01,
+   "side": "value",
+   "rows": 23,
+   "rows_flagged": 23,
+   "share_of_common_value": 7e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1681662",
+   "period": "2023Q4",
+   "ratio": 0.00129,
+   "side": "value",
+   "rows": 39,
+   "rows_flagged": 30,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1765387",
+   "period": "2023Q4",
+   "ratio": 0.045833,
+   "side": "shares",
+   "rows": 66,
+   "rows_flagged": 2,
+   "share_of_common_value": 8.8e-05,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "1779040",
+   "period": "2023Q4",
+   "ratio": 0.086954,
+   "side": "two_holder",
+   "rows": 879,
+   "rows_flagged": 1,
+   "share_of_common_value": 6.5e-05,
+   "share_of_reported_value": 6e-06
+  },
+  {
+   "cik": "1811308",
+   "period": "2023Q4",
+   "ratio": 0.091492,
+   "side": "drop",
+   "rows": 136,
+   "rows_flagged": 11,
+   "share_of_common_value": 9.3e-05,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "1818604",
+   "period": "2023Q4",
+   "ratio": 0.055289,
+   "side": "drop",
+   "rows": 747,
+   "rows_flagged": 54,
+   "share_of_common_value": 0.0003,
+   "share_of_reported_value": 1.7e-05
+  },
+  {
+   "cik": "1824794",
+   "period": "2023Q4",
+   "ratio": 0.0,
+   "side": "drop",
+   "rows": 2,
+   "rows_flagged": 2,
+   "share_of_common_value": 3e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1966193",
+   "period": "2023Q4",
+   "ratio": 0.01,
+   "side": "value",
+   "rows": 124,
+   "rows_flagged": 124,
+   "share_of_common_value": 3e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1176347",
+   "period": "2024Q1",
+   "ratio": 22.110382,
+   "side": "value",
+   "rows": 10,
+   "rows_flagged": 1,
+   "share_of_common_value": 5.9e-05,
+   "share_of_reported_value": 0.001298
+  },
+  {
+   "cik": "1346554",
+   "period": "2024Q1",
+   "ratio": 0.074861,
+   "side": "none_flagged",
+   "rows": 202,
+   "rows_flagged": 0,
+   "share_of_common_value": 5.5e-05,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "1356783",
+   "period": "2024Q1",
+   "ratio": 33.603728,
+   "side": "value",
+   "rows": 142,
+   "rows_flagged": 29,
+   "share_of_common_value": 1.4e-05,
+   "share_of_reported_value": 0.000459
+  },
+  {
+   "cik": "1484165",
+   "period": "2024Q1",
+   "ratio": 63.350488,
+   "side": "drop",
+   "rows": 17,
+   "rows_flagged": 6,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 1.4e-05
+  },
+  {
+   "cik": "1697733",
+   "period": "2024Q1",
+   "ratio": 0.05014,
+   "side": "drop",
+   "rows": 4,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1942932",
+   "period": "2024Q1",
+   "ratio": 6.7e-05,
+   "side": "drop",
+   "rows": 551,
+   "rows_flagged": 550,
+   "share_of_common_value": 0.000619,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1259313",
+   "period": "2024Q2",
+   "ratio": 0.09195,
+   "side": "drop",
+   "rows": 34,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.000709,
+   "share_of_reported_value": 6.5e-05
+  },
+  {
+   "cik": "1356783",
+   "period": "2024Q2",
+   "ratio": 35.111723,
+   "side": "drop",
+   "rows": 134,
+   "rows_flagged": 24,
+   "share_of_common_value": 1.4e-05,
+   "share_of_reported_value": 0.000481
+  },
+  {
+   "cik": "1699673",
+   "period": "2024Q2",
+   "ratio": 0.027101,
+   "side": "drop",
+   "rows": 21,
+   "rows_flagged": 2,
+   "share_of_common_value": 2e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1766806",
+   "period": "2024Q2",
+   "ratio": 0.090255,
+   "side": "drop",
+   "rows": 288,
+   "rows_flagged": 3,
+   "share_of_common_value": 7.3e-05,
+   "share_of_reported_value": 7e-06
+  },
+  {
+   "cik": "1803005",
+   "period": "2024Q2",
+   "ratio": 0.074052,
+   "side": "shares",
+   "rows": 52,
+   "rows_flagged": 1,
+   "share_of_common_value": 4.7e-05,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1356783",
+   "period": "2024Q3",
+   "ratio": 36.41872,
+   "side": "value",
+   "rows": 138,
+   "rows_flagged": 25,
+   "share_of_common_value": 1.3e-05,
+   "share_of_reported_value": 0.000478
+  },
+  {
+   "cik": "1387399",
+   "period": "2024Q3",
+   "ratio": 0.021686,
+   "side": "value",
+   "rows": 309,
+   "rows_flagged": 299,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1389223",
+   "period": "2024Q3",
+   "ratio": 0.06736,
+   "side": "two_holder",
+   "rows": 127,
+   "rows_flagged": 1,
+   "share_of_common_value": 7.6e-05,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "1818604",
+   "period": "2024Q3",
+   "ratio": 0.050569,
+   "side": "drop",
+   "rows": 1819,
+   "rows_flagged": 727,
+   "share_of_common_value": 0.013023,
+   "share_of_reported_value": 0.000668
+  },
+  {
+   "cik": "1906793",
+   "period": "2024Q3",
+   "ratio": 117.016042,
+   "side": "shares",
+   "rows": 125,
+   "rows_flagged": 125,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 8e-06
+  },
+  {
+   "cik": "2010442",
+   "period": "2024Q3",
+   "ratio": 0.053797,
+   "side": "shares",
+   "rows": 31,
+   "rows_flagged": 2,
+   "share_of_common_value": 4.6e-05,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "2024152",
+   "period": "2024Q3",
+   "ratio": 0.020246,
+   "side": "drop",
+   "rows": 417,
+   "rows_flagged": 93,
+   "share_of_common_value": 0.000197,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "2044575",
+   "period": "2024Q3",
+   "ratio": 0.075383,
+   "side": "drop",
+   "rows": 79,
+   "rows_flagged": 31,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "315054",
+   "period": "2024Q3",
+   "ratio": 0.00101,
+   "side": "value",
+   "rows": 2,
+   "rows_flagged": 1,
+   "share_of_common_value": 3e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1080173",
+   "period": "2024Q4",
+   "ratio": 0.006321,
+   "side": "shares",
+   "rows": 107,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000805,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "1387399",
+   "period": "2024Q4",
+   "ratio": 0.011232,
+   "side": "drop",
+   "rows": 305,
+   "rows_flagged": 297,
+   "share_of_common_value": 5e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1633389",
+   "period": "2024Q4",
+   "ratio": 0.026151,
+   "side": "drop",
+   "rows": 628,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000801,
+   "share_of_reported_value": 2.1e-05
+  },
+  {
+   "cik": "1723115",
+   "period": "2024Q4",
+   "ratio": 9.5e-05,
+   "side": "drop",
+   "rows": 70,
+   "rows_flagged": 70,
+   "share_of_common_value": 0.000583,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1801241",
+   "period": "2024Q4",
+   "ratio": 0.01,
+   "side": "value",
+   "rows": 304,
+   "rows_flagged": 304,
+   "share_of_common_value": 3e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1802324",
+   "period": "2024Q4",
+   "ratio": 0.096324,
+   "side": "shares",
+   "rows": 82,
+   "rows_flagged": 1,
+   "share_of_common_value": 5.1e-05,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "1926596",
+   "period": "2024Q4",
+   "ratio": 0.085805,
+   "side": "drop",
+   "rows": 445,
+   "rows_flagged": 185,
+   "share_of_common_value": 6.3e-05,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "1965208",
+   "period": "2024Q4",
+   "ratio": 0.003972,
+   "side": "value",
+   "rows": 4,
+   "rows_flagged": 2,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1967706",
+   "period": "2024Q4",
+   "ratio": 0.025853,
+   "side": "shares",
+   "rows": 4,
+   "rows_flagged": 1,
+   "share_of_common_value": 5.6e-05,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "2028202",
+   "period": "2024Q4",
+   "ratio": 0.005525,
+   "side": "drop",
+   "rows": 110,
+   "rows_flagged": 4,
+   "share_of_common_value": 0.005418,
+   "share_of_reported_value": 3e-05
+  },
+  {
+   "cik": "1387399",
+   "period": "2025Q1",
+   "ratio": 0.012073,
+   "side": "drop",
+   "rows": 304,
+   "rows_flagged": 293,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1723115",
+   "period": "2025Q1",
+   "ratio": 0.000112,
+   "side": "drop",
+   "rows": 72,
+   "rows_flagged": 72,
+   "share_of_common_value": 0.000587,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1802324",
+   "period": "2025Q1",
+   "ratio": 0.088147,
+   "side": "drop",
+   "rows": 76,
+   "rows_flagged": 1,
+   "share_of_common_value": 5.9e-05,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "1965208",
+   "period": "2025Q1",
+   "ratio": 0.002761,
+   "side": "drop",
+   "rows": 4,
+   "rows_flagged": 2,
+   "share_of_common_value": 1e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "2044575",
+   "period": "2025Q1",
+   "ratio": 0.087327,
+   "side": "drop",
+   "rows": 43,
+   "rows_flagged": 21,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "2049201",
+   "period": "2025Q1",
+   "ratio": 497.81705,
+   "side": "shares",
+   "rows": 389,
+   "rows_flagged": 347,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "1132699",
+   "period": "2025Q2",
+   "ratio": 0.004529,
+   "side": "drop",
+   "rows": 274,
+   "rows_flagged": 29,
+   "share_of_common_value": 0.004884,
+   "share_of_reported_value": 2.2e-05
+  },
+  {
+   "cik": "1259313",
+   "period": "2025Q2",
+   "ratio": 0.081543,
+   "side": "two_holder",
+   "rows": 34,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.000397,
+   "share_of_reported_value": 3.3e-05
+  },
+  {
+   "cik": "1315421",
+   "period": "2025Q2",
+   "ratio": 0.091019,
+   "side": "drop",
+   "rows": 1220,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.000598,
+   "share_of_reported_value": 5.5e-05
+  },
+  {
+   "cik": "1387399",
+   "period": "2025Q2",
+   "ratio": 0.011141,
+   "side": "drop",
+   "rows": 300,
+   "rows_flagged": 286,
+   "share_of_common_value": 4e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1527781",
+   "period": "2025Q2",
+   "ratio": 0.036502,
+   "side": "drop",
+   "rows": 327,
+   "rows_flagged": 27,
+   "share_of_common_value": 0.001173,
+   "share_of_reported_value": 4.3e-05
+  },
+  {
+   "cik": "1605401",
+   "period": "2025Q2",
+   "ratio": 0.032978,
+   "side": "shares",
+   "rows": 261,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000204,
+   "share_of_reported_value": 7e-06
+  },
+  {
+   "cik": "1631562",
+   "period": "2025Q2",
+   "ratio": 20.44001,
+   "side": "value",
+   "rows": 53,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000101,
+   "share_of_reported_value": 0.002099
+  },
+  {
+   "cik": "1654175",
+   "period": "2025Q2",
+   "ratio": 0.073058,
+   "side": "shares",
+   "rows": 434,
+   "rows_flagged": 34,
+   "share_of_common_value": 0.000365,
+   "share_of_reported_value": 2.7e-05
+  },
+  {
+   "cik": "1720969",
+   "period": "2025Q2",
+   "ratio": 0.057516,
+   "side": "value",
+   "rows": 18,
+   "rows_flagged": 11,
+   "share_of_common_value": 2e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1725247",
+   "period": "2025Q2",
+   "ratio": 0.09852,
+   "side": "shares",
+   "rows": 146,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.000132,
+   "share_of_reported_value": 1.3e-05
+  },
+  {
+   "cik": "1803253",
+   "period": "2025Q2",
+   "ratio": 0.023368,
+   "side": "drop",
+   "rows": 147,
+   "rows_flagged": 72,
+   "share_of_common_value": 0.000417,
+   "share_of_reported_value": 1e-05
+  },
+  {
+   "cik": "1960657",
+   "period": "2025Q2",
+   "ratio": 0.000701,
+   "side": "shares",
+   "rows": 53,
+   "rows_flagged": 26,
+   "share_of_common_value": 0.006404,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "1965208",
+   "period": "2025Q2",
+   "ratio": 0.001807,
+   "side": "drop",
+   "rows": 3,
+   "rows_flagged": 1,
+   "share_of_common_value": 2e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "2001900",
+   "period": "2025Q2",
+   "ratio": 0.077934,
+   "side": "drop",
+   "rows": 776,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.000864,
+   "share_of_reported_value": 6.8e-05
+  },
+  {
+   "cik": "2084339",
+   "period": "2025Q2",
+   "ratio": 0.00431,
+   "side": "shares",
+   "rows": 220,
+   "rows_flagged": 212,
+   "share_of_common_value": 0.000494,
+   "share_of_reported_value": 2e-06
+  },
+  {
+   "cik": "1387399",
+   "period": "2025Q3",
+   "ratio": 0.011409,
+   "side": "drop",
+   "rows": 271,
+   "rows_flagged": 259,
+   "share_of_common_value": 3e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1811739",
+   "period": "2025Q3",
+   "ratio": 0.010006,
+   "side": "value",
+   "rows": 121,
+   "rows_flagged": 120,
+   "share_of_common_value": 9e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1910867",
+   "period": "2025Q3",
+   "ratio": 0.071248,
+   "side": "shares",
+   "rows": 67,
+   "rows_flagged": 39,
+   "share_of_common_value": 3.8e-05,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1132699",
+   "period": "2025Q4",
+   "ratio": 0.015065,
+   "side": "shares",
+   "rows": 265,
+   "rows_flagged": 112,
+   "share_of_common_value": 0.001442,
+   "share_of_reported_value": 2.2e-05
+  },
+  {
+   "cik": "1180391",
+   "period": "2025Q4",
+   "ratio": 0.082827,
+   "side": "two_holder",
+   "rows": 55,
+   "rows_flagged": 1,
+   "share_of_common_value": 9e-06,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "1907820",
+   "period": "2025Q4",
+   "ratio": 0.071108,
+   "side": "drop",
+   "rows": 86,
+   "rows_flagged": 7,
+   "share_of_common_value": 3.5e-05,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "2011314",
+   "period": "2025Q4",
+   "ratio": 0.000935,
+   "side": "drop",
+   "rows": 210,
+   "rows_flagged": 116,
+   "share_of_common_value": 8.9e-05,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "2011335",
+   "period": "2025Q4",
+   "ratio": 0.003654,
+   "side": "shares",
+   "rows": 43,
+   "rows_flagged": 43,
+   "share_of_common_value": 0.00481,
+   "share_of_reported_value": 1.8e-05
+  },
+  {
+   "cik": "2043538",
+   "period": "2025Q4",
+   "ratio": 0.053363,
+   "side": "shares",
+   "rows": 1359,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.000101,
+   "share_of_reported_value": 5e-06
+  },
+  {
+   "cik": "2089183",
+   "period": "2025Q4",
+   "ratio": 0.006646,
+   "side": "shares",
+   "rows": 389,
+   "rows_flagged": 382,
+   "share_of_common_value": 0.000389,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "2106280",
+   "period": "2025Q4",
+   "ratio": 0.050845,
+   "side": "drop",
+   "rows": 6,
+   "rows_flagged": 1,
+   "share_of_common_value": 2.6e-05,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "1527781",
+   "period": "2026Q1",
+   "ratio": 0.031218,
+   "side": "drop",
+   "rows": 340,
+   "rows_flagged": 26,
+   "share_of_common_value": 0.001295,
+   "share_of_reported_value": 4.1e-05
+  },
+  {
+   "cik": "1731124",
+   "period": "2026Q1",
+   "ratio": 0.003444,
+   "side": "shares",
+   "rows": 76,
+   "rows_flagged": 75,
+   "share_of_common_value": 0.000626,
+   "share_of_reported_value": 2e-06
+  },
+  {
+   "cik": "1842707",
+   "period": "2026Q1",
+   "ratio": 0.001017,
+   "side": "value",
+   "rows": 3,
+   "rows_flagged": 3,
+   "share_of_common_value": 2e-06,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1907820",
+   "period": "2026Q1",
+   "ratio": 0.076967,
+   "side": "drop",
+   "rows": 90,
+   "rows_flagged": 7,
+   "share_of_common_value": 3.5e-05,
+   "share_of_reported_value": 3e-06
+  },
+  {
+   "cik": "1964358",
+   "period": "2026Q1",
+   "ratio": 13.08018,
+   "side": "value",
+   "rows": 50,
+   "rows_flagged": 38,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 4e-06
+  },
+  {
+   "cik": "2011314",
+   "period": "2026Q1",
+   "ratio": 0.001174,
+   "side": "drop",
+   "rows": 212,
+   "rows_flagged": 115,
+   "share_of_common_value": 8.5e-05,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "2110205",
+   "period": "2026Q1",
+   "ratio": 0.059287,
+   "side": "drop",
+   "rows": 51,
+   "rows_flagged": 4,
+   "share_of_common_value": 1.2e-05,
+   "share_of_reported_value": 1e-06
+  },
+  {
+   "cik": "49196",
+   "period": "2026Q1",
+   "ratio": 0.097854,
+   "side": "value",
+   "rows": 2,
+   "rows_flagged": 2,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1603328",
+   "period": "2026Q2",
+   "ratio": 0.014327,
+   "side": "drop",
+   "rows": 1,
+   "rows_flagged": 1,
+   "share_of_common_value": 0.0,
+   "share_of_reported_value": 0.0
+  },
+  {
+   "cik": "1725888",
+   "period": "2026Q2",
+   "ratio": 0.07388,
+   "side": "shares",
+   "rows": 166,
+   "rows_flagged": 4,
+   "share_of_common_value": 7.7e-05,
+   "share_of_reported_value": 6e-06
+  },
+  {
+   "cik": "1793755",
+   "period": "2026Q2",
+   "ratio": 280.814725,
+   "side": "value",
+   "rows": 816,
+   "rows_flagged": 208,
+   "share_of_common_value": 3.4e-05,
+   "share_of_reported_value": 0.009536
+  },
+  {
+   "cik": "1968109",
+   "period": "2026Q2",
+   "ratio": 0.098167,
+   "side": "drop",
+   "rows": 468,
+   "rows_flagged": 6,
+   "share_of_common_value": 0.002038,
+   "share_of_reported_value": 0.000199
+  },
+  {
+   "cik": "2016209",
+   "period": "2026Q2",
+   "ratio": 0.082723,
+   "side": "drop",
+   "rows": 57,
+   "rows_flagged": 4,
+   "share_of_common_value": 2.9e-05,
+   "share_of_reported_value": 2e-06
+  },
+  {
+   "cik": "2056447",
+   "period": "2026Q2",
+   "ratio": 0.077484,
+   "side": "shares",
+   "rows": 60,
+   "rows_flagged": 3,
+   "share_of_common_value": 7.1e-05,
+   "share_of_reported_value": 6e-06
+  }
+ ],
+ "after_fix": {
+  "filer_quarters": 302061,
+  "flagged_over_10x": 1,
+  "value_too_large": 0,
+  "value_too_small": 1,
+  "quarters_top_common_value_share_over_0.12": {
+   "2013Q1": 0.1913
+  },
+  "quarters_top_reported_value_share_over_0.12": {
+   "2013Q1": 0.1913
+  },
+  "remaining": [
+   {
+    "cik": "1346554",
+    "period": "2024Q1",
+    "ratio": 0.074862,
+    "rows": 202
+   }
+  ]
+ }
+}

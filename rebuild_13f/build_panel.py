@@ -27,10 +27,16 @@ Rules (each answers a problem found in the audit, docs/novelty-audit/):
    the share ratio is within 2% of k AND the CUSIP's common price ratio is within
    10% of 1/k (price-confirmed; the share-ratio-only rule used until 2026-11-21
    mistook half-sales and doublings for splits, bead cme-d0m).
+6. Row-level implied-price check (bead cme-23d, added 2026-12-08), after rules
+   1-4 and before turnover: see check_implied_price(). The per-filing unit check
+   in to_dollars() only catches whole filings near 1000x; single rows (or whole
+   filings) off by 10x to 10^7x in value OR in shares remained, e.g. CIK 1589176
+   in 2018Q2-Q3 (values about 500,000x too large) and share counts that made one
+   filer 99.8% of share-weighted value in 2017Q3.
 
 Outputs (in panel_13f/, gitignored):
   filings.parquet    one row per accession: cik, period, filing_date, kind
-  positions/<period>.parquet  cik, period, cusip, shares, value_usd (after rules 1-4)
+  positions/<period>.parquet  cik, period, cusip, shares, value_usd (after rules 1-4 and 6)
   stage/<zip>.parquet         compact per-zip staging rows (can be deleted after a build)
   tau.parquet        cik, period, turnover, tau, turnover_split, tau_split,
                      n_positions, aum_usd
@@ -49,6 +55,10 @@ UNIT_CUTOFF = pd.Timestamp("2023-01-03")
 FIRST_PERIOD = "2013Q1"   # earliest report period kept (data sets begin with 2013 filings)
 TAU_LO, TAU_HI = 5.0, 2000.0
 SPLITS = (2, 3, 4, 5, 6, 8, 10, 20)
+ROW_TOL = 1.0              # log10: a row is flagged if its implied price is more than 10x off the reference
+SIDE_TOL = np.log10(3)     # log10: "agrees with the filer's adjacent report" means within 3x
+MIN_HOLDERS = 3            # cross-filer reference price needs at least this many holders
+PLACEHOLDER_CUSIP = r"0+|9+"
 
 def _read(zf, stem, cols):
     names = {Path(n).name.upper(): n for n in zf.namelist()}
@@ -147,6 +157,104 @@ def to_dollars(info):
               "accessions_rescaled_up": int(info.loc[up, "accession"].nunique()),
               "accessions_rescaled_down": int(info.loc[down, "accession"].nunique())}
     return info, counts
+
+def classify_rows(cur, prev=None, nxt=None):
+    """Rule 6 classification for one period's positions (bead cme-23d).
+
+    cur, prev, nxt: positions (cik, period, cusip, shares, value_usd) for periods
+    t, t-1 and t+1 as built by rules 1-4 (prev/nxt may be None). Returns a copy
+    of cur with columns ref (reference price, NaN if none) and action:
+      placeholder   CUSIP is all zeros or all nines -> dropped.
+      ok            implied price within 10x of the reference, or no reference.
+      value         flagged, the value is wrong -> value = shares x reference.
+      shares        flagged, the share count is wrong -> shares = value / reference.
+      drop          flagged, side unknown -> dropped.
+      two_holder    CUSIP with exactly two holders whose implied prices differ by
+                    more than 100x -> both rows dropped (no usable median; the
+                    midpoint would put the right holder 10x or more off).
+    Reference price = median of value/shares across filers for the CUSIP in t,
+    where at least MIN_HOLDERS filers hold it. A row is flagged if its implied
+    price is more than 10x off the reference. The side comes from the same
+    filer's report of the same CUSIP in t-1 (else t+1), using only adjacent rows
+    that pass the check in their own period: shares within 3x of the adjacent
+    count and value-implied shares (value / reference) not -> value wrong; the
+    reverse -> shares wrong; otherwise (no clean adjacent row, or neither
+    agrees) -> drop.
+    """
+    cur = cur.copy()
+    ph = cur.cusip.str.fullmatch(PLACEHOLDER_CUSIP)
+    ref, bad, lp = _implied_price_flags(cur[~ph])
+    cur["ref"] = ref.reindex(cur.index)
+    adj = pd.Series(np.nan, index=cur.index)
+    key = pd.MultiIndex.from_frame(cur[["cik", "cusip"]])
+    for other in (prev, nxt):
+        if other is None or other.empty:
+            continue
+        o = other[~other.cusip.str.fullmatch(PLACEHOLDER_CUSIP)]
+        o = o[~_implied_price_flags(o)[1]]
+        sh = o.set_index(["cik", "cusip"]).shares
+        sh = sh[~sh.index.duplicated()]
+        adj = adj.fillna(pd.Series(sh.reindex(key).to_numpy(), index=cur.index))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        s_ok = np.abs(np.log10(cur.shares / adj)) < SIDE_TOL
+        v_ok = np.abs(np.log10(cur.value_usd / cur.ref / adj)) < SIDE_TOL
+    bad = bad.reindex(cur.index, fill_value=False)
+    c = cur[~ph]
+    spread = (lp.groupby(c.cusip).transform("max") - lp.groupby(c.cusip).transform("min")).reindex(cur.index)
+    two = (c.groupby("cusip").cik.transform("nunique") == 2).reindex(cur.index, fill_value=False) & (spread > 2 * ROW_TOL)
+    cur["action"] = np.select([ph, two, bad & s_ok & ~v_ok, bad & v_ok & ~s_ok, bad],
+                              ["placeholder", "two_holder", "value", "shares", "drop"], "ok")
+    return cur
+
+def check_implied_price(cur, prev=None, nxt=None):
+    """Rule 6: apply classify_rows(). Returns (cleaned positions, counts)."""
+    c = classify_rows(cur, prev, nxt)
+    a = c.action
+    fv, fs = a.eq("value"), a.eq("shares")
+    c.loc[fv, "value_usd"] = c.shares[fv] * c.ref[fv]
+    c.loc[fs, "shares"] = c.value_usd[fs] / c.ref[fs]
+    counts = {"rows_in": int(len(c)), "rows_dropped_placeholder_cusip": int(a.eq("placeholder").sum()),
+              "rows_flagged": int(a.isin(["value", "shares", "drop"]).sum()),
+              "rows_value_repaired": int(fv.sum()), "rows_shares_repaired": int(fs.sum()),
+              "rows_dropped_side_unknown": int(a.eq("drop").sum()),
+              "rows_dropped_two_holder_spread": int(a.eq("two_holder").sum()),
+              "filer_quarters_touched": int(c.cik[a.ne("ok")].nunique())}
+    c = c[a.isin(["ok", "value", "shares"])].drop(columns=["ref", "action"])
+    counts["rows_out"] = int(len(c))
+    return c.reset_index(drop=True), counts
+
+def _implied_price_flags(p):
+    """Reference price (cross-filer median, CUSIPs with >= MIN_HOLDERS filers), flag, log10 implied price."""
+    pr = p.value_usd / p.shares
+    n = p.groupby("cusip").cik.transform("nunique")
+    ref = pr.groupby(p.cusip).transform("median").where(n >= MIN_HOLDERS)
+    lp = np.log10(pr)
+    bad = (lp - np.log10(ref)).abs() > ROW_TOL          # NaN reference -> not flagged
+    return ref, bad, lp
+
+def clean_pass(posdir, periods):
+    """Apply rule 6 to every positions file in place. Reads the rules 1-4 files for
+    t-1, t and t+1 (kept in memory before overwriting), so each period's side
+    decision uses its neighbours as built, not as cleaned."""
+    raw, totals = {}, {}
+    def get(q):
+        if q not in raw and (posdir / f"{q}.parquet").exists():
+            raw[q] = pd.read_parquet(posdir / f"{q}.parquet")
+        return raw.get(q)
+    for i, q in enumerate(periods):
+        prev = get(periods[i - 1]) if i > 0 and qnum(periods[i]) - qnum(periods[i - 1]) == 1 else None
+        nxt = get(periods[i + 1]) if i + 1 < len(periods) and qnum(periods[i + 1]) - qnum(q) == 1 else None
+        clean, c = check_implied_price(get(q), prev, nxt)
+        clean.to_parquet(posdir / f"{q}.parquet", index=False)
+        for k, v in c.items():
+            totals[k] = totals.get(k, 0) + v
+        totals.setdefault("by_period", {})[q] = c
+        for old in [k for k in raw if qnum(k) < qnum(q)]:
+            del raw[old]
+    return totals
+
+def qnum(q):
+    return int(q[:4]) * 4 + int(q[5])
 
 def _split_rebase(prev_sh, cur_sh, price_ratio):
     """Rebase the earlier share count by k (k or 1/k in SPLITS) only when BOTH the
@@ -284,13 +392,17 @@ def main():
         print(f"{q}: {len(p)} positions, {p.cik.nunique()} filers", flush=True)
     del dataset
     done = [q for q in periods if (posdir / f"{q}.parquet").exists()]
+    implied_price_check = clean_pass(posdir, done)
+    print(json.dumps({k: v for k, v in implied_price_check.items() if k != "by_period"}), flush=True)
     tau = tau_pass(posdir, done)
     tau.to_parquet(out / "tau.parquet", index=False)
     summary = {"zips": len(zips), "holdings_filings": int(len(filings)),
                "amendment_kinds": filings.kind.value_counts().to_dict(),
                "reports_used": int(use.groupby(["cik", "period"]).ngroups),
                **unit_counts,
-               "positions": int(n_pos), "institutions": len(ciks), "periods": done,
+               "implied_price_check": implied_price_check,
+               "positions_before_implied_price_check": int(n_pos),
+               "positions": int(implied_price_check["rows_out"]), "institutions": len(ciks), "periods": done,
                "tau_rows": int(len(tau)), "tau_median": float(tau.tau.median()) if len(tau) else None,
                "tau_split_median": float(tau.tau_split.median()) if len(tau) else None,
                "per_zip": report}
