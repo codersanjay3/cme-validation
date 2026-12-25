@@ -530,3 +530,11 @@ Where the project stands, so no agent has to rediscover it.
 - Numbers: 11,799 of 31.1M holdings rows (0.04%) have implied price more than 2x off the CUSIP-month median. They touch 7,065 of 223,708 tau rows (3.2%) in 1,014 of 13,043 series. Recomputing a simplified share-based turnover without them moves it by more than 10% in 646 rows (0.29% of all tau rows) and by more than 50% in 268. Lame-duck event series: 1,730 of 46,685 tau rows touched; 94 move by more than 10% (50 series), 30 by more than 50%.
 - Why: the panel builder prices shares at a common CUSIP price, so a row with a wrong share count inflates turnover when the position enters or leaves. The count shows the problem is real but small.
 - Open: whether to drop these rows in nport_panel/build_fund_panel.py (as absorption/scope.py already does) in a data-rebuild-v2, and whether to report a lame-duck robustness run without them (not pre-registered, so it would be labelled as such). Sanjay to decide; nothing was rerun.
+
+## 2026-12-24 sanjay-agent: main brought up to date again (non-paper work only)
+
+- Changed: merged into main through one integration PR: lameduck-run (#22), novelty-audit (#23), absorption-scoping (#24), 13f-implied-price (#27), scoping-rerun-cme23d (#42), idea-search-round3 (#29), tsr-gates (#31), tsr-prereg (#32), tsr-data (#33), tsr-estimator (#34), tsr-etf (#35), gitignore-symlinks (#38), nport-bad-price-rows (#40). One conflict, in `.gitignore`, resolved by taking the slash-less patterns from #38. DECISIONS.md entries combined, none removed.
+- Checked: no change to `cme_frl_submission.tex`, `overleaf_upload/` or any figure; no file over 1.5 MB; no keys or personal addresses added.
+- NOT merged (paper stack, waiting for Sanjay): #25 (stock-level and TDI correction, signed off but not compiled), #37 (audit fixes, result-change issue #39 not yet signed off), #41 (2024Q4 fill, kappa on 51 quarters), #43 (letter-length draft). These change reported paper numbers and need a LaTeX build and a read-through first.
+- The tailored-shareholder-report pre-registration (docs/tsr/PREREGISTRATION.md) is still DRAFT on main. It becomes BINDING only after the SSRN hand search is logged on issue #15.
+- Open: sign-off on #39; compile the paper; SSRN hand search; Professor Chalmers.
