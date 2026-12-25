@@ -24,7 +24,7 @@ Known side effect of rule 6 (measured 2026-12-10, `scoping/rule6_continuing_drop
 
 ## Correction (2026-11-22): split rule fixed, Stage 1 rerun
 
-The panel's split-rebased horizon (`tau_split`, the Stage 1 measure) used a split rule that looked only at the share ratio. It treated a position whose share count halved or doubled as a split, even when the price did not move, so those trades vanished from turnover. That rule fired on 1,385,494 of 63,618,289 continuing positions, and 96.8% of the firings had no confirming price move (`results/scoping_split_rule_check.json`, bead cme-d0m). The fix rebases only when the common price also moves by about 1/k. The specification is otherwise unchanged; same code, same seed (20261119). Original values (the tables below now show the 2026-12-08 rerun):
+The panel's split-rebased horizon (`tau_split`, the Stage 1 measure) used a split rule that looked only at the share ratio. It treated a position whose share count halved or doubled as a split, even when the price did not move, so those trades vanished from turnover. That rule fired on 1,385,494 of 63,618,289 continuing positions, and 96.8% of the firings had no confirming price move (bead cme-d0m; counted on the panel before rule 6. `results/scoping_split_rule_check.json` now holds the rerun on the current panel: 1,382,619 of 63,562,583, 96.7%, bead cme-1up). The fix rebases only when the common price also moves by about 1/k. The specification is otherwise unchanged; same code, same seed (20261119). Original values (the tables below now show the 2026-12-08 rerun):
 
 | Quantity | Original | Rerun |
 |---|---|---|
