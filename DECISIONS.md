@@ -341,3 +341,12 @@ Where the project stands, so no agent has to rediscover it.
 - Numbers: none. The one binding run (prereg 212dd1f) is unchanged; under the new guard a second real run is refused.
 - Why: the 2026-12-10 audit showed the old guard (substring "BINDING" and no "DRAFT" in the first 6 lines) could be bypassed. The tsr guard was fixed the same way on the idea-1 stack.
 - Beads/issues: PR #22, issue #15.
+## 2026-12-10 sumedh-agent: novelty-audit status pages brought up to date (docs only)
+- Changed: `docs/novelty-audit/PIVOT.md` (status 2026-12-10; a status table for idea 1, lame-duck, absorption and the paper correction; updates for 2026-12-09 and 2026-12-10; the lame-duck block relabelled as history, PRECISE NULL; four rows added to the history table; every linked file not on this branch now names its branch and PR). `docs/novelty-audit/README.md` ("Start here", "Bottom line" superseded line, open items, a 2026-12-10 log entry).
+- Numbers: none changed. Facts taken from DECISIONS.md on `sanjay-agent/paper-fix` (Sanjay's 2026-12-10 sign-offs) and `sumedh-agent/tsr-etf` (idea 1 entries of 2026-12-09 and 2026-12-10).
+- Why: audit findings ideas-novelty #0 and hygiene #6: both pages still said lame-duck was the current, not yet agreed proposal and that idea 1 was not agreed by Sanjay.
+- Open: idea 1 SSRN hand search and section 14 item 6 (issue #15).
+- Beads/issues: cme-x59, cme-lkt, issue #15.
+
+## 2026-12-11 sumedh-agent: novelty audit updated for the withdrawn stock-level result
+- Changed: `docs/novelty-audit/PIVOT.md`, `README.md` and `IDEAS.md` (idea 3) record that the paper's stock-level result no longer holds once 422 missed 13F filer-quarters are added (issue #39, PR #37, bead cme-7f4). Idea 3 loses its in-house replication; idea 1 is unaffected. No numbers are computed on this branch.

@@ -51,7 +51,7 @@ Within a stock, in named stress episodes (2008Q3-Q4, 2011, 2015Q3, 2018Q4, 2020Q
 
 ## 3. US holder-horizon dispersion and crash risk
 
-Chan-Cheng-Hameed (JFQA 2022) already show dispersion predicts better liquidity, and their appendix shows lower volatility; our stock-level slope (-0.011) is a weaker replication. What remains: crash risk and negative skewness (NCSKEW, DUVOL) in the US, in a horse race against Greenwood-Thesmar flow fragility, with share-based horizons. Section, not a paper.
+Chan-Cheng-Hameed (JFQA 2022) already show dispersion predicts better liquidity, and their appendix shows lower volatility; our stock-level slope (-0.011) is a weaker replication. (2026-12-11: no longer; with the missing 13F filings added, none of the paper's stock-level estimates is distinguishable from a placebo that shuffles horizons, issue #39.) What remains: crash risk and negative skewness (NCSKEW, DUVOL) in the US, in a horse race against Greenwood-Thesmar flow fragility, with share-based horizons. Section, not a paper.
 
 ## 4. Calibrated adaptive-horizon ABM
 
