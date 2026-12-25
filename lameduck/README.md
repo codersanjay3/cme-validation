@@ -40,3 +40,9 @@ Run from the repo root, `SEC_CONTACT_EMAIL` set: `python lameduck/find_events.py
 - Retirement can be endogenous to performance; the design compares the announced
   lame-duck window with the same fund's own pre period, and the stated date is set
   in advance.
+
+## Result (2026-12-04)
+
+One pre-registered run (`docs/lameduck/RESULTS.md`): beta 0.030, 95% CI -0.009 to 0.070,
+p 0.136. PRECISE NULL; the idea is dropped as a headline. `plot_event_time.py` draws
+`results/lameduck_event_time.png` from `results/lameduck_estimate.json` without re-estimating.

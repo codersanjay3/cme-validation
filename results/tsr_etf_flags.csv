@@ -1,0 +1,223 @@
+SERIES_ID,cik,series_name,fye_month,tickers,etf_rule
+S000002839,36405,VANGUARD 500 INDEX FUND,12,VFFSX VFIAX VFINX VOO,exchange ticker
+S000002840,36405,VANGUARD VALUE INDEX FUND,12,VIVAX VIVIX VTV VVIAX,exchange ticker
+S000002841,36405,VANGUARD EXTENDED MARKET INDEX FUND,12,VEMPX VEXAX VEXMX VIEIX VSEMX VXF,exchange ticker
+S000002842,36405,VANGUARD GROWTH INDEX FUND,12,VIGAX VIGIX VIGRX VUG,exchange ticker
+S000002843,36405,VANGUARD LARGE-CAP INDEX FUND,12,VLACX VLCAX VLISX VV,exchange ticker
+S000002844,36405,VANGUARD MID-CAP INDEX FUND,12,VIMAX VIMSX VMCIX VMCPX VO,exchange ticker
+S000002845,36405,VANGUARD SMALL-CAP INDEX FUND,12,NAESX VB VSCIX VSCPX VSMAX,exchange ticker
+S000002846,36405,VANGUARD SMALL-CAP GROWTH INDEX FUND,12,VBK VISGX VSGAX VSGIX,exchange ticker
+S000002847,36405,VANGUARD SMALL-CAP VALUE INDEX FUND,12,VBR VISVX VSIAX VSIIX,exchange ticker
+S000002848,36405,VANGUARD TOTAL STOCK MARKET INDEX FUND,12,VITSX VSMPX VSTSX VTI VTSAX VTSMX,exchange ticker
+S000002924,734383,VANGUARD REAL ESTATE INDEX FUND,1,VGSIX VGSLX VGSNX VNQ,exchange ticker
+S000002932,736054,VANGUARD TOTAL INTERNATIONAL STOCK INDEX FUND,10,VGTSX VTIAX VTISX VTPSX VTSNX VXUS,exchange ticker
+S000004386,923202,VANGUARD DEVELOPED MARKETS INDEX FUND,12,VDIPX VDVIX VEA VTMGX VTMNX,exchange ticker
+S000004441,52848,VANGUARD MATERIALS INDEX FUND,8,VAW VMIAX,exchange ticker
+S000004443,52848,VANGUARD COMMUNICATION SERVICES INDEX FUND,8,VOX VTCAX,exchange ticker
+S000004445,52848,VANGUARD UTILITIES INDEX FUND,8,VPU VUIAX,exchange ticker
+S000004446,52848,VANGUARD CONSUMER DISCRETIONARY INDEX FUND,8,VCDAX VCR,exchange ticker
+S000004447,52848,VANGUARD CONSUMER STAPLES INDEX FUND,8,VCSAX VDC,exchange ticker
+S000004448,52848,VANGUARD ENERGY INDEX FUND,8,VDE VENAX,exchange ticker
+S000004449,52848,VANGUARD FINANCIALS INDEX FUND,8,VFAIX VFH,exchange ticker
+S000004450,52848,VANGUARD HEALTH CARE INDEX FUND,8,VHCIX VHT,exchange ticker
+S000004451,52848,VANGUARD INDUSTRIALS INDEX FUND,8,VINAX VIS,exchange ticker
+S000004452,52848,VANGUARD INFORMATION TECHNOLOGY INDEX FUND,8,VGT VITAX,exchange ticker
+S000005786,857489,VANGUARD EMERGING MARKETS STOCK INDEX FUND,10,VEIEX VEMAX VEMIX VEMRX VWO,exchange ticker
+S000005787,857489,VANGUARD EUROPEAN STOCK INDEX FUND,10,VESIX VEUPX VEURX VEUSX VGK,exchange ticker
+S000005788,857489,VANGUARD PACIFIC STOCK INDEX FUND,10,VPACX VPADX VPKIX VPL,exchange ticker
+S000006408,1064641,The Consumer Discretionary Select Sector SPDR Fund,9,XLY,exchange ticker
+S000006409,1064641,The Consumer Staples Select Sector SPDR Fund,9,XLP,exchange ticker
+S000006410,1064641,The Energy Select Sector SPDR Fund,9,XLE,exchange ticker
+S000006411,1064641,The Financial Select Sector SPDR Fund,9,XLF,exchange ticker
+S000006412,1064641,The Health Care Select Sector SPDR Fund,9,XLV,exchange ticker
+S000006413,1064641,The Industrial Select Sector SPDR Fund,9,XLI,exchange ticker
+S000006414,1064641,The Materials Select Sector SPDR Fund,9,XLB,exchange ticker
+S000006415,1064641,The Technology Select Sector SPDR Fund,9,XLK,exchange ticker
+S000006416,1064641,The Utilities Select Sector SPDR Fund,9,XLU,exchange ticker
+S000006821,1174610,ProShares Ultra S&P500,5,SSO,exchange ticker
+S000006825,1174610,ProShares Ultra MidCap400,5,MVV,exchange ticker
+S000006826,1174610,ProShares Ultra Dow30,5,DDM,exchange ticker
+S000006827,1174610,ProShares Ultra QQQ,5,QLD,exchange ticker
+S000010772,1329377,First Trust Dow Jones Select MicroCap Index Fund,12,FDM,exchange ticker
+S000010976,1329377,First Trust Morningstar Dividend Leaders Index Fund,12,FDL,exchange ticker
+S000011047,1329377,First Trust NASDAQ-100 Equal Weighted Index Fund,12,QQEW,exchange ticker
+S000011048,1329377,First Trust NASDAQ-100-Technology Sector Index Fund,12,QTEC,exchange ticker
+S000011322,734383,VANGUARD DIVIDEND APPRECIATION INDEX FUND,1,VDADX VIG,exchange ticker
+S000012379,1350487,WisdomTree U.S. Total Dividend Fund,3,DTD,exchange ticker
+S000012380,1350487,WisdomTree Japan Hedged Equity Fund,3,DXJ,exchange ticker
+S000012381,1350487,WisdomTree Global ex-U.S. Quality Dividend Growth Fund,3,DNL,exchange ticker
+S000012382,1350487,WisdomTree Japan SmallCap Dividend Fund,3,DFJ,exchange ticker
+S000012384,1350487,WisdomTree International LargeCap Dividend Fund,3,DOL,exchange ticker
+S000012385,1350487,WisdomTree International MidCap Dividend Fund,3,DIM,exchange ticker
+S000012386,1350487,WisdomTree International SmallCap Dividend Fund,3,DLS,exchange ticker
+S000012387,1350487,WisdomTree U.S. AI Enhanced Value Fund,3,AIVL,exchange ticker
+S000012388,1350487,WisdomTree International Equity Fund,3,DWM,exchange ticker
+S000012389,1350487,WisdomTree International AI Enhanced Value Fund,3,AIVI,exchange ticker
+S000012390,1350487,WisdomTree U.S. High Dividend Fund,3,DHS,exchange ticker
+S000012392,1350487,WisdomTree U.S. LargeCap Dividend Fund,3,DLN,exchange ticker
+S000012393,1350487,WisdomTree U.S. MidCap Dividend Fund,3,DON,exchange ticker
+S000012394,1350487,WisdomTree U.S. SmallCap Dividend Fund,3,DES,exchange ticker
+S000012395,1350487,WisdomTree International High Dividend Fund,3,DTH,exchange ticker
+S000012397,1350487,WisdomTree Global High Dividend Fund,3,DEW,exchange ticker
+S000012398,1350487,WisdomTree Europe SmallCap Dividend Fund,3,DFE,exchange ticker
+S000012478,1329377,First Trust NYSE Arca Biotechnology Index Fund,12,FBT,exchange ticker
+S000012479,1329377,First Trust Dow Jones Internet Index Fund,12,FDN,exchange ticker
+S000012756,36405,VANGUARD MID-CAP GROWTH INDEX FUND,12,VMGIX VMGMX VOT,exchange ticker
+S000012757,36405,VANGUARD MID-CAP VALUE INDEX FUND,12,VMVAX VMVIX VOE,exchange ticker
+S000013259,1329377,First Trust NASDAQ-100 Ex-Technology Sector Index Fund,12,QQXT,exchange ticker
+S000013817,1329377,First Trust Value Line Dividend Index Fund,12,FVD,exchange ticker
+S000014011,1004655,VANGUARD HIGH DIVIDEND YIELD INDEX FUND,10,VHYAX VYM,exchange ticker
+S000014248,1174610,ProShares Ultra Russell2000,5,UWM,exchange ticker
+S000014250,1174610,ProShares Ultra Consumer Staples,5,UGE,exchange ticker
+S000014251,1174610,ProShares Ultra Consumer Discretionary,5,UCC,exchange ticker
+S000014252,1174610,ProShares Ultra Financials,5,UYG,exchange ticker
+S000014253,1174610,ProShares Ultra Health Care,5,RXL,exchange ticker
+S000014254,1174610,ProShares Ultra Industrials,5,UXI,exchange ticker
+S000014257,1174610,ProShares Ultra Real Estate,5,URE,exchange ticker
+S000014258,1174610,ProShares Ultra Semiconductors,5,USD,exchange ticker
+S000014259,1174610,ProShares Ultra SmallCap600,5,SAA,exchange ticker
+S000014260,1174610,ProShares Ultra Technology,5,ROM,exchange ticker
+S000014261,1174610,ProShares Ultra Communication Services,5,LTL,exchange ticker
+S000014262,1174610,ProShares Ultra Utilities,5,UPW,exchange ticker
+S000014313,1174610,ProShares Ultra Materials,5,UYM,exchange ticker
+S000015169,1329377,First Trust NASDAQ Clean Edge Green Energy Index Fund,12,QCLN,exchange ticker
+S000015479,1350487,WisdomTree U.S. Value Fund,3,WTV,exchange ticker
+S000015483,1350487,WisdomTree Emerging Markets High Dividend Fund,3,DEM,exchange ticker
+S000015502,1350487,WisdomTree New Economy Real Estate Fund,3,WTRE,exchange ticker
+S000015504,1350487,WisdomTree U.S. ESG Fund,3,,ETF-only registrant
+S000015505,1350487,WisdomTree U.S. LargeCap Fund,3,EPS,exchange ticker
+S000015506,1350487,WisdomTree U.S. MidCap Fund,3,EZM,exchange ticker
+S000015507,1350487,WisdomTree U.S. SmallCap Fund,3,EES,exchange ticker
+S000015871,857489,VANGUARD FTSE ALL-WORLD EX-US INDEX FUND,10,VEU VFWAX VFWPX VFWSX,exchange ticker
+S000017163,1329377,First Trust S&P REIT Index Fund,12,FRI,exchange ticker
+S000017337,1383496,First Trust Large Cap Core AlphaDEX Fund,7,FEX,exchange ticker
+S000017338,1383496,First Trust Mid Cap Core AlphaDEX Fund,7,FNX,exchange ticker
+S000017339,1383496,First Trust Small Cap Core AlphaDEX Fund,7,FYX,exchange ticker
+S000017340,1383496,First Trust Large Cap Value AlphaDEX Fund,7,FTA,exchange ticker
+S000017341,1383496,First Trust Large Cap Growth AlphaDEX Fund,7,FTC,exchange ticker
+S000017342,1383496,First Trust Multi Cap Value AlphaDEX Fund,7,FAB,exchange ticker
+S000017343,1383496,First Trust Multi Cap Growth AlphaDEX Fund,7,FAD,exchange ticker
+S000017696,1383496,First Trust Consumer Discretionary AlphaDEX Fund,7,FXD,exchange ticker
+S000017697,1383496,First Trust Consumer Staples AlphaDEX Fund,7,FXG,exchange ticker
+S000017698,1383496,First Trust Energy AlphaDEX Fund,7,FXN,exchange ticker
+S000017699,1383496,First Trust Financials AlphaDEX Fund,7,FXO,exchange ticker
+S000017700,1383496,First Trust Health Care AlphaDEX Fund,7,FXH,exchange ticker
+S000017701,1383496,First Trust Industrials/Producer Durables AlphaDEX Fund,7,FXR,exchange ticker
+S000017702,1383496,First Trust Materials AlphaDEX Fund,7,FXZ,exchange ticker
+S000017703,1383496,First Trust Technology AlphaDEX Fund,7,FXL,exchange ticker
+S000017704,1383496,First Trust Utilities AlphaDEX Fund,7,FXU,exchange ticker
+S000018718,1174610,ProShares Ultra Nasdaq Biotechnology,5,BIB,exchange ticker
+S000018784,1364608,First Trust STOXX European Select Dividend Index Fund,9,FDD,exchange ticker
+S000019332,1350487,WisdomTree Emerging Markets SmallCap Dividend Fund,3,DGS,exchange ticker
+S000019507,1364608,First Trust Dow Jones Global Select Dividend Index Fund,9,FGD,exchange ticker
+S000019698,52848,VANGUARD MEGA CAP INDEX FUND,8,MGC VMCTX,exchange ticker
+S000019699,52848,VANGUARD MEGA CAP VALUE INDEX FUND,8,MGV VMVLX,exchange ticker
+S000019700,52848,VANGUARD MEGA CAP GROWTH INDEX FUND,8,MGK VMGAX,exchange ticker
+S000020636,1350487,WisdomTree India Earnings Fund,3,EPI,exchange ticker
+S000020962,1174610,ProShares Large Cap Core Plus,5,CSM,exchange ticker
+S000022482,857489,VANGUARD TOTAL WORLD STOCK INDEX FUND,10,VT VTWAX VTWIX,exchange ticker
+S000022760,1424958,Direxion Daily Energy Bull 2X Shares,10,ERX,exchange ticker
+S000023597,1350487,WisdomTree Europe Hedged Equity Fund,3,HEDJ,exchange ticker
+S000024918,1174610,ProShares UltraPro Dow30,5,UDOW,exchange ticker
+S000024919,1174610,ProShares UltraPro S&P500,5,UPRO,exchange ticker
+S000024920,1174610,ProShares UltraPro MidCap400,5,UMDD,exchange ticker
+S000024921,1174610,ProShares UltraPro Russell2000,5,URTY,exchange ticker
+S000025074,857489,VANGUARD FTSE ALL-WORLD EX-US SMALL-CAP INDEX FUND,10,VFSAX VFSNX VSS,exchange ticker
+S000026211,1329377,First Trust NASDAQ ABA Community Bank Index Fund,12,QABA,exchange ticker
+S000026919,1364608,First Trust NASDAQ Clean Edge Smart Grid Infrastructure Index Fund,9,GRID,exchange ticker
+S000030000,1021882,VANGUARD RUSSELL 1000 INDEX FUND,8,VONE VRNIX,exchange ticker
+S000030001,1021882,VANGUARD RUSSELL 1000 VALUE INDEX FUND,8,VONV VRVIX,exchange ticker
+S000030002,1021882,VANGUARD RUSSELL 1000 GROWTH INDEX FUND,8,VONG VRGWX,exchange ticker
+S000030003,1021882,VANGUARD RUSSELL 2000 INDEX FUND,8,VRTIX VTWO,exchange ticker
+S000030004,1021882,VANGUARD RUSSELL 2000 VALUE INDEX FUND,8,VRTVX VTWV,exchange ticker
+S000030005,1021882,VANGUARD RUSSELL 2000 GROWTH INDEX FUND,8,VRTGX VTWG,exchange ticker
+S000030006,1021882,VANGUARD RUSSELL 3000 INDEX FUND,8,VRTTX VTHR,exchange ticker
+S000030007,857489,VANGUARD GLOBAL EX-U.S. REAL ESTATE INDEX FUND,10,VGRLX VGRNX VNQI,exchange ticker
+S000030012,891190,VANGUARD S&P 500 GROWTH INDEX FUND,8,VOOG VSPGX,exchange ticker
+S000030013,891190,VANGUARD S&P 500 VALUE INDEX FUND,8,VOOV VSPVX,exchange ticker
+S000030014,891190,VANGUARD S&P MID-CAP 400 INDEX FUND,8,IVOO VSPMX,exchange ticker
+S000030015,891190,VANGUARD S&P MID-CAP 400 VALUE INDEX FUND,8,IVOV VMFVX,exchange ticker
+S000030016,891190,VANGUARD S&P MID-CAP 400 GROWTH INDEX FUND,8,IVOG VMFGX,exchange ticker
+S000030017,891190,VANGUARD S&P SMALL-CAP 600 INDEX FUND,8,VIOO VSMSX,exchange ticker
+S000030018,891190,VANGUARD S&P SMALL-CAP 600 GROWTH INDEX FUND,8,VIOG,exchange ticker
+S000030019,891190,VANGUARD S&P SMALL-CAP 600 VALUE INDEX FUND,8,VIOV VSMVX,exchange ticker
+S000031795,1510337,First Trust Emerging Markets AlphaDEX Fund,12,FEM,exchange ticker
+S000031796,1510337,First Trust Europe AlphaDEX Fund,12,FEP,exchange ticker
+S000031799,1510337,First Trust China AlphaDEX Fund,12,FCA,exchange ticker
+S000031800,1510337,First Trust Japan AlphaDEX Fund,12,FJP,exchange ticker
+S000031802,1510337,First Trust Developed Markets ex-US AlphaDEX Fund,12,FDT,exchange ticker
+S000031803,1510337,First Trust Asia Pacific ex-Japan AlphaDEX Fund,12,FPA,exchange ticker
+S000031804,1383496,First Trust Mid Cap Growth AlphaDEX Fund,7,FNY,exchange ticker
+S000031805,1383496,First Trust Mid Cap Value AlphaDEX Fund,7,FNK,exchange ticker
+S000031806,1383496,First Trust Small Cap Growth AlphaDEX Fund,7,FYC,exchange ticker
+S000031807,1383496,First Trust Small Cap Value AlphaDEX Fund,7,FYT,exchange ticker
+S000033312,1491978,FlexShares Morningstar US Market Factor Tilt Index Fund,10,TILT,exchange ticker
+S000033313,1491978,FlexShares Morningstar Developed Markets ex-US Factor Tilt Index Fund,10,TLTD,exchange ticker
+S000033314,1491978,FlexShares Morningstar Emerging Markets Factor Tilt Index Fund,10,TLTE,exchange ticker
+S000033315,1491978,FlexShares Morningstar Global Upstream Natural Resources Index Fund,10,GUNR,exchange ticker
+S000033458,1517936,First Trust North American Energy Infrastructure Fund,10,EMLP,exchange ticker
+S000033634,1424958,Direxion NASDAQ-100 Equal Weighted Index Shares,10,QQQE,exchange ticker
+S000036503,1510337,First Trust Germany AlphaDEX Fund,12,FGM,exchange ticker
+S000036505,1510337,First Trust Switzerland AlphaDEX Fund,12,FSZ,exchange ticker
+S000036507,1510337,First Trust United Kingdom AlphaDEX Fund,12,FKU,exchange ticker
+S000036654,1510337,First Trust Developed Markets ex-US Small Cap AlphaDEX Fund,12,FDTS,exchange ticker
+S000036655,1510337,First Trust Emerging Markets Small Cap AlphaDEX Fund,12,FEMS,exchange ticker
+S000036809,1350487,WisdomTree China ex-State-Owned Enterprises Fund,3,CXSE,exchange ticker
+S000038244,1552740,First Trust NASDAQ Technology Dividend Index Fund,9,TDIV,exchange ticker
+S000038873,1491978,FlexShares Quality Dividend Index Fund,10,QDF,exchange ticker
+S000038875,1491978,FlexShares Quality Dividend Defensive Index Fund,10,QDEF,exchange ticker
+S000038876,1491978,FlexShares International Quality Dividend Index Fund,10,IQDF,exchange ticker
+S000038877,1491978,FlexShares International Quality Dividend Dynamic Index Fund,10,IQDY,exchange ticker
+S000038878,1491978,FlexShares International Quality Dividend Defensive Index Fund,10,IQDE,exchange ticker
+S000040816,1350487,WisdomTree U.S. Quality Dividend Growth Fund,3,DGRW,exchange ticker
+S000040817,1350487,WisdomTree U.S. SmallCap Quality Dividend Growth Fund,3,DGRS,exchange ticker
+S000041190,1350487,WisdomTree Japan Hedged SmallCap Equity Fund,3,DXJS,exchange ticker
+S000041433,1350487,WisdomTree Emerging Markets Quality Dividend Growth Fund,3,DGRE,exchange ticker
+S000042071,1491978,FlexShares STOXX Global Broad Infrastructure Index Fund,10,NFRA,exchange ticker
+S000043008,1491978,FlexShares Global Quality Real Estate Index Fund,10,GQRE,exchange ticker
+S000043768,1350487,WisdomTree International Hedged Quality Dividend Growth Fund,3,IHDG,exchange ticker
+S000045345,1350487,WisdomTree Europe Quality Dividend Growth Fund,3,EUDG,exchange ticker
+S000046464,1350487,WisdomTree Emerging Markets ex-State-Owned Enterprises Fund,3,XSOE,exchange ticker
+S000048091,1350487,WisdomTree Europe Hedged SmallCap Equity Fund,3,OPPE,exchange ticker
+S000050614,1491978,FlexShares US Quality Large Cap Index Fund,10,QLC,exchange ticker
+S000051152,1064641,The Real Estate Select Sector SPDR Fund,9,XLRE,exchange ticker
+S000051871,1004655,VANGUARD INTERNATIONAL DIVIDEND APPRECIATION INDEX FUND,10,VIAAX VIGI,exchange ticker
+S000051872,1004655,VANGUARD INTERNATIONAL HIGH DIVIDEND YIELD INDEX FUND,10,VIHAX VYMI,exchange ticker
+S000052351,1350487,WisdomTree Dynamic Currency Hedged International SmallCap Equity Fund,6,DDLS,exchange ticker
+S000052353,1350487,WisdomTree Dynamic Currency Hedged International Equity Fund,6,DDWM,exchange ticker
+S000052973,1350487,WisdomTree International Quality Dividend Growth Fund,3,IQDG,exchange ticker
+S000053369,1350487,WisdomTree Emerging Markets ESG Fund,6,,ETF-only registrant
+S000054498,1491978,FlexShares STOXX US ESG Select Index Fund,10,ESG,exchange ticker
+S000054499,1491978,FlexShares STOXX Global ESG Select Index Fund,10,ESGG,exchange ticker
+S000055378,1350487,WisdomTree International ESG Fund,6,,ETF-only registrant
+S000056225,1511699,Ecofin Global Water ESG Fund,11,TBLU,exchange ticker
+S000056247,1511699,Tortoise North American Pipeline Fund,11,TPYP,exchange ticker
+S000058010,1350487,WisdomTree U.S. Multifactor Fund,3,USMF,exchange ticker
+S000061867,1350487,WisdomTree U.S. Efficient Core Fund,6,NTSX,exchange ticker
+S000062095,1064641,The Communication Services Select Sector SPDR Fund,9,XLC,exchange ticker
+S000062304,1350487,WisdomTree Emerging Markets Multifactor Fund,3,EMMF,exchange ticker
+S000062306,1350487,WisdomTree International Multifactor Fund,3,DWMF,exchange ticker
+S000065837,1491978,FlexShares US Quality Low Volatility Index Fund,10,QLV,exchange ticker
+S000065838,1491978,FlexShares Developed Markets ex-US Quality Low Volatility Index Fund,10,QLVD,exchange ticker
+S000065839,1491978,FlexShares Emerging Markets Quality Low Volatility Index Fund,10,QLVE,exchange ticker
+S000066390,1350487,WisdomTree Cloud Computing Fund,6,WCLD,exchange ticker
+S000070495,1350487,WisdomTree Cybersecurity Fund,6,WCBR,exchange ticker
+S000070720,1174610,ProShares Ultra Nasdaq Cloud Computing,5,SKYU,exchange ticker
+S000071002,1597389,USCF Midstream Energy Income Fund,6,UMI,exchange ticker
+S000071174,1350487,WisdomTree Alternative Income Fund,8,HYIN,exchange ticker
+S000071338,1593547,Democracy International Fund,12,DMCY,exchange ticker
+S000071808,1350487,WisdomTree International Efficient Core Fund,6,NTSI,exchange ticker
+S000071810,1350487,WisdomTree Emerging Markets Efficient Core Fund,6,NTSE,exchange ticker
+S000071961,1350487,WisdomTree BioRevolution Fund,6,WDNA,exchange ticker
+S000072191,1350487,WisdomTree Battery Value Chain and Innovation Fund,6,,ETF-only registrant
+S000073358,1491978,FlexShares ESG & Climate US Large Cap Core Index Fund,10,FEUS,exchange ticker
+S000073359,1491978,FlexShares ESG & Climate Developed Markets ex-US Core Index Fund,10,FEDM,exchange ticker
+S000073360,1491978,FlexShares ESG & Climate Emerging Markets Core Index Fund,10,,ETF-only registrant
+S000073567,1350487,WisdomTree Efficient Gold Plus Equity Strategy Fund,8,GDE,exchange ticker
+S000073568,1350487,WisdomTree Efficient Gold Plus Gold Miners Strategy Fund,8,GDMN,exchange ticker
+S000074466,1350487,WisdomTree Artificial Intelligence and Innovation Fund,6,WTAI,exchange ticker
+S000075169,1848758,FIS Christian Stock Fund,5,PRAY,exchange ticker
+S000075767,1424958,Direxion Daily Electric and Autonomous Vehicles Bull 2X Shares,10,EVAV,exchange ticker
+S000075976,1350487,WisdomTree Emerging Markets ex-China Fund,6,XC,exchange ticker
+S000076071,1597389,USCF Dividend Income Fund,6,UDI,exchange ticker
+S000079066,1350487,WisdomTree U.S. Quality Growth Fund,3,QGRW,exchange ticker

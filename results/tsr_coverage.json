@@ -1,0 +1,15 @@
+{
+ "script": "tsr/coverage.py",
+ "universe": "gates.load_targets(): non-ETF after the ticker flag",
+ "active_series_matched": 3714,
+ "gap_series": 2253,
+ "gap_series_with_line_graph_for_both_indexes": 1813,
+ "gap_series_with_placebo_return_same_graph": 1390,
+ "placebo_share_of_gap_series": 0.6169551708832668,
+ "gap_series_with_values_at_E_minus_1_and_2_years_old_rule": 1753,
+ "semiannual_report_before_annual_series": 1493,
+ "semiannual_report_showed_index_rows_series": 392,
+ "semiannual_counts_are_lower_bounds": true,
+ "semiannual_series_from_per_series_field": 0,
+ "note": "semiannual counts from the registrant's latest N-CSRS only (recent submissions block) are lower bounds"
+}

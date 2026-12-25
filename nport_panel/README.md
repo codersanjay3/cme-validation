@@ -36,7 +36,10 @@ counted as no trade. `scoping/split_rule_check.py` measured this on the 13F pane
 the share-ratio rule fired on 1,385,494 of 63,618,289 continuing positions, and only
 44,964 of those had a confirming price move. Unconfirmed firings are 2.1% of positions
 and 3.9% of value. This biases 13F tau_split upward (bead cme-d0m). The N-PORT
-builder checks the price ratio as well.
+builder checks the price ratio as well. Rerun on the panel after rule 6 (cme-23d,
+2026-12-12, bead cme-1up): 1,382,619 firings of 63,562,583, 44,945 confirmed;
+unconfirmed 2.1% of positions and 1.3% of value. The value share falls because
+rule 6 repaired or dropped rows whose reported value was far off the common price.
 
 ## Known limits
 
