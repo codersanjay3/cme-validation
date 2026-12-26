@@ -17,7 +17,8 @@
  "no_gap_additional_without_1y_return": 0,
  "with_gap": 3364,
  "placebo_gap_available": 1390,
- "semiannual_exposed_lower_bound": 368,
+ "semiannual_exposed": 477,
+ "semiannual_exposed_is_lower_bound": false,
  "ticker_flagged_etf": {
   "kept_active": 123,
   "gap_nonzero": 116

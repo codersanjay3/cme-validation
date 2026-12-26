@@ -243,11 +243,26 @@ def test_closest_index():
     print("R5: index style from family size words; exact, then size or tilt, then first")
 
 
+def test_semi_info():
+    """R8 exposure date only when the semiannual report showed index rows (per-series field)."""
+    by = {"prior_semiannual_by_series": {
+        "S1": {"acc": "a", "filed": "2025-03-01", "has_index_rows": True},
+        "S2": {"acc": "b", "filed": "2025-03-02", "has_index_rows": False}}}
+    assert est.semi_info(by, "S1") == (True, "2025-03-01")
+    assert est.semi_info(by, "S2") == (False, None)       # a report without the comparison is no exposure
+    assert est.semi_info(by, "S3") == (False, None)       # no semiannual report listed the series
+    old = {"prior_semiannual": {"filed": "2025-02-01", "series_overlap": ["S1", "S2"], "series_with_index_rows": ["S1"]}}
+    assert est.semi_info(old, "S1") == (True, "2025-02-01")
+    assert est.semi_info(old, "S2") == (False, None)
+    print("R8: semiannual exposure date only where the report showed index rows")
+
+
 if __name__ == "__main__":
     test_guard_text()
     test_guard_git()
     test_verdict_positive_control()
     test_closest_index()
+    test_semi_info()
     test_fake_events()
     test_robustness_and_cells()
     test_recovers_beta()

@@ -17,7 +17,7 @@ ETFs whose names lack the word ETF, and rechecks gate 1 on what is left.
 | `check_semiannual.py` | Whether semiannual reports carry the comparison (37 filings, counts only) | `results/tsr_semiannual_check.json` |
 | `flows.py` | Monthly flow panel with the pre-registered data rules, and a whole-panel check with no event alignment | `tsr_cache/flows.parquet`, `results/tsr_flow_panel_check.json` |
 | `power.py` | Minimum detectable beta for `docs/tsr/PREREGISTRATION.md` section 11 | `results/tsr_power.json` |
-| `coverage.py` | Placebo line-graph coverage (both values from one graph) and semiannual exposure counts (lower bounds) | `results/tsr_coverage.json` |
+| `coverage.py` | Placebo line-graph coverage (both values from one graph) and semiannual exposure counts and timing | `results/tsr_coverage.json` |
 | `estimate.py` | Pre-registered estimates: `sample` counts the sample by exclusion reason (no flow read); `size` runs the blind size check; `real --prereg <commit>` refuses unless the strict sign-off guard passes (see its docstring) | `results/tsr_sample.json`, `results/tsr_size_check.json`, `results/tsr_estimate.json`, `figures/tsr_leads.png` |
 | `test_estimate.py` | Synthetic panels with a known beta, null, pre-trend, placebo, every robustness estimate, the verdict order, size, and the sign-off guard on a temporary git repo (about 15 s) | stdout |
 
@@ -118,10 +118,11 @@ index axis (members like `C000016598_NoLoadClassMember_1YRMember`).
   previous-year return for both indexes from one line graph (rule in `gates.graph_return`).
   The 2026-12-09 rule (values at each date from any graph of the filing) gave 1,753 here and
   1,819 of 2,362 before the ETF flag; it could mix graphs with different starting amounts.
-- **Semiannual exposure:** at least 1,493 active matched series had a semiannual tailored
-  report before their first annual one, and at least 392 showed index rows in it. Lower
-  bounds: the cached flag opened only each registrant's latest N-CSRS and read only the
-  submissions 'recent' block. The per-series field fixes both but needs an owner fetch.
+- **Semiannual exposure** (per-series field, fetched 2026-12-26): 2,264 of the 3,714 active
+  matched series had a semiannual tailored report before their first annual one, and 501
+  showed index rows in it (the 2026-12-09 lower bounds were 1,493 and 392). In the
+  estimation sample, 477 of 3,364 series showed them 5 to 7 months before the annual report,
+  436 of them inside the primary pre-window (`semiannual_exposure_timing`).
 - **Power** (`results/tsr_power.json`, section 6 cells): MDE 0.028 (gap series, 1,892) and
   0.027 (with broad-only series at gap 0, 2,999); SESOI 0.02.
 - **SESOI benchmark** (`results/tsr_power.json`, 2020-01 to 2022-12, month effects, registrant

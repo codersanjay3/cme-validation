@@ -38,7 +38,7 @@ The manager channel (portfolios move toward the broad index) is secondary (secti
   - `tsr/fetch.py --extras` keeps the index rows of that table, keyed by index member, and drops fund rows by the same rule (`fetch.is_fund_row`).
   - Built 2026-12-09: 1,074 of the 1,235 reports have line-graph index rows.
   - Placebo rule (`tsr/gates.py` `graph_return`): an index's previous-year return (E-2 to E-1) is read within one line graph (rows with the same class label), so both values share a starting amount; the series' own classes are tried first; if the graph also plots E, its implied last-year return must match the index row within 1 point. 1,390 of the 2,253 gap series (62%) have it for both of their indexes (`results/tsr_coverage.json`, 2026-12-10). F1 runs on those series. (The 2026-12-09 rule took each date's value from anywhere in the filing, which can mix graphs; it gave 1,819 of 2,362 before the ETF flag, 1,753 of 2,253 after.)
-- **Prior semiannual reports (robustness R8, R9):** for each target series, the newest semiannual tailored report (N-CSRS) filed between 2024-07-25 and its annual report whose header lists the series, and whether its index rows cover the series' classes (a flag, no values; `fetch.py --extras`, field `prior_semiannual_by_series`). **Not fetched yet** (about 5,000 header requests, owner run). The cached 2026-12-09 flag opened only each registrant's latest N-CSRS and read only the submissions "recent" block, so its counts are lower bounds.
+- **Prior semiannual reports (robustness R8, R9):** for each target series, the newest semiannual tailored report (N-CSRS) filed between 2024-07-25 and its annual report whose header lists the series, and whether its index rows cover the series' classes (a flag, no values; `fetch.py --extras`, field `prior_semiannual_by_series`). **Fetched 2026-12-26** (sumedh-agent, owner-approved run): every N-CSRS filed between 2024-07-25 and the annual report, from all submissions pages. 43 requests failed with SEC 502/504 errors and were retried; one filing header (registrant CIK 315774, 9 series of the estimation sample) still failed, so for those series the flag can miss one semiannual report. The 2026-12-09 registrant-level flag (latest N-CSRS, "recent" block only) is kept in the cache but no longer used.
 - **Equity series list:** `nport_cache/equity_series_2023q1.csv`.
 
 ## 3. Sample
@@ -68,8 +68,10 @@ The manager channel (portfolios move toward the broad index) is secondary (secti
 - **Window:** months -6 to +5. Pre = -6 to -1. Post = 0 to +5, before the next semiannual report.
 - **Semiannual reports (checked 2026-12-09, `tsr/check_semiannual.py`, `tsr/coverage.py`):** the comparison is required only in annual reports, but some funds show it in semiannual reports too.
   - In a fixed sample of 37 semiannual filings, 31 carry no performance table and 6 do.
-  - From the cached lower-bound flag (section 2): at least 1,493 active matched series had a semiannual tailored report before their first annual one, and at least 392 showed index rows in it (1,589 and 392 before the ETF flag). The per-series fetch gives the exact counts; section 14 item 6 is decided only after it.
-  - **[CHOICE] event:** the first annual report, the one the rule requires (proposed). The alternative is each series' first exposure: its semiannual report where that showed the index rows, else its annual report. Whichever is not chosen is robustness R8, and R9 drops the 392 series.
+  - Per-series counts (section 2, `results/tsr_coverage.json`, 2026-12-26): of the 3,714 active matched series, 2,264 had a semiannual tailored report before their first annual one and 501 showed index rows in it. The 2026-12-09 lower bounds were 1,493 and 392.
+  - In the estimation sample (3,364 series), 477 showed the index rows in a semiannual report (144 registrants), 5 to 7 months before their first annual report: 27 at 5 months, 409 at 6, 41 at 7. Of the 2,241 series with a nonzero gap, 271 (96 registrants). Dates only; no flow was read.
+  - So the two event dates are about six months apart. With the annual report as the event, 436 of the 477 already showed the comparison in month -6 or -5 of the pre-window. With first exposure as the event, the annual report falls at month +6 or +7, outside the post window, for 450 of them, and at month +5 for 27.
+  - **[CHOICE] event:** the first annual report, the one the rule requires (proposed). The alternative is each series' first exposure: its semiannual report where that showed the index rows, else its annual report. Whichever is not chosen is robustness R8, and R9 drops the 477 exposed series.
 - **Prospectus:** the annual prospectus update also shows the broad index, about 4 months after the fiscal year-end. It falls inside the post window, so it is part of the treatment and is not separated in the primary estimate. Per-series prospectus dates are not in the frozen data, so the former robustness R4 is dropped (section 9).
 
 ## 5. Outcomes
@@ -150,7 +152,7 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 6. Wild cluster bootstrap p for beta.
 7. Registrant-by-month fixed effects added (family-wide shocks), absorbed together with the section 6 effects; same clusters.
 8. The other event definition of section 4 (first exposure, or first annual report).
-9. Drop the series whose semiannual report already showed index rows (per-series flag, section 2; at least 392 in the cached lower-bound flag).
+9. Drop the series whose semiannual report already showed index rows (per-series flag, section 2; 477 of the 3,364 series in the estimation sample).
 
 ## 10. Stopping rule (numeric)
 
@@ -244,7 +246,7 @@ Flows respond to the fund's own past performance; the flow-performance relation 
   - median -0.09%, mean +1.14%;
   - residual sd 4.31%, autocorrelation 0.27, within registrant-month correlation 0.22.
 - **Whole-panel flow-performance slope, 2020-01 to 2022-12** (SESOI benchmark, section 10): fund returns and flows in the size-check span, no report-date alignment, no gap.
-- **Counts for coverage and semiannual exposure** (`results/tsr_coverage.json`, `results/tsr_semiannual_check.json`). No values were read.
+- **Counts for coverage and semiannual exposure** (`results/tsr_coverage.json`, `results/tsr_semiannual_check.json`), including the months between semiannual exposure and the annual report (2026-12-26). No values were read.
 - **Flow-validation work:** the N-PORT panel validation, which used turnover only.
 
 - **ETF-named series (F4), 2026-12-09:** index rows and filing dates as for the main universe, and flow row counts only: 1,367 series, 762 of 93,646 rows dropped as errors (above 100% of assets). No ETF flow statistics were computed.
@@ -265,6 +267,6 @@ Flows respond to the fund's own past performance; the flow-performance relation 
 3. **Gap:** first broad and first additional index, 1-year returns over the fiscal year (proposed; **accepted 2026-12-10**; re-confirm: one class per series, section 3).
 4. **SESOI:** 0.02% of assets per month per point of gap (proposed; **accepted 2026-12-10**; re-confirm against the section 10 benchmark).
 5. **Inference:** registrant clusters, equal weights (proposed; **accepted 2026-12-10**).
-6. **Event:** first annual report (proposed) or first exposure (section 4). **Still open.** Decide after the per-series semiannual fetch (section 2); the current counts are lower bounds.
+6. **Event:** first annual report (proposed) or first exposure (section 4). **Still open.** The per-series fetch is done (2026-12-26): 477 of 3,364 series (14%) showed the comparison in a semiannual report about six months earlier, inside the primary design's pre-window for 436 of them (section 4).
 7. **Series with no broad-axis row (added 2026-12-10):** leave them out (proposed) or treat the first index in document order as broad (section 3). **New.**
-8. **Still open:** the novelty gate (section 12, step 0) and the per-series semiannual fetch (section 2). The semiannual content check is done (section 4).
+8. **Still open:** the novelty gate (section 12, step 0). The per-series semiannual fetch (section 2, done 2026-12-26) and the semiannual content check (section 4) are done.
