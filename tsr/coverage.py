@@ -63,15 +63,36 @@ def semi_flag(j, sid):
     return (sid in (ps.get("series_overlap") or []), sid in (ps.get("series_with_index_rows") or []), False)
 
 
+def exposure_timing():
+    """Section 14 item 6: in the estimation sample (estimate.series_table, active non-ETF),
+    how many series showed the index rows in a semiannual report, and how many months before
+    their first annual report (event month minus exposure month). Dates only."""
+    import estimate
+    S = estimate.series_table()
+    s = S[S.active & ~S.etf]
+    out = {}
+    for name, x in (("kept", s), ("gap_nonzero", s[s.gap.notna() & (s.gap != 0)])):
+        e = x[x.semi_exposed.astype(bool)]
+        lead = (e.event - e.exposure).apply(lambda p: p.n)
+        lo, hi = -estimate.WINDOW[0], 1
+        out[name] = {"series": int(len(x)), "exposed": int(len(e)), "exposed_registrants": int(e.registrant.nunique()),
+                     "months_before_annual": {str(k): int(v) for k, v in lead.value_counts().sort_index().items()},
+                     "exposure_inside_pre_window": int(lead.between(hi, lo).sum()),
+                     "exposure_before_pre_window": int((lead > lo).sum())}
+    return out
+
+
 def main():
     t = gates.load_targets()
     active = set(t.SERIES_ID[t.active])
     best = first_reports()
     n = {"gap": 0, "line": 0, "placebo": 0, "placebo_old_rule": 0, "semi_overlap": 0, "semi_flag": 0,
          "semi_per_series_source": 0}
+    n["matched"] = 0
     for sid, v in best.items():
         if sid not in active or not v["rows"]:
             continue
+        n["matched"] += 1
         j = v["j"]
         ov, fl, src = semi_flag(j, sid)
         n["semi_overlap"] += ov
@@ -98,9 +119,12 @@ def main():
            "gap_series_with_values_at_E_minus_1_and_2_years_old_rule": n["placebo_old_rule"],
            "semiannual_report_before_annual_series": n["semi_overlap"],
            "semiannual_report_showed_index_rows_series": n["semi_flag"],
-           "semiannual_counts_are_lower_bounds": n["semi_per_series_source"] < n["semi_overlap"] or n["semi_overlap"] == 0,
+           "semiannual_counts_are_lower_bounds": n["semi_per_series_source"] < n["matched"],
            "semiannual_series_from_per_series_field": n["semi_per_series_source"],
-           "note": "semiannual counts from the registrant's latest N-CSRS only (recent submissions block) are lower bounds"}
+           "note": ("semiannual counts from the per-series field (every N-CSRS filed between 2024-07-25 and the annual "
+                    "report, all submissions pages)" if n["semi_per_series_source"] == n["matched"] else
+                    "some semiannual counts come from the registrant's latest N-CSRS only (recent submissions block): lower bounds")}
+    out["semiannual_exposure_timing"] = exposure_timing()
     (ROOT / "results" / "tsr_coverage.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

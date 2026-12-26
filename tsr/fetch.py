@@ -275,9 +275,9 @@ def extras(s):
     classes (prior_semiannual_by_series, 2026-12-10). Counts and index data only.
 
     The 2026-12-09 run wrote only `prior_semiannual`: the registrant's single latest N-CSRS,
-    from the submissions 'recent' block only. Its counts are lower bounds. The per-series
-    field needs an owner run (about 5,000 more header requests, SEC_CONTACT_EMAIL set); it
-    has not been run yet."""
+    from the submissions 'recent' block only (lower bounds). The per-series field was
+    fetched on 2026-12-26 (owner-approved run); to retry failed URLs, drop the field from the
+    affected cache files and rerun."""
     files = sorted((CACHE / "ix").glob("*.json"))
     for k, f in enumerate(files):
         j = json.loads(f.read_text())

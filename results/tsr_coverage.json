@@ -7,9 +7,35 @@
  "gap_series_with_placebo_return_same_graph": 1390,
  "placebo_share_of_gap_series": 0.6169551708832668,
  "gap_series_with_values_at_E_minus_1_and_2_years_old_rule": 1753,
- "semiannual_report_before_annual_series": 1493,
- "semiannual_report_showed_index_rows_series": 392,
- "semiannual_counts_are_lower_bounds": true,
- "semiannual_series_from_per_series_field": 0,
- "note": "semiannual counts from the registrant's latest N-CSRS only (recent submissions block) are lower bounds"
+ "semiannual_report_before_annual_series": 2264,
+ "semiannual_report_showed_index_rows_series": 501,
+ "semiannual_counts_are_lower_bounds": false,
+ "semiannual_series_from_per_series_field": 3714,
+ "note": "semiannual counts from the per-series field (every N-CSRS filed between 2024-07-25 and the annual report, all submissions pages)",
+ "semiannual_exposure_timing": {
+  "kept": {
+   "series": 3364,
+   "exposed": 477,
+   "exposed_registrants": 144,
+   "months_before_annual": {
+    "5": 27,
+    "6": 409,
+    "7": 41
+   },
+   "exposure_inside_pre_window": 436,
+   "exposure_before_pre_window": 41
+  },
+  "gap_nonzero": {
+   "series": 2241,
+   "exposed": 271,
+   "exposed_registrants": 96,
+   "months_before_annual": {
+    "5": 17,
+    "6": 236,
+    "7": 18
+   },
+   "exposure_inside_pre_window": 253,
+   "exposure_before_pre_window": 18
+  }
+ }
 }

@@ -107,11 +107,14 @@ def closest_additional(fund_style, add_rows):
 
 def semi_info(j, sid):
     """(showed index rows in a semiannual report before the annual one, its filing date).
-    Per-series field when fetched, else the 2026-12-09 registrant-level flag (lower bound)."""
+    Per-series field when fetched, else the 2026-12-09 registrant-level flag (lower bound).
+    The date is returned only when that report showed index rows: a semiannual report
+    without the comparison is not an exposure (R8), whichever field is used."""
     by = j.get("prior_semiannual_by_series")
     if by is not None:
         x = by.get(sid) or {}
-        return bool(x.get("has_index_rows")), x.get("filed")
+        semi = bool(x.get("has_index_rows"))
+        return semi, (x.get("filed") if semi else None)
     ps = j.get("prior_semiannual") or {}
     semi = sid in (ps.get("series_with_index_rows") or [])
     return semi, (ps.get("filed") if semi else None)
@@ -156,10 +159,11 @@ def _series_table(t, ix_dir="ix"):
             if ra is not None and rb is not None:
                 pgap = 100 * (ra - rb)
         semi, sfiled = semi_info(j, sid)
+        old_flag = j.get("prior_semiannual_by_series") is None and not ix_dir.startswith("ix_etf")
         out.append({"SERIES_ID": sid, "filed": j["filed"], "report": j["report"], "gap": gap,
                     "gap_closest": gap_closest, "placebo_gap": pgap, "broad_only": float(not has_addl),
-                    "semi_exposed": semi, "semi_filed": sfiled})
-    cols = ["SERIES_ID", "filed", "report", "gap", "gap_closest", "placebo_gap", "broad_only", "semi_exposed", "semi_filed"]
+                    "semi_exposed": semi, "semi_filed": sfiled, "semi_from_old_flag": old_flag})
+    cols = ["SERIES_ID", "filed", "report", "gap", "gap_closest", "placebo_gap", "broad_only", "semi_exposed", "semi_filed", "semi_from_old_flag"]
     d = t.merge(pd.DataFrame(out, columns=cols), on="SERIES_ID")
     d["event"] = pd.to_datetime(d.filed).dt.to_period("M")
     d["exposure"] = [pd.Period(s, "M") if isinstance(s, str) else e for s, e in zip(d.semi_filed, d.event)]
@@ -183,7 +187,8 @@ def _series_table(t, ix_dir="ix"):
               "no_gap_additional_without_1y_return": int(s.gap.isna().sum()),
               "with_gap": int(s.gap.notna().sum()),
               "placebo_gap_available": int((s.placebo_gap.notna() & (s.broad_only == 0)).sum()),
-              "semiannual_exposed_lower_bound": int(s.semi_exposed.sum())}
+              "semiannual_exposed": int(s.semi_exposed.sum()),
+              "semiannual_exposed_is_lower_bound": bool(s.semi_from_old_flag.any())}
     return d, counts
 
 
